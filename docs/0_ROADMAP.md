@@ -215,6 +215,13 @@ review and integrator approval; that is not art acceptance.
 **Status:** its reference-composition half is absorbed by R1c; the original-composition half (B) has
 not started, and no R1c result substitutes for B's conditions.
 
+**Adjacent slice, not R1b's exit:** `.scratch/3279-original/` holds two reference-free originals from
+one builder (`out/plate1.png`, `out/plate2.png`) whose stories read on an outsider's receipt, with a
+read-only gate (`python verify.py`) and a byte-identical rebuild from a clean checkout. It answers the
+`PROJECTS.md` acceptance line for this repository and nothing above: no reference-absent reproduction of
+R1b's figure, no sealed held-out brief, one pose per plate, no R2 variation. Its own scope statement is
+`.scratch/3279-original/CANDIDATE.md`.
+
 ### R2 — Responsive components and pose variation
 
 **Visible work:** a coherent multi-pose illustration or contact sheet of an upper-body figure, showing
