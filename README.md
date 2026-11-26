@@ -53,7 +53,7 @@ browser. Painting an SVG to PNG does: `scripts/renderer.py` takes the newest
 and only the one command below that rasterizes asks for it.
 
 Rebuild the figure in the screenshot and its whole check bundle (a few minutes: the depth engine is
-pairwise over ~4.7k faces):
+pairwise over 4,961 faces):
 
 ```bash
 PKG=.scratch/35-r1-articulated-study/evidence/A-full-figure-v2
@@ -175,9 +175,10 @@ by a metric moving.
   and reference-free withdrawals, with their evidence under `.scratch/`.
 - The ribbon engines: continuous strip on a computed support, camber, return bend, depth-visible ink.
 - Articulated construction with an exact vector visibility oracle.
-- `A-full-figure-v2`: the whole figure, reference closed, building deterministically from 64 declared
-  parts, 62 of them painted in the built frame; its independent review pair scores A3 / B4 / C3 / D1–3 / E4–5 / F3–4, and the picture is with
-  the person whose judgement it awaits.
+- `A-full-figure-v2`: the whole figure, reference closed, building deterministically from 62 declared
+  parts in 32 objects, 61 of them visible in the built frame (the left cuff is built and fully
+  occluded); its independent review pair scores A3 / B4 / C3 / D1–3 / E4–5 / F3–4, and the picture
+  is with the person whose judgement it awaits.
 
 **Planned**
 
