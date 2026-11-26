@@ -50,7 +50,8 @@ scripts/draw --help                       # the toolchain
 Most of the toolchain — metrics, diffs, the ratchet, and checking a drawing from a PNG — needs no
 browser. Painting an SVG to PNG does: `scripts/renderer.py` takes the newest
 `chromium_headless_shell-*` from the Playwright cache, or whatever `CHROME_HEADLESS_SHELL` points at,
-and only the one command below that rasterizes asks for it.
+and every command that paints asks for it — the `check` on an SVG below, and the `test_scene.py` smoke
+suite further down (it renders its fixtures); the PNG-in commands do not.
 
 Rebuild the figure in the screenshot and its whole check bundle (a few minutes: the depth engine is
 pairwise over 4,961 faces):
