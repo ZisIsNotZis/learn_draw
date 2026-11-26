@@ -52,14 +52,16 @@ scripts/draw --help                       # 整个工具链
 ```bash
 PKG=.scratch/35-r1-articulated-study/evidence/A-full-figure-v2
 OUT=.tmp/rebuild                # 写在 $PKG 之外，随包发行的字节才一直可校验
-.venv/bin/python $PKG/source/build_full.py --out $OUT/artwork.svg --report $OUT/build-report.json
+PYTHONDONTWRITEBYTECODE=1 .venv/bin/python $PKG/source/build_full.py --out $OUT/artwork.svg --report $OUT/build-report.json
 .venv/bin/python $PKG/source/manifest_full.py --check         # 仍是随包发行字节，26/26
 scripts/draw check $OUT/artwork.svg --outdir $PWD/$OUT/check  # 这条需要浏览器：它要画成 PNG
 ```
 
 务必写在 **$PKG 之外**。`manifest_full.py --check` 比的是该包的精确文件清单，所以覆盖
 `$PKG/artwork.svg` 会让 `26/26 entries OK` 变成 `MANIFEST MISMATCH`，包唯一能担保的那件产物就没了，
-除非你再 `git checkout` 回来。重建到 `OUT`，随包的样图、它的构建报告和清单都保持原样。把检查包写进
+除非你再 `git checkout` 回来。重建到 `OUT`，随包的样图、它的构建报告和清单都保持原样。
+（`PYTHONDONTWRITEBYTECODE=1` 是为了字面意义上的“外面”：导入该包的源码本来会在 `$PKG` 里留下
+`__pycache__/`。那些目录已被 gitignore、清单也会跳过，所以不会坏事——但“外面”就该真的是外面。）把检查包写进
 `$PKG/check` 不会触发清单（它跳过 `check/`），但会盖掉评审拿到的那几个文件：它把
 `draft-fullres.png`、`draft.png` 和 `report.txt` 换成重建物自己的；而无参考的检查包不写并列图，随包的
 `side-by-side.png` 就留了下来，和已经换掉的图对不上——所以这里写 `$OUT/check`。

@@ -69,7 +69,7 @@ recorded rather than claimed away.
 ```
 PKG=.scratch/35-r1-articulated-study/evidence/A-full-figure-v2
 OUT=.tmp/rebuild
-.venv/bin/python $PKG/source/build_full.py --out $OUT/artwork.svg --report $OUT/build-report.json
+PYTHONDONTWRITEBYTECODE=1 .venv/bin/python $PKG/source/build_full.py --out $OUT/artwork.svg --report $OUT/build-report.json
 .venv/bin/python scripts/draw.py check $OUT/artwork.svg --outdir $PWD/$OUT/check
 .venv/bin/python $PKG/source/manifest_full.py --check
 PYTHONDONTWRITEBYTECODE=1 .venv/bin/python -m unittest discover -s $PKG/tests -t $PKG

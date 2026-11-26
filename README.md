@@ -58,7 +58,7 @@ pairwise over ~4.7k faces):
 ```bash
 PKG=.scratch/35-r1-articulated-study/evidence/A-full-figure-v2
 OUT=.tmp/rebuild                # outside $PKG, so the shipped bytes stay verifiable
-.venv/bin/python $PKG/source/build_full.py --out $OUT/artwork.svg --report $OUT/build-report.json
+PYTHONDONTWRITEBYTECODE=1 .venv/bin/python $PKG/source/build_full.py --out $OUT/artwork.svg --report $OUT/build-report.json
 .venv/bin/python $PKG/source/manifest_full.py --check         # the shipped bytes, still 26/26
 scripts/draw check $OUT/artwork.svg --outdir $PWD/$OUT/check  # needs a browser: it paints to PNG
 ```
@@ -66,7 +66,10 @@ scripts/draw check $OUT/artwork.svg --outdir $PWD/$OUT/check  # needs a browser:
 Write **outside** `$PKG`. `manifest_full.py --check` compares the package's exact expected file list,
 so overwriting `$PKG/artwork.svg` turns `26/26 entries OK` into `MANIFEST MISMATCH` and the only
 artifact the package can vouch for is gone until you `git checkout` it. Rebuilding to `OUT` leaves the
-shipped sample, its build report and the manifest intact. Writing the bundle to `$PKG/check` does not
+shipped sample, its build report and the manifest intact. (`PYTHONDONTWRITEBYTECODE=1` is there for a
+literal reason: importing the package's source would otherwise drop `__pycache__/` inside `$PKG`.
+Those are gitignored and skipped by the manifest, so nothing breaks — but "outside" should mean
+outside.) Writing the bundle to `$PKG/check` does not
 trip the manifest, which skips `check/`, but it does overwrite the files a reviewer is handed: it
 replaces `draft-fullres.png`, `draft.png` and `report.txt` with the rebuild's own and, because a
 reference-free bundle writes no side-by-side, leaves the shipped `side-by-side.png` sitting beside
