@@ -22,6 +22,25 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 PY = os.environ.get('PYTHON', sys.executable)
+
+
+def preflight():
+    """Name the interpreter problem instead of letting it surface as a plate failure.
+
+    This file needs only the standard library, but the rebuild it drives needs numpy and
+    librsvg. Without this, a reader on a fresh clone with a numpy-less `python3` got
+    "plate1 failed to build (exit 1)" and a bare ModuleNotFoundError in a captured stream —
+    a geometry-shaped symptom for a missing dependency.
+    """
+    probe = "import numpy; import ctypes.util as u; assert all(u.find_library(n) for n in ('rsvg-2', 'cairo', 'gobject-2.0'))"
+    r = subprocess.run([PY, '-c', probe], capture_output=True, text=True)
+    if r.returncode:
+        raise SystemExit(
+            f'verify.py: the rebuild interpreter {PY!r} cannot import numpy or load librsvg-2/cairo/gobject-2.0.\n'
+            'This file itself needs only the standard library; the rebuild it checks needs those four.\n'
+            'Pick one that has them, naming it in PYTHON:\n'
+            f'  PYTHON=/path/to/python {sys.executable} verify.py\n'
+            f'  (or edit/pin PYTHON; the run above said: {r.stderr.strip().splitlines()[-1:]})\n')
 PLATES = ('plate1', 'plate2')
 # Every artifact the delivery consists of. Both formats are listed because the SVG is the
 # authored drawing (geometry, depth-resolved faces) and the PNG is its rendering: shipping a
@@ -54,6 +73,7 @@ def build(plate, outdir):
 
 def main():
     bad = []
+    preflight()
 
     # 1. The delivery must be complete before anything is compared. Checked first because a
     #    hole in the set is the defect that made this check lie, and a reader needs to see it

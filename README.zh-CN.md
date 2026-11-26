@@ -12,6 +12,28 @@
 
 *当前推进：参考图 `image.jpg`（左）与 `A-full-figure-v2`（右）并列——31 个对象、57 个部件，每个定位点都来自关系，每条可见边界都由深度引擎算出，参考图在为布局播种之后即被封闭。并列图由 `scripts/draw check` 生成。图是完整的，也还没画完：它自己的独立评审给出 A3 / B4 / C3 / D1–3 / E4–5 / F3–4，尚未达到里程碑的门槛；剩下的缺陷由人来排序。*
 
+## 先看图，再验图——两张原创成图，不需要浏览器
+
+[![《卸货》——站在码头边的人把箱子降到下方手推车旁的接货人手上](.scratch/3279-original/out/plate1.png)](.scratch/3279-original/out/plate1.png)
+[![《窗台》——一个人坐在边台上，在摊开的账本上记一笔](.scratch/3279-original/out/plate2.png)](.scratch/3279-original/out/plate2.png)
+
+*[`out/plate1.png`](.scratch/3279-original/out/plate1.png) · [`out/plate2.png`](.scratch/3279-original/out/plate2.png)——同一个 builder，两个题材：
+一对站着的人往下卸箱，以及一个人坐着记账。两张都是原创、都由代码从声明的部件画出，每条可见边界都由深度引擎决定。*
+
+整个切片——两张成图、各自渲染所用的 SVG、共享的 builder、外部读图回执和完整记录——都在
+[`.scratch/3279-original/`](.scratch/3279-original/README.zh-CN.md)（[「#3279」](.scratch/3279-original/CANDIDATE.md)
+只是它的练习编号，用它的人不需要知道）。要确认刚才看到的就是源码画出来的，只需一条只读命令：
+
+```sh
+cd .scratch/3279-original
+python verify.py                          # 需要 numpy、librsvg-2、cairo、gobject-2.0，不需要 Chrome
+PYTHON=/path/to/python python verify.py   # 默认的 python3 若没有 numpy，就用这一条
+```
+
+四件交付物缺一件、重建不稳定、重建字节与交付不符、或任一图里写了绘制顺序，它都会以非零码退出；
+缺件会被点名 `MISSING`，而且跑完仍然缺着。验收与重建是两条分开的命令——为什么必须分开，写在该目录的
+README 里，运行 `./build.sh`（权限位 `100755`；若检出丢了它就用 `bash build.sh`）之前值得先读。
+
 ## 快速开始
 
 ```bash

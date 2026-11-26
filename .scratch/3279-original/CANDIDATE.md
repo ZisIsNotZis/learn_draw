@@ -29,7 +29,7 @@ working step.
 | `limb.py` | the one shared builder: camera, depth, light zones, joint chain, raster | both plates import it; it is what makes the transfer claim a property of code rather than of a copied number |
 | `plate1.py` | plate 1 vocabulary and relations | the picture |
 | `plate2.py` | plate 2 vocabulary and relations | the transfer comparison |
-| `build.sh` | rebuild entry | `./build.sh`, `./build.sh --outdir DIR` |
+| `build.sh` | rebuild entry, mode `100755` | `./build.sh`, `./build.sh --outdir DIR`, `bash build.sh` |
 | `verify.py` | read-only acceptance entry | the four claims below, exit non-zero on any |
 | `out/plate1.png` | shipped frame 1 | 39 006 B `0c4dc423…d307c6` |
 | `out/plate1.svg` | frame 1's source drawing | 287 505 B `81df0ccf…442630` |
@@ -61,7 +61,9 @@ A separate checkout of the candidate commit, not this working copy:
 | the deleted artifact restored | `2053ae79…b07600f2`, byte-identical to the shipped digest |
 
 The interpreter was the repository venv (`numpy 2.4.6`); `librsvg-2`, `cairo`, `gobject-2.0` resolved
-from the system. `verify.py` also accepts `PYTHON=/path/to/python`.
+from the system. `PYTHON` selects the rebuild subprocess interpreter; `verify.py` itself is standard
+library only, and stops with a named dependency sentence if that interpreter cannot import numpy or load
+librsvg, rather than reporting a plate failure.
 
 That is the same evidence `RESULT.md` records from the earlier independent runs; this round re-ran it
 against the *candidate commit* rather than against the working copy, because a candidate that only

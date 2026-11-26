@@ -7,12 +7,20 @@ the SVG it was rendered from. The full account, the independent readings and the
 ## Check the delivery — one command, read-only
 
 ```sh
-python verify.py        # or: PYTHON=/path/to/python verify.py
+python verify.py                          # this interpreter must be able to import numpy
+PYTHON=/path/to/python python verify.py   # name a different rebuild interpreter explicitly
 ```
 
 This is the acceptance entry. It reads `out/` exactly as committed and **writes nothing anywhere**: the
 tree is byte-identical before and after (no temp dirs left behind, no `__pycache__`, no `check*/`). Run it
-in a plain clone; it needs only `limb.py`, the two plate files and `vector_visibility.py` beside them.
+in a plain clone; it needs `limb.py` and the two plate files here, plus the repository's depth engine
+at `scripts/vector_visibility.py` (found through `limb.py`, and looked for beside this file only when
+it has been copied out of the repository). Nothing else is imported.
+
+Two interpreters are involved and the second is the one that matters: `verify.py` itself is standard
+library only, but it drives `plate1.py`/`plate2.py` in a subprocess. `PYTHON` names that subprocess
+interpreter; by default it is the interpreter that ran `verify.py`. If it cannot import numpy or load
+librsvg, the run stops with that sentence — not with a plate-shaped failure.
 
 It makes four claims and exits non-zero on any of them:
 
@@ -25,8 +33,9 @@ It makes four claims and exits non-zero on any of them:
 ## Regenerate the drawings — a different command
 
 ```sh
-./build.sh                # rebuild into ./out
+./build.sh                # rebuild into ./out         (executable bit: 100755)
 ./build.sh --outdir DIR   # rebuild elsewhere; ./out stays untouched
+bash build.sh             # same thing, if the checkout lost the executable bit
 ```
 
 `./build.sh --verify` runs the gate and then builds nothing, so it also leaves `out/` alone. It exists for

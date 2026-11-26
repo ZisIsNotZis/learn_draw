@@ -12,6 +12,32 @@
 
 *The current advance: the reference `image.jpg` (left) beside `A-full-figure-v2` (right) — 57 parts in 31 objects, every landmark a relation, every visible cut computed by the depth engine, the reference closed after it seeded the layout. Side-by-side produced by `scripts/draw check`. The picture is whole and unfinished: its own independent review pair scores it A3 / B4 / C3 / D1–3 / E4–5 / F3–4, so it is not yet at the milestone bar, and its remaining defects are the person's reading to rank.*
 
+## See it, then check it — two original plates, no browser needed
+
+[!["Unloading" — a standing worker lowers a crate from the pier to a second worker at a hand-cart below](.scratch/3279-original/out/plate1.png)](.scratch/3279-original/out/plate1.png)
+[!["The ledge" — one seated figure writing in an open ledger on a side ledge](.scratch/3279-original/out/plate2.png)](.scratch/3279-original/out/plate2.png)
+
+*[`out/plate1.png`](.scratch/3279-original/out/plate1.png) · [`out/plate2.png`](.scratch/3279-original/out/plate2.png) — one builder, two subjects: a
+standing pair unloading a crate, and a seated figure keeping a record. Both are original, drawn by
+code from declared parts, with every visible edge decided by the depth engine.*
+
+The whole slice — both frames, the SVG each was rendered from, the shared builder, the readings and
+the full record — is [`.scratch/3279-original/`](.scratch/3279-original/README.md) (["#3279"](.scratch/3279-original/CANDIDATE.md)
+is only its exercise number; it is not needed to use it). To confirm that what you just looked at is
+what the source builds, one read-only command:
+
+```sh
+cd .scratch/3279-original
+python verify.py                          # needs numpy, librsvg-2, cairo, gobject-2.0 — no Chrome
+PYTHON=/path/to/python python verify.py   # if your default python3 lacks numpy
+```
+
+It exits non-zero if any of the four artifacts is missing, if a rebuild is unstable, if the rebuild
+differs from the shipped bytes, or if a plate authors paint order; a deleted artifact is named
+`MISSING` and stays deleted. Acceptance and rebuild are separate commands on purpose — that split is
+explained in that directory's README, which should be read before `./build.sh` (mode `100755`; use
+`bash build.sh` if a checkout lost it).
+
 ## Quick start
 
 ```bash

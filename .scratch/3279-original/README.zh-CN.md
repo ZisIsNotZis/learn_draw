@@ -9,12 +9,17 @@ SVG。完整记录、外部读者的原话读图回执和摘要都在 `RESULT.md
 ## 验收 — 一条命令，只读
 
 ```sh
-python verify.py        # 或：PYTHON=/path/to/python verify.py
+python verify.py                          # 这个解释器必须能 import numpy
+PYTHON=/path/to/python python verify.py   # 显式指定另一个重建解释器
 ```
 
 这是验收入口。它按提交原样读取 `out/`，**不向任何地方写入**：运行前后整棵树逐字节相同（不留临时目录、
 不留 `__pycache__`、不留 `check*/`）。在普通检出里直接可跑，只需要 `limb.py`、两个出图脚本和仓库里的
 `scripts/vector_visibility.py`。
+
+这里有两条解释器，起作用的是第二条：`verify.py` 本身只用标准库，但它会在子进程里驱动
+`plate1.py`/`plate2.py`。`PYTHON` 指定的是那个子进程的解释器，默认就是运行 `verify.py` 的这个。
+它若不能 import numpy 或加载 librsvg，运行会直接用一句话停下，而不是报一个「像几何出错」的失败。
 
 它给出四个断言，任何一条不成立就以非零码退出：
 
@@ -27,8 +32,9 @@ python verify.py        # 或：PYTHON=/path/to/python verify.py
 ## 重新生成 — 另一条命令
 
 ```sh
-./build.sh                # 重建到 ./out
+./build.sh                # 重建到 ./out        （权限位已是 100755）
 ./build.sh --outdir DIR   # 重建到别处，./out 保持不动
+bash build.sh             # 同一条命令；若检出丢了可执行位就用它
 ```
 
 `./build.sh --verify` 只跑验收、不重建，因此它也不动 `out/`。它只是顺手，真正的关口是 `verify.py`。
