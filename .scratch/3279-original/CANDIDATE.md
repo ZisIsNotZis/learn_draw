@@ -13,7 +13,8 @@ The drawing itself is `out/plate1.png` / `out/plate2.png`; their acceptance line
 | repository | `ZisIsNotZis/learn_draw` |
 | public default branch | `origin/master` at `0a28db7f1d3fec5b29a7f4eac710fedd1509824e` |
 | candidate branch | `candidate/3279-original-plates` |
-| changed paths | `.scratch/3279-original/**` and one status note in `docs/0_ROADMAP.md` |
+| commits | `537224a` (delivery + gate + roadmap note), `02de4c9` (root entry, dependency wording, `build.sh` mode, interpreter preflight) |
+| changed paths | `.scratch/3279-original/**`, a status note in `docs/0_ROADMAP.md`, and the root `README.md` / `README.zh-CN.md` entry |
 | not touched | no existing file modified outside those; nothing pushed; no local `.scratch` directory moved or deleted |
 
 The branch is cut from the public default branch, not from the local detached-HEAD work tree, so the
@@ -51,14 +52,19 @@ numbers they produced, which is the part that survives.
 
 ## Clean-checkout verification (run on this candidate)
 
-A separate checkout of the candidate commit, not this working copy:
+A separate checkout of the candidate commit, not this working copy (`git clone --branch
+candidate/3279-original-plates`, HEAD `02de4c9`):
 
 | command | result |
 | --- | --- |
-| `python verify.py` | `RESULT: PASS`, exit 0 — four artifacts present, each `two runs identical=True`, each `shipped … holds`, three `depth scan … no authored paint order` |
-| `rm out/plate2.png && python verify.py` | `MISSING out/plate2.png` → `RESULT: FAIL — … missing or empty` → **exit 1** |
-| after that failure: does the file come back? | **no** — it stays deleted; the gate writes only into a temp directory it removes |
-| the deleted artifact restored | `2053ae79…b07600f2`, byte-identical to the shipped digest |
+| `./build.sh --verify` | `RESULT: PASS`, exit 0, then `shipped files left untouched by --verify`; `out/*` sha256 identical before and after |
+| `bash build.sh --verify` | `RESULT: PASS`, exit 0 — the fallback documented for a checkout that lost the mode |
+| `python3 verify.py` (no numpy) | named dependency sentence → **exit 1**, not a plate-shaped failure |
+| `PYTHON=… python3 verify.py` | `RESULT: PASS`, exit 0 — four artifacts present, each `two runs identical=True`, each `shipped … holds`, three `depth scan … no authored paint order` |
+| `rm out/plate2.png && verify` | `MISSING out/plate2.png` → `RESULT: FAIL` → **exit 1** |
+| `rm out/plate1.svg && verify` | `MISSING out/plate1.svg` → `RESULT: FAIL` → **exit 1** (SVG, not just PNG) |
+| after those failures: does the file come back? | **no** — it stays deleted; the gate writes only into a temp directory it removes |
+| the deleted artifacts restored | byte-identical to the shipped digests; `git status --porcelain` clean after every run |
 
 The interpreter was the repository venv (`numpy 2.4.6`); `librsvg-2`, `cairo`, `gobject-2.0` resolved
 from the system. `PYTHON` selects the rebuild subprocess interpreter; `verify.py` itself is standard
@@ -124,6 +130,7 @@ judgment on it.**
 git fetch origin && git checkout <candidate commit>
 cd .scratch/3279-original
 python verify.py                  # numpy + librsvg/cairo/gobject-2.0 are all it needs
+```
 
 Then, if you want to see the pictures rather than only their digests, open `out/plate1.png` and
 `out/plate2.png` at 1:1 and compare what you read against `PROTOCOL.md`'s ordered terms. A reading that
