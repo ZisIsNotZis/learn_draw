@@ -59,17 +59,27 @@ numbers and is closed; depth decides visibility.
 **Current evidence.** `artwork.svg` sha256 is
 `82e5d2d44f58cc35578c1922fec54452ec0ccac7b276d5b8fadeee6370288405`; the judged 1:1 PNG sha256 is
 `23868cd79cebe2a841b97626063e17a834a1b5d5c4c0b79f10def97d6111e355`. The observed build took
-141 seconds on this host; the final 11-test suite took 220.151 seconds and passed.
+141 seconds on this host; the final 11-test suite took 220.151 seconds and passed. Rebuilding the
+source as it stands gives `da4925dc…`, not `82e5d2d4…`: the picture is the same, the bytes are not, and
+no committed change to `source/` has ever moved that difference. Nothing here explains it, so it is
+recorded rather than claimed away.
 
 **Rebuild and verify** (from the repository root):
 
 ```
 PKG=.scratch/35-r1-articulated-study/evidence/A-full-figure-v2
-.venv/bin/python $PKG/source/build_full.py --out $PKG/artwork.svg --report $PKG/build-report.json
-.venv/bin/python scripts/draw.py check $PKG/artwork.svg --outdir $PWD/$PKG/check
+OUT=.tmp/rebuild
+.venv/bin/python $PKG/source/build_full.py --out $OUT/artwork.svg --report $OUT/build-report.json
+.venv/bin/python scripts/draw.py check $OUT/artwork.svg --outdir $PWD/$OUT/check
 .venv/bin/python $PKG/source/manifest_full.py --check
 PYTHONDONTWRITEBYTECODE=1 .venv/bin/python -m unittest discover -s $PKG/tests -t $PKG
 ```
+
+Write **outside** `$PKG`, as above. Rebuilding into `$PKG/artwork.svg` replaces the bytes
+`manifest.sha256` binds, and then `manifest_full.py --check` reports `MANIFEST MISMATCH` (exit 1) for a
+tree that is otherwise correct; writing the bundle into `$PKG/check` does not trip the manifest (it
+skips `check/`) but replaces `draft-fullres.png`, `draft.png` and `report.txt` with a rebuild's own. The
+rebuild is `da4925dc…`: the same drawing, not the shipped bytes — see the note under **Current evidence**.
 
 The image a reviewer judges is `check/draft-fullres.png`; `check/draft.png` is the same picture at
 thumbnail scale and is not the one to judge. The suite is the figure's own 11 tests.
@@ -77,7 +87,8 @@ thumbnail scale and is not the one to judge. The suite is the figure's own 11 te
 **Discipline.** No image read in `source/`; one line policy per mark class; every part declared in
 `source/full/figure.py:OBJECTS`; deterministic rebuild; the manifest covers every file a rebuild needs.
 
-**Base verified before the first edit.** Building this copy with the command above, unchanged, gives
-`artwork.svg` sha256 `b3ca14fddb5d693ab705812de29df400418d3dde51d9e5e1d6e56306208984bc` — the same
-bytes as v1's `artwork.svg`; 4,739 faces, 60 visible fill regions, 31 objects, no missing or undeclared
-part.
+**Base verified before the first edit.** Building this copy's first state with the command above,
+unchanged, gives `$OUT/artwork.svg` sha256
+`b3ca14fddb5d693ab705812de29df400418d3dde51d9e5e1d6e56306208984bc` — the same bytes as v1's
+`artwork.svg`; 4,739 faces, 60 visible fill regions, 31 objects, no missing or undeclared part. (Those
+are the *base* counts; the figure shipped here is 62 parts in 32 objects, 4,961 faces.)

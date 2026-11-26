@@ -10,7 +10,7 @@
 
 ![参考图（左）与本项目自己渲染的结果（右），各 1024×1024](.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/check/side-by-side.png)
 
-*当前推进：参考图 `image.jpg`（左）与 `A-full-figure-v2`（右）并列——31 个对象、57 个部件，每个定位点都来自关系，每条可见边界都由深度引擎算出，参考图在为布局播种之后即被封闭。并列图由 `scripts/draw check` 生成。图是完整的，也还没画完：它自己的独立评审给出 A3 / B4 / C3 / D1–3 / E4–5 / F3–4，尚未达到里程碑的门槛；剩下的缺陷由人来排序。*
+*当前推进：参考图 `image.jpg`（左）与 `A-full-figure-v2`（右）并列——32 个对象、62 个部件，每个定位点都来自关系，每条可见边界都由深度引擎算出，参考图在为布局播种之后即被封闭。并列图由 `scripts/draw check` 生成。图是完整的，也还没画完：它自己的独立评审给出 A3 / B4 / C3 / D1–3 / E4–5 / F3–4，尚未达到里程碑的门槛；剩下的缺陷由人来排序。*
 
 ## 先看图，再验图——两张原创成图，不需要浏览器
 
@@ -40,7 +40,7 @@ README 里，运行 `./build.sh`（权限位 `100755`；若检出丢了它就用
 git clone --recurse-submodules https://github.com/ZisIsNotZis/learn_draw
 cd learn_draw
 uv venv .venv && uv pip install -e .      # numpy、opencv-python-headless、pillow、pyyaml
-scripts/draw --help                       # 整个工具链，不需要浏览器
+scripts/draw --help                       # 整个工具链
 ```
 
 工具链的大部分——度量、差分、棘轮，以及从 PNG 检查一张图——都不需要浏览器。把 SVG 画成 PNG 才需要：
@@ -60,11 +60,12 @@ scripts/draw check $OUT/artwork.svg --outdir $PWD/$OUT/check  # 这条需要浏�
 务必写在 **$PKG 之外**。`manifest_full.py --check` 比的是该包的精确文件清单，所以覆盖
 `$PKG/artwork.svg` 会让 `26/26 entries OK` 变成 `MANIFEST MISMATCH`，包唯一能担保的那件产物就没了，
 除非你再 `git checkout` 回来。重建到 `OUT`，随包的样图、它的构建报告和清单都保持原样。把检查包写进
-`$PKG/check` 不会触发清单（它跳过 `check/`），但会用重建物自己的 PNG 盖掉被评判的那批图——所以这里写
-`$OUT/check`。
+`$PKG/check` 不会触发清单（它跳过 `check/`），但会盖掉评审拿到的那几个文件：它把
+`draft-fullres.png`、`draft.png` 和 `report.txt` 换成重建物自己的；而无参考的检查包不写并列图，随包的
+`side-by-side.png` 就留了下来，和已经换掉的图对不上——所以这里写 `$OUT/check`。
 
-重建出来的是 `da4925dc…`：确定、且不是随包的 `82e5d2d4…`——同一幅画、不同字节，这条结论记在
-`.scratch/3280-absent-repro/RESULT.md`。随包的检查包是 `$PKG/check/`；`$OUT/check/` 是重建物自己的。
+重建出来的是 `da4925dc…`：确定、且不是随包的 `82e5d2d4…`——同一幅画、不同字节。这个差异是真的、也还没有解释：本包的源码能重建这幅画，却重建不出那几个字节，
+而源码的提交历史从未让这个差异移动过。随包的检查包是 `$PKG/check/`；`$OUT/check/` 是重建物自己的。
 
 ## 现在能做什么
 
@@ -81,7 +82,7 @@ scripts/draw check $OUT/artwork.svg --outdir $PWD/$OUT/check  # 这条需要浏�
   网格、投影和可见片段全部是编译产物。
 - **带可见性裁决器的关节构造。** `scripts/articulated_construction.py` 配合 `scripts/vector_visibility.py`，
   由关节与锥度参数搭出姿态，再用精确的矢量可见性求解器校验画出来的结果。
-- **一张完整的全身像，构建时不看参考。** `A-full-figure-v2` 把 31 个对象中的 57 个部件合成进参考图自己的 1024×1024 画框，
+- **一张完整的全身像，构建时不看参考。** `A-full-figure-v2` 把 62 个部件（声明 32 个对象）合成进参考图自己的 1024×1024 画框，
   不读任何图像，并用清单把字节绑定起来，`--check` 可随时复核。
 
 ## 架构
@@ -148,7 +149,7 @@ scripts/tests/test_ribbon_family.py`；每个画作包把自己的一套测试�
   证据都在 `.scratch/` 下。
 - 缎带引擎：计算支承面上的连续带、横向拱度、回折弯、随深度可见的墨线。
 - 关节构造，以及精确的矢量可见性裁决器。
-- `A-full-figure-v2`：整幅全身像，参考已封闭，由 57 个声明部件确定性地构建；它自己的独立评审给出
+- `A-full-figure-v2`：整幅全身像，参考已封闭，由 64 个声明部件（构建成的画面里画出 62 个）确定性地构建；它自己的独立评审给出
   A3 / B4 / C3 / D1–3 / E4–5 / F3–4，图正在等待人的判读。
 
 **计划中**

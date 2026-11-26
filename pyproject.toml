@@ -16,3 +16,9 @@ dependencies = [
 
 [tool.uv]
 package = false
+
+[tool.setuptools]
+# This repository is a tooling tree, not a distributable package: without this, setuptools
+# auto-discovery sees mail/, inbox/, assets/, vendor/, teaching/ and refuses the build, so the
+# documented `uv pip install -e .` fails before the first command can run.
+py-modules = []

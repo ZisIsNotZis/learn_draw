@@ -10,7 +10,7 @@
 
 ![The reference (left) and the project's own render of it (right), 1024×1024 each](.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/check/side-by-side.png)
 
-*The current advance: the reference `image.jpg` (left) beside `A-full-figure-v2` (right) — 57 parts in 31 objects, every landmark a relation, every visible cut computed by the depth engine, the reference closed after it seeded the layout. Side-by-side produced by `scripts/draw check`. The picture is whole and unfinished: its own independent review pair scores it A3 / B4 / C3 / D1–3 / E4–5 / F3–4, so it is not yet at the milestone bar, and its remaining defects are the person's reading to rank.*
+*The current advance: the reference `image.jpg` (left) beside `A-full-figure-v2` (right) — 62 parts in 32 objects, every landmark a relation, every visible cut computed by the depth engine, the reference closed after it seeded the layout. Side-by-side produced by `scripts/draw check`. The picture is whole and unfinished: its own independent review pair scores it A3 / B4 / C3 / D1–3 / E4–5 / F3–4, so it is not yet at the milestone bar, and its remaining defects are the person's reading to rank.*
 
 ## See it, then check it — two original plates, no browser needed
 
@@ -64,16 +64,18 @@ scripts/draw check $OUT/artwork.svg --outdir $PWD/$OUT/check  # needs a browser:
 ```
 
 Write **outside** `$PKG`. `manifest_full.py --check` compares the package's exact expected file list,
-Write **outside** `$PKG`. `manifest_full.py --check` compares the package's exact expected file list,
 so overwriting `$PKG/artwork.svg` turns `26/26 entries OK` into `MANIFEST MISMATCH` and the only
 artifact the package can vouch for is gone until you `git checkout` it. Rebuilding to `OUT` leaves the
 shipped sample, its build report and the manifest intact. Writing the bundle to `$PKG/check` does not
-trip the manifest, which skips `check/`, but it does overwrite the judged images with a rebuild's own
-PNGs — hence `$OUT/check` here.
+trip the manifest, which skips `check/`, but it does overwrite the files a reviewer is handed: it
+replaces `draft-fullres.png`, `draft.png` and `report.txt` with the rebuild's own and, because a
+reference-free bundle writes no side-by-side, leaves the shipped `side-by-side.png` sitting beside
+stale images it no longer matches — hence `$OUT/check` here.
 
 What you get: the rebuild is `da4925dc…`, deterministic and not the shipped `82e5d2d4…` — same
-drawing, different bytes, which is the finding `.scratch/3280-absent-repro/RESULT.md` records. The
-shipped check bundle is `$PKG/check/`; `$OUT/check/` is the rebuild's own.
+drawing, different bytes. That difference is real and unexplained, not a rendering artefact: the
+source in this package rebuilds the picture but not those exact bytes, and no committed change to the
+source has ever moved it. The shipped check bundle is `$PKG/check/`; `$OUT/check/` is the rebuild's own.
 
 ## What it can do now
 
@@ -95,7 +97,7 @@ shipped check bundle is `$PKG/check/`; `$OUT/check/` is the rebuild's own.
 - **Articulated construction with a visibility oracle.** `scripts/articulated_construction.py` plus
   `scripts/vector_visibility.py` build a posed figure from joint/taper parameters and check the
   painted result against an exact reference visibility solver.
-- **A whole figure, reference-free at build time.** `A-full-figure-v2` composes 57 parts in 31
+- **A whole figure, reference-free at build time.** `A-full-figure-v2` composes 62 parts in 32
   objects into the reference's own 1024×1024 frame, reads no image, and binds its bytes with a manifest
   whose `--check` re-verifies them.
 
@@ -170,8 +172,8 @@ by a metric moving.
   and reference-free withdrawals, with their evidence under `.scratch/`.
 - The ribbon engines: continuous strip on a computed support, camber, return bend, depth-visible ink.
 - Articulated construction with an exact vector visibility oracle.
-- `A-full-figure-v2`: the whole figure, reference closed, building deterministically from 57 declared
-  parts; its independent review pair scores A3 / B4 / C3 / D1–3 / E4–5 / F3–4, and the picture is with
+- `A-full-figure-v2`: the whole figure, reference closed, building deterministically from 64 declared
+  parts, 62 of them painted in the built frame; its independent review pair scores A3 / B4 / C3 / D1–3 / E4–5 / F3–4, and the picture is with
   the person whose judgement it awaits.
 
 **Planned**
