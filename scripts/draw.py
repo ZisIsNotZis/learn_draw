@@ -9,9 +9,11 @@ so a drawing that regresses is visible as a regression instead of being called p
 import argparse, hashlib, json, os, re, shutil, subprocess, sys, datetime
 import numpy as np
 import cv2
-from renderer import chrome_path
+from renderer import chrome_path  # resolved lazily in render(), never at import
 
-CHROME = chrome_path()
+# The browser is resolved lazily inside render(): resolving it at import made every subcommand
+# - including --help, and the PNG-only ones that never render - exit when no browser was present.
+# A drawing checked from an SVG still needs it; a drawing checked from a PNG does not.
 
 # The recorded best artifact — the floor every new render is measured against (see roadmap M-gates).
 BASELINE_DIR = ".scratch/00-tooling/baseline"
@@ -88,8 +90,9 @@ def render(src: str, out: str, size: tuple[int, int] | None = None) -> tuple[int
     """Rasterize .svg or .html to PNG via headless chromium."""
     src = os.path.abspath(src)
     out = os.path.abspath(out)
-    if not os.path.exists(CHROME):
-        sys.exit(f"renderer not found: {CHROME}")
+    chrome = chrome_path()  # resolved here, not at import: a PNG artifact needs no browser
+    if not os.path.exists(chrome):
+        sys.exit(f"renderer not found: {chrome}")
     tmp: str | None = None
     if src.endswith(".svg"):
         svg = read_text(src)
@@ -110,7 +113,7 @@ def render(src: str, out: str, size: tuple[int, int] | None = None) -> tuple[int
         target = src
     if size is None:
         raise ToolError("draw: cannot infer a size for this source; pass --size WxH")
-    subprocess.run([CHROME, "--headless", "--disable-gpu", "--no-sandbox",
+    subprocess.run([chrome, "--headless", "--disable-gpu", "--no-sandbox",
                     f"--screenshot={out}", f"--window-size={size[0]},{size[1]}",
                     "file://" + target], check=True, capture_output=True, timeout=60)
     if tmp is not None:

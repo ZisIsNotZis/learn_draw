@@ -44,21 +44,36 @@ explained in that directory's README, which should be read before `./build.sh` (
 git clone --recurse-submodules https://github.com/ZisIsNotZis/learn_draw
 cd learn_draw
 uv venv .venv && uv pip install -e .      # numpy, opencv-python-headless, pillow, pyyaml
-scripts/draw --help                       # the toolchain, no browser needed
+scripts/draw --help                       # the toolchain
 ```
 
-Rendering SVG/HTML to PNG goes through a Chrome build: `scripts/renderer.py` takes the newest
-`chromium_headless_shell-*` from the Playwright cache, or whatever `CHROME_HEADLESS_SHELL` points at.
-Everything else — metrics, diffs, the ratchet — runs without it.
+Most of the toolchain — metrics, diffs, the ratchet, and checking a drawing from a PNG — needs no
+browser. Painting an SVG to PNG does: `scripts/renderer.py` takes the newest
+`chromium_headless_shell-*` from the Playwright cache, or whatever `CHROME_HEADLESS_SHELL` points at,
+and only the one command below that rasterizes asks for it.
 
 Rebuild the figure in the screenshot and its whole check bundle (a few minutes: the depth engine is
 pairwise over ~4.7k faces):
 
 ```bash
 PKG=.scratch/35-r1-articulated-study/evidence/A-full-figure-v2
-.venv/bin/python $PKG/source/build_full.py --out $PKG/artwork.svg --report $PKG/build-report.json
-scripts/draw check $PKG/artwork.svg --outdir $PWD/$PKG/check
+OUT=.tmp/rebuild                # outside $PKG, so the shipped bytes stay verifiable
+.venv/bin/python $PKG/source/build_full.py --out $OUT/artwork.svg --report $OUT/build-report.json
+.venv/bin/python $PKG/source/manifest_full.py --check         # the shipped bytes, still 26/26
+scripts/draw check $OUT/artwork.svg --outdir $PWD/$OUT/check  # needs a browser: it paints to PNG
 ```
+
+Write **outside** `$PKG`. `manifest_full.py --check` compares the package's exact expected file list,
+Write **outside** `$PKG`. `manifest_full.py --check` compares the package's exact expected file list,
+so overwriting `$PKG/artwork.svg` turns `26/26 entries OK` into `MANIFEST MISMATCH` and the only
+artifact the package can vouch for is gone until you `git checkout` it. Rebuilding to `OUT` leaves the
+shipped sample, its build report and the manifest intact. Writing the bundle to `$PKG/check` does not
+trip the manifest, which skips `check/`, but it does overwrite the judged images with a rebuild's own
+PNGs — hence `$OUT/check` here.
+
+What you get: the rebuild is `da4925dc…`, deterministic and not the shipped `82e5d2d4…` — same
+drawing, different bytes, which is the finding `.scratch/3280-absent-repro/RESULT.md` records. The
+shipped check bundle is `$PKG/check/`; `$OUT/check/` is the rebuild's own.
 
 ## What it can do now
 

@@ -10,9 +10,12 @@ try:
 except ImportError as e:
     raise SystemExit(f"scene_render needs cv2 in the active interpreter: {e}; use .venv/bin/python")
 import numpy as np
-from renderer import chrome_path
+from renderer import chrome_path  # resolved lazily in chrome(), never at import
 
-CHROME = chrome_path()
+# Resolving the browser at import made every caller that only COMPILES exit when no browser was
+# present: `import scene_render` itself, the SVG-only path, and the whole smoke suite before it
+# could print a line. A caller that never rasterizes needs no browser at all, so the resolution
+# belongs next to the one call that rasterizes.
 
 # per-type allowed keys; first key listed is the id-bearing type key
 SCHEMA = {
@@ -502,7 +505,9 @@ def compile_scene(nodes, size, ref_path=None):
 
 
 def chrome(svg_path, png_path, size):
-    subprocess.run([CHROME, "--headless", "--disable-gpu", "--no-sandbox",
+    # Resolved here, not at import: this is the only call in the file that needs a browser.
+    chrome_bin = chrome_path()
+    subprocess.run([chrome_bin, "--headless", "--disable-gpu", "--no-sandbox",
                     f"--screenshot={os.path.abspath(png_path)}",
                     f"--window-size={size[0]},{size[1]}",
                     "file://" + os.path.abspath(svg_path)],

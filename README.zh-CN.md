@@ -43,17 +43,28 @@ uv venv .venv && uv pip install -e .      # numpy、opencv-python-headless、pil
 scripts/draw --help                       # 整个工具链，不需要浏览器
 ```
 
-把 SVG/HTML 渲染成 PNG 需要一份 Chrome 构建：`scripts/renderer.py` 会取 Playwright 缓存里最新的
-`chromium_headless_shell-*`，或用 `CHROME_HEADLESS_SHELL` 指定的那一份。其余部分——度量、差分、棘轮——
-不需要它。
+工具链的大部分——度量、差分、棘轮，以及从 PNG 检查一张图——都不需要浏览器。把 SVG 画成 PNG 才需要：
+`scripts/renderer.py` 会取 Playwright 缓存里最新的 `chromium_headless_shell-*`，或用
+`CHROME_HEADLESS_SHELL` 指定的那一份，下面只有真正要栅格化的那一条命令会去要它。
 
 重建截图里那张图及其全部检查包（约几分钟：深度引擎要对约 4.7k 个三角面两两求解）：
 
 ```bash
 PKG=.scratch/35-r1-articulated-study/evidence/A-full-figure-v2
-.venv/bin/python $PKG/source/build_full.py --out $PKG/artwork.svg --report $PKG/build-report.json
-scripts/draw check $PKG/artwork.svg --outdir $PWD/$PKG/check
+OUT=.tmp/rebuild                # 写在 $PKG 之外，随包发行的字节才一直可校验
+.venv/bin/python $PKG/source/build_full.py --out $OUT/artwork.svg --report $OUT/build-report.json
+.venv/bin/python $PKG/source/manifest_full.py --check         # 仍是随包发行字节，26/26
+scripts/draw check $OUT/artwork.svg --outdir $PWD/$OUT/check  # 这条需要浏览器：它要画成 PNG
 ```
+
+务必写在 **$PKG 之外**。`manifest_full.py --check` 比的是该包的精确文件清单，所以覆盖
+`$PKG/artwork.svg` 会让 `26/26 entries OK` 变成 `MANIFEST MISMATCH`，包唯一能担保的那件产物就没了，
+除非你再 `git checkout` 回来。重建到 `OUT`，随包的样图、它的构建报告和清单都保持原样。把检查包写进
+`$PKG/check` 不会触发清单（它跳过 `check/`），但会用重建物自己的 PNG 盖掉被评判的那批图——所以这里写
+`$OUT/check`。
+
+重建出来的是 `da4925dc…`：确定、且不是随包的 `82e5d2d4…`——同一幅画、不同字节，这条结论记在
+`.scratch/3280-absent-repro/RESULT.md`。随包的检查包是 `$PKG/check/`；`$OUT/check/` 是重建物自己的。
 
 ## 现在能做什么
 
