@@ -127,13 +127,20 @@ What took the time, and what the failures taught:
 2. **The far arm's elbow is hidden behind the near forearm** at this camera. The solver reaches the pose
    with slack, but the joint is not visible.
 3. **The hands are two-fingered pads with a thumb.** At 5.4 px/cm, four fingers were five lines of noise.
-4. **The knee is one knee.** The lap's front corner is the near knee; the far knee is behind the lap and
+   And they are doing something other than what `PROTOCOL.md` first predicted: not "one hand at the
+   cloth under the presser foot, one turning the wheel", but both hands threading a hand-held needle.
+   The old wish is kept in `PROTOCOL.md` as history, with a term-by-term table of what each became.
+4. **Nothing casts a per-part contact shadow.** The stool has one cast shadow under it, not three
+   shadows under three feet; the machine has one, the pedal one. Every support does meet the floor —
+   that is a named constant the gate checks — but the shadow is not per-contact-point, and the
+   protocol's term 4 is therefore **partly** met, as its table now says.
+5. **The knee is one knee.** The lap's front corner is the near knee; the far knee is behind the lap and
    the far shin only appears below it.
-5. **The thin thread is the most renderer-dependent thing in the frame** (0.11 cm half-width ≈ 0.6 px). It
+6. **The thin thread is the most renderer-dependent thing in the frame** (0.11 cm half-width ≈ 0.6 px). It
    was judged on librsvg; the supervisor's Chromium view is the higher evidence if the two disagree.
-6. **The threading pose has one outside read** (the supervisor's second note, which also confirmed the
+7. **The threading pose has one outside read** (the supervisor's second note, which also confirmed the
    sitting and both feet). Both notes were made against earlier states than the shipped bytes; the exact
    frames are recorded in `history/`, and the acceptance line in `PROTOCOL.md` is what a fresh read
    should be made against.
-7. **Roadmap:** R1a parked, R1b has no sealed held-out brief, R2–R4 untouched. This slice closes no
+8. **Roadmap:** R1a parked, R1b has no sealed held-out brief, R2–R4 untouched. This slice closes no
    roadmap item. W3/W4 remain the local method evidence they were.
