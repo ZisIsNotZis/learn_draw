@@ -87,17 +87,22 @@ What you get: the rebuild is `da4925dc…`, deterministic and not the shipped `8
 not byte-identical, not triangle-for-triangle identical, and not pixel-identical either: 19 of the 61
 filled parts are cut into a different number of triangles (32,058 vs 32,065 for the whole figure), so the
 same source state would not reproduce the shipped file byte for byte. What is unchanged is the drawing as
-a picture — the same 64 parts in the same order with the same fill attributes, the same 134 stroke paths
-byte for byte, every part's own filled area to within 6·10⁻⁴ px² of ~656,000 px² in total, and a
-silhouette that is identical at 1024×1024 (0 px difference over 602,169 covered pixels). Rendered at
-1024×1024 by the system librsvg (2.63.3, through cairo), 40 of 1,048,576 pixels differ, by at most 3 of
-255 per channel, silhouette unchanged: 37 of the 40 touch or border a colour edge in the shipped frame
-and the other 3 are single 1/255 steps inside an otherwise flat region, i.e. the antialiasing of a part
-that was re-cut. A second, different instrument gives a larger number that is easy to misread as a
-picture difference: painting the parts flat and un-antialiased (PIL polygon fill, painter's order,
-1024×1024), 231 of 1,048,576 samples change which part owns them — for example 68 samples where
-`fill-A-fold-mint` and `fill-A-fold-cream` trade places. Those 231 are sample owners at part boundaries,
-not pixels of the picture: 39 of the 40 rendered pixels are not among them, and the two counts do not add.
+a picture — the same 62 declared parts, of which 61 produce a visible fill region (`A-left-cuff` produces
+none in this frame), drawn as 64 fill elements over those 61 ids in the same order with the same fill
+attributes, the same 134 stroke paths byte for byte, every part's own filled area to within
+6·10⁻⁴ px² of ~656,000 px² in total, and a silhouette that is identical at 1024×1024: 0 px of difference
+(872,368 px that are not the background colour in each render). Rendered at 1024×1024 by the system
+librsvg (2.63.3, through cairo), 40 of 1,048,576 pixels differ, by at most 3 of 255 per channel: 35 of the
+40 sit next to a differently coloured pixel in the shipped frame, 2 meet one only at a corner, and the
+last 3 are single 1/255 steps whose whole 3×3 neighbourhood is one flat colour — all three inside
+`fill-A-bow-ribbon`, a part that was re-cut (976 triangles against 985). A second, different instrument
+gives a larger number that is easy to misread as a picture difference: painting the parts flat and
+un-antialiased (PIL polygon fill, painter's order, 1024×1024), 231 of 1,048,576 samples change which
+element owns them — 198 of them hand the sample to a different part, the other 33 to a different element
+of the same part, and the largest single move is 68 samples that `fill-A-fold-mint` owns in the shipped
+frame and `fill-A-fold-cream` owns in the rebuild, with none moving the other way. Those 231 are sample
+owners at element boundaries, not pixels of the picture: 39 of the 40 rendered pixels are not among them,
+and the two counts do not add.
 The honest wording is "same drawing, different tessellation, different bytes", not "same drawing, different bytes".
 Which epsilon or input ordering moved between the state that produced `82e5d2d4…` and the source in
 this package is not identified here, and no committed change to the source has ever moved the bytes.
