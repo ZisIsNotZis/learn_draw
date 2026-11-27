@@ -1,0 +1,67 @@
+{
+  "candidate": {
+    "has_lap_plane": true,
+    "lap_paths_in_svg": 5,
+    "curtain_px": 0,
+    "svg_sha256": "0f34abba6ce1a4c1b7abc2a4e5f6207599d5763d84f57cd649f345ef60b867ec",
+    "png_sha256": "5d0ae18ee288256ada486e9eb2a8b20168a8055566ea0ef0b783e8adb86f6d5a",
+    "paper": [
+      900,
+      800
+    ],
+    "lap_fills_from_svg": [
+      "#141b2a",
+      "#223134",
+      "#2c3b5c",
+      "#4e6e75",
+      "#a3bfc1"
+    ],
+    "curtain_fills_from_svg": [],
+    "seat_fills_from_svg": [
+      "#3a2a1d",
+      "#624832",
+      "#7d5c40",
+      "#8f735b"
+    ],
+    "lap_px": 9349,
+    "lap_top_edge_angle_deg": 0.9,
+    "seat_px": 1509,
+    "lap_front_x_cm": -33.3,
+    "lap_lowest_y_cm": 50.2,
+    "seat_columns_cm": [
+      5.9,
+      20.0
+    ]
+  },
+  "control_w4off": {
+    "has_lap_plane": false,
+    "lap_paths_in_svg": 0,
+    "curtain_px": 7157,
+    "svg_sha256": "5553554ed7054e0f6b0a4f2f144dff63085cb58f3322a6362ac5889c1bceb2be",
+    "png_sha256": "5b1a7ed9b4743ed97dfa3760e548046497f7ce5bbe96483a3301139cd8607f30",
+    "paper": [
+      900,
+      800
+    ],
+    "lap_fills_from_svg": [],
+    "curtain_fills_from_svg": [
+      "#223134",
+      "#436067"
+    ],
+    "seat_fills_from_svg": [
+      "#3a2a1d",
+      "#624832",
+      "#7d5c40",
+      "#8f735b"
+    ],
+    "lap_px": 0,
+    "lap_top_edge_angle_deg": null,
+    "seat_px": 1509,
+    "lap_front_x_cm": null,
+    "lap_lowest_y_cm": null,
+    "seat_columns_cm": [
+      5.9,
+      20.0
+    ]
+  }
+}

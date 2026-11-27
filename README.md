@@ -132,6 +132,12 @@ The shipped check bundle is `$PKG/check/`; `$OUT/check/` is the rebuild's own.
   objects into the reference's own 1024×1024 frame, reads no image, and binds its bytes with a manifest
   whose `--check` re-verifies them.
 
+- **A cel drawing, with a comparison a reader can re-measure.** `.scratch/3283-seated/` is one
+  original seated picture built from a solved skeleton in a profile drawing plane, plus a control with
+  two rules switched off. Its gate recomputes the comparison from the shipped SVG and PNG, and
+  requires the shipped PNG to be exactly the shipped SVG rendered, so a swapped or locally patched
+  image fails it: `.venv/bin/python .scratch/3283-seated/verify.py`.
+
 ## Architecture
 
 Three layers, one direction: authoring produces geometry, geometry produces an image, and the image is

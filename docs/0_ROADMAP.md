@@ -222,6 +222,15 @@ read-only gate (`python3 verify.py`) and a byte-identical rebuild from a clean c
 R1b's figure, no sealed held-out brief, one pose per plate, no R2 variation. Its own scope statement is
 `.scratch/3279-original/CANDIDATE.md`.
 
+**Second adjacent slice, not R1b's exit:** `.scratch/3283-seated/` holds one original seated picture
+("Threading the needle") built from a solved skeleton in a profile drawing plane, with a W4-rules-off
+control, a bound comparison and a gate that recomputes that comparison from the shipped bytes and
+also requires the shipped PNG to be exactly the shipped SVG rendered
+(`.venv/bin/python .scratch/3283-seated/verify.py`; tamper runs in `evidence/TAMPER-TEST.md` and
+`evidence/WHOLE-IMAGE-TEST.md`). It carries two written outside reads: the seated mass and both feet
+passed, and the action did not, which is what the delivered pose was rebuilt for. It closes no roadmap item: R1a parked, R1b has no
+sealed held-out brief, R2-R4 untouched. Scope statement: `.scratch/3283-seated/README.md`.
+
 ### R2 — Responsive components and pose variation
 
 **Visible work:** a coherent multi-pose illustration or contact sheet of an upper-body figure, showing
