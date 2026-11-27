@@ -19,6 +19,11 @@ import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
+
+# Keep the slice clean when a reader runs this: importing the slice's own modules would otherwise
+# cache `__pycache__` next to them. Only `--out` is written, as `README.md` says.
+sys.dont_write_bytecode = True
+
 sys.path.insert(0, str(HERE))
 import _bootstrap  # noqa: E402
 

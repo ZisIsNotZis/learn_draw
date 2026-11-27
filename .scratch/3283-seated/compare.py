@@ -37,6 +37,10 @@ import numpy as np
 from PIL import Image
 
 HERE = Path(__file__).resolve().parent
+
+# As `build.py`: importing the slice's own modules must not leave `__pycache__` behind.
+sys.dont_write_bytecode = True
+
 sys.path.insert(0, str(HERE))
 import _bootstrap  # noqa: E402
 

@@ -12,7 +12,7 @@ deliverable.** The evidence exists so a reader can check the picture without tru
 .venv/bin/python .scratch/3283-seated/verify.py
 ```
 
-Read-only; it writes nothing outside a temporary directory. Six claims, and it exits 0 only if all hold:
+Read-only; it writes nothing outside a temporary directory **and says so in the exit code**. Eight claims, and it exits 0 only if all hold:
 
 | # | claim | how it is checked |
 |---|---|---|
@@ -22,8 +22,17 @@ Read-only; it writes nothing outside a temporary directory. Six claims, and it e
 | 4 | **Contacts** | near sole on the floor, far sole on the pedal, hip on the seat, lap's front edge at the knee — re-derived from `seated/world.py`, compared with the report |
 | 5 | **The comparison is bound to the shipped bytes** | `evidence/comparison.json` is **recomputed** from the two shipped PNGs and SVGs and must equal what is stored; every record carries both digests |
 | 6 | **The comparison means what the picture says** | candidate has a lap plane whose top edge is horizontal within 5°, its front corner within 2 cm of the knee joint and its underside within 2 cm of the slab's floor; the control has **no** lap plane; the seat comes out the same in both |
+| 7 | **The shipped PNG is its own SVG rendered** | byte-identical re-render through librsvg, for both packages; a hand-patched PNG cannot satisfy it |
+| 8 | **Nothing was written** | the slice's file tree is snapshotted before the run and compared after; any file added, removed or changed — and specifically any `__pycache__` — fails |
 
 Current: `candidate 0f34abba6ce1  control 5553554ed705  reproducible: both` → `RESULT: PASS`.
+
+The table's order is the order of the docstring, not its numbering: claim 8 is checked last, and claim
+0 ("nothing written") is how it was found. The first version of this file promised a read-only run and
+never checked it; the supervisor's clean-archive run (`/var/tmp/learn-draw-f2ea00a.gG15ot`) found
+`__pycache__` in `seated/`, `vendor/` and the slice root, because importing the slice's own modules
+caches bytecode. Fixed at all three entry points with `sys.dont_write_bytecode`, and the promise is now
+a check: reintroduce the bug and the gate exits 1 naming each file (`RECEIPT.md`, round 3).
 
 ## The defect this slice shipped and then fixed
 

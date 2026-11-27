@@ -78,6 +78,36 @@ delivery must not depend on them: everything they demonstrate is reproducible fr
 the commands in `README.md`, `evidence/TAMPER-TEST.md` and `evidence/WHOLE-IMAGE-TEST.md`, and the
 receipt paths appear only as provenance for *who found what*.
 
+## Round 3 — the gate promised read-only and was not
+
+> 照 README 直接跑的一键验收会在画稿、vendor 和 scripts 目录生成 `__pycache__`，与『只在临时目录写』不符…
+> 请让普通入口和承诺一致。
+> — receipt `/var/tmp/learn-draw-f2ea00a.gG15ot`
+
+The promise was a sentence, not a check, which is the same shape as round 1: I wrote a claim and
+verified it by re-reading my own sentence. What actually happened is CPython's, not mine — importing
+`_bootstrap`, `seated.*`, `compare` and the vendored `limb` writes `__pycache__` next to each module.
+
+| what | fix |
+|---|---|
+| `verify.py`, `build.py`, `compare.py` all left bytecode in the slice | `sys.dont_write_bytecode = True` before the first local import, in all three |
+| the promise had no way to fail | claim 8: the slice's file tree is snapshotted at entry and compared at exit; any add, remove or change fails, and any `__pycache__` directory fails by name |
+| the README said "six claims" and omitted the whole-image claim that round 2 added | table rewritten to the eight claims the gate actually runs, with the `__pycache__` defect recorded |
+
+Checked both ways, because a check nobody has seen fail is round 1 again:
+
+```
+clean archive, README's exact command     36 files before, 36 after, whole-tree digest identical
+                                           RESULT: PASS (... nothing written)  exit 0
+same tree, flag reverted to False          FAIL THE GATE WROTE INTO THE SLICE: +__pycache__/compare.cpython-311.pyc, ...
+                                           FAIL BYTECODE CACHE LEFT IN THE SLICE: __pycache__, seated/__pycache__, vendor/__pycache__
+                                           RESULT: FAIL (2 checks)  exit 1
+```
+
+`scripts/` is not in this slice — the supervisor named it because the checkout-root `verify.py` of
+`#3279` shares the same import style; nothing here writes there either, since the slice imports the
+engine from the checkout read-only.
+
 ## The evidence, in one place
 
 | check | command | result |
@@ -85,10 +115,12 @@ receipt paths appear only as provenance for *who found what*.
 | acceptance, clean | `.venv/bin/python .scratch/3283-seated/verify.py` | PASS, exit 0 |
 | acceptance, from an isolated copy | same, after `cp -r` to a scratch dir | PASS, exit 0 |
 | acceptance, from a fresh clone of the branch | same | PASS, exit 0 |
+| acceptance leaves no trace | clean copy, run, compare the whole tree | 36 files before and after, digest identical, exit 0 |
+| the no-write check can fail | same copy with `sys.dont_write_bytecode` reverted | exit 1, names each cached file |
 | control PNG swapped in | `cp` then verify | exit 1, `COMPARISON STALE`, lap 9349→105 |
 | black PNG | `PIL` fill then verify | exit 1, five checks |
 | control SVG swapped in | `cp` then verify | exit 1, path count + stale + no lap plane |
 | PNG patched over the hands, comparison regenerated | `PIL` box + `compare.py` + verify | exit 1, `SHIPPED PNG IS NOT ITS OWN SVG RENDERED` |
 
-Committed as `7c477b3` on `84b1136`, 39 files: the slice, one README line, one roadmap paragraph, one
-staging line. Nothing pushed. R1a stays parked.
+Committed as `7c477b3` and `f2ea00a` on `84b1136`, 39 files: the slice, one README line, one roadmap
+paragraph, one staging line. Round 3's fix is on top of both. Nothing pushed. R1a stays parked.

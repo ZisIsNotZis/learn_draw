@@ -4,7 +4,11 @@
     .venv/bin/python .scratch/3283-seated/verify.py
     .venv/bin/python .scratch/3283-seated/verify.py --verbose
 
-Seven claims. Each fails loudly with the reason; none is a skip.
+Eight claims. Each fails loudly with the reason; none is a skip. Claim 8 exists because the promise
+below used to be a sentence nobody checked: a clean-archive run showed this gate caching `__pycache__`
+inside the slice, so the tree is now snapshotted at entry and compared at exit.
+
+0. **Nothing written** — checked last (as 8), against a snapshot taken first.
 
 1. **Present** — all three artifacts in both packages, non-empty.
 2. **Reproducible** — each package rebuilt into a temporary directory gives the shipped SVG byte
@@ -40,6 +44,14 @@ import tempfile
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
+
+# This gate promises it writes nothing outside a temporary directory. CPython breaks that promise by
+# itself: importing `_bootstrap`, `seated.*`, `compare` and the vendored engine caches `__pycache__`
+# inside the slice. The supervisor's clean-archive run found it (receipt
+# `/var/tmp/learn-draw-f2ea00a.gG15ot`), so the flag is set before any local import, and claim 0 at
+# the end of this file asserts the promise instead of merely stating it.
+sys.dont_write_bytecode = True
+
 sys.path.insert(0, str(HERE))
 import _bootstrap  # noqa: E402
 
@@ -54,12 +66,34 @@ def sha(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
+def snapshot(root):
+    """Every file under the slice with its size and mtime, so a stray write is visible.
+
+    Deliberately includes ignored paths (`__pycache__` is exactly what went wrong) and skips only
+    this review directory, which is scratch of my own rather than part of the promise.
+    """
+    out = {}
+    for p in sorted(root.rglob("*")):
+        if not p.is_file():
+            continue
+        rel = p.relative_to(root)
+        if rel.parts and rel.parts[0] in ("review-3323", "review-fresh"):
+            continue
+        st = p.stat()
+        out[str(rel)] = (st.st_size, st.st_mtime_ns)
+    return out
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--verbose", action="store_true")
     args = ap.parse_args()
     fails = []
     info = {}
+
+    # 0. the promise in the docstring: nothing is written outside a temporary directory.
+    #    Taken before the rebuild below, which is the part that shells out and imports.
+    before = snapshot(HERE)
 
     # 1. present
     for pkg in (CAND, CTRL):
@@ -202,6 +236,23 @@ def main():
         if low is None or abs(low - (W.SEAT_H + 5.2)) > 2.0:
             fails.append(f"LAP underside {low} cm is not at the slab's floor ({W.SEAT_H + 5.2} cm)")
 
+    # 8. the promise is kept: the tree is exactly as it was, and no bytecode cache was left anywhere.
+    after = snapshot(HERE)
+    added = sorted(set(after) - set(before))
+    removed = sorted(set(before) - set(after))
+    changed = sorted(k for k in set(before) & set(after) if before[k] != after[k])
+    if added or removed or changed:
+        detail = [f"+{k}" for k in added[:6]] + [f"-{k}" for k in removed[:6]] \
+            + [f"~{k}" for k in changed[:6]]
+        fails.append("THE GATE WROTE INTO THE SLICE, contradicting its own promise: "
+                     + ", ".join(detail))
+    caches = [str(p.relative_to(HERE)) for p in HERE.rglob("__pycache__") if p.is_dir()]
+    if caches:
+        fails.append(f"BYTECODE CACHE LEFT IN THE SLICE: {', '.join(sorted(caches))} "
+                     "(start with `python -B` or set `sys.dont_write_bytecode`)")
+    info["wrote_nothing"] = {"added": added, "removed": removed, "changed": changed,
+                            "pycache": caches}
+
     if args.verbose or fails:
         print(json.dumps(info, indent=2))
     if fails:
@@ -212,7 +263,7 @@ def main():
     print(f"candidate {sha(CAND / 'artwork.svg')[:12]}  control {sha(CTRL / 'artwork.svg')[:12]}"
           f"  reproducible: both")
     print("RESULT: PASS (present, reproducible, whole-image, depth-derived, contacts, "
-          "comparison bound+meaningful)")
+          "comparison bound+meaningful, nothing written)")
     return 0
 
 
