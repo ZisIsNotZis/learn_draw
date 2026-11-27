@@ -28,9 +28,15 @@ what the source builds, one read-only command:
 
 ```sh
 cd .scratch/3279-original
-python verify.py                          # needs numpy, librsvg-2, cairo, gobject-2.0 — no Chrome
-PYTHON=/path/to/python python verify.py   # if your default python3 lacks numpy
+python3 verify.py                                   # numpy, librsvg-2, cairo, gobject-2.0 — no Chrome
+PYTHON=/path/to/python python3 verify.py            # name one that has them, if python3 does not
 ```
+
+`python3`, not `python`: a stock Debian/Ubuntu install ships no `python` command, so the shorter
+line fails with `command not found` before the gate ever runs. If your `python3` lacks the four
+libraries, the Quick start below makes a `.venv` that has them; then
+`PYTHON=../../.venv/bin/python python3 verify.py` from this directory, or just come back to this block
+after it.
 
 It exits non-zero if any of the four artifacts is missing, if a rebuild is unstable, if the rebuild
 differs from the shipped bytes, or if a plate authors paint order; a deleted artifact is named
@@ -157,7 +163,7 @@ scripts/draw check .scratch/00-tooling/baseline/best.png --ref image.jpg        
 
 The other suites in `scripts/tests/` are `unittest` modules and run on their own, e.g.
 `.venv/bin/python scripts/tests/test_ribbon_family.py`; a drawing package carries its own suite next to
-its build (`.scratch/…/tests/`), run with `python -m unittest discover`. `pyrightconfig.json` configures
+its build (`.scratch/…/tests/`), run with `.venv/bin/python -m unittest discover`. `pyrightconfig.json` configures
 Pyright for editors that read it.
 
 ## Contributing

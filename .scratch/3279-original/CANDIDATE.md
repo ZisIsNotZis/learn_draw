@@ -129,7 +129,7 @@ judgment on it.**
 ```sh
 git fetch origin && git checkout <candidate commit>
 cd .scratch/3279-original
-python verify.py                  # numpy + librsvg/cairo/gobject-2.0 are all it needs
+python3 verify.py                 # numpy + librsvg/cairo/gobject-2.0 are all it needs
 ```
 
 Then, if you want to see the pictures rather than only their digests, open `out/plate1.png` and

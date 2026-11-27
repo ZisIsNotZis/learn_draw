@@ -7,8 +7,8 @@ the SVG it was rendered from. The full account, the independent readings and the
 ## Check the delivery — one command, read-only
 
 ```sh
-python verify.py                          # this interpreter must be able to import numpy
-PYTHON=/path/to/python python verify.py   # name a different rebuild interpreter explicitly
+python3 verify.py                                    # this interpreter must be able to import numpy
+PYTHON=/path/to/python python3 verify.py             # name a different rebuild interpreter explicitly
 ```
 
 This is the acceptance entry. It reads `out/` exactly as committed and **writes nothing anywhere**: the
@@ -16,6 +16,9 @@ tree is byte-identical before and after (no temp dirs left behind, no `__pycache
 in a plain clone; it needs `limb.py` and the two plate files here, plus the repository's depth engine
 at `scripts/vector_visibility.py` (found through `limb.py`, and looked for beside this file only when
 it has been copied out of the repository). Nothing else is imported.
+
+`python3`, not `python`: a stock Debian/Ubuntu install ships no `python` command, and this file has no
+shebang, so the shorter line fails before the gate starts.
 
 Two interpreters are involved and the second is the one that matters: `verify.py` itself is standard
 library only, but it drives `plate1.py`/`plate2.py` in a subprocess. `PYTHON` names that subprocess

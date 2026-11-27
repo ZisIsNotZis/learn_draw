@@ -9,7 +9,8 @@ Why the missing-file case is a failure and not a skip: an earlier version printe
 deliverable looked like a clean run. A delivery is a *set* of files; a set with a hole in it
 has failed, and the only honest report of a hole is red.
 
-Portable: `python verify.py` next to the plates, or `PYTHON=/path/to/python verify.py`.
+Portable: `python3 verify.py` next to the plates, or `PYTHON=/path/to/python python3 verify.py`.
+`python3`, not `python`: a stock Debian/Ubuntu install ships no `python` command.
 The shipped files in `out/` are read, never written by this check.
 """
 import hashlib
@@ -33,8 +34,17 @@ def preflight():
     a geometry-shaped symptom for a missing dependency.
     """
     probe = "import numpy; import ctypes.util as u; assert all(u.find_library(n) for n in ('rsvg-2', 'cairo', 'gobject-2.0'))"
-    r = subprocess.run([PY, '-c', probe], capture_output=True, text=True)
-    if r.returncode:
+    probe = "import numpy; import ctypes.util as u; assert all(u.find_library(n) for n in ('rsvg-2', 'cairo', 'gobject-2.0'))"
+    try:
+        r = subprocess.run([PY, '-c', probe], capture_output=True, text=True)
+    except OSError as e:
+        # A PYTHON that does not exist must read as a wrong interpreter, not as a crash inside
+        # the check: the documented form `PYTHON=/path/to/python` invites a literal placeholder.
+        raise SystemExit(
+            f'verify.py: the rebuild interpreter {PY!r} cannot be run: {e.strerror or e}.\n'
+            'This file itself needs only the standard library; the rebuild it checks needs numpy,\n'
+            'librsvg-2, cairo and gobject-2.0. Pick one that has them, naming it in PYTHON:\n'
+            f'  PYTHON=/path/to/python {sys.executable} verify.py\n')
         raise SystemExit(
             f'verify.py: the rebuild interpreter {PY!r} cannot import numpy or load librsvg-2/cairo/gobject-2.0.\n'
             'This file itself needs only the standard library; the rebuild it checks needs those four.\n'

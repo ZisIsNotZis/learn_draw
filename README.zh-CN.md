@@ -26,9 +26,13 @@
 
 ```sh
 cd .scratch/3279-original
-python verify.py                          # 需要 numpy、librsvg-2、cairo、gobject-2.0，不需要 Chrome
-PYTHON=/path/to/python python verify.py   # 默认的 python3 若没有 numpy，就用这一条
+python3 verify.py                                   # 需要 numpy、librsvg-2、cairo、gobject-2.0，不需要 Chrome
+PYTHON=/path/to/python python3 verify.py            # 默认 python3 缺东西时，点名一个有这些东西的解释器
 ```
+
+写 `python3` 而不是 `python`：Debian/Ubuntu 的标准安装没有 `python` 这个命令，短的那个会在验收开始之前就先以
+`command not found` 失败。若你的 `python3` 缺这四个库，下面的快速开始会建一个带它们的 `.venv`；之后在这个目录里用
+`PYTHON=../../.venv/bin/python python3 verify.py`，或者等建好再回到这一段。
 
 四件交付物缺一件、重建不稳定、重建字节与交付不符、或任一图里写了绘制顺序，它都会以非零码退出；
 缺件会被点名 `MISSING`，而且跑完仍然缺着。验收与重建是两条分开的命令——为什么必须分开，写在该目录的
@@ -135,7 +139,7 @@ scripts/draw check .scratch/00-tooling/baseline/best.png --ref image.jpg        
 
 `scripts/tests/` 里其余套件是 `unittest` 模块，可单独运行，例如 `.venv/bin/python
 scripts/tests/test_ribbon_family.py`；每个画作包把自己的一套测试放在构建脚本旁边（`.scratch/…/tests/`），
-用 `python -m unittest discover` 运行。`pyrightconfig.json` 为读取它的编辑器配置 Pyright。
+用 `.venv/bin/python -m unittest discover` 运行。`pyrightconfig.json` 为读取它的编辑器配置 Pyright。
 
 ## 参与
 
