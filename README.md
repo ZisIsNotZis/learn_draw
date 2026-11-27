@@ -84,17 +84,21 @@ reference-free bundle writes no side-by-side, leaves the shipped `side-by-side.p
 stale images it no longer matches — hence `$OUT/check` here.
 
 What you get: the rebuild is `da4925dc…`, deterministic and not the shipped `82e5d2d4…`. The two are
-not byte-identical, not triangle-for-triangle identical, and not pixel-identical: 22 of the 61 filled
-parts are cut into a different number of triangles (32,058 vs 32,065 for the whole figure), so the same
-source state would not reproduce the shipped file byte for byte. What is unchanged is the drawing as a
-picture — the same 64 parts in the same order with the same fill attributes, the same 134 stroke paths
+not byte-identical, not triangle-for-triangle identical, and not pixel-identical either: 19 of the 61
+filled parts are cut into a different number of triangles (32,058 vs 32,065 for the whole figure), so the
+same source state would not reproduce the shipped file byte for byte. What is unchanged is the drawing as
+a picture — the same 64 parts in the same order with the same fill attributes, the same 134 stroke paths
 byte for byte, every part's own filled area to within 6·10⁻⁴ px² of ~656,000 px² in total, and a
-silhouette that is identical at 1024×1024 (0 px difference over 602,169 covered pixels). What does
-change is which part owns a boundary pixel: 231 of 1,048,576 pixels differ at native resolution, and
-they are ownership swaps between adjacent parts (for example 68 px where `fill-A-fold-shadow` and
-`fill-A-left-sleeve` trade places; 186 of the 231 sit on a colour edge in the shipped frame and 45
-just inside one), not a change of shape. The honest
-wording is "same drawing, different tessellation, different bytes", not "same drawing, different bytes".
+silhouette that is identical at 1024×1024 (0 px difference over 602,169 covered pixels). Rendered at
+1024×1024 by the system librsvg (2.63.3, through cairo), 40 of 1,048,576 pixels differ, by at most 3 of
+255 per channel, silhouette unchanged: 37 of the 40 touch or border a colour edge in the shipped frame
+and the other 3 are single 1/255 steps inside an otherwise flat region, i.e. the antialiasing of a part
+that was re-cut. A second, different instrument gives a larger number that is easy to misread as a
+picture difference: painting the parts flat and un-antialiased (PIL polygon fill, painter's order,
+1024×1024), 231 of 1,048,576 samples change which part owns them — for example 68 samples where
+`fill-A-fold-mint` and `fill-A-fold-cream` trade places. Those 231 are sample owners at part boundaries,
+not pixels of the picture: 39 of the 40 rendered pixels are not among them, and the two counts do not add.
+The honest wording is "same drawing, different tessellation, different bytes", not "same drawing, different bytes".
 Which epsilon or input ordering moved between the state that produced `82e5d2d4…` and the source in
 this package is not identified here, and no committed change to the source has ever moved the bytes.
 The shipped check bundle is `$PKG/check/`; `$OUT/check/` is the rebuild's own.
