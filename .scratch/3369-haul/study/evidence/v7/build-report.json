@@ -1,0 +1,99 @@
+{
+ "variant": "v7",
+ "cues": {
+  "wrap": true,
+  "dent": 2.6,
+  "contact": true,
+  "thumb": true,
+  "taut": true,
+  "over_edge": 7.0,
+  "shadow_dark": true,
+  "fold": false
+ },
+ "paper": [
+  360,
+  300
+ ],
+ "scale_px_per_cm": 2.6,
+ "faces": 784,
+ "visible_paths": 26,
+ "svg_sha256": "593be9ed87252e13980a78b80d7bc7c75bebd72eb60687b7fbe5302db72a1b69",
+ "png_sha256": "d8886d5b65b0cdb6d642dad80f703a96f6ba301636c1501897c61d3b3b3beea7",
+ "pieces": [
+  [
+   "band",
+   19.4,
+   3164.4
+  ],
+  [
+   "face",
+   20.0,
+   16918.8
+  ],
+  [
+   "stripe",
+   20.15,
+   1087.0
+  ],
+  [
+   "finger0",
+   26.3,
+   122.2
+  ],
+  [
+   "finger1",
+   26.330000000000002,
+   122.2
+  ],
+  [
+   "finger2",
+   26.36,
+   122.2
+  ],
+  [
+   "hand",
+   26.0,
+   940.4
+  ],
+  [
+   "knuckles",
+   26.15,
+   179.3
+  ],
+  [
+   "contact",
+   20.4,
+   940.4
+  ],
+  [
+   "contact-f0",
+   20.4,
+   122.2
+  ],
+  [
+   "contact-f1",
+   20.4,
+   122.2
+  ],
+  [
+   "contact-f2",
+   20.4,
+   122.2
+  ],
+  [
+   "thumb",
+   26.4,
+   98.6
+  ],
+  [
+   "nail",
+   26.6,
+   17.5
+  ],
+  [
+   "sleeve",
+   24.0,
+   7238.9
+  ]
+ ]
+}

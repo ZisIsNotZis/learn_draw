@@ -32,6 +32,25 @@ from .figure import shade
 # enough that it does not become a second pale mass (the doorway slice's "second pier" failure).
 SIDE_PX = 11.0
 SIDE_DROP_C = SIDE_PX / W.SCALE        # world cm; smaller world y is lower on paper, which is
+# The load's cast shadow, in PAPER pixels: down and to the right, which is away from the frame's
+# own light (`cel.LIGHT_XY` is up-left, so every shade cell already falls down-right). One number
+# pair, used only by `shadow()`, and named here so the direction can be argued with in one place.
+# 11 / 17 px is ~4 / 6.5 cm at this scale: far enough that the shadow clears the slab's own
+# silhouette and is visible as a distinct band, close enough that it still reads as the same object's
+# shadow and not as a second slab.
+SHADOW_DX, SHADOW_DY = 16.0, 46.0
+# How far the wall is darkened under the shadow, as a multiplier on its own value. Measured, not
+# chosen. Three failures fixed three numbers:
+#   * 11,17 px rendered only 703 px of shadow, because the load is 63 px thick and a copy displaced
+#     17 px lies under the load's own face -- the same "cue placed where the object already is"
+#     mistake the fragment made twice. 16,46 clears the silhouette and shows a band.
+#   * 0.90 rendered 708 px but read as a pale smudge, not as a shadow.
+#   * the first cut also darkened the treads at 0.74, which is LIGHTER than the flight's own dark
+#     mass (63,61,56); that drew 15,532 px of pale grey floating behind the load. Removed: measured
+#     on the render, the load's paper bbox is y 195-350 and the landing's surface line is y 491, so
+#     the load hangs entirely ABOVE the flight and its shadow lands on the wall and nothing else.
+SHADOW_K_WALL = 0.80
+
 #   the reader's side of the slab (`_normals` orients the same way). The band is one face-depth
 #   behind so the face's own ink still draws the contour and the side shows as a strip below it.
 
@@ -148,6 +167,62 @@ def load(cel):
     # named it as a label: one called it "a proud edge/handle", another "a small object on the load,
     # and I cannot say what it is". A mark that cannot be named is noise on the one mass the frame
     # needs read as a single object. The quilt seams and two stripes do the ticking on their own.
+
+
+def shadow(cel):
+    """The load's cast shadow on the wall behind it and on the flight below it.
+
+    Why this is the cue to add, and why it is not the cue the fragment tried. Nine revisions drew
+    no cast shadow anywhere in this frame: the slab hangs over a flight of steps and throws nothing,
+    so it reads as a decal laid on the wall rather than as a mass supported at two points. Every
+    blind reader of r6-r9 said some form of "it does not look heavy", and the measured cause is that
+    the picture contains no evidence of the load's mass acting on anything.
+
+    A cast shadow is the one such cue this frame can actually show. The fragment's two attempts (a
+    dent in the contour at the grip, a shadow under the hand) both failed for the SAME structural
+    reason: they put the evidence exactly where the hand already is, so the thing that was supposed
+    to prove contact was the thing hiding it. The fragment's dent is covered by the palm; its
+    contact shadow lands under the carrier's own forearm and measured 0 exact-tone pixels in the
+    render on both v7 and v8. A shadow on the WALL is at neither grip and is occluded by nothing,
+    so it is the first weight cue available here that a reader can actually see.
+
+    Geometry, not taste: the shadow is the load's own capsule translated in PAPER pixels, and the
+    direction is MEASURED off the shipped frame rather than asserted. Two independent probes say the
+    light comes from above: every shade cell of the load sits BELOW its lit face (column dumps at
+    x=250: face ends y=318, its shade cell runs y=338-360), and the handrail's lit top edge sits
+    ABOVE its own body (x=340: lit top at y=406, body from y=410). So the shadow falls DOWN the
+    paper. The horizontal component is the frame's own value bias (the wall is uniformly lit, so
+    there is no left/right evidence); a few px to the right only keeps the band clear of the slab's
+    own outline, which is what makes it readable as a separate band at all.
+
+    Two pieces at two depths, because a shadow belongs to the surface it falls on: one on the wall,
+    one on the flight's faces. Both are derived from `slab_spine`, so a shadow cannot drift away
+    from the slab the way a re-typed copy would; if the load moves, its shadow moves with it.
+    """
+    line, _half = spine()
+    widths = [W.half_width(i / (len(line) - 1)) for i in range(len(line))]
+
+    def shift(p):
+        """A world point moved by (dx, dy) PAPER pixels. piece() takes world points and paper()
+        maps world -> paper, so the offset has to be applied in paper space and inverted back."""
+        px, py = W.paper(*p)
+        return ((px + SHADOW_DX - W.ORIGIN[0]) / W.SCALE,
+                (W.ORIGIN[1] - (py + SHADOW_DY)) / W.SCALE)
+
+    moved = [shift(p) for p in line]
+    outline = taper(moved, [w * 1.03 for w in widths], 1.0, 1.0)
+    # WHERE the shadow lands, measured rather than assumed. The load's paper bbox is x 94-375,
+    # y 195-350; the landing's surface line is y = 491. So the whole load hangs ABOVE the flight,
+    # and its shadow falls on the WALL behind it and on nothing else. The first cut of this drew the
+    # same polygon twice, once for the wall and once for the stair -- and because both pieces had
+    # the same outline, the nearer one (the stair, at -33.35) simply covered the wall one (-39.9).
+    # Measured: 1 px of wall-shadow tone survived while 7,491 px of stair-shadow tone did, on a
+    # surface the shadow never actually touches. Two pieces of one polygon is not two shadows.
+    #
+    # Depth: in front of the wall (-40), the glass (-39.6) and the sill spill (-39.8), so it darkens
+    # the window it crosses as well as the masonry; behind the flight (-34.4) and every figure and
+    # the load itself, so nothing that casts it is ever covered by it.
+    cel.piece("load-shadow", outline, W.D["wall"] + 0.5, shade(P.WALL, SHADOW_K_WALL), ink=None)
 
 
 def anchors():

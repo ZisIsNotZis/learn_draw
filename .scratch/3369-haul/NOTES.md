@@ -1,25 +1,25 @@
-# NOTES — the frame in `evidence/r9/`
+# NOTES — the frame in `evidence/r13/`
 
-640×700, 82 cel pieces, 2,051 faces, 119 visible depth-resolved paths, no strokes, no clip, no paint
+640×700, 85 cel pieces, 2,097 faces, 123 visible depth-resolved paths, no strokes, no clip, no paint
 order. Built by `build-haul.py` → `vendor/vector_visibility` → SVG → PNG via librsvg. `verify.py` runs
 it **twice for byte equality** — once in place, once from a source-only copy in an empty directory —
 and a third time with the rasteriser deliberately removed, which must **fail** and write no PNG. The
 third run is the check that cannot be fooled, not a third successful build (`REBUILD.md`).
 
 Revision history, in one line: r0–r5 fixed the load's *shape* (thickness, side band, the landing's
-mass) from eleven cold reads of r0–r4; r6–r9 fixed the *grip* and the *posture* from eight more.
-Nineteen reads of nine revisions by sixteen agents in all; r5 was never read (it was the answer to r4's
-reads). Everything from
-"What the measured numbers say" to "r5 — what changed" below is the r4/r5 round and is kept because
-cold reports quote its coordinates; the r6–r9 section is the current state of the claims.
-
+mass) from eleven cold reads of r0–r4; r6–r11 fixed the *grip* from twelve more, and got the hand
+geometry right while never making it read; r12 moved the *carriers* instead; r13 found the hand's
+outline had never been the width its own source claimed. Twenty-five reads of thirteen revisions by
+twenty-two agents; r5 was never read (it was the answer to r4's reads). Everything from "What the
+measured numbers say" to "r5 — what changed" below is the r4/r5 round and is kept because cold reports
+quote its coordinates; the r6–r13 sections are the current state of the claims.
 Two men carry a mattress down a short flight of outside stairs. A, up on the landing, holds the upper
 end with one hand; B, two steps down, holds the lower end at waist height. Only the near hand of each
 is drawn — a far hand behind a 63 px slab cleared the contour by 3–4 px and read as debris, so r1
 deleted them and nothing has brought them back. The slab runs diagonally across the frame, crossing
 the handrail and the dark window behind.
 
-**The honest limit, stated up front:** the frame shows the haul, and after nine revisions that is all
+**The honest limit, stated up front:** the frame shows the haul, and after twelve revisions that is all
 it is allowed to claim. Whether it shows *weight* is a question for blind readers, and the answer has
 never been a clean yes: r3's readers said no, r4's found thickness where they had found flatness,
 r7/r8's found no grip, and r9 changed the lean and the droop to give them something to see. The
@@ -228,20 +228,33 @@ overflow under "Deliberately not fixed" and "Known defects" is **fixed**: the cl
 r0–r5 and 0 in r6–r9), and r9 renders **0 pure black pixels**. The r5 note argued for one
 defect per revision; that was right for r5 and is now spent. (2) The r5 section says the weight
 failure needs "a new element" (a shadow or a contact patch). r9 took the cheaper half instead — a real
-counter-lean. No cast shadow is drawn in any revision, and none is claimed.
+counter-lean — and r10/r11 drew the shadows the r5 note asked for: r10 the load's shadow on the wall,
+r11 a ground shadow under each carrier. Neither is a contact shadow at the grip, and that remains the
+defect the third item under "Known defects" records.
 
 ## Known defects in the shipped frame
 
-All three measured on `evidence/r9/artwork.png`.
+Measured on `evidence/r9/artwork.png` unless a line says otherwise.
 
-- **The grip is painted on the load's face, not across its edge.** Measured: pale face visible on both
-  sides of the skin in 14 rows at A, 6 at B (`probes/enclosure_test.py`, TEST 3). This is the honest
-  limit after eight blind reads that asked exactly this question (r6–r9), two of which had already
-  measured it unprompted on r3 and r4, and it
-  is not fixable by moving the hand: shifting `GRIP_U` or lengthening `HEEL_CM` was tried and rejected
-  by measurement (the palm buries under the carrier's own coat, or the mitt collapses to a sliver).
-  The fix is for the hand to straddle the contour — tips on the side band, palm on the face — and
-  `probes/enclosure_test.py` is the check that it landed.
+- **The grip does not read as closed digits — and the number that used to be quoted for it was the
+  wrong number.** The old line here said the load's pale face is visible on both sides of the skin in
+  14 rows at A and 6 at B (`probes/enclosure_test.py` TEST 3). That test cannot answer the question: the
+  slab runs *along* the row, so pale sits on both sides of any hand anywhere on it, gripping or not; it
+  counts "the load extends past the hand". It also moved the wrong way on a better picture (r9 A 14/B 6
+  → r10 A 13/B 14), which is how the defect was caught. The replaced test, `probes/edge_seen.py`,
+  measures against the slab's own drawn edge and separates three states per column. On r13: A shows the
+  edge through the hand in 6/20 columns, cuts it with skin in **9/20**, and hides it in 5/20; **B shows
+  the edge through the hand in 1/24, cuts it in 12/24, and hides it in 11/24**. That is the first
+  revision where the hook is the largest state at both grips (on r12 it was 4/15 and 1/22). Whether a
+  person sees it is a separate question, and not this number's. B's hand and cuff still merge into one
+  brown mass at 1:1, and no reader of r11 found fingers there. Moving the hand is not the fix — `GRIP_U`
+  and `HEEL_CM` were both tried and rejected by measurement (the palm buries under the carrier's own
+  coat, or the mitt collapses to a sliver).
+- **Object contact at the grip is not drawn at all**, and the two obvious ways to draw it were measured
+  out in the r12 round: a shorter fingertip and a contact shadow moved onto the band both made the
+  band-colour measure worse. At this grip geometry the fingertips already reach the band's outer edge, so there is no
+  surface for a contact shadow to sit on. Stated as a limit, not as a to-do: nothing in this picture
+  shows the load's weight pressing into a hand.
 - **A's hand has no drawn wrist.** Reader r (r9) is the first to name it: background (93,98,92) sits
   directly under the hand at (110,279), and 0 skin pixels are 4-adjacent to any coat colour, so
   nothing joins the hand to the cuff. The hand reads as attached to the load, not to the figure.
@@ -253,3 +266,122 @@ All three measured on `evidence/r9/artwork.png`.
 
 `REUSE.md` — written against the method, not the picture: which parts of the doorway slice transferred
 and which only looked like they had.
+
+## r10–r12 — the round that moved the carriers (superseded by r13 below)
+
+Readers of r10 and r11 split on weight in the same way, twice, and named the same dissenting cue both
+times: A stands upright. t on r10f: "the left worker stands dead upright … two halves of the drawing
+disagree about the weight." u on r10f: "the left figure stands almost upright, one hand, no knee bend,
+no lean … any reader who lands on 'light' is probably reading that figure." x on r11 said HEAVY 0.55 and
+y on r11 said LIGHT 0.6, for exactly that reason.
+
+So r12 does not touch the hand geometry. It gives A the brace B already had, dialled to A's smaller
+scale, and it moves B's knuckles to mid-band where r21b's own argument had put them. The numbers:
+
+| | r11 | r12 |
+|---|---|---|
+| `a_trunk_lean_deg` | −0.5° (upright) | **−8.5°** (counter-lean, hips forward) |
+| A near shoulder→hand | 34.14 cm of a 60 cm arm | **unchanged** — the hand does not move |
+| A front knee | 137.9° at the shipped offsets | 4 cm further forward, 4 cm lower hip |
+| B knuckle station | 1.10 cm of a 4.23 cm band | **2.10 cm** (mid-band) |
+| band colour below the hand | A 11/17 · B 14/25 | A 11/17 · B 14/25 |
+
+A's brace was measured before it shipped, twice: `study/try_a_brace.py a1` builds it as a variant of the
+r10f source and prints lean, knee flexion and shoulder→hand span, so the pose change and the grip were
+never the same question. The last row is the honest part: **r12 does not improve the grip measurement at
+all.** It improves the pose and it makes B's finger notch visible. The grip number it inherits is r11's.
+
+### Two cues that were built, measured, and thrown away
+
+Both were plausible, both were arithmetic, and both were wrong. They are recorded because this slice's
+recurring failure is exactly this shape: a geometric story that survives a calculation and dies against
+the PNG.
+
+1. **Shorter fingertips.** `across_tip` reached 4.32 cm while the band's outer silhouette is 4.23 cm, so
+   the tips replaced the band's ink exactly. Predicted: pulling `TIP_BANDS` 1.02 → 0.62 would leave band
+   colour outside the fingers. Measured: band-below-hand A 65% → 71%, **B 56% → 48%**. The premise was
+   wrong because the palm sits 5.40 cm up the face, so the band shows under the hand regardless of tip
+   length. Reverted.
+2. **The hand's contact shadow, moved onto the load.** It was found to span 4.37–5.37 cm — 0.00 cm of it
+   on the 4.23 cm band, all of it on bare background, for ten revisions. Moving it inside the band was
+   built and measured: band-below-hand **B 56% → 36%**. The shadow eats the very band colour that proves
+   the load continues past the hand. Reverted.
+
+The geometry these two share is worth keeping: at a grip where the fingertips already reach the band's
+outer edge there is **no surface outside the fingers and inside the band** for a contact shadow, and no
+way to shorten a digit that makes the edge more legible. Contact at the grip is not shown, and cannot be
+shown by either of those knobs, in any revision up to r13.
+
+### What is still open
+
+B's grip, still. r13 moves the hook state at B from 1/22 to **12/24**, so the geometry is no longer the
+open item there; what remains is legibility — B's hand and cuff still merge into one brown mass at 1:1,
+the owner said as much on r10f ("I read 'supporting' first and only then find the fingers"), and no
+blind reader of r11 found fingers at B. Reader z on r12 added a second, different complaint: the lower
+hand's wrist runs in from x 395–405 so the hand presses *sideways*, and no object pixel sits outside its
+footprint — the hand could be mime-posed. r13 widens the wrist station at both grips, which is the same
+side of the hand that complaint is about, but it changes no angle: whether B's hand now presses up
+rather than across is the question its own read has to answer, not a number in this file.
+
+The object's name is still a guess in every read, and the detached pale patch at x 93–107 / y 260–271 —
+flagged by both r11 readers as the first thing that breaks the picture — is not debris: a depth-engine
+probe puts it on **`load-side`, the slab's own side band at its far end**, seen past A's fist. It is a
+legibility defect in the end cap, not a stray polygon.
+
+## r13 — the hand was never the size its own source claimed
+
+The r12 round ended with a measurement nobody had questioned: the hand is 24.7 px wide along the slab.
+The source documents `wide` as *half* the hand's width — 6.55 cm, 13.1 cm, 34 px — and then uses it as if
+it were a quarter: the outline spans `pf` −1.00..+0.45, i.e. 1.45 of the 2.0 half-widths. Three lobes
+across 24.7 px are 8 px each. The file records twice, from earlier rounds, that hands below ~30 px read
+as a ladder and that four lobes across that width render as a rake; both notes were written about the
+*lobes* and neither was traced back to the outline being a third narrower than its own spec.
+
+So r13 moves one number, `wrist_p` 0.45 → 0.95, and nothing else about the hand: the fingers stay where
+they are, on the drawn edge, because that is what they are placed against. The wrist moves out to the
+station the file names. 24.7 px → ~34 px.
+
+| | r12 | r13 |
+|---|---|---|
+| hand columns (A / B) | 15 / 22 | **20 / 24** |
+| hook state, A (edge cut by skin) | 4/15 (27%) | **9/20 (45%)** |
+| hook state, B | 1/22 (5%) | **12/24 (50%)** |
+| edge visible through the hand, A / B | 53% / 50% | 30% / 4% |
+| band colour below the hand, A / B | 64% / 53% | **71%** / 53% |
+| skin over bare background (strict) | A 0 | A 0 |
+| faces / PNG | 2,101 / 58,273 B | 2,097 / 58,019 B |
+
+The fall in "edge visible" is the point, not a regression: the edge shows *through* the hand only where
+the hand is behind it. A wider hand in front of the edge should hide it more and cut it more, and that is
+exactly the pair of numbers that moved.
+
+### Two values the picture could not afford, both named outside the build
+
+1. **The window sill.** At `shade(P.WALL, 1.55)` it rendered #b6b8b6 as a 146 × 7 px bar at x 104–250,
+   y 283–290 — directly under A's fist, two units off the load's side face #b4ae9e. Reader z on r12
+   named it twice ("a 12 × 18 px pale-grey rectangle at x=104–108, y=259–268" and "the cool pale-grey
+   strip (b6b8b6, a hue nothing else in the picture uses) at x=105–140, y=283–289"); readers x and y on
+   r11 had already called it the first thing that broke the picture. It was the second-brightest value in
+   the frame, under the one hand the picture most needs read as holding. Now 1.16 → #777B76, continuous
+   with the spill beneath it. The bar is still drawn; only its value moved.
+2. **The rail.** `RAIL` #3c3a36 against `STAIR_RISER` #3f3d38 is a three-unit step, and the rail crosses
+   riser faces for its whole run — so it disappeared into them. Its lit edge came out #9e9c9a, ten units
+   from the tread's nosing #a8a296, so a rail's lit top and a step's nosing shared a value. Now #2f2c27:
+   sixteen units below the riser, sixteen to nineteen below the wall, lit edge #979593 seventeen units
+   from the nosing. This is the "wrong colour number" the owner named, and it is the swatch file's own
+   stated rule — materials are separated by value, not by detail — broken in the one place it could not
+   be afforded.
+
+### What r13 does not claim
+
+It does not claim the grip reads, and r13's own read says so in as many words. aa (r13): "neither hand
+grips — the left fist lies on the pad's face and the pad's end disappears under the coat cuff at x≈104,
+not under the fingers", and it names the left grip x103–122 y244–272 as the single weakest element. That
+is the sixth reader in a row to name that corner. So the number that used to be published as the
+criterion is now the largest state at both grips, and a cold reader still does not see a grip: geometry
+moved, the reading did not. The one claim of aa's the pixels refuse (a pale patch at x≈490–500) is
+corrected in `readers/aa/EDITOR-NOTE.md` rather than edited out of its report.
+
+It also does not claim the weight is convincing. The five reads of r10–r12 split three HEAVY (u 0.6,
+x 0.55, z 0.55) to two LIGHT (t 0.6, y 0.6) — a coin, not a verdict — and both dissenters named A's
+upright stance. r13 changes no pose.

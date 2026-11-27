@@ -80,7 +80,10 @@ def arms_and_grip(cel):
     back, front = W.B_SHOULDER_BACK, W.B_SHOULDER_FRONT
     # R16: the grip is built first, in the slab's own frame, and the arm is solved to its wrist —
     # the same construction as A's, because the two carriers hold one edge of one slab.
-    grip = G.hand(cel, "b", W.GRIP_U["b"], base=G.GRIP_DEPTH["b"], mirror=-1.0)
+    # R24 (r12): B's knuckles sit at mid-band (2.10 cm of a 4.23 cm band), which is where r21b's own
+    # argument put them; A keeps 1.10, which is the value that reads as a hand at his smaller grip.
+    # Measured, not chosen: see parts_grip.knuckle_cm.
+    grip = G.hand(cel, "b", W.GRIP_U["b"], base=G.GRIP_DEPTH["b"], mirror=-1.0, knuckle=2.10)
     wrist = grip["wrist"]
     near_hand = wrist
     far_hand = W.B_HAND_FAR

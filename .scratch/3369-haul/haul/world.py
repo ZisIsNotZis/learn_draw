@@ -244,20 +244,30 @@ def slab_point(u, side):
 # ---- figure A: on the landing, taking the upper end -----------------------------------------------
 A_FOOT_FRONT = (-79.0, LANDING_Y)
 A_FOOT_BACK = (-97.0, LANDING_Y)
-A_HIP = (-89.0, LANDING_Y + 86.0)
+A_HIP = (-84.0, LANDING_Y + 80.0)
 # R17 (r6): A's near shoulder drops 3 cm, half of B's, because A carries the upper end and the
 # load's weight on A is smaller. The rest of A's shoulder line is unchanged: A is seen from behind
 # at a smaller scale in the frame, and a bigger slope there reads as a shrug, not as load.
-A_SHOULDER_FRONT = (-84.5, LANDING_Y + 130.0)
-A_SHOULDER_BACK = (-94.0, LANDING_Y + 135.0)
-A_NECK = (-89.5, LANDING_Y + 146.0)
-A_HEAD = (-88.0, LANDING_Y + 158.0)
+A_SHOULDER_FRONT = (-88.0, LANDING_Y + 120.0)
+A_SHOULDER_BACK = (-97.0, LANDING_Y + 129.0)
+A_NECK = (-93.0, LANDING_Y + 140.0)
+A_HEAD = (-91.5, LANDING_Y + 152.0)
 # A faces +x (down the flight to the reader's right), so a weight-bearing knee sits +x of the
 # hip-foot chord. Measured against A's own hip (-89) and near foot (-79): the knee goes to -72,
 # i.e. 7 cm forward of the foot, which bends the leg the way a leg bends. The first placement put it
 # at -78, which is BEHIND the foot — a knee bending backwards, and it drew exactly that.
-A_KNEE_FRONT = (-72.0, LANDING_Y + 42.0)
-A_KNEE_BACK = (-91.0, LANDING_Y + 44.0)
+A_KNEE_FRONT = (-66.0, LANDING_Y + 37.0)
+A_KNEE_BACK = (-87.0, LANDING_Y + 40.0)
+# R24 (r12): A now braces, and this is the port of a variant that was measured twice before it
+# shipped. Both blind readers of r11 split on the weight -- x said HEAVY 0.55, y said LIGHT 0.6 --
+# and the r10f round had split the same way (t LIGHT 0.6, u HEAVY 0.6). In every one of those reads
+# the dissenting cue was named: A stands upright, spine straight, one arm at his hip, no knee bend.
+# A carrier whose hips are 6 cm lower, whose hips are 5 cm toward the load, whose trunk is 9 cm back
+# and whose front knee is 4 cm further forward is what "I am taking some of this" looks like; the
+# numbers are B's own brace dialled to A's smaller scale, and `study/try_a_brace.py a1` measured the
+# result before it was copied here: A trunk lean -8.5 deg (was -0.5), front knee 137.9 deg, and the
+# near shoulder-to-hand span 34.1 cm of a 60 cm arm, so the arm still solves and the hand does not
+# move. That last number is the one that matters: the grip geometry is unchanged by this edit.
 
 # R18 (r7): DERIVED from the drawn edge, not from the nominal half-width. See `contour`.
 A_HAND_NEAR = contour(GRIP_U["a"], +1)   # on the slab's DRAWN lower edge, near the top end, IN FRONT
@@ -278,7 +288,15 @@ B_FOOT_BACK = (30.0, B_TREAD)    # trailing, same tread, one stride back
 # light-to-moderate"). A comment is not a pose. The hip now sits at x=30, which puts the trunk at
 # -7.7 deg (leaning AWAY from the load, hips forward under it) and the front knee at 135 deg instead
 # of 144. Measured with look/r9pose.py, which prints lean, knee flexion and stance per figure.
-B_HIP = (30.0, B_TREAD + 79.0)
+B_HIP = (30.0, B_TREAD + 75.0)
+# R21 (r10): 79 -> 75, 4 cm lower, and the knee/boot offsets below deepen with it. The reason is
+# the owner's own read of the grip crops, taken after the hand was fixed: "from B alone I still
+# cannot tell how heavy the board is, or whether the person is holding it up at all." The hands
+# were by then correct, so the remaining deficit was the BODY: measured with `arm extension` below,
+# B's near shoulder-to-hand distance was 23.8 cm of a 58 cm arm -- 41 % extended, a cradle, not a
+# carry. A carrier whose hips are 4 cm lower, whose knee is further forward and whose front
+# shoulder drops further is what "this weighs something" looks like without drawing a single
+# extra object. Every number stays inside the figure's own limb lengths, so the arms still solve.
 # R14: B faces -x (up the flight), so leaning BACK under a load means the shoulders sit behind the
 # hips in -x. With the hip now at x=30 (R20) and the neck at 22, the shoulders are 8 cm behind the
 # hips over a 59 cm hip-to-neck rise — 7.7°, which is what carrying does to a spine without
@@ -287,9 +305,12 @@ B_HIP = (30.0, B_TREAD + 79.0)
 # the far one rides up, because a carrier shrugs the far shoulder to keep the near hand at the same
 # height while the trunk takes the weight. 5 cm of drop is 13 px — visible at 1:1 as a sloped
 # shoulder line, invisible as a pose change.
-B_SHOULDER_FRONT = (28.0, B_TREAD + 120.0)      # the load's side: dropped 5 cm
-B_SHOULDER_BACK = (19.0, B_TREAD + 128.0)       # the far side: raised 2 cm
-B_NECK = (22.0, B_TREAD + 138.0)
+B_SHOULDER_FRONT = (28.0, B_TREAD + 116.0)      # the load's side: dropped 9 cm (R21, was 5)
+B_SHOULDER_BACK = (19.0, B_TREAD + 127.0)       # the far side: raised; R21, was +8
+# R21: the neck shortened 1 cm as well. Under load the shoulders come UP toward the ears and the
+# visible neck disappears; 11 cm of hip-to-shoulder slump plus a shorter neck is the silhouette
+# change, and it costs nothing but two numbers.
+B_NECK = (22.0, B_TREAD + 136.0)
 # R1: 157 -> 148. With the collar moved to the jacket's neckline the neck became visible, and 25 cm
 # of it (head centre to shoulder) read as a giraffe. Head centre to shoulder for a standing adult is
 # 17-18 cm; 141 puts it at 16 cm above the shoulder.
@@ -298,8 +319,8 @@ B_HEAD = (24.0, B_TREAD + 141.0)
 # they are, each leg is 7 cm shorter than its span, so the knee has to sit forward of the chord.
 # R14b: 16 cm of offset (~40 px) is what a crouch under load looks like from the side; B faces -x,
 # so forward is -x.
-B_KNEE_FRONT = (4.0, B_TREAD + 40.0)
-B_KNEE_BACK = (23.0, B_TREAD + 42.0)
+B_KNEE_FRONT = (1.0, B_TREAD + 38.0)
+B_KNEE_BACK = (23.0, B_TREAD + 41.0)
 
 # R18 (r7): derived, like A's. The grip station itself is `GRIP_U["b"]`, one number shared with the
 # load's pinch profile and with `parts_b.arms_and_grip`.

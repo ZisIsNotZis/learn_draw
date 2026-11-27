@@ -21,6 +21,8 @@ Three decisions here, each one taken because the previous build of this frame fa
 Values, in the order the eye must find them: load (lightest) > street > tread tops > wall > stair
 faces > window pane. Nothing on the wall is within 10% of the mattress's value.
 """
+import math
+
 from . import swatch as P
 from . import world as W
 from .cel import sharp
@@ -56,9 +58,20 @@ def wall(cel):
                                      (mid - 1.2, y1)]), W.D["window_bar"], P.WALL_DARK, ink=None)
     cel.piece("window-bar-h", sharp([(x0, y1 - 2.4), (x1, y1 - 2.4), (x1, y1 - 0.8),
                                      (x0, y1 - 0.8)]), W.D["window_bar"], P.WALL_DARK, ink=None)
+    # R25 (r13): 1.55 -> 1.16, and this one has a blind reader's coordinates on it. At 1.55 the sill
+    # rendered #b6b8b6 (182,184,181) as a 146 x 7 px bar at paper x 104-250, y 283-290 -- i.e.
+    # directly under A's fist, which is at y 246-275. Two independent cold readers of r11 named that
+    # exact rectangle as the thing that breaks the picture ("a pale-grey rect x104-108 y259-268" and
+    # "cool grey strip b6b8b6 x105-140 y283-289, a hue used nowhere else"). It is the frame's second
+    # brightest value, 2 units off the load's own side face (#b4ae9e), sitting under the one hand the
+    # picture most needs read as holding -- a second pale mass fighting the load, which is the exact
+    # failure this file's own window spill already guards against ("the ceiling on this is 1.13").
+    # The sill had no such ceiling and was 3x past it. 1.16 puts it one step up from the wall
+    # (#777b76), continuous with the spill beneath it, so it still says "ledge, not hole" without
+    # competing with the load. Its geometry is unchanged; only its value moves.
     cel.piece("window-sill", sharp([(x0 - 2.2, y0 - 2.6), (x1 + 2.2, y0 - 2.6),
                                     (x1 + 2.2, y0), (x0 - 2.2, y0)]),
-              W.D["sill"], shade(P.WALL, 1.55), ink=None)
+              W.D["sill"], shade(P.WALL, 1.16), ink=None)
     # the spill under the sill: two bands, the outer 7% up on the wall. 16% was what read as a
     # second object beside the door in #3284, so the ceiling on this is 1.13.
     for i, (k, drop) in enumerate(((1.07, 30.0), (1.13, 14.0))):
@@ -105,6 +118,45 @@ def wall(cel):
                                       (nx + 5.6, ny + W.RAIL_RISE + 3.4),
                                       (nx - 1.2, ny + W.RAIL_RISE + 3.4)]),
               W.D["rail_post"] + 0.15, shade(P.RAIL, 1.55), ink=shade(P.RAIL, 0.55))
+
+
+def contact(cel):
+    """The shadow each carrier throws onto the surface he stands on.
+
+    WHY THIS IS THE WEIGHT CUE THAT WAS MISSING. Five blind readers across r10f and a1 named the
+    same absence in their own words: "no cast shadow under the feet", "neither figure casts to
+    ground", "zero cast shadows on the floor". r10 added ONE shadow, the load's, onto the wall --
+    and both readers of r10 who reported a heavy read credited it as the only mass cue in the
+    frame. A body holding half a mattress presses on the step it stands on, and that press is the
+    one piece of weight evidence a 640x700 frame can show at 1:1 without inventing detail.
+
+    Geometry, not taste: an ellipse under each pair of boots, drawn on the tread's lit top, its
+    centre under the boot's own ankle and its width 1.7 x the boot's own length. A shadow that is
+    wider than the foot reads as a puddle; one narrower reads as a smudge. The value is the tread's
+    own tone at 0.55, so it darkens the surface it belongs to rather than introducing a new grey.
+
+    Depth: just in front of the tread's surface and well behind the boot that stands on it, so the
+    boot draws over its own shadow and the shadow never floats across a leg.
+    """
+    # MEASURED, not chosen: the first cut used 0.55 on the tread's own tone, one 12 cm ellipse per
+    # foot. At 5x it was a faint smudge; at 1:1 -- the size a reader actually sees -- it was not
+    # visible at all, which is the same failure as r10's wall shadow at 0.90. So: 0.40 (the tread is
+    # 7d786d, the shadow 32302c -- a clear step down and still a shade of stone, not a black hole),
+    # 15 cm across, and 3.0 cm tall instead of 2.0, because a contact shadow seen from slightly above
+    # is a flat spread, not a disc. It also spans BOTH boots of each figure now: one shadow per foot
+    # left a pale gap between them that read as two separate objects touching the floor.
+    for name, feet, depth in (
+            ("a", (W.A_FOOT_FRONT, W.A_FOOT_BACK), W.D["tread"] - 0.05),
+            ("b", (W.B_FOOT_FRONT, W.B_FOOT_BACK), W.D["tread"] + 0.05)):
+        xs = [f[0] for f in feet]
+        cx = 0.5 * (min(xs) + max(xs))
+        half = 0.5 * (max(xs) - min(xs)) + 13.0
+        fy = feet[0][1]
+        pts = []
+        for k in range(20):
+            t = 2.0 * math.pi * k / 20
+            pts.append((cx + half * math.cos(t), fy - 1.9 + 3.0 * math.sin(t)))
+        cel.piece(f"{name}-contact", pts, depth, shade(P.STAIR_TREAD, 0.40), ink=None)
 
 
 def flight(cel):

@@ -1,0 +1,46 @@
+{
+ "variant": "v0",
+ "cues": {
+  "wrap": false,
+  "dent": 0.0,
+  "contact": false,
+  "thumb": false,
+  "taut": false
+ },
+ "paper": [
+  360,
+  300
+ ],
+ "scale_px_per_cm": 2.6,
+ "faces": 523,
+ "visible_paths": 9,
+ "svg_sha256": "57e64a9bc7f1b2932b77b05ccca5a8f24c58a7f8617ccaefa2474a2b62a59311",
+ "png_sha256": "cdadf9b1043b36d96b6b1b5c891b78641733de5709ff9c82f3d0fa38f66b6ae9",
+ "pieces": [
+  [
+   "band",
+   19.4,
+   3164.4
+  ],
+  [
+   "face",
+   20.0,
+   17479.5
+  ],
+  [
+   "stripe",
+   20.15,
+   1087.0
+  ],
+  [
+   "hand",
+   26.0,
+   580.5
+  ],
+  [
+   "sleeve",
+   24.0,
+   6055.4
+  ]
+ ]
+}

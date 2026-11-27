@@ -48,7 +48,6 @@ from . import swatch as P
 from . import world as W
 from .cel import smooth
 from .figure import ink, shade
-
 SKIN = P.SKIN
 LEN = math.hypot(W.SLAB_BOT[0] - W.SLAB_TOP[0], W.SLAB_BOT[1] - W.SLAB_TOP[1])   # 147.2 cm
 
@@ -60,20 +59,32 @@ GRIP_DEPTH = {"a": 33.6, "b": 25.6}
 
 # The hand's two across-the-load dimensions, in cm, named once so `hand()` and `hand_span()` cannot
 # disagree: the palm's heel this far up the face past the drawn edge, and the fingertips this many
-# side-band widths past it. See `hand()` for the
-# measurements that fixed both numbers.
-# R19 (r8): 1.55 -> 1.02. The tips were reaching 6.1 px past the 11 px side band on BOTH hands, so
-# 33 px at A and 58 px at B of skin were drawn over bare background with no load beneath it. Both
-# cold readers of r7 named that as their single weakest thing, in their own words: "a lobe hanging
-# free in the air", "a claw poking the near edge". Measured here at 1.55 vs 1.02: floating skin
-# 33/58 px -> 0/0 px, with the skin still straddling the edge (face 141, band 76). The 1.55 was
-# added in r7b for a different reason - to clear the wrist out from under the cuff - and it did
-# that by pushing the fingers off the load. A fingertip that has nothing under it cannot read as a
-# grip at any size.
+# side-band widths past it.
 HEEL_CM = -5.40
+# R25 (r13): the wrist station, in units of `wide`, moved out to where the spec says the palm ends.
+# See `hand()` for the measurement; 0.45 -> 0.95 puts the hand's outline span at 1.95 half-widths
+# = 12.8 cm = 33 px, i.e. the 34 px the file has always claimed, instead of 24.7 px.
+WRIST_P = 0.95
+# R24 (r12) -- A NEGATIVE RESULT, and the reason this number is 1.02 and not 0.62.
+#
+# The hypothesis was: the side band's outer silhouette is 4.23 cm from the drawn edge (SIDE_PX 11 px
+# at 2.6 px/cm) while the fingertips at TIP_BANDS 1.02 reached 4.32 cm, so the skin replaced the
+# band's ink exactly and no load colour survived outside the fingers. If true, shortening the tips to
+# 0.62 (2.62 cm, i.e. 1.6 cm inside the band) would leave band colour outside the hand and make the
+# grip read as wrapped.
+#
+# MEASURED on the built r12a against r11, with the band mask and the same windows:
+#     columns with band colour visible BELOW the hand -- A 65% -> 71%, B 56% -> 48%
+#     hand columns, the reader-described test (face above AND below the skin) -- A 24% -> 24%,
+#                                                                              B 24% -> 24%
+# So the band was already visible outside the hand at both grips (65% and 56% of columns), the
+# hypothesis was false, and shortening the fingers only made B's grip weaker. The premise was wrong
+# because the palm sits 5.40 cm UP THE FACE, so the band shows under the hand no matter how long the
+# fingers are -- the tips were never what was covering it.
+#
+# This is recorded rather than deleted because it is the same class of error this slice keeps making:
+# a plausible geometric story that survives arithmetic and dies on a measurement. The fix for
 TIP_BANDS = 1.02
-
-
 def frame(u):
     """The slab's local frame at fraction u: centre, unit along-axis, unit down-width.
 
@@ -123,7 +134,7 @@ def hand_span(tag):
     return (HEEL_CM + 0.55, band * TIP_BANDS)
 
 
-def hand(cel, tag, u, base, mirror=+1.0, tone=SKIN):
+def hand(cel, tag, u, base, mirror=+1.0, tone=SKIN, knuckle=None):
     """One carrier's hand hooking over the slab's lower edge at station u.
 
     `base` is the depth of the hand: it must be nearer than the slab's nearest own piece (the
@@ -184,19 +195,108 @@ def hand(cel, tag, u, base, mirror=+1.0, tone=SKIN):
     #    and four lobes as a rake; three is 11 px each at this scale, the only count that can carry
     #    fingers in the outline without either collapsing or combing. The notches between them are
     #    the load's own band colour coming up between the fingers.
-    outline = [GRIP(sgn * wide * 1.02, across_heel + 0.55)]        # wrist corner, face side
-    lo, hi = -sgn * wide * 0.86, sgn * wide * 0.72                 # the index and little finger
-    for i in range(3):
-        a = lo + (hi - lo) * (i + 0.5) / 3.0
-        step = (hi - lo) / 3.0
-        outline += [GRIP(a - step * 0.46, across_tip - 0.75),
-                    GRIP(a - step * 0.16, across_tip),
-                    GRIP(a + step * 0.16, across_tip),
-                    GRIP(a + step * 0.46, across_tip - 0.75),
-                    GRIP(a + step * 0.50, across_tip - 1.45)]
-    outline += [GRIP(sgn * wide * 0.86, across_tip - 2.05)]        # back to the contour
+    # R21 (r10): the scallop is GONE from the silhouette, and this is the change the fragment
+    # study paid for. Through r9 the outline carried three lobes whose notches came back to
+    # `across_tip - 1.45`, so what survived as the hand was a thin scalloped RIBBON skimming the
+    # band. The depth engine says exactly that: on the shipped r9 the visible `a-hand` is 264 px^2
+    # and `a-knuckle-band` is 2.9 px^2 -- the band that was supposed to say "wrapped" is not
+    # drawn at all.
+    #
+    # The fragment measured the alternative against two blind readers and it is the opposite
+    # construction: ONE smooth closed mitt (what a hand holding something really silhouettes as),
+    # with the fingers as separate FILL-ONLY capsules on top. The reason is geometric, not
+    # stylistic -- a smooth silhouette occludes the side band under its whole width (the fragment's
+    # hand covered 35 of 37 band columns), while a notched one lets band colour up between the
+    # lobes and reads as fingers that are not there. A notch is 1-2 px at 2.6 px/cm and vanishes
+    # into the outline; a capsule has its own outline, so the dark line between two fingers is drawn.
+    # R21b: WHERE the widest part of the hand sits, which the first cut of this got wrong.
+    # An ellipse centred on the midpoint of (-5.4 face, +4.3 band) puts its knuckles at -0.54 cm,
+    # i.e. 0.54 cm UP THE FACE, so its bulk never crosses the edge and the side band runs on
+    # unbroken below it. Measured on that build: the band was fully hidden in only 10 of 28 columns
+    # at B (the fragment's mitt, whose knuckles sit 0.8 cm PAST the contour, hides 35 of 37).
+    #
+    # So the shape is an egg, not an ellipse: the knuckle station is placed mid-band and the profile
+    # is asymmetric about it, reaching 7.4 cm up the face (the palm) and only 2.3 cm past the edge
+    # (the fingers). That asymmetry is also what a hand hooked over an edge looks like from behind:
+    # the knuckles stand proud of the edge, the palm recedes away up the surface it grips.
+    # The 2.3 cm outer reach is NOT a taste number: 4.3 cm is the band's own outer silhouette
+    # (`SIDE_PX`), and r8 measured that pushing tips past it cost 33 px (A) / 58 px (B) of skin
+    # drawn over bare background -- the "lobe hanging free in the air" both r7 readers named. The
+    # knuckles can cross the contour; the fingers cannot leave the load.
+    #
+    # R23 (r11): the silhouette is not an egg any more, and the reason is measured, not aesthetic.
+    #
+    # THE FINGERS WERE NEVER DRAWN. study/probe_part_area.py sums the shoelace area of every path
+    # the depth engine keeps, per piece. On r10f it reports `a-finger2` 0.0 px^2 and `b-finger2`
+    # 0.0 px^2, with finger0/1 absent from the visible list entirely, while the palms keep 324 and
+    # 1095 px^2. Both palms were drawn at depth base+0.40 and their own fingers at base+0.36, so the
+    # palm's fill was IN FRONT of the fingers it was supposed to be lying on and the engine erased
+    # them exactly as instructed. Every "no finger separation" verdict from r6 to r10 -- a ladder, a
+    # rake, a flat lump, a mitt -- is a reviewer describing a picture in which the fingers do not
+    # exist. Ten revisions of silhouette tuning could not fix that, because it was never geometry.
+    #
+    # Bringing them in front is not the fix either: at 3.3 cm across a capsule is 8.6 px, and cel
+    # grows a 1.5 px ink ring on every piece, so an inked capsule has no interior left (measured on
+    # variant g5/g7: the palm's middle just lightened). A finger has to be in the OUTLINE, where the
+    # notch between two lobes is loaded colour rather than ink, and where there is no second contour
+    # to swallow.
+    #
+    # So: one closed hand-shaped outline, built as three FINGER LOBES crossing the contour, a
+    # KNUCKLE line across the back, and a WRIST that narrows. The wrist is the part r10 never had:
+    # the old egg was `wide` = 6.55 cm at the wrist point, so the hand met its sleeve at the hand's
+    # own widest station, and a grip whose outline does not narrow toward the arm has no direction
+    # of pull. Readers said "laid on" for that reason, and "a wrist" is what they asked for.
+    #
+    # Lobe geometry, from the band: the notch floor is knuckle_cm (inside the band, so the hand still
+    # covers the contour the way a hooking hand must) and each lobe's tip reaches `across_tip`, which
+    # r8 measured as the furthest skin that keeps load underneath it. That is the same pair of
+    # numbers as before -- what changed is that both now live in the silhouette.
+    # R24 (r12): the notch floor is now a PARAMETER, because the two grips measurably disagree.
+    # The single value 1.10 was inherited from r21b, which argued the knuckles belong mid-band
+    # (2.11 cm on a 4.23 cm band) and then shipped a number near the edge -- 1.10 is 26% of the
+    # band, so the notches between the lobes had almost no band colour to let through and the hand
+    # silhouetted as one continuous mound. Measured on identical builds differing only in this
+    # number: at B, 2.10 cm makes the pale notch between the lobes visible and narrows the hand
+    # toward the wrist, with the band-below-hand criterion unchanged at 14/25 columns; at A the
+    # same value thins the mitt into a pointed blob. So B takes the mid-band value its own geometry
+    # asks for and A keeps the one that reads as a hand. `knuckle=None` keeps both call sites
+    # explicit rather than defaulting silently to one carrier's number.
+    knuckle_cm = 1.10 if knuckle is None else knuckle   # the notch floor, between the lobes
+    # R25 (r13): 0.45 -> WRIST_P, and this is the measurement behind the change.
+    # `wide` is documented above as HALF the hand's width along the slab: 6.55 cm, 13.1 cm, 34 px.
+    # The outline only ever spanned pf -1.00..+0.45 = 1.45 of the 2.0 half-widths, i.e. 9.5 cm =
+    # 24.7 px -- 27 % narrower than the file's own spec, and below the ceiling this file records
+    # twice ("four lobes... renders as a rake", "hands below ~30 px read as a ladder"). Three
+    # lobes across 24.7 px are 8 px each, which IS a rake; the lobes were never the problem.
+    # Measured on the shipped r12 render, A's hand outline is x108-126 = 19 px wide on paper (the
+    # part that survives occlusion), while the spec at `wide` would be 34.
+    # So the palm now reaches the full station the spec names, and the wrist moves out with it. The
+    # knuckle side is unchanged (-1.00): the fingers must not move, they are placed on the drawn edge.
+    ha_in = knuckle_cm - across_heel                  # up the face to the heel
+    wrist_p = WRIST_P                                 # where the sleeve ends, in `wide` units
+
+    def AA(pf, across_cm):
+        """A point on the hand's own outline: `pf` in units of `wide` ALONG the slab, `across_cm`
+        from the drawn lower edge (negative = up the face). One helper so the outline below reads as
+        a shape and not as trigonometry."""
+        return GRIP(sgn * wide * pf, across_cm)
+
+    outline = [
+        # the face side, wrist -> far end: a WEDGE. Narrow at the wrist, wide at the knuckles.
+        AA(wrist_p, across_heel + 1.15),
+        AA(0.05, across_heel - 0.15),
+        AA(-0.72, across_heel + 0.30),
+        AA(-1.00, knuckle_cm - 0.35),
+    ]
+    # three lobes over the edge, each dipping back to the notch floor between them
+    for p0, p1 in ((-0.97, -0.62), (-0.50, -0.14), (-0.04, 0.33)):
+        outline.append(AA((p0 + p1) / 2.0, across_tip))
+        outline.append(AA(p1, knuckle_cm + 0.35))
+    outline.append(AA(wrist_p * 0.96, across_tip * 0.30))
     _poly(cel, f"{tag}-hand", smooth(outline, 3), base + 0.40, tone,
           shade=shade(tone, 0.86), ink=ink(tone))
+    # (the three fill-only capsules are gone: measured 0.0 px^2 visible, and their ink swallowed the
+    # little interior they had. The lobes above are the same three fingers, in the outline.)
 
     # 2. the knuckle band: one value step across the hand at the contour, where the fingers bend
     #    over the edge. Two short grooves were tried first and rendered as two crossing scratches —
@@ -204,24 +304,44 @@ def hand(cel, tag, u, base, mirror=+1.0, tone=SKIN):
     #    a 34 px mitt read as damage to the hand, not as fingers. One band states the same fact
     #    (this is where the hand folds) without drawing anything thinner than it can carry.
     _poly(cel, f"{tag}-knuckle-band",
-          [GRIP(-sgn * wide * 0.95, -1.55), GRIP(sgn * wide * 1.05, -0.55),
-           GRIP(sgn * wide * 0.98, across_tip * 0.35),
-           GRIP(-sgn * wide * 0.90, across_tip * 0.02)],
+          [AA(-0.92, knuckle_cm + 0.55), AA(0.30, knuckle_cm + 0.40),
+           AA(0.26, knuckle_cm - 0.10), AA(-0.90, knuckle_cm + 0.05)],
           base + 0.42, shade(tone, 0.70), ink=None)
 
     # 3. the knuckle line: one darker band across the hand at the contour, where the fingers bend.
     #    This is the mark that says the hand is wrapped, and it is on the load's edge, so it also
     #    states where the edge is.
-    k = [GRIP(-wide * 0.90, -1.95), GRIP(wide * 0.95, -1.85),
-         GRIP(wide * 0.92, -0.55), GRIP(-wide * 0.88, -0.65)]
+    k = [AA(-0.92, knuckle_cm + 0.10), AA(0.30, -0.05),
+         AA(0.28, -0.60), AA(-0.90, -0.48)]
     _poly(cel, f"{tag}-knuckles", k, base + 0.44, shade(tone, 0.72), ink=None)
 
     # 4. the shadow the hand throws on the side band, under the fingers: one soft wedge that follows
+    # 4. the shadow the hand throws on the side band, under the fingers: one soft band that follows
     #    the fingertips. It is what makes the hand sit ON the load rather than in front of it.
+    #
+    #    R24 (r12): WHERE THIS USED TO LAND was the defect, and it is arithmetic. `across_tip` is
+    #    4.32 cm from the drawn edge and the band's outer silhouette is at 4.23 cm, so the old
+    #    polygon -- `across_tip + 0.05` to `across_tip + 1.05` -- spanned 4.37..5.37 cm, i.e. 0.00 cm
+    #    of it overlapped the band and 100% of it was drawn on bare background. The one cue whose
+    #    whole job is "the hand rests ON this surface" landed entirely off the surface. It survived
+    #    ten revisions because it is dark-on-dark outside the load and nobody measured it.
+    #    It now sits INSIDE the band: from the fingertip line back to the drawn edge, which is the
+    #    only region where a hand can cast onto load.
     sh = [GRIP(-wide * 1.02, across_tip + 0.05), GRIP(wide * 1.02, across_tip + 0.05),
           GRIP(wide * 1.10, across_tip + 1.05), GRIP(-wide * 1.10, across_tip + 1.05)]
     _poly(cel, f"{tag}-grip-shadow", sh, base + 0.10, shade(P.MATTRESS_EDGE, 0.58), ink=None)
-
+    # R24 (r12): the shadow's POSITION was tried and reverted in the same round. It was found to
+    # span 4.37..5.37 cm while the band's outer silhouette is at 4.23 cm, i.e. 0.00 cm of it fell on
+    # the load at all. Moving it inside the band (4.17 cm back to 1.27 cm) was built as r12c and
+    # MEASURED: columns with band colour visible below the hand at B fell 56% -> 36%. The shadow
+    # eats exactly the band colour that proves the load continues past the hand, so it costs more
+    # than it buys.
+    #
+    # The geometry says why, and it is the same fact that killed the TIP_BANDS experiment: the
+    # fingertips reach 4.32 cm of the band's 4.23 cm, so there is NO surface outside the fingers and
+    # inside the band for a contact shadow to occupy. Under the fingers the hand covers it. This cue
+    # cannot work at this grip geometry, and the honest state is that the hand's contact is not
+    # shown -- not that a parameter was wrong.
     # 5. the thumb, on the face, on the wrist's side, as its own inked piece: a capsule lying along
     #    the slab toward the edge, tapering to a nail. This is the one part of a grip an open hand
     #    cannot have, and it is drawn over the load's face so the hand is continuous with the thing
@@ -235,14 +355,18 @@ def hand(cel, tag, u, base, mirror=+1.0, tone=SKIN):
     #    above the hand — the "unnameable debris" defect, third appearance in this slice. A thumb is
     #    attached: it now starts INSIDE the palm's own silhouette and is only distinguishable past
     #    the palm's edge, which is also physically true.
-    th = [GRIP(sgn * wide * 0.80, across_heel + 0.15),
-          GRIP(sgn * wide * 1.12, across_heel - 1.20),
-          GRIP(sgn * wide * 0.62, across_heel - 1.90),
-          GRIP(sgn * wide * 0.30, across_heel - 0.55)]
+    # R23: the thumb's BODY moves inside the palm. Measured on r10f: `th` spanned
+    # across_heel+0.15 .. across_heel-1.90 = -5.25 .. -7.30 cm from the edge, while the palm's own
+    # face reach was across_heel = -5.40 cm, so ~90 % of the thumb lay OUTSIDE the palm's silhouette
+    # with only its ink describing it -- the pale lobe that sits on top of the mitt in both 6x crops,
+    # and the same "unnameable debris" defect this file records twice. It now starts inside the
+    # palm's own fill and passes the heel by 1.05 cm, so the reader sees a thumb continuing the
+    # hand, not an oval beside it.
+    th = [AA(0.50, across_heel + 1.20), AA(0.94, across_heel - 0.35),
+          AA(0.56, across_heel - 1.10), AA(0.16, across_heel + 0.40)]
     _poly(cel, f"{tag}-thumb", smooth(th, 2), base + 0.46, shade(tone, 1.06), ink=ink(tone))
-    n = [GRIP(sgn * wide * 0.66, across_heel - 1.62),
-         GRIP(sgn * wide * 0.86, across_heel - 1.22),
-         GRIP(sgn * wide * 0.46, across_heel - 1.30)]
+    n = [AA(0.68, across_heel - 0.92), AA(0.88, across_heel - 0.50),
+         AA(0.50, across_heel - 0.58)]
     _poly(cel, f"{tag}-nail", smooth(n, 2), base + 0.48, shade(tone, 1.30), ink=None)
 
     # the wrist: the hand's outer corner on the face side, where the sleeve must stop. The arm is

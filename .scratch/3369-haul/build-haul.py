@@ -43,6 +43,17 @@ def assemble():
     parts_stair.ground(cel)
     parts_stair.wall(cel)
     parts_stair.flight(cel)
+    # R21 (r10): the weight cue. The order of these calls is not the paint order -- every piece
+    # carries a depth and the engine decides -- so this only has to be called; WHERE the shadow
+    # lands is set by its two depth values in parts_load.shadow() (wall+0.10, tread+0.25), which put
+    # it in front of the surfaces it darkens and behind the rail, the posts, both figures and the
+    # load. Nine revisions had no cast shadow in this frame at all.
+    parts_load.shadow(cel)
+    # R23 (r11): the carriers' own ground shadows. Five blind readers of r10f and a1 named the
+    # absence of any contact shadow as the reason the picture does not read heavy; the load's wall
+    # shadow that r10 added is the only mass cue anyone credited. Drawn after the flight so it lands
+    # on the tread the reader can see, and behind every boot so each figure stands over its own.
+    parts_stair.contact(cel)
     parts_b.boots(cel)
     parts_b.legs(cel)
     parts_b.body(cel)

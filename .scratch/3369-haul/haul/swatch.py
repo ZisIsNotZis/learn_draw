@@ -28,7 +28,18 @@ STAIR_TREAD = "#7d786d"
 STAIR_RISER = "#3f3d38"
 STAIR_EDGE = "#a8a296"    # the tread's nosing: the one high-contrast line that says "stair"
 
-RAIL = "#3c3a36"
+# R25 (r13): the rail's value was WRONG, and the owner named it. Measured on the shipped r12
+# (#3c3a36 pixels and their neighbours, column dumps at x=330 and row dumps at y=420/430):
+#   * RAIL #3c3a36 against STAIR_RISER #3f3d38 is a THREE-unit step. The rail passes in front of
+#     riser faces along its whole run, so it disappears into them instead of crossing them.
+#   * its lit edge shade(RAIL, 1.50) came out #9e9c9a, which is 10 units from STAIR_EDGE #a8a296
+#     and 12 from the newel's own cap. A rail's lit top edge and a tread's nosing then share a
+#     value, and neither is a large enough shape to be told apart by anything but its value.
+# This file's docstring is one rule -- materials are separated by value, not detail -- so a 3-unit
+# gap between two of them is a mistake in the one place the picture cannot afford one.
+# The rail gets its own dark warm-neutral: 16 units below the riser (63,61,56), 16-19 below the
+# wall (93,98,92), and its lit edge moves to #979593, 17 units from the nosing instead of 10.
+RAIL = "#2f2c27"
 WINDOW = "#3f4a4e"        # dark glass; the light comes out of it as a spill, not as a white pane
 
 MATTRESS = "#d9d3c3"      # the load: lightest

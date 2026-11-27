@@ -1,0 +1,7 @@
+# Trial builds and working crops. Both are scratch: every build here is one command away from
+# `build-haul.py --out`, and every number they produced is quoted in NOTES.md / REBUILD.md with the
+# probe that made it. 37 MB of PNGs that nothing cites by path does not belong in a commit.
+study/look/
+study/work/
+# The probes import haul.world, which leaves bytecode in the slice.
+haul/__pycache__/
