@@ -110,7 +110,7 @@ SAG = 15.0                        # how far the centre line droops at mid-span: 
 # the hands, the arms solved to those hands, and the bow. They used to be typed twice (0.130 in
 # parts_a.py and parts_grip.hand's call site, 0.950 in parts_b.py), which is exactly the drift that
 # `slab_spine`'s docstring warns about one axis over.
-GRIP_U = {"a": 0.130, "b": 0.950}
+GRIP_U = {"a": 0.165, "b": 0.950}
 # R16: the side band's visible depth in paper pixels. It lived in parts_load.py; the grips need it
 # too (a finger hooks over the edge and lands ON the band), so it lives in the world constants where
 # the slab's geometry already is. One number, three consumers: load, side band, both hands.
@@ -244,19 +244,19 @@ def slab_point(u, side):
 # ---- figure A: on the landing, taking the upper end -----------------------------------------------
 A_FOOT_FRONT = (-79.0, LANDING_Y)
 A_FOOT_BACK = (-97.0, LANDING_Y)
-A_HIP = (-84.0, LANDING_Y + 80.0)
+A_HIP = (-84.0, LANDING_Y + 73.0)
 # R17 (r6): A's near shoulder drops 3 cm, half of B's, because A carries the upper end and the
 # load's weight on A is smaller. The rest of A's shoulder line is unchanged: A is seen from behind
 # at a smaller scale in the frame, and a bigger slope there reads as a shrug, not as load.
-A_SHOULDER_FRONT = (-88.0, LANDING_Y + 120.0)
-A_SHOULDER_BACK = (-97.0, LANDING_Y + 129.0)
-A_NECK = (-93.0, LANDING_Y + 140.0)
-A_HEAD = (-91.5, LANDING_Y + 152.0)
+A_SHOULDER_FRONT = (-88.0, LANDING_Y + 112.5)
+A_SHOULDER_BACK = (-99.0, LANDING_Y + 121.5)
+A_NECK = (-97.0, LANDING_Y + 132.5)
+A_HEAD = (-95.5, LANDING_Y + 144.5)
 # A faces +x (down the flight to the reader's right), so a weight-bearing knee sits +x of the
 # hip-foot chord. Measured against A's own hip (-89) and near foot (-79): the knee goes to -72,
 # i.e. 7 cm forward of the foot, which bends the leg the way a leg bends. The first placement put it
 # at -78, which is BEHIND the foot — a knee bending backwards, and it drew exactly that.
-A_KNEE_FRONT = (-66.0, LANDING_Y + 37.0)
+A_KNEE_FRONT = (-65.0, LANDING_Y + 32.0)
 A_KNEE_BACK = (-87.0, LANDING_Y + 40.0)
 # R24 (r12): A now braces, and this is the port of a variant that was measured twice before it
 # shipped. Both blind readers of r11 split on the weight -- x said HEAVY 0.55, y said LIGHT 0.6 --
@@ -352,7 +352,7 @@ D = dict(
     load=20.0, load_side=19.4, load_band=20.4, load_tag=20.6,
     # A is farthest, behind the load
     a_leg_far=26.0, a_leg=27.0, a_boot=27.2, a_boot_far=26.2,
-    a_coat=29.0, a_head=30.0, a_hood=29.8, a_neck=28.7, a_collar=29.6,
+    a_coat=17.5, a_head=18.6, a_hood=18.4, a_neck=17.2, a_collar=18.2,
     a_arm_far=18.0, a_hand_far=18.5,
     a_arm=32.0, a_hand=34.0,
 )

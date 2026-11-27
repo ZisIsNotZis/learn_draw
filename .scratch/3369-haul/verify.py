@@ -8,8 +8,9 @@ Three runs, each with its own exit condition:
  1. in place        — build into a temporary directory from this tree;
  2. clean room      — copy only build-haul.py, haul/ and vendor/ into an empty directory, run the
                       build there with the project's scripts/ nowhere on the path, and build again;
- 3. no-rasteriser   — run the build with the SVG composer available and the rasteriser forced to a
-                      name that cannot be imported.
+ 3. no-rasteriser   — run the build with the SVG composer available and the rasteriser genuinely
+                      unavailable: `ctypes.util.find_library` is made to return None, so the SVG is
+                      written and the PNG step fails on the missing symbol.
 
 Runs 1 and 2 must reproduce the committed SVG and PNG byte for byte. Run 3 must FAIL loudly (any
 non-zero exit). A check that cannot tell a good build from a broken one is not a check, so the third
@@ -117,11 +118,26 @@ def main():
         out3 = tmp / "no-rasteriser"
         r = subprocess.run([PY, "build-haul.py", "--out", str(out3)], cwd=str(room),
                            capture_output=True, text=True, env=env)
+        # print the build's own diagnosis, not just the exit code: the stack trace alone tells a
+        # reader nothing about which dependency is missing or what to run next.
+        LABELS = ("build-haul.py:", "is not available to this Python.", "  what went wrong",
+                  "  written so far", "  whose problem", "  to fix", "    sudo",
+                  "  then re-run", "  note", "                    it is verify.py")
+        explained = [ln for ln in (r.stderr or "").splitlines() if ln.startswith(LABELS)]
+        if explained:
+            for ln in explained:
+                print("    " + ln)
+        else:
+            print("    (the build printed no explanation; see its stderr below)")
+            print("    " + ((r.stderr or r.stdout).strip().splitlines() or ["(no output)"])[-1][:200])
         print(f"[3] no rasteriser  exit {r.returncode} (must be non-zero)")
         if r.returncode == 0:
             failures.append("[3] the build succeeded with no rasteriser: the check proves nothing")
         elif (out3 / "artwork.png").exists():
             failures.append("[3] a PNG was written even though the rasteriser was missing")
+        elif "librsvg" not in (r.stderr or ""):
+            failures.append("[3] the build failed, but did not say that librsvg is what is missing -- "
+                            "a reader cannot tell a missing library from a broken drawing")
 
     print()
     if failures:

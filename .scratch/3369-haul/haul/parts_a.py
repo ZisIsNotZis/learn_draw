@@ -107,9 +107,14 @@ def arms_and_grip(cel):
     # R6: the sleeve was 4.8 cm half-width at the shoulder tapering to 3.1 at the wrist, and with
     # the elbow high it fanned into a triangular pennant across the whole figure. A coat sleeve is
     # a tube: slimmer at both ends, widest at the elbow, which is a bend and not a flare.
+    # R26: the sleeve STOPS SHORT of the wrist. `taper` adds a round cap 0.7 of the terminal width
+    # past its last station (2 cm here), so ending the sleeve at the wrist point buried the whole hand
+    # under its own cuff -- measured on v14 at 3x, only a 4 px sliver of skin survived. Ending at 0.90
+    # of the elbow->wrist chord and narrowing the cuff to 2.5 cm leaves the hand's knuckles and the
+    # whole supporting edge visible, which is the thing this round is about.
     cel.piece("a-arm-near", smooth(taper([toward(front, el_near, 0.42), el_near,
-                                          toward(el_near, wrist, 0.99)],
-                                         [3.9, 4.1, 2.9]), 3), W.D["a_arm"], COAT,
+                                          toward(el_near, wrist, 0.90)],
+                                         [3.9, 4.0, 2.5]), 3), W.D["a_arm"], COAT,
               ink=ink(COAT))
     # R16 (r6): the old hand was a palm slab with four strokes beside it and a thumb in the air.
     # Five rounds of cold readers read that as "laid on the edge", and they were right: no part of

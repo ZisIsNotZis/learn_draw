@@ -14,8 +14,11 @@ posture did and did not move them.
 ## The rounds
 
 **25 reads of 13 revisions, by 22 reader agents.** Three early readers read two revisions each, so the
-count of reads is not the count of agents. This table is the whole index; `readers/` ships thirteen of
-them verbatim (r6–r12), and the earlier eleven are summarised in `NOTES.md` with their quotes.
+count of reads is not the count of agents. This table is the whole index; `readers/` ships **fourteen**
+of them verbatim (r6–r13 — j, k, l, m, n, p, q, r, t, u, x, y, z, aa; there is no `o`), and the earlier
+eleven are summarised in `NOTES.md` with their quotes. **r14 and r15, the last two revisions, have one
+blind read each** — both delivered, both in the reader's own `.scratch/` directory, neither part of the
+count above: r14 `evidence/r14/READ.md`, r15 `evidence/r15/READ.md`.
 
 | revision | PNG sha256 (first 8) | readers | what the round was for |
 |---|---|---|---|
@@ -33,6 +36,8 @@ them verbatim (r6–r12), and the earlier eleven are summarised in `NOTES.md` wi
 | `r11` | `34dad264` | x, y | three finger lobes in the silhouette; a ground shadow under each carrier |
 | `r12` | `88938ca9` | z | A braces; B's knuckles move to mid-band |
 | `r13` | `07fe8dfc` | aa | the palm reaches its documented width; the window sill and the rail get their values fixed |
+| `r14` | `583db689` | a | the hand goes **under** the load (`hand_hook` → `hand_under`); a whole arm reaches; A's body moves behind the slab |
+| `r15` | `862932ea` | b | the newel drops 8 cm and B's far-sleeve cap leaves the load's top face — the two false supports the r14 read named; no hand moves. The read put the weight on the shoulders and called it HEAVY, then found the other two rail posts still 2–3 px under the load with an illegible gap |
 
 Two reads are missing from this table's evidence base, and they are the reason it now has a footnote:
 **v and w** read a 57,423-byte PNG (`7e4a5452…`) produced by `study/try_a_brace.py` variant `a1`. That
@@ -45,7 +50,9 @@ r12 acts on — stated as their words, not as evidence.
 
 ## Finding 1 — nobody has ever seen a hand enclose the edge
 
-This is the frame's single persistent failure, and every reader found it without a hint.
+This is the frame's single persistent failure. **Every reader who was asked the enclosure question
+found it without a hint** — that is eight readers across r6–r9, not all nineteen; the earlier eleven
+were asked about the material, the stair and who is where, and three of them measured the grip anyway.
 
 - **j (r6):** "split, and neither side grips … the hands are laid-on/behind, not gripping, on both
   sides."
@@ -185,12 +192,15 @@ object differently again ("padded upholstered thing", "hollow shell-like board")
 
 ## Finding 4 — the read that is *settled*
 
-Not everything is contested. Every reader of every round got these without effort, and they are what
-the drawing actually states:
+Not everything is contested. These were named unprompted in report after report across the rounds — I am
+not claiming a tally of all nineteen reads, only that no reader disputed them and several wrote them
+down as the frame's stated content:
 
 1. Two people, one of them higher than the other, on a stepped structure.
 2. One long pale object between them, not two.
-3. It is being moved down, not up — from the level difference and the direction both bodies face.
+3. It is being moved down, not up — from the level difference and the direction both bodies face. This
+   is the softest of the four: it is a reading of the level change, not something the frame draws (no
+   swing, no footfall, no wet footprint), so a reader who wanted to could argue the figures are climbing.
 4. The pale mass is one continuous solid with thickness, not a flat sheet (after r4's side band).
 
 The action is established. The **handling** is not. That distinction is the deliverable: a frame may
@@ -245,8 +255,11 @@ grip. What is left is A's missing wrist and B's cuff/hand join, which are *joins
 
 ## Provenance
 
-Reader directories (each contains the staged PNG, its crops, and `READ*.md`):
-`.scratch/3369-reader-{j,k,l,m,n,p,q,r,t,u,x,y,z,aa}` (thirteen are copied into `readers/` beside this file;
+Reader directories (each holds the staged PNG, its crops and `READ*.md` in the reader's own `.scratch/`
+directory; **only `READ*.md` is copied into this slice — neither the PNG nor the crops are shipped**, so a
+report's coordinates can be checked against the revision PNG in `evidence/`, not against the exact file
+the reader magnified):
+`.scratch/3369-reader-{j,k,l,m,n,p,q,r,t,u,x,y,z,aa}` (all fourteen are copied into `readers/` beside this file;
 t, u, x, y, z and aa are the ones that read a frozen revision other than r6–r9).
 The PNG each one read is hashed at the top of its report and **matches** the `evidence/rN/artwork.png` of
 the revision in the table above — verified byte-for-byte for x and y against r11, and for t and u

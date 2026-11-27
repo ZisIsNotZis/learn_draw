@@ -1,0 +1,90 @@
+{
+  "title": "Two people bring a mattress down a flight of outside stairs",
+  "pieces": 82,
+  "faces": 2052,
+  "visible_paths": 118,
+  "paper": [
+    640,
+    700
+  ],
+  "svg_sha256": "cd48f4209c23aed8cf041af73dd12db0eea3b2022197f2f56c582947d9865147",
+  "svg_bytes": 853861,
+  "png_sha256": "862932eae66a699b2299b6dbe07fe153a0b2f7c66a823742cc057a83f0f8d1ea",
+  "rasteriser": "librsvg-2 via cairo (no browser on this host)",
+  "reads_images": false,
+  "contact": {
+    "load_top_end_cm": [
+      -81.7,
+      202.1
+    ],
+    "load_bottom_end_cm": [
+      56.0,
+      150.0
+    ],
+    "load_thickness_cm": 24.17,
+    "a_near_hand_cm": [
+      -67.16,
+      193.82
+    ],
+    "a_far_hand_cm": [
+      -73.41,
+      218.13
+    ],
+    "b_near_hand_cm": [
+      40.31,
+      153.67
+    ],
+    "b_far_hand_cm": [
+      33.03,
+      175.75
+    ],
+    "a_hand_off_top_end_cm": 16.73,
+    "b_hand_off_bottom_end_cm": 16.11,
+    "hand_span_cm": 114.72,
+    "load_length_cm": 147.23,
+    "hand_span_minus_load_cm": 32.51,
+    "a_hand_above_slab_centre_cm": 14.54,
+    "b_hand_inboard_of_end_cm": 15.69,
+    "a_elbow_cm": [
+      -98.45,
+      190.25
+    ],
+    "b_elbow_cm": [
+      9.76,
+      144.94
+    ],
+    "load_nearest_depth": 20.4,
+    "a_hand_depth": 33.6,
+    "a_hand_clear_of_load_cm": 13.2,
+    "a_hand_clear_of_sleeve_cm": 1.6,
+    "b_hand_depth": 25.6,
+    "b_hand_clear_of_load_cm": 5.2,
+    "b_hand_clear_of_sleeve_cm": 1.6,
+    "contour_datum": "world.contour(u, side): drawn edge, pinched half-width, no smoothing",
+    "grip_slab_width_cm": [
+      24.17,
+      21.85,
+      21.46
+    ],
+    "grip_slab_width_cm_legend": [
+      "nominal",
+      "drawn at A",
+      "drawn at B"
+    ],
+    "load_outer_silhouette_cm": 4.23,
+    "load_outer_silhouette_cm_legend": "the load's visible lower boundary, measured from the FACE's drawn edge to the outer edge of its side band; the object ends there, not at the face edge",
+    "a_hand_tip_on_band_cm": 1.2,
+    "a_hand_palm_below_band_cm": 9.23,
+    "b_hand_tip_on_band_cm": 1.2,
+    "b_hand_palm_below_band_cm": 9.23,
+    "sag_below_grip_chord_px": 38.5,
+    "grip_crosses_contour": true,
+    "a_trunk_lean_deg": -12.3,
+    "b_trunk_lean_deg": -7.5,
+    "trunk_lean_deg_legend": "hip->neck from vertical; negative = trunk away from the load, hips forward under it, which is what a counter-lean looks like",
+    "riser_cm": 18.0,
+    "tread_cm": 26.0,
+    "px_per_cm": 2.6,
+    "head_px": 46.8
+  }
+}

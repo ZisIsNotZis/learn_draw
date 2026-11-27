@@ -1,6 +1,6 @@
-# NOTES — the frame in `evidence/r13/`
+# NOTES — the frame, now `evidence/r15/` (r13's sections kept: their numbers are quoted)
 
-640×700, 85 cel pieces, 2,097 faces, 123 visible depth-resolved paths, no strokes, no clip, no paint
+640×700, 82 cel pieces, 2,052 faces, 118 visible depth-resolved paths, no strokes, no clip, no paint
 order. Built by `build-haul.py` → `vendor/vector_visibility` → SVG → PNG via librsvg. `verify.py` runs
 it **twice for byte equality** — once in place, once from a source-only copy in an empty directory —
 and a third time with the rasteriser deliberately removed, which must **fail** and write no PNG. The
@@ -9,10 +9,14 @@ third run is the check that cannot be fooled, not a third successful build (`REB
 Revision history, in one line: r0–r5 fixed the load's *shape* (thickness, side band, the landing's
 mass) from eleven cold reads of r0–r4; r6–r11 fixed the *grip* from twelve more, and got the hand
 geometry right while never making it read; r12 moved the *carriers* instead; r13 found the hand's
-outline had never been the width its own source claimed. Twenty-five reads of thirteen revisions by
-twenty-two agents; r5 was never read (it was the answer to r4's reads). Everything from "What the
-measured numbers say" to "r5 — what changed" below is the r4/r5 round and is kept because cold reports
-quote its coordinates; the r6–r13 sections are the current state of the claims.
+outline had never been the width its own source claimed; r14 stopped tuning the hook and put the hand
+**under** the load, which is the first change aimed at the thing readers actually kept naming; r15 fixed
+the two things the blind read of r14 named *besides* the hands — a newel post and a sleeve cap that each
+read as a false support next to the real one — and moved no hand at all. Twenty-five reads of thirteen
+revisions by twenty-two agents up to r13; r5 was never read (it was the answer to r4's reads); r14 and
+r15 have one blind read each. Everything from "What the measured numbers say" to "r5 — what changed"
+below is the r4/r5 round and is kept because cold reports quote its coordinates; the r6–r15 sections are
+the current state of the claims.
 Two men carry a mattress down a short flight of outside stairs. A, up on the landing, holds the upper
 end with one hand; B, two steps down, holds the lower end at waist height. Only the near hand of each
 is drawn — a far hand behind a 63 px slab cleared the contour by 3–4 px and read as debris, so r1
@@ -181,8 +185,11 @@ hole a reader could measure. They are the honest boundary of this slice, not ove
 
 ## r6–r9 — the grip and the posture, eight more cold reads
 
-The r4/r5 round fixed the load's shape. It did not fix the thing every reader kept failing: nobody
-believed anyone was holding it, and nobody believed it weighed anything. r6–r9 are four whole-picture
+The r4/r5 round fixed the load's shape. It did not fix the thing the readers who were asked about the
+grip kept failing: by r6–r9 nobody asked believed anyone was holding it, and nobody believed it weighed
+anything. (Scoped deliberately — see `READERS-ON-THE-FRAME.md` Finding 1: eight readers were asked the
+enclosure question and all eight said no; the other reads were asked about the material, the stair and
+who is where, and never put the question.) r6–r9 are four whole-picture
 revisions aimed at those two claims, and each change is a measurement rather than a preference.
 
 - **r6 — the grip becomes one hook.** `haul/parts_grip.py` now owns the hand: the grip is solved
@@ -246,7 +253,10 @@ Measured on `evidence/r9/artwork.png` unless a line says otherwise.
   edge through the hand in 6/20 columns, cuts it with skin in **9/20**, and hides it in 5/20; **B shows
   the edge through the hand in 1/24, cuts it in 12/24, and hides it in 11/24**. That is the first
   revision where the hook is the largest state at both grips (on r12 it was 4/15 and 1/22). Whether a
-  person sees it is a separate question, and not this number's. B's hand and cuff still merge into one
+  person sees it is a separate question, and not this number's. **r14 retires this line of attack:**
+  the hand goes under the load, so the hook state necessarily goes to 0/12 and 1/12 and the criterion
+  becomes `probes/hand_support.py` (on the face vs supported). The r12–r13 records above are kept
+  because the numbers are quoted; for the shipped frame read the r14 section at the end. B's hand and cuff still merge into one
   brown mass at 1:1, and no reader of r11 found fingers there. Moving the hand is not the fix — `GRIP_U`
   and `HEEL_CM` were both tried and rejected by measurement (the palm buries under the carrier's own
   coat, or the mitt collapses to a sliver).
@@ -284,7 +294,7 @@ scale, and it moves B's knuckles to mid-band where r21b's own argument had put t
 | A near shoulder→hand | 34.14 cm of a 60 cm arm | **unchanged** — the hand does not move |
 | A front knee | 137.9° at the shipped offsets | 4 cm further forward, 4 cm lower hip |
 | B knuckle station | 1.10 cm of a 4.23 cm band | **2.10 cm** (mid-band) |
-| band colour below the hand | A 11/17 · B 14/25 | A 11/17 · B 14/25 |
+| band colour below the hand | A 11/17 · B 14/26 | A 11/17 · B 14/26 |
 
 A's brace was measured before it shipped, twice: `study/try_a_brace.py a1` builds it as a variant of the
 r10f source and prints lean, knee flexion and shoulder→hand span, so the pose change and the grip were
@@ -357,20 +367,22 @@ exactly the pair of numbers that moved.
 
 ### Two values the picture could not afford, both named outside the build
 
-1. **The window sill.** At `shade(P.WALL, 1.55)` it rendered #b6b8b6 as a 146 × 7 px bar at x 104–250,
-   y 283–290 — directly under A's fist, two units off the load's side face #b4ae9e. Reader z on r12
-   named it twice ("a 12 × 18 px pale-grey rectangle at x=104–108, y=259–268" and "the cool pale-grey
-   strip (b6b8b6, a hue nothing else in the picture uses) at x=105–140, y=283–289"); readers x and y on
-   r11 had already called it the first thing that broke the picture. It was the second-brightest value in
-   the frame, under the one hand the picture most needs read as holding. Now 1.16 → #777B76, continuous
-   with the spill beneath it. The bar is still drawn; only its value moved.
+1. **The window sill.** At `shade(P.WALL, 1.55)` it rendered #b6b8b6 (182,184,182) as a bar visible at
+   x 104–124 / y 284–288 in r11 (95 px of that tone) and x 109–124 in r12 (68 px) — 21–23 px long, not
+   the "146 × 7 px" this file printed earlier (that mixed the authored path width with the visible run),
+   and directly under A's fist (y 246–275). It is 2/10/24 per channel off the load's side face #b4ae9e,
+   not "two units". **Readers m (r7) and n (r8) named the bar**; z (r12) named it only as "I cannot
+   explain"; the r11 readers (x, y) did **not** name it — y named a different patch at x93–107, which is
+   the load's own end face. It was the fourth-brightest tone over 50 px in r12 (623, 620, 591, 548) and
+   third among the flat fills, not "second-brightest". Now 1.16 → #777B76, continuous with the spill
+   beneath it: 47–68 px of it remain in r14 at x 119–130, so the bar is still drawn; only its value moved.
 2. **The rail.** `RAIL` #3c3a36 against `STAIR_RISER` #3f3d38 is a three-unit step, and the rail crosses
    riser faces for its whole run — so it disappeared into them. Its lit edge came out #9e9c9a, ten units
    from the tread's nosing #a8a296, so a rail's lit top and a step's nosing shared a value. Now #2f2c27:
-   sixteen units below the riser, sixteen to nineteen below the wall, lit edge #979593 seventeen units
-   from the nosing. This is the "wrong colour number" the owner named, and it is the swatch file's own
-   stated rule — materials are separated by value, not by detail — broken in the one place it could not
-   be afforded.
+   16–17 below the riser per channel and 46–54 below the wall (the "sixteen to nineteen below the wall"
+   here earlier read the riser gap as a wall gap), lit edge #979593 seventeen units from the nosing.
+   This is the "wrong colour number" the owner named, and it is the swatch file's own stated rule —
+   materials are separated by value, not by detail — broken in the one place it could not be afforded.
 
 ### What r13 does not claim
 
@@ -385,3 +397,96 @@ corrected in `readers/aa/EDITOR-NOTE.md` rather than edited out of its report.
 It also does not claim the weight is convincing. The five reads of r10–r12 split three HEAVY (u 0.6,
 x 0.55, z 0.55) to two LIGHT (t 0.6, y 0.6) — a coin, not a verdict — and both dissenters named A's
 upright stance. r13 changes no pose.
+
+## r14 — the hand goes under the load
+
+The round that stopped tuning the hook. `probes/hand_support.py` on r13: **63% of A's skin has load
+colour above it AND below it** (264 on-face of 417), and 53% at B (288 of 544). That is the signature of
+a hand drawn in front of a surface, and it is what every cold reader meant by "laid on". Some skin does
+hang past the load's bottom edge — A's columns x109–113 reach 35 px below it — so the defect was never
+"no part of the hand is outside the object"; it is that **most of each hand is still inside it**, and no
+amount of lobe geometry was going to change that, because the palm sat 5.40 cm up the face. (An earlier
+draft of this section said "no skin pixel past the silhouette, not once". That was a summary of
+`probe_under.py`'s column test carried one step too far; the pixels in `evidence/r13` refuse it.)
+
+So `hand_hook` becomes `hand_under`, kept in the file as the record of the failure. Fingertips rest on the
+band 1.2 cm past the drawn edge; the palm hangs past the band's outer silhouette (4.23 cm) so 8 px of skin
+sit against background with the object on top of it. Measured on the shipped r14: **0 on-face / 115
+supported at A, 0 / 194 at B**, `deepest_below` +18 and +26 px, against 264/153 and 288/256 on r13.
+
+Supporting changes, all of them earning their place: a whole arm reaches each hand (A 0.90, B 0.88 of the
+elbow→wrist chord — before, the sleeve stopped and the hand read as stuck to the load); A's body moves
+behind the slab (depth 29–30 → 17.2–18.6) so that arm can pass in front of it, and A's trunk lean goes
+−8.5° → −12.3° with the hip 73 mm lower; A's grip station moves inboard (`GRIP_U` 0.130 → 0.165) because
+a hand under the very end would have nothing beneath it.
+
+One construction note that cost a build: the hand's outline must stay **convex**. A concave multi-lobe
+outline through `smooth()` folds and renders as a crescent.
+
+**The risk this buys, stated as a number.** Visible skin on each hand drops sharply: A 417 px → **115**,
+B 544 px → **194** (hand-sized skin components, `hand_support.py`). Some of that is the point — a hand
+under an object is partly hidden by it — but 115 px is a small shape at 1:1, and the honest possibility
+is that a reader now sees *no* hand at A rather than a supporting one. That is the question the blind
+read of r14 has to answer, and it is not answered by any number in this file.
+
+The two report fields the build now prints — `*_hand_tip_on_band_cm` and `*_hand_palm_below_band_cm` — are
+the construction's **targets**: `hand_span()` returns the same pair for both grips by design. They assert
+that the construction still puts tips on the band and palm past it. They are not a measurement of the
+rendered hand, and the previous round's habit of treating a report field as the criterion is exactly what
+this round replaces with `probes/hand_support.py` on the PNG.
+
+## r15 — the two false supports, and what the read of r14 actually said
+
+r15 is a small revision with one honest purpose: take away the two things a viewer could support the load
+*with* instead of with a body. It moves no hand, and `probes/hand_support.py` reading identically on r14 and
+r15 (A 0/115 +18 px, B 0/194 +26 px) is the measurement behind that sentence rather than a promise.
+
+**What the blind read of r14 said** (reader `a`, `evidence/r14/READ.md`, on the exact r14 bytes).
+It answered the question the round was built on favourably and specifically: the left end crosses the
+shoulder with the slab's underside at y 225 against a coat outline at x 44–46, and the near hand meets the
+*lower* edge with 1–2 px of outline between them, so the hand steadies the lip while the shoulder carries —
+supporting, not gripping. The right shoulder is in contact: per column the slab's last row and the
+shoulder's first row are 0–2 px apart, and the shoulder is drawn in front of the slab's lower half. Its
+first pass reported a 3–15 px gap there and it corrected itself in the report rather than editing the error
+away, which is the reason to trust the second number.
+
+It named two other things, and neither is a hand:
+
+1. **The load appeared to rest on the newel post.** At x 404–434 the slab's underside sat 1–3 px above the
+   pale cap and the bar ended at x 434, so "the slab, not the person, seems to rest on the post there". The
+   newel's only job is to end the handrail; at that height it was competing with B's hand. `CAP_DROP = 8.0`
+   lowers it. Measured on the shipped PNG: the cap's lit tone (161,160,158) moves from x 400–407 / y 400–401
+   to x 402–407 / y 420–422, and the slab's side band bottoms out at y 382–385 in both revisions, so the bar
+   is no longer under the load. The post still lands under the rail's own end.
+2. **A dark lump on the load's top face** at x 378–396 / y 308–315. The read guessed it might be the far hand
+   "but at 1:1 it reads as a knot or shadow, not a hand", so it could not confirm B has two hands on the load.
+   The lump is B's far-sleeve cap — `shade(COAT, 0.86)`, tone (61,49,40) — printed on the slab. It now ends at
+   `toward(el, hand, 0.80)` and that tone is **0 px**.
+
+**The whole delta, measured, not summarised.** r14→r15 differ in **349 pixels** in three clusters: x 398–409
+/ y 398–424 (222 px, the newel), x 376–396 / y 308–313 (70 px, the sleeve cap), and 81 px of antialias along
+the rail and the load's lower edge. Nothing in either hand, nothing in A's body (4 px of antialias at
+x 52–55), nothing on the treads. Tone census moves only where it should: #3d3128 31 → 0, rail fill (47,44,39)
+5,630 → 5,551 px, background (74,78,74) +138 px.
+
+**What r15 does not fix.** The read's other finding stands: the load's right end overhangs. x 434–462 is a free
+rounded end over flat grey `rgb(74,78,74)`, about 28 px with only a painted shadow under it. That is a
+consequence of moving B's grip inboard in r14 and it is a composition problem; r15 does not pretend to have
+solved it. The counter-lean question is also open, and the honest state is that one read of r14 is one read.
+
+**What the read of r15 adds, and where it disagrees with the picture's author.** Reader `b` put the weight
+on the shoulders on both sides and called it HEAVY — the same shape of answer as the r14 read, which is
+what a second read is for. It then found the newel fix *partial*: the load's underside passes 2–3 px above
+the other two rail posts (x 191–199, x 258–266) with gap tones within ~14 levels of the post fill, so the
+gap "does not read as a gap". Measured here: 0 background rows separate load from post at those columns.
+Those posts are unchanged since r13 — r15 lowered only the one the r14 read named. So the count for this
+revision is: one false support removed, two left. Its overhang measurement (x 404–462) is wider than the
+r14 read's (x 434–462); both agree that what lies under the free end is shadow, not a support, so quote
+the range rather than either number.
+
+**A claim this round retired.** Earlier drafts of README and REBUILD said "every hand in thirteen revisions"
+was drawn in front of the surface. Run over all sixteen revisions, that is false at the start: A's hand
+carries the on-face signature in r0–r13 (33–264 px), but B's reads `0 on_face` in r0–r3 and only picks it up at
+r4. The claim that survives measurement is narrower and still the one the rounds were about: every hand a cold
+reader was asked about, r6–r13, has it. r14–r15 are the first revisions where neither hand has a single
+on-face pixel.

@@ -110,13 +110,22 @@ def wall(cel):
     # it at 388-400, clear of his shin and on the reader's side of him.
     nx = W.BOTTOM_X + 1.5
     ny = W.STEPS[-1][2]
-    cel.piece("rail-newel", sharp([(nx, ny), (nx + 4.4, ny), (nx + 4.4, ny + W.RAIL_RISE + 2.0),
-                                   (nx, ny + W.RAIL_RISE + 2.0)]),
+    # R28 (r15): the newel's top comes down 8 cm. A blind read of r14 measured the load's underside
+    # passing 1-3 px above the pale cap at x 404-434, and read the consequence correctly: "the slab,
+    # not the person, seems to rest on the post there". Nothing was intended to touch there -- the
+    # newel's job is to end the handrail (R17), not to hold the load -- but at that height the picture
+    # offered a second, wrong support under a hand that is the real one. Eight cm clears the cap from
+    # the load entirely (measured: no cap tone left in the load's columns) while the post still lands
+    # under the rail's own end, which is the only job it has to do.
+    CAP_DROP = 8.0
+    cel.piece("rail-newel", sharp([(nx, ny), (nx + 4.4, ny),
+                                   (nx + 4.4, ny + W.RAIL_RISE + 2.0 - CAP_DROP),
+                                   (nx, ny + W.RAIL_RISE + 2.0 - CAP_DROP)]),
               W.D["rail_post"] + 0.1, P.RAIL, ink=shade(P.RAIL, 0.55))
-    cel.piece("rail-newel-cap", sharp([(nx - 1.2, ny + W.RAIL_RISE + 2.0),
-                                      (nx + 5.6, ny + W.RAIL_RISE + 2.0),
-                                      (nx + 5.6, ny + W.RAIL_RISE + 3.4),
-                                      (nx - 1.2, ny + W.RAIL_RISE + 3.4)]),
+    cel.piece("rail-newel-cap", sharp([(nx - 1.2, ny + W.RAIL_RISE + 2.0 - CAP_DROP),
+                                      (nx + 5.6, ny + W.RAIL_RISE + 2.0 - CAP_DROP),
+                                      (nx + 5.6, ny + W.RAIL_RISE + 3.4 - CAP_DROP),
+                                      (nx - 1.2, ny + W.RAIL_RISE + 3.4 - CAP_DROP)]),
               W.D["rail_post"] + 0.15, shade(P.RAIL, 1.55), ink=shade(P.RAIL, 0.55))
 
 

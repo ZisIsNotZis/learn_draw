@@ -83,7 +83,11 @@ def arms_and_grip(cel):
     # R24 (r12): B's knuckles sit at mid-band (2.10 cm of a 4.23 cm band), which is where r21b's own
     # argument put them; A keeps 1.10, which is the value that reads as a hand at his smaller grip.
     # Measured, not chosen: see parts_grip.knuckle_cm.
-    grip = G.hand(cel, "b", W.GRIP_U["b"], base=G.GRIP_DEPTH["b"], mirror=-1.0, knuckle=2.10)
+    # R27: 0.950 -> 0.902, 5 cm inboard of the load's end roll, where the board's full width sits
+    # over B's fingers instead of curving away from them. The owner's read of v15 was that this grip
+    # still looked like a fist emerging from the side of the sleeve; the roll was half the reason and
+    # the cuff reaching past the wrist was the other half (see the sleeve, below).
+    grip = G.hand(cel, "b", 0.902, base=G.GRIP_DEPTH["b"], mirror=-1.0, knuckle=2.10)
     wrist = grip["wrist"]
     near_hand = wrist
     far_hand = W.B_HAND_FAR
@@ -105,8 +109,23 @@ def arms_and_grip(cel):
         # elbow the two inner side lines do not meet — the polygon between them is filled and
         # `smooth` rounds the notch away. `limb` fillets the spine at the joint, so the width stays
         # the nominal width through the turn. Straight runs are unchanged (probe_tube.py checks it).
-        cel.piece(f"b-arm-{side}", smooth(limb([toward(sh, el, 0.42), el, hand],
-                                               [4.8, 4.0, 3.1], radius=6.0, steps=5), 3),
+        # R27: the NEAR sleeve stops 12 % of the forearm short of the wrist. It used to run to the
+        # wrist itself and `limb`'s fillet adds a cap ~3 cm past its last station, so the drawn cuff
+        # ended INSIDE the palm's silhouette and covered the lower half of the hand -- measured on v15
+        # at 8x, the grip read as a brown wedge emerging from a brown sleeve (the owner: "like a fist
+        # coming out of the side"). The hand is nearer in depth than the sleeve, but a cap that reaches
+        # past the wrist has nothing of the hand left to cover. Same fix, same reason, as A's arm.
+        # R29 (r16): the FAR sleeve also stops short now (0.80 of the elbow->wrist chord). The far
+        # hand is not drawn (R1), but the arm still ran to its station, and `limb`'s fillet adds a cap
+        # ~3 cm past the last one -- which came out ON the load's upper contour as a 31 px dark island
+        # of exactly `shade(COAT, 0.86)` at x381-393 y309-312. That is the same "detached brown wedge
+        # above the load, joined to no sleeve" R1 removed the far hand to avoid, arriving from the arm
+        # instead. A blind read of r14 named it as the one thing on the upper face it could not
+        # identify ("reads as a knot or shadow, not a hand"). Shortened: measured 0 px of that tone
+        # left on the top band, and the arm now ends behind the load's own edge.
+        last = toward(el, hand, 0.80) if side == "far" else toward(el, hand, 0.88)
+        cel.piece(f"b-arm-{side}", smooth(limb([toward(sh, el, 0.42), el, last],
+                                               [4.8, 4.0, 2.8], radius=6.0, steps=5), 3),
                   depth, tone, ink=None if side == "far" else ink(COAT))
     # R16 (r6): B's hand had the same construction as A's and met the same reading — "a mitten
     # beside the slab's end". He grips the same edge of the same slab the same way, so he uses the

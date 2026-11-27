@@ -83,8 +83,20 @@ WRIST_P = 0.95
 # fingers are -- the tips were never what was covering it.
 #
 # This is recorded rather than deleted because it is the same class of error this slice keeps making:
-# a plausible geometric story that survives arithmetic and dies on a measurement. The fix for
+# a plausible geometric story that survives arithmetic and dies on a measurement. The fix for the
+# grip was never the fingertips: it was that no part of either hand lay past the load's lower
+# silhouette, so the hand was in front of a surface rather than around an edge -- see `hand_under`.
 TIP_BANDS = 1.02
+# R26: how far the whole hand hangs BELOW the load's drawn lower silhouette, in cm. This is the one
+# number r0-r13 lacked as a measured value, and it is why silhouette tuning never changed the reading. Measured on the shipped r13 with `probe_under.py`: at A the skin's lowest
+# rows are face / stripe / tab, i.e. the hand is drawn on the FACE, entirely above the side band's
+# upper outline; at B the skin is surrounded by band colour above and below it. In both cases no skin
+# pixel is ever on the far side of the load's lower contour, so "the hand crosses the edge" was a
+# property of the report's `across_span` arithmetic, not of the picture. A hook is only a hook if the
+# fingers are visible past the contour. 2.6 cm is 6.8 px: above the 1.5 px ink, below the point where
+# the mitt starts to read as a separate brown pellet hanging in air (r8 measured that at ~9 px of
+# overhang, the "lobe hanging free" both r7 readers named).
+HOOK_DROP = 2.6
 def frame(u):
     """The slab's local frame at fraction u: centre, unit along-axis, unit down-width.
 
@@ -124,17 +136,128 @@ def _poly(cel, name, pts, depth, fill, **kw):
 
 def hand_span(tag):
     """The hand's extent ACROSS the load at its own grip station, in cm from the DRAWN edge:
-    (most-face-ward, most-past-the-edge). build-haul.py refuses to write a report unless the first is
-    negative and the second positive — i.e. unless the skin is on both sides of the contour.
+    (highest point on the load, lowest point of the hand).
 
-    Derived from the same numbers `hand()` draws with, not retyped, so the assertion cannot drift
-    away from the picture it is about.
+    R26: the OLD version of this function returned (-4.85, +4.32) and build-haul.py asserted that the
+    pair straddles zero, i.e. that skin exists on both sides of the contour. r13 passed that check while
+    MOST of each hand still had load colour above it and below it (`probes/hand_support.py`: A 264 of
+    417 skin px, B 288 of 544), because "on both sides of the drawn edge" and "occluding the edge" are
+    different facts: the drawn edge is the lower edge
+    of the FACE, and the side band continues below it. So the assertion certified the wrong thing. It
+    is now stated in terms of the load's OUTER silhouette (face edge + side band), which is what the
+    eye sees as the object's boundary: the fingertips must be inside it and the palm outside it.
     """
     band = W.SIDE_PX / W.SCALE
-    return (HEEL_CM + 0.55, band * TIP_BANDS)
+    return (FINGER_ON, band + PALM_BELOW + 1.9)
+
+
+# ==============================================================================================
+# R26: THE HAND GOES UNDER THE LOAD. This is the construction that replaces the hook.
+#
+# Why, in measurements rather than taste. `probes/hand_support.py` walks the skin components of the
+# shipped r13 and asks, per pixel, whether the load has colour above it and below it. Answer: 264 of
+# A's 417 skin px and 288 of B's 544. So for the whole stretch readers were asked about, most of every
+# hand was drawn IN FRONT OF the object's surface rather than around its edge, and both `across_span` in
+# the report and the docs' "the hand straddles the contour" describe arithmetic, not pixels. Every reader
+# who said "laid on the edge" was describing the picture correctly.
+#
+# The exact span, so nobody quotes it wider than the pixels: run over all sixteen revisions,
+# `hand_support.py` gives A an on-face count at every revision r0-r13 (33 to 264 px) and B a zero in
+# r0-r3, picking the signature up from r4. The defensible claim is "every hand a cold reader was asked
+# about, r6-r13", not "every hand in every revision".
+#
+# (One correction, because this comment previously overstated it: some skin does hang past the load's
+# bottom edge — A's columns x109-113 reach 35 px below it. The defect was never that no part of the hand
+# was outside the object; it is that the majority of it was still inside.)
+#
+# The hook construction could not fix that by tuning, and the reason is geometry: a hand whose palm
+# sits UP THE FACE (HEEL_CM = -5.40) and whose fingers reach onto the band is drawn between two load
+# tones, whichever way it is stretched. Load colour above and below the skin is the signature of a
+# hand in front of a surface, not around an edge.
+#
+# A carrier's hand under a slab is the opposite: the palm is BELOW the object's silhouette, against
+# background, and only the finger tips come up onto it. Then the object visibly rests ON the hand —
+# the weight relation is causal instead of implied — and the skin against background is what makes
+# it read. R8's warning against fingertips over bare background was measured on a hand whose whole
+# mass sat outside the object and detached from any arm; here the mass below the object is continuous
+# with the wrist and the sleeve above it, which is what a supporting hand looks like.
+#
+# Frame, still the slab's own: `across` is centimetres from the DRAWN lower edge, positive = past it.
+# The band's outer silhouette is `band` (4.23 cm). Fingertips stay INSIDE it (contact); the palm sits
+# `PALM_BELOW` past it (support, against background).
+PALM_BELOW = 3.1        # cm of palm past the band's outer silhouette: 8 px of skin under the load
+FINGER_ON = 1.2         # cm past the drawn edge that the fingertips rest at: on the band, not past it
+
+
+def hand_under(cel, tag, u, base, mirror=+1.0, tone=SKIN, knuckle=None):
+    """One carrier's hand SUPPORTING the slab from beneath, fingers curling up onto its band.
+
+    Every number is in the slab's frame via `ACROSS`, so it cannot drift off the load; the arm is
+    solved to the returned wrist exactly as before, and the depth contract (nearer than the load and
+    nearer than its own sleeve) is unchanged — see GRIP_DEPTH.
+    """
+    band = W.SIDE_PX / W.SCALE
+    sgn = -1.0 * mirror
+    wide = 6.55                     # half the hand's width along the slab, as before: 34 px
+    palm = band + PALM_BELOW        # the palm's centre: past the band's outer silhouette
+    tip = FINGER_ON                 # the fingertips: on the band, still inside the load
+    notch = band * 0.92             # between two fingers: the gap stops INSIDE the band
+    wrist_p = WRIST_P
+
+    def AA(pf, across_cm):
+        return ACROSS(u, sgn * wide * pf, across_cm)
+
+    # ONE closed silhouette: fingers along its upper edge (on the load), palm and heel along its lower
+    # edge (against background, under the load). Three lobes, because 34 px / 3 = 11 px each is the
+    # only count this scale carries; the notches come back to `notch`, so load colour shows between
+    # two fingers and each lobe is an inked edge against the band.
+    # The finger edge is drawn with SHARP corners and the palm with a smooth curve, because the two
+    # need opposite treatment at this scale. Catmull-Rom over a 1.7 cm lobe rounds the notch away and
+    # the hand silhouettes as one mound with a slit in it (measured on v7 at 8x); a square notch of
+    # 1.7 cm across 1.5 px of ink reads as a finger joint. The palm keeps the smoothing, since it has
+    # no corners to lose.
+    palm_side = smooth([AA(wrist_p, palm + 1.5), AA(-1.02, palm + 2.1), AA(-1.05, tip + 2.4)], 3)
+    fingers = [AA(-1.05, tip + 2.4)]
+    for p0, p1 in ((-1.05, -0.62), (-0.55, -0.10), (-0.02, 0.44)):
+        fingers += [AA(p0, tip + 0.35), AA(p0 + 0.05, tip), AA(p1 - 0.05, tip),
+                    AA(p1, tip + 0.35), AA(p1, notch)]
+    back = smooth([AA(0.44, notch), AA(wrist_p, tip + 1.8), AA(wrist_p * 0.94, palm + 1.9)], 2)
+    _poly(cel, f"{tag}-hand", palm_side + fingers + back, base + 0.40, tone,
+          shade=shade(tone, 0.86), ink=ink(tone))
+
+    # the knuckle band, on the fingers where they bend over the band: the mark that says the hand is
+    # closed on something, drawn as ONE value step and no ink (this file records why thin ink fails).
+    _poly(cel, f"{tag}-knuckle-band",
+          [AA(-1.00, tip + 1.35), AA(0.40, tip + 1.15), AA(0.38, tip + 2.30), AA(-0.98, tip + 2.5)],
+          base + 0.42, shade(tone, 0.70), ink=None)
+
+    # the thumb: on the NEAR face of the load, rising from the palm's outer side, so the hand is
+    # continuous with the surface it holds and the force has a visible direction (up, into the load).
+    th = [AA(0.44, tip + 2.0), AA(0.92, tip + 3.4), AA(0.66, tip + 4.6), AA(0.30, tip + 3.0)]
+    _poly(cel, f"{tag}-thumb", smooth(th, 2), base + 0.46, shade(tone, 1.06), ink=ink(tone))
+
+    # the contact shadow: a thin dark line where the load's band meets the fingers, INSIDE the band.
+    # Unlike the old under-finger wedge this one has surface to land on — the fingers stop at `tip`,
+    # 0.9 cm inside the band's outer silhouette, so 0.9 cm of band is above them.
+    sh = [AA(-0.98, tip - 0.10), AA(0.42, tip - 0.10), AA(0.42, tip + 0.55), AA(-0.98, tip + 0.55)]
+    _poly(cel, f"{tag}-grip-shadow", sh, base + 0.10, shade(P.MATTRESS_EDGE, 0.58), ink=None)
+
+    wrist = AA(wrist_p * 0.92, palm + 1.9)
+    return dict(wrist=wrist, wrist_px=W.paper(*wrist), base=base,
+                across_span=(tip, palm + 1.9))
 
 
 def hand(cel, tag, u, base, mirror=+1.0, tone=SKIN, knuckle=None):
+    """Dispatch: the r27 supporting hand. The r0-r13 hook construction is kept below, unused, because
+    its failure is the reason this file changed — see `hand_hook`."""
+    return hand_under(cel, tag, u, base, mirror=mirror, tone=tone, knuckle=knuckle)
+
+
+def hand_hook(cel, tag, u, base, mirror=+1.0, tone=SKIN, knuckle=None):
+    """The r0-r13 hook. NOT drawn any more. Measured on r13: 63% of A's skin and 53% of B's had load
+    colour above AND below it, i.e. the hook drew a hand in front of a surface (see `hand_under`). Kept
+    whole so the next reader can see what the hook revisions were actually building."""
+
     """One carrier's hand hooking over the slab's lower edge at station u.
 
     `base` is the depth of the hand: it must be nearer than the slab's nearest own piece (the
@@ -176,6 +299,7 @@ def hand(cel, tag, u, base, mirror=+1.0, tone=SKIN, knuckle=None):
     # more fingertip: it is that the wrist sits inside the palm at `across_heel + 0.55`, so the
     # palm's own mass is what clears the sleeve. 1.02 keeps every tip pixel on the load's band.
     across_tip = band * TIP_BANDS       # the fingertips, past the contour, on the side band
+    across_hang = band + HOOK_DROP      # the fingers' lower edge: past the band's own silhouette
     wide = 6.55                         # half the hand's width along the slab (13.1 cm)
 
     def GRIP(da_cm, across_cm):
@@ -257,7 +381,8 @@ def hand(cel, tag, u, base, mirror=+1.0, tone=SKIN, knuckle=None):
     # band, so the notches between the lobes had almost no band colour to let through and the hand
     # silhouetted as one continuous mound. Measured on identical builds differing only in this
     # number: at B, 2.10 cm makes the pale notch between the lobes visible and narrows the hand
-    # toward the wrist, with the band-below-hand criterion unchanged at 14/25 columns; at A the
+    # toward the wrist, with the band-below-hand criterion unchanged at B (14 of 26 hand columns,
+    # 53%, per `probes/band_below.py` -- the old 14/25 came from a throw-away counter); at A the
     # same value thins the mitt into a pointed blob. So B takes the mid-band value its own geometry
     # asks for and A keeps the one that reads as a hand. `knuckle=None` keeps both call sites
     # explicit rather than defaulting silently to one carrier's number.
@@ -289,10 +414,16 @@ def hand(cel, tag, u, base, mirror=+1.0, tone=SKIN, knuckle=None):
         AA(-1.00, knuckle_cm - 0.35),
     ]
     # three lobes over the edge, each dipping back to the notch floor between them
+    # R26: the lobes now hang PAST the load's lower silhouette (`across_hang`), not merely onto the
+    # band. The notch floor stays `knuckle_cm` (inside the band), so each lobe is a finger that leaves
+    # load colour above it, crosses the silhouette, and shows below it — the only construction in which
+    # a hand can occlude an edge. R8's warning ("the fingers cannot leave the load": 33/58 px of skin
+    # over bare background) was measured on a hand whose WHOLE mass sat past the band; here the mitt is
+    # still anchored on the face and band and only the finger tips clear it, by 2.6 cm.
     for p0, p1 in ((-0.97, -0.62), (-0.50, -0.14), (-0.04, 0.33)):
-        outline.append(AA((p0 + p1) / 2.0, across_tip))
+        outline.append(AA((p0 + p1) / 2.0, across_hang))
         outline.append(AA(p1, knuckle_cm + 0.35))
-    outline.append(AA(wrist_p * 0.96, across_tip * 0.30))
+    outline.append(AA(wrist_p * 0.96, across_hang * 0.72))
     _poly(cel, f"{tag}-hand", smooth(outline, 3), base + 0.40, tone,
           shade=shade(tone, 0.86), ink=ink(tone))
     # (the three fill-only capsules are gone: measured 0.0 px^2 visible, and their ink swallowed the
@@ -383,4 +514,4 @@ def hand(cel, tag, u, base, mirror=+1.0, tone=SKIN, knuckle=None):
     # reader-visible fact this encodes is "skin above the edge and below the edge", which is what
     # "hooked over it" means; if either side collapsed to zero the grip would be laid on again.
     return dict(wrist=wrist, wrist_px=W.paper(*wrist), base=base,
-                across_span=(across_heel, across_tip))
+                across_span=(across_heel, across_hang))

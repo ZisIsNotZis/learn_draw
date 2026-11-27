@@ -22,9 +22,16 @@ sys.path.insert(0, str(HERE / "vendor"))
 
 from vector_visibility import visible_regions  # noqa: E402
 
+import limb  # noqa: E402
+
 if os.environ.get("HAUL_FORCE_NO_RASTERISER"):
-    # verify.py's negative control: without a rasteriser the build must stop, not write a stub PNG
-    raise SystemExit("build-haul.py: no rasteriser (HAUL_FORCE_NO_RASTERISER is set)")
+    # verify.py's negative control. R27: this used to raise here, before `from limb import raster`,
+    # so what it tested was "the build honours a flag", not "the build cannot run without a
+    # rasteriser" -- an independent review caught that (REVIEW.md condition 3). The rasteriser is now
+    # genuinely unavailable: `limb.raster` looks its libraries up with `ctypes.util.find_library` at
+    # call time, so returning None from that name makes the SVG build run to the end and then fail on
+    # the missing symbol, with no PNG written. Nothing else about the build is short-circuited.
+    limb.find_library = lambda name: None
 
 from limb import raster  # noqa: E402
 
@@ -131,12 +138,23 @@ def contacts(a_arms, b_arms):
                                 round(W.half_width(W.GRIP_U["a"]) * 2, 2),
                                 round(W.half_width(W.GRIP_U["b"]) * 2, 2)]
     out["grip_slab_width_cm_legend"] = ["nominal", "drawn at A", "drawn at B"]
+    band_cm = round(W.SIDE_PX / W.SCALE, 2)
+    out["load_outer_silhouette_cm"] = band_cm
+    out["load_outer_silhouette_cm_legend"] = (
+        "the load's visible lower boundary, measured from the FACE's drawn edge to the outer edge "
+        "of its side band; the object ends there, not at the face edge")
     for who in ("a", "b"):
-        lo, hi = parts_grip.hand_span(who)
-        out[f"{who}_hand_across_edge_cm"] = [round(lo, 2), round(hi, 2)]
-        if not (lo < -1.0 and hi > 1.0):
-            raise SystemExit(f"{who}'s hand does not straddle the load's drawn edge: "
-                             f"{lo:.2f}..{hi:.2f} cm")
+        tip, palm = parts_grip.hand_span(who)
+        out[f"{who}_hand_tip_on_band_cm"] = round(tip, 2)
+        out[f"{who}_hand_palm_below_band_cm"] = round(palm, 2)
+        # R26: the assertion that matters is that the hand OCCLUDES the load's outer silhouette --
+        # fingers inside it (on the band, so there is contact) and palm past it (so the object is
+        # visibly supported). The old check only asked for skin on both sides of the FACE edge, which
+        # r13 satisfied while every skin pixel stayed above the silhouette; see probe_under.py.
+        if not (0.0 < tip < band_cm and palm > band_cm + 1.0):
+            raise SystemExit(f"{who}'s hand does not support the load: tip {tip:.2f} cm (must be on "
+                             f"the band, 0..{band_cm:.2f}) and palm {palm:.2f} cm (must clear the "
+                             f"band by >1 cm)")
     # the sag, signed the way the eye reads it: positive = the middle hangs BELOW the chord between
     # the two grip edges, which is what a carried slab does. r6 measured the opposite sign.
     pa = W.paper(*W.contour(W.GRIP_U["a"], +1))
@@ -171,7 +189,62 @@ def main():
     svg_path = out / "artwork.svg"
     svg_path.write_text(svg, encoding="utf8")
     png_path = out / "artwork.png"
-    raster(svg, png_path, W.PAPER_W, W.PAPER_H)
+    # R31 (r15): check the target before drawing. If the file cannot be replaced, `limb.raster` fails
+    # on a bare assert with no message and the reason is invisible. This says the reason up front.
+    if png_path.exists() and not png_path.is_file():
+        print(f"build-haul.py: NO PNG WAS WRITTEN. {png_path} already exists and is not a file",
+              file=sys.stderr)
+        print("  (a directory, or something else in the way). The SVG was written; nothing was",
+              file=sys.stderr)
+        print("  overwritten. Nothing is wrong with the drawing or with librsvg.", file=sys.stderr)
+        print(f"  to fix          : remove or rename {png_path}, then re-run", file=sys.stderr)
+        print("                    .venv/bin/python .scratch/3369-haul/verify.py", file=sys.stderr)
+        return 1
+    # R29 (r15): a missing system library used to surface as ~40 lines of ctypes traceback ending in
+    # "undefined symbol: rsvg_handle_new_from_data", which says nothing to a person about what to
+    # install or what to run next. The failure itself is unchanged -- no PNG, exit non-zero -- and the
+    # underlying exception is still printed; only the block above it is new.
+    try:
+        raster(svg, png_path, W.PAPER_W, W.PAPER_H)
+    except Exception as exc:
+        # R30 (r15): classify by what actually failed. Only a library-loading error may be described as
+        # a missing dependency; anything else (an unwritable path, a bad SVG) is reported as itself.
+        # The first version of this block called every exception "librsvg is missing" and crashed with
+        # IndexError when the exception had no message text. Both are fixed here; the message is never
+        # formatted from a required non-empty string.
+        text = str(exc)
+        missing_lib = "undefined symbol" in text or "cannot open shared object" in text
+        forced = bool(os.environ.get("HAUL_FORCE_NO_RASTERISER"))
+        print("", file=sys.stderr)
+        if missing_lib:
+            symbol = text.rsplit("undefined symbol:", 1)[-1].strip() if "undefined symbol:" in text else ""
+            print("build-haul.py: CANNOT MAKE THE PNG -- the system library librsvg-2 (which needs cairo)",
+                  file=sys.stderr)
+            print("is not available to this Python. The SVG was written; no PNG was made.", file=sys.stderr)
+            print(f"  what went wrong : librsvg's C function `{symbol}` is not in the loaded library"
+                  if symbol else "  what went wrong : a shared library could not be loaded",
+                  file=sys.stderr)
+            print("  whose problem   : this machine, not the drawing. Nothing is wrong with the source.",
+                  file=sys.stderr)
+            print("  to fix          : install librsvg2 and cairo, e.g.", file=sys.stderr)
+            print("                    sudo apt install librsvg2-2 libcairo2   (Debian/Ubuntu)",
+                  file=sys.stderr)
+            print("                    sudo dnf install librsvg2 cairo          (Fedora)", file=sys.stderr)
+        else:
+            # Not a dependency problem. State only what is known: no PNG was written, and this is the
+            # error. No guessed cause, and no dependency advice.
+            print(f"build-haul.py: NO PNG WAS WRITTEN. The SVG is at {svg_path};", file=sys.stderr)
+            print(f"there is no file at {png_path}.", file=sys.stderr)
+            print(f"  the error was   : {type(exc).__name__}: {text.strip() or '(the error had no message)'}",
+                  file=sys.stderr)
+        print(f"  written so far  : {svg_path}", file=sys.stderr)
+        print("  then re-run     : .venv/bin/python .scratch/3369-haul/verify.py", file=sys.stderr)
+        if forced:
+            print("  note            : HAUL_FORCE_NO_RASTERISER is set, so a missing-library failure",
+                  file=sys.stderr)
+            print("                    here is EXPECTED -- verify.py's negative control, run 3 of 3.",
+                  file=sys.stderr)
+        raise
     report = dict(title=TITLE, pieces=len(cel.log), faces=len(cel.faces), visible_paths=paths,
                   paper=[W.PAPER_W, W.PAPER_H],
                   svg_sha256=hashlib.sha256(svg_path.read_bytes()).hexdigest(),
