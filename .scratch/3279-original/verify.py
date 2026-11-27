@@ -34,7 +34,6 @@ def preflight():
     a geometry-shaped symptom for a missing dependency.
     """
     probe = "import numpy; import ctypes.util as u; assert all(u.find_library(n) for n in ('rsvg-2', 'cairo', 'gobject-2.0'))"
-    probe = "import numpy; import ctypes.util as u; assert all(u.find_library(n) for n in ('rsvg-2', 'cairo', 'gobject-2.0'))"
     try:
         r = subprocess.run([PY, '-c', probe], capture_output=True, text=True)
     except OSError as e:
@@ -45,6 +44,7 @@ def preflight():
             'This file itself needs only the standard library; the rebuild it checks needs numpy,\n'
             'librsvg-2, cairo and gobject-2.0. Pick one that has them, naming it in PYTHON:\n'
             f'  PYTHON=/path/to/python {sys.executable} verify.py\n')
+    if r.returncode:
         raise SystemExit(
             f'verify.py: the rebuild interpreter {PY!r} cannot import numpy or load librsvg-2/cairo/gobject-2.0.\n'
             'This file itself needs only the standard library; the rebuild it checks needs those four.\n'
