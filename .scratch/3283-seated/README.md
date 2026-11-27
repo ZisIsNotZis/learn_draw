@@ -12,7 +12,9 @@ deliverable.** The evidence exists so a reader can check the picture without tru
 .venv/bin/python .scratch/3283-seated/verify.py
 ```
 
-Read-only; it writes nothing outside a temporary directory **and says so in the exit code**. Eight claims, and it exits 0 only if all hold:
+Read-only: it writes nothing outside a temporary directory **and says so in the exit code**. Eight
+claims, and it exits 0 only if all hold. Files that were already in the slice when it started —
+a `__pycache__` from an older checkout, for instance — are reported as inherited, not failed:
 
 | # | claim | how it is checked |
 |---|---|---|
@@ -23,16 +25,22 @@ Read-only; it writes nothing outside a temporary directory **and says so in the 
 | 5 | **The comparison is bound to the shipped bytes** | `evidence/comparison.json` is **recomputed** from the two shipped PNGs and SVGs and must equal what is stored; every record carries both digests |
 | 6 | **The comparison means what the picture says** | candidate has a lap plane whose top edge is horizontal within 5°, its front corner within 2 cm of the knee joint and its underside within 2 cm of the slab's floor; the control has **no** lap plane; the seat comes out the same in both |
 | 7 | **The shipped PNG is its own SVG rendered** | byte-identical re-render through librsvg, for both packages; a hand-patched PNG cannot satisfy it |
-| 8 | **Nothing was written** | the slice's file tree is snapshotted before the run and compared after; any file added, removed or changed — and specifically any `__pycache__` — fails |
+| 8 | **This run wrote nothing** | the slice's file tree is snapshotted before the first local import and compared after, by content; any file this run adds, removes or changes fails, including a `__pycache__` it created. A cache that was already there is listed as `caches_inherited` and does not fail |
 
 Current: `candidate 0f34abba6ce1  control 5553554ed705  reproducible: both` → `RESULT: PASS`.
 
-The table's order is the order of the docstring, not its numbering: claim 8 is checked last, and claim
-0 ("nothing written") is how it was found. The first version of this file promised a read-only run and
-never checked it; the supervisor's clean-archive run (`/var/tmp/learn-draw-f2ea00a.gG15ot`) found
-`__pycache__` in `seated/`, `vendor/` and the slice root, because importing the slice's own modules
-caches bytecode. Fixed at all three entry points with `sys.dont_write_bytecode`, and the promise is now
-a check: reintroduce the bug and the gate exits 1 naming each file (`RECEIPT.md`, round 3).
+Claim 8 is checked last, against a snapshot taken first. The first version of this file promised a
+read-only run and never checked it; the supervisor's clean-archive run
+(`/var/tmp/learn-draw-f2ea00a.gG15ot`) found `__pycache__` in `seated/`, `vendor/` and the slice root,
+because importing the slice's own modules caches bytecode. Fixed at all three entry points with
+`sys.dont_write_bytecode`, and the promise is now a check.
+
+The first fix of that check over-corrected: it failed on *any* `__pycache__`, so an old checkout that
+still carried the previous version's cache — with the artwork correct and nothing changed by the run —
+exited 1 blaming itself (person's receipt `/var/tmp/learn-draw-d386cc4.Xo0eSM/existing.verify.stdout`).
+The claim is "**this run** wrote nothing", so the snapshot is taken before the first local import (a
+cache written while importing is still this run's) and files present at entry are reported as
+inherited instead of failed. `RECEIPT.md` round 4 has both directions.
 
 ## The defect this slice shipped and then fixed
 

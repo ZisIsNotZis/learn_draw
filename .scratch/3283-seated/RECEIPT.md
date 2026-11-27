@@ -124,3 +124,37 @@ engine from the checkout read-only.
 
 Committed as `7c477b3` and `f2ea00a` on `84b1136`, 39 files: the slice, one README line, one roadmap
 paragraph, one staging line. Round 3's fix is on top of both. Nothing pushed. R1a stays parked.
+
+## Round 4 — the no-write check blamed the wrong run
+
+> 我只保留上版正常验收生成的 __pycache__，图片、比较与树的前后状态都没变，新门却退出 1，说它自己留下了缓存。
+> 旧检出也应该能用同一条命令重验新作品。请让已有和本轮新写的东西区分清楚，同时保留整张图绑定。
+> — receipt `/var/tmp/learn-draw-d386cc4.Xo0eSM/existing.verify.stdout`
+
+Round 3 replaced a promise with a check, and the check asked the wrong question. It asked *is there a
+`__pycache__` in the slice*; the claim is *did **this run** write one*. Reproduced on a copy of the
+person's tree: the tree was byte-identical before and after, `added/removed/changed` were all empty,
+and the gate still exited 1 naming a cache their earlier normal acceptance had produced.
+
+| what | fix |
+|---|---|
+| inherited cache failed as if this run had written it | the snapshot is taken **before the first local import** and compared at exit; files present at entry are reported as `caches_inherited` |
+| a cache written *during* import could be mistaken for inherited | this was a real hole in my first attempt — snapshotting after the imports — and my own negative control caught it (`CACHE LEFT` passed, exit 0). The entry snapshot now precedes `import _bootstrap` |
+| the rebuild subprocess could cache even in a clean checkout | the gate spawns `build.py` with `-B` and `PYTHONDONTWRITEBYTECODE=1`, so the promise does not depend on the child's cooperation (an old checkout's `build.py` has no flag of its own) |
+| the snapshot skipped this slice's `review-*` directory | no path is exempt now, and the snapshot is by content digest rather than size+mtime |
+
+Checked in both directions on the delivered bytes:
+
+```
+A. clean archive, 36 files, 0 caches        PASS  exit 0   36 files / 0 caches after, byte-identical
+B. person's old checkout + its cache        PASS  exit 0   byte-identical, old .pyc unmodified,
+                                                          caches_inherited: ["__pycache__"]
+   same tree, flag reverted to False        FAIL  exit 1   BYTECODE CACHE CREATED BY THIS RUN: …, +
+                                                          THE GATE WROTE INTO THE SLICE: +…pyc
+   control PNG swapped in                   FAIL  exit 1   SHIPPED PNG IS NOT ITS OWN SVG RENDERED
+```
+
+What this did **not** change: claims 1–7, the shipped artifacts, and the whole-image binding. The
+bytecode edit is confined to `verify.py`'s snapshot and spawn; the picture is untouched. A candidate
+fix that added a *second* mechanism — recompiling every imported module to detect a shadowing cache —
+was withdrawn as out of proportion to this slice's question; the numbers above are what remains.

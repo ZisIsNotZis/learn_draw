@@ -4,11 +4,7 @@
     .venv/bin/python .scratch/3283-seated/verify.py
     .venv/bin/python .scratch/3283-seated/verify.py --verbose
 
-Eight claims. Each fails loudly with the reason; none is a skip. Claim 8 exists because the promise
-below used to be a sentence nobody checked: a clean-archive run showed this gate caching `__pycache__`
-inside the slice, so the tree is now snapshotted at entry and compared at exit.
-
-0. **Nothing written** — checked last (as 8), against a snapshot taken first.
+Eight claims. Each fails loudly with the reason; none is a skip.
 
 1. **Present** — all three artifacts in both packages, non-empty.
 2. **Reproducible** — each package rebuilt into a temporary directory gives the shipped SVG byte
@@ -24,19 +20,27 @@ inside the slice, so the tree is now snapshotted at entry and compared at exit.
    delivered PNG with the control's left the gate green (supervisor receipt
    `/var/tmp/learn-draw-evidence-binding.NFZ222/receipt.json`).
 6. **The comparison says what the picture says** — the candidate must have a lap plane whose top edge
-   is horizontal within 5°, its front corner within 2 cm of the knee joint and its underside within
-   2 cm of the slab's floor; the control must have no lap plane; and the seat must be identical in
-   both, which is the control's own check that nothing else moved.
+   is horizontal within 5 degrees, its front corner within 2 cm of the knee joint and its underside
+   within 2 cm of the slab's floor; the control must have no lap plane; and the seat must be identical
+   in both, which is the control's own check that nothing else moved.
 7. **The shipped PNG is exactly the shipped SVG rendered** — byte for byte, through librsvg. This is
    the whole-image binding, and it exists because a regional check is not enough: a local patch to the
    delivered PNG (a hand, the needle's eye, part of the near edge) followed by regenerating
    `comparison.json` from the patched file passed every lap and seat measure, while the delivered
    illustration no longer matched its own source (person's receipt
    `/var/tmp/learn-draw-359c054.L4dT52/mismatch.verify.stdout`).
+8. **This run wrote nothing** — checked last, against a snapshot taken at entry: whatever this run
+   adds fails, and everything present at entry must still be there with the same bytes. Files already
+   in the tree when the run began — including a `__pycache__` an earlier version left behind — are
+   *inherited*, not this run's work, so an old checkout can re-verify a new artwork with the same
+   command, and the report says which files those were. Person's receipt that forced the split:
+   `/var/tmp/learn-draw-d386cc4.Xo0eSM/existing.verify.stdout` (the previous version failed on its own
+   predecessor's cache while changing nothing itself).
 """
 import argparse
 import hashlib
 import json
+import os
 import re
 import subprocess
 import sys
@@ -48,9 +52,40 @@ HERE = Path(__file__).resolve().parent
 # This gate promises it writes nothing outside a temporary directory. CPython breaks that promise by
 # itself: importing `_bootstrap`, `seated.*`, `compare` and the vendored engine caches `__pycache__`
 # inside the slice. The supervisor's clean-archive run found it (receipt
-# `/var/tmp/learn-draw-f2ea00a.gG15ot`), so the flag is set before any local import, and claim 0 at
+# `/var/tmp/learn-draw-f2ea00a.gG15ot`), so the flag is set before any local import, and claim 8 at
 # the end of this file asserts the promise instead of merely stating it.
 sys.dont_write_bytecode = True
+
+
+def sha(path):
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def snapshot(root):
+    """Every file under the slice, by content digest, so a stray write is visible.
+
+    No path is exempt: an earlier version skipped this slice's own review directory, which was a
+    hand-waved hole in a claim about *all* of it. Content rather than size+mtime, because the claim
+    is about bytes and a rewrite that keeps the length is still a write.
+    """
+    out = {}
+    for p in sorted(root.rglob("*")):
+        if p.is_file():
+            out[str(p.relative_to(root))] = sha(p)
+    return out
+
+
+def caches(root):
+    """Bytecode cache directories currently under the slice."""
+    return {str(p.relative_to(root)) for p in root.rglob("__pycache__") if p.is_dir()}
+
+
+# Taken HERE, before the first local import: a cache written while importing is still this run's
+# write, and an earlier draft of this fix snapshotted after the imports and so called such a cache
+# "inherited". My own negative control caught that draft: flag reverted, exit 0, and a cache
+# this run had just written was reported as inherited. See `RECEIPT.md`, round 4.
+ENTRY = snapshot(HERE)
+ENTRY_CACHES = caches(HERE)
 
 sys.path.insert(0, str(HERE))
 import _bootstrap  # noqa: E402
@@ -62,38 +97,12 @@ CTRL = HERE / "evidence" / "control-w4off"
 ARTIFACTS = ("artwork.svg", "artwork.png", "build-report.json")
 
 
-def sha(path):
-    return hashlib.sha256(path.read_bytes()).hexdigest()
-
-
-def snapshot(root):
-    """Every file under the slice with its size and mtime, so a stray write is visible.
-
-    Deliberately includes ignored paths (`__pycache__` is exactly what went wrong) and skips only
-    this review directory, which is scratch of my own rather than part of the promise.
-    """
-    out = {}
-    for p in sorted(root.rglob("*")):
-        if not p.is_file():
-            continue
-        rel = p.relative_to(root)
-        if rel.parts and rel.parts[0] in ("review-3323", "review-fresh"):
-            continue
-        st = p.stat()
-        out[str(rel)] = (st.st_size, st.st_mtime_ns)
-    return out
-
-
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--verbose", action="store_true")
     args = ap.parse_args()
     fails = []
     info = {}
-
-    # 0. the promise in the docstring: nothing is written outside a temporary directory.
-    #    Taken before the rebuild below, which is the part that shells out and imports.
-    before = snapshot(HERE)
 
     # 1. present
     for pkg in (CAND, CTRL):
@@ -107,8 +116,12 @@ def main():
     with tempfile.TemporaryDirectory(prefix="verify3283-") as tmp:
         for variant, pkg in (("full", CAND), ("w4off", CTRL)):
             out = Path(tmp) / variant
-            proc = subprocess.run([sys.executable, str(HERE / "build.py"), "--out", str(out),
-                                   "--variant", variant], capture_output=True, text=True)
+            # `-B` is not a courtesy to a newer build.py: an old checkout's build.py has no flag of
+            # its own, and the rebuild is this gate's subprocess, so its caches would be this run's
+            # writes. Set here so the promise does not depend on the child cooperating.
+            proc = subprocess.run([sys.executable, "-B", str(HERE / "build.py"), "--out", str(out),
+                                   "--variant", variant], capture_output=True, text=True,
+                                  env={**os.environ, "PYTHONDONTWRITEBYTECODE": "1"})
             if proc.returncode != 0:
                 tail = (proc.stderr.strip().splitlines() or ["(no stderr)"])[-1]
                 fails.append(f"BUILD FAILED {variant}: {tail}")
@@ -236,22 +249,28 @@ def main():
         if low is None or abs(low - (W.SEAT_H + 5.2)) > 2.0:
             fails.append(f"LAP underside {low} cm is not at the slab's floor ({W.SEAT_H + 5.2} cm)")
 
-    # 8. the promise is kept: the tree is exactly as it was, and no bytecode cache was left anywhere.
+    # 8. this run wrote nothing. Two different questions, and an earlier version answered only the
+    #    wrong one: "is there a cache in the slice" is not "did this run write one". An old checkout
+    #    that carries a predecessor's `__pycache__` must still be able to verify a new artwork (the
+    #    person's receipt). So: whatever is here now must have been here at entry and unchanged, and
+    #    anything added — cache or not — fails. A cache that was already there is reported as
+    #    inherited and does not fail: it is not this run's work.
     after = snapshot(HERE)
-    added = sorted(set(after) - set(before))
-    removed = sorted(set(before) - set(after))
-    changed = sorted(k for k in set(before) & set(after) if before[k] != after[k])
+    added = sorted(set(after) - set(ENTRY))
+    removed = sorted(set(ENTRY) - set(after))
+    changed = sorted(k for k in set(ENTRY) & set(after) if ENTRY[k] != after[k])
     if added or removed or changed:
-        detail = [f"+{k}" for k in added[:6]] + [f"-{k}" for k in removed[:6]] \
-            + [f"~{k}" for k in changed[:6]]
+        detail = ([f"+{k}" for k in added[:6]] + [f"-{k}" for k in removed[:6]]
+                  + [f"~{k}" for k in changed[:6]])
         fails.append("THE GATE WROTE INTO THE SLICE, contradicting its own promise: "
                      + ", ".join(detail))
-    caches = [str(p.relative_to(HERE)) for p in HERE.rglob("__pycache__") if p.is_dir()]
-    if caches:
-        fails.append(f"BYTECODE CACHE LEFT IN THE SLICE: {', '.join(sorted(caches))} "
+    inherited = sorted(ENTRY_CACHES & caches(HERE))
+    fresh = sorted(caches(HERE) - set(inherited))
+    if fresh:
+        fails.append(f"BYTECODE CACHE CREATED BY THIS RUN: {', '.join(fresh)} "
                      "(start with `python -B` or set `sys.dont_write_bytecode`)")
     info["wrote_nothing"] = {"added": added, "removed": removed, "changed": changed,
-                            "pycache": caches}
+                            "caches_inherited": inherited, "caches_created": fresh}
 
     if args.verbose or fails:
         print(json.dumps(info, indent=2))
@@ -263,7 +282,7 @@ def main():
     print(f"candidate {sha(CAND / 'artwork.svg')[:12]}  control {sha(CTRL / 'artwork.svg')[:12]}"
           f"  reproducible: both")
     print("RESULT: PASS (present, reproducible, whole-image, depth-derived, contacts, "
-          "comparison bound+meaningful, nothing written)")
+          "comparison bound+meaningful, nothing written by this run)")
     return 0
 
 
