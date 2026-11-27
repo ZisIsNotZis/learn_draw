@@ -1,0 +1,46 @@
+{
+  "title": "Someone holds the door; someone brings in a chair",
+  "pieces": 117,
+  "faces": 2425,
+  "visible_paths": 168,
+  "paper": [
+    470,
+    760
+  ],
+  "svg_sha256": "6ab488081a51b42ee4d6b6f61eaeebd3bb3a835968e9fc35aa609f3bf43e3e19",
+  "svg_bytes": 942508,
+  "png_sha256": "23a79a852e720c740b1804382c1685f0e1197a3b9c63ff6d11d1d73d42796cc3",
+  "rasteriser": "librsvg-2 via cairo (no browser on this host)",
+  "reads_images": false,
+  "contact": {
+    "b_hand_near_offset_cm": 0.6,
+    "b_hand_far_offset_cm": -0.6,
+    "b_both_hands_on_one_rail_y_cm": [
+      89.0,
+      90.2,
+      89.0
+    ],
+    "chair_rail_y_cm": 89.0,
+    "b_hip_y_cm": 88.0,
+    "a_open_hand_x_cm": -86.0,
+    "door_opening_x_cm": [
+      -159.0,
+      -101.0
+    ],
+    "a_open_hand_short_of_opening_cm": 15.0,
+    "b_foot_front_past_threshold_cm": 5.0,
+    "b_foot_back_past_threshold_cm": 35.0,
+    "a_boot_back_heel_up_cm": 5.0,
+    "b_front_boot_off_floor_cm": 3.4,
+    "elbow_give_cm": [
+      -92.63,
+      128.17
+    ],
+    "figure_gap_cm": 65.0,
+    "a_finger_tip_x_cm": -92.4,
+    "a_knob_x_cm": -92.9,
+    "a_finger_tip_reaches_knob_cm": -0.5,
+    "a_knob_y_cm": 101.0,
+    "a_grip_vertical_gap_cm": 1.0
+  }
+}

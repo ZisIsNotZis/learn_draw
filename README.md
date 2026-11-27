@@ -137,6 +137,10 @@ The shipped check bundle is `$PKG/check/`; `$OUT/check/` is the rebuild's own.
   two rules switched off. Its gate recomputes the comparison from the shipped SVG and PNG, and
   requires the shipped PNG to be exactly the shipped SVG rendered, so a swapped or locally patched
   image fails it: `.venv/bin/python .scratch/3283-seated/verify.py`.
+- **A picture tested by people who were told nothing.** `.scratch/3284-door/` is one 470×760 cel
+  drawing with two blind reads of it kept beside the frame, including the parts the readers disagree
+  about, and a rejected follow-up build retained because its two reads are the evidence against it.
+  One command rebuilds both frames and compares the bytes: `.venv/bin/python .scratch/3284-door/verify.py`.
 
 ## Architecture
 
