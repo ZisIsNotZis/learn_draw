@@ -43,10 +43,11 @@ uv venv .venv && uv pip install -e .      # numpy、opencv-python-headless、pil
 scripts/draw --help                       # 整个工具链
 ```
 
-工具链的大部分——度量、差分、棘轮，以及从 PNG 检查一张图——都不需要浏览器。把 SVG 画成 PNG 才需要：
-`scripts/renderer.py` 会取 Playwright 缓存里最新的 `chromium_headless_shell-*`，或用
-`CHROME_HEADLESS_SHELL` 指定的那一份；凡是要画成 PNG 的命令都会去要它——下面那条对 SVG 的 `check`，
-以及更下面的 `test_scene.py` 冒烟测试（它要渲染自己的测试样例）；从 PNG 读图的命令不需要。
+工具链的大部分——度量、差分、棘轮，以及从 PNG 检查一张图——都不需要浏览器。经 `scripts/renderer.py`
+把 SVG 画成 PNG 才需要：它会取 Playwright 缓存里最新的 `chromium_headless_shell-*`，或用
+`CHROME_HEADLESS_SHELL` 指定的那一份。下面那条对 SVG 的 `check` 和更下面的 `test_scene.py` 冒烟测试
+会去要它，因为它们经由它作画；从 PNG 读图的命令不需要，`.scratch/3279-original/` 里的图版构建也不需要——
+它走的是 librsvg，不是 Chromium。
 
 重建截图里那张图及其全部检查包（约几分钟：深度引擎要对 4,961 个三角面两两求解）：
 
