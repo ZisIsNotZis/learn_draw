@@ -1,0 +1,205 @@
+"""The two hands that hold the load: hook grips, drawn in the slab's own frame.
+
+Why this file exists. Every cold read from r0 to r5 said some form of "the hands look laid on the
+edge". Measured, that was geometry, not shading: each r5 palm was an upright blob standing ON the
+slab's lower edge, with four short strokes on its outboard side and a thumb sticking away from the
+load. Nothing in that construction crossed the edge, so nothing could enclose it.
+
+What a hook grip has to show, and the only way to show it at 26 px per hand:
+
+    the hand CROSSES the slab's contour — part of it on the face, part of it over the lower edge,
+    on the load's own side band, and the two parts joined by a visible turn at the contour;
+    the fingers are on the LOAD's side of the edge, gripping inward, not out in the air;
+    the thumb presses the face, because an open hand holds its thumb up.
+
+The construction that failed, and why it is recorded here. The first r6 attempt drew five separately
+inked pieces per hand — four finger capsules, a palm tip, a heel, a thumb. At this scale each piece is
+18–24 px long and `cel` inks every one of them at 1.5 px, so the ink of one finger met the ink of the
+next and the whole hand rendered as one dark lump with two pale flecks in it. Measured on the render:
+the two "phalanx" bars came out as 2 px ticks between two black edges. A grip cannot be read through
+its own outlines. So the hand is now ONE inked silhouette — the shape that crosses the edge — and
+every internal division is a fill-only notch drawn inside it, with no ink of its own. Ink belongs to
+the outline of a thing, not to its facets.
+
+The key points of the orbit are rounded: the four fingertips on the band are drawn as four bumps in
+the silhouette's own lower edge, and the notches between them are the band's own colour coming up
+between the fingers. Nothing is painted over the load's face except the thumb and the palm's heel,
+which is exactly what a hand over an edge looks like: a thumb on this side, fingers on that one.
+
+UNITS, the second defect this file paid for. A station on the slab can be named as a fraction u in
+0..1 or as a centimetre offset along the spine. Mixing them is silent: a 1.2 cm offset added to u
+moved a bar 176 cm and drew it off the sheet as a thin streak, and the build stayed green because
+every number was "valid". So there is exactly ONE placement primitive, `AT`, whose first argument is
+CENTIMETRES along the spine and whose second is CENTIMETRES down the slab's width. No call site here
+touches u except to pass the grip station itself.
+
+Nothing here types a paper coordinate: everything is world centimetres in the slab's frame, and
+`cel.piece` converts once. If the slab moves, the hands move with it — the r0 defect (a hand 12 cm
+into the air) cannot come back without build-haul.py's contact probe failing first.
+"""
+import math
+
+from . import swatch as P
+from . import world as W
+from .cel import smooth
+from .figure import ink, shade
+
+SKIN = P.SKIN
+LEN = math.hypot(W.SLAB_BOT[0] - W.SLAB_TOP[0], W.SLAB_BOT[1] - W.SLAB_TOP[1])   # 147.2 cm
+
+# The palm's depth, per carrier: nearer than the load's nearest own piece (20.4) and nearer than
+# the carrier's own sleeve (a_arm 32.0, b_arm 24.0). build-haul.py checks both against this dict and
+# refuses to write a report if either is violated; the numbers are here rather than inline so the
+# check and the drawing cannot drift apart.
+GRIP_DEPTH = {"a": 33.6, "b": 25.6}
+
+
+def frame(u):
+    """The slab's local frame at fraction u: centre, unit along-axis, unit down-width.
+
+    Both units are world centimetres, so everything below is computed in the slab's own frame. A
+    hand that disagrees with the slab about which way is down is the r0 bug.
+    """
+    du = 0.01
+    a = W.slab_spine(max(0.0, u - du))
+    b = W.slab_spine(min(1.0, u + du))
+    tx, ty = b[0] - a[0], b[1] - a[1]
+    ln = math.hypot(tx, ty) or 1.0
+    along = (tx / ln, ty / ln)
+    c = W.slab_spine(u)
+    lo = W.slab_point(u, +1)
+    down = (lo[0] - c[0], lo[1] - c[1])
+    ln = math.hypot(*down) or 1.0
+    return c, along, (down[0] / ln, down[1] / ln)
+
+
+def AT(u, da_cm, db_cm):
+    """A world point: `da_cm` centimetres along the spine from station u, `db_cm` down the width.
+
+    The single placement primitive. `da_cm` is converted to a u-fraction here, once, so no call site
+def AT(u, da_cm, db_cm):
+    """A world point: `da_cm` centimetres along the spine from station u, `db_cm` down the width.
+
+    The single placement primitive. `da_cm` is converted to a u-fraction here, once, so no call site
+    can pass a fraction where a centimetre is expected (or the reverse). `db_cm` is measured from the
+    spine, so a caller who means "the edge" must pass the edge's distance itself — `ACROSS` below.
+    """
+    uu = min(1.0, max(0.0, u + da_cm / LEN))
+    c, along, down = frame(uu)
+    return (c[0] + down[0] * db_cm, c[1] + down[1] * db_cm)
+
+
+def ACROSS(u, across_cm):
+    """Contour-relative placement: `across_cm` = 0 is the slab's DRAWN lower edge, negative is on the
+    face, positive is past the edge onto the side band.
+
+    R18 (r7), the r6 root cause. This file used `half = W.SLAB_HALF` (12.08 cm) as the edge, but the
+    drawn silhouette is pinched at the grips: 10.82 cm at u=0.130 and 10.73 at u=0.950. Every part of
+    every hand was therefore placed 3.3 cm on the FACE side of the edge it was supposed to hook over —
+    8.6 px at 2.6 px/cm — which is exactly what the r6 cold readers measured and named: the skin
+    ending 2-7 px short of the slab's lower silhouette. A grip datum that is not the drawn edge cannot
+    hold anything, however good the hand's construction. The edge now comes from `W.half_width`, the
+    same profile the face is drawn with.
+    """
+    uu = min(1.0, max(0.0, u))
+    c, along, down = frame(uu)
+    d = W.half_width(uu) + across_cm
+    return (c[0] + down[0] * d, c[1] + down[1] * d)    A uses 33.6 (sleeve 32.0), B uses 25.6 (sleeve 24.0) — checked by build-haul.py's contact probe.
+
+    `mirror` is +1 when the arm reaches the hand from the -along side (A, up the flight) and -1 when
+    it comes from the +along side (B, down the flight). It decides which side the wrist is on, and
+    therefore which way the thumb lies.
+    """
+    half = W.SLAB_HALF                  # 12.08 cm: the slab's half-width
+    band = W.SIDE_PX / W.SCALE          # the side band on paper, in cm (~4.2)
+    sgn = -1.0 * mirror
+    # geometry, in centimetres of the slab's frame. A hand is 11 cm across the knuckles and 9 cm
+    # from wrist to fingertip; the grip station is the contour, so `across` = 0 is the edge itself.
+    # A hand is 13 cm across the knuckles and 9 cm from wrist to fingertip: at 2.6 px/cm that is
+    # 34 x 23 px, which is the SMALLEST a grip can be drawn here and still hold four fingers, a
+    # knuckle line and a thumb. The first version of this silhouette was 8.8 x 6.6 cm (23 x 17 px)
+    # and rendered as a fleck at 1:1 — the reader could see something brown at the edge but not a
+    # hand. These two numbers are the whole of that fix.
+    across_heel = -4.55                 # the palm's heel, this side of the contour, on the face
+    across_tip = band * 1.02            # the fingertips, past the contour, on the side band
+    wide = 6.55                         # half the hand's width along the slab (13.1 cm)
+
+    # R17: every distance in this function is measured FROM THE SLAB'S LOWER CONTOUR, because that
+    # is the line a grip is about. `AT` measures from the spine's centre line, half a slab higher.
+    # The first build passed contour distances straight to AT, so each hand sat 12 cm (31 px) up the
+    # pale face with its fingertips stopping short of the edge it was supposed to be holding —
+    # R17: every distance in this function is measured FROM THE SLAB'S LOWER CONTOUR, because that
+    # is the line a grip is about. R18: and that contour is now the DRAWN one (`ACROSS`), not the
+    # nominal half-width the face does not actually reach at a pinched grip station.
+    def GRIP(da_cm, across_cm):
+        """Contour-relative: `across_cm` = 0 is the slab's lower edge, negative is on the face."""
+        return ACROSS(u + da_cm / LEN, across_cm)    for i in range(3):
+        a = lo + (hi - lo) * (i + 0.5) / 3.0
+        step = (hi - lo) / 3.0
+        outline += [GRIP(a - step * 0.46, across_tip - 0.75),
+                    GRIP(a - step * 0.16, across_tip),
+                    GRIP(a + step * 0.16, across_tip),
+                    GRIP(a + step * 0.46, across_tip - 0.75),
+                    GRIP(a + step * 0.50, across_tip - 1.45)]
+    outline += [GRIP(sgn * wide * 0.86, across_tip - 2.05)]        # back to the contour
+    _poly(cel, f"{tag}-hand", smooth(outline, 3), base + 0.40, tone,
+          shade=shade(tone, 0.86), ink=ink(tone))
+
+    # 2. the knuckle band: one value step across the hand at the contour, where the fingers bend
+    #    over the edge. Two short grooves were tried first and rendered as two crossing scratches —
+    #    at 2.6 px/cm an 0.55 cm stroke is 1.4 px wide, so a groove is a line, and two lines inside
+    #    a 34 px mitt read as damage to the hand, not as fingers. One band states the same fact
+    #    (this is where the hand folds) without drawing anything thinner than it can carry.
+    _poly(cel, f"{tag}-knuckle-band",
+          [GRIP(-sgn * wide * 0.95, -1.55), GRIP(sgn * wide * 1.05, -0.55),
+           GRIP(sgn * wide * 0.98, across_tip * 0.35),
+           GRIP(-sgn * wide * 0.90, across_tip * 0.02)],
+          base + 0.42, shade(tone, 0.70), ink=None)
+
+    # 3. the knuckle line: one darker band across the hand at the contour, where the fingers bend.
+    #    This is the mark that says the hand is wrapped, and it is on the load's edge, so it also
+    #    states where the edge is.
+    k = [GRIP(-wide * 0.90, -1.95), GRIP(wide * 0.95, -1.85),
+         GRIP(wide * 0.92, -0.55), GRIP(-wide * 0.88, -0.65)]
+    _poly(cel, f"{tag}-knuckles", k, base + 0.44, shade(tone, 0.72), ink=None)
+
+    # 4. the shadow the hand throws on the side band, under the fingers: one soft wedge that follows
+    #    the fingertips. It is what makes the hand sit ON the load rather than in front of it.
+    sh = [GRIP(-wide * 1.02, across_tip + 0.05), GRIP(wide * 1.02, across_tip + 0.05),
+          GRIP(wide * 1.10, across_tip + 1.05), GRIP(-wide * 1.10, across_tip + 1.05)]
+    _poly(cel, f"{tag}-grip-shadow", sh, base + 0.10, shade(P.MATTRESS_EDGE, 0.58), ink=None)
+
+    # 5. the thumb, on the face, on the wrist's side, as its own inked piece: a capsule lying along
+    #    the slab toward the edge, tapering to a nail. This is the one part of a grip an open hand
+    #    cannot have, and it is drawn over the load's face so the hand is continuous with the thing
+    #    it holds. R17b: it is NOT merged into the palm. Merged, the two together were one 34 px
+    #    lozenge — "a smooth brown blob at the edge", which is the r5 reading with better geometry.
+    #    Separated by its own outline, the thumb states which side of the edge the force comes from.
+    #    Geometry: it starts at the palm's far corner on the wrist's side and runs IN ALONG the slab
+    #    (toward -sgn, i.e. over the load), which is the direction a thumb lies when the fingers are
+    #    hooked over the far edge. Pointing it outward would draw a hitchhiker.
+    #    R17c: the first version started 0.9 cm clear of the palm and read as a separate brown pill
+    #    above the hand — the "unnameable debris" defect, third appearance in this slice. A thumb is
+    #    attached: it now starts INSIDE the palm's own silhouette and is only distinguishable past
+    #    the palm's edge, which is also physically true.
+    th = [GRIP(sgn * wide * 0.80, across_heel + 0.15),
+          GRIP(sgn * wide * 1.12, across_heel - 1.20),
+          GRIP(sgn * wide * 0.62, across_heel - 1.90),
+          GRIP(sgn * wide * 0.30, across_heel - 0.55)]
+    _poly(cel, f"{tag}-thumb", smooth(th, 2), base + 0.46, shade(tone, 1.06), ink=ink(tone))
+    n = [GRIP(sgn * wide * 0.66, across_heel - 1.62),
+         GRIP(sgn * wide * 0.86, across_heel - 1.22),
+         GRIP(sgn * wide * 0.46, across_heel - 1.30)]
+    _poly(cel, f"{tag}-nail", smooth(n, 2), base + 0.48, shade(tone, 1.30), ink=None)
+
+    # the wrist: the hand's outer corner on the face side, where the sleeve must stop. The arm is
+    # solved to THIS point, which is what stops the hand and the sleeve being two objects that
+    # almost meet — the r5 "mitten beside the slab" defect.
+    # R17d: the wrist point is INSIDE the palm's own silhouette, at the heel's top, not 1.6 cm
+    # above it. The first version put it just outside, so the sleeve's 3.1 cm-radius tube ended
+    # above the palm and its mass hid the upper half of the hand — measured on B at 5x: the hand
+    # read as a small skin patch under a big dark sleeve end. The hand is nearer in depth than the
+    # sleeve, so placing the sleeve's end within the hand's outline makes the hand draw over it,
+    # which is what a wrist looks like from in front.
+    wrist = GRIP(sgn * wide * 0.45, across_heel + 0.55)
+    return dict(wrist=wrist, wrist_px=W.paper(*wrist), base=base)

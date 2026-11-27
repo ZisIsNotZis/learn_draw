@@ -1,0 +1,69 @@
+{
+  "title": "Two people bring a mattress down a flight of outside stairs",
+  "pieces": 82,
+  "faces": 2080,
+  "visible_paths": 119,
+  "paper": [
+    640,
+    700
+  ],
+  "svg_sha256": "6f02990f635783fd33e4cc39bc61cc69a1c3cc2270f3269d190a8d4511990155",
+  "svg_bytes": 863978,
+  "png_sha256": "397ea372def84ca845c5f901fe668549b6c1aca37078baea6156fed6bc4a2277",
+  "rasteriser": "librsvg-2 via cairo (no browser on this host)",
+  "reads_images": false,
+  "contact": {
+    "load_top_end_cm": [
+      -81.7,
+      202.1
+    ],
+    "load_bottom_end_cm": [
+      56.0,
+      150.0
+    ],
+    "load_thickness_cm": 24.17,
+    "a_near_hand_cm": [
+      -75.24,
+      191.34
+    ],
+    "a_far_hand_cm": [
+      -71.87,
+      217.87
+    ],
+    "b_near_hand_cm": [
+      42.82,
+      149.71
+    ],
+    "b_far_hand_cm": [
+      37.3,
+      174.66
+    ],
+    "a_hand_off_top_end_cm": 12.56,
+    "b_hand_off_bottom_end_cm": 13.19,
+    "hand_span_cm": 125.18,
+    "load_length_cm": 147.23,
+    "hand_span_minus_load_cm": 22.05,
+    "a_hand_above_slab_centre_cm": 6.46,
+    "b_hand_inboard_of_end_cm": 13.18,
+    "a_elbow_cm": [
+      -100.31,
+      210.18
+    ],
+    "b_elbow_cm": [
+      20.76,
+      143.86
+    ],
+    "load_nearest_depth": 20.4,
+    "a_hand_depth": 33.6,
+    "a_hand_clear_of_load_cm": 13.2,
+    "a_hand_clear_of_sleeve_cm": 1.6,
+    "b_hand_depth": 25.6,
+    "b_hand_clear_of_load_cm": 5.2,
+    "b_hand_clear_of_sleeve_cm": 1.6,
+    "grip_crosses_contour": true,
+    "riser_cm": 18.0,
+    "tread_cm": 26.0,
+    "px_per_cm": 2.6,
+    "head_px": 46.8
+  }
+}

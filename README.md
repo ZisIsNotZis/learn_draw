@@ -145,6 +145,14 @@ The shipped check bundle is `$PKG/check/`; `$OUT/check/` is the rebuild's own.
   elements (a carried object, a door, rain, who gives way), so what is tested is whether the picture
   answers those questions, not what a stranger would volunteer. One command rebuilds both frames and
   compares the bytes: `.venv/bin/python .scratch/3284-door/verify.py`.
+- **Ten revisions driven by blind reads, and the defect that survived all of them.**
+  `.scratch/3369-haul/` is one 640×700 cel drawing of two people carrying a long pale load down an
+  outside stair, with all ten revisions' frames kept, eight blind reader reports verbatim, and the
+  numeric `build-report.json` each one produced. Its gate rebuilds the shipped frame twice, checks
+  every earlier revision's report against its own two files, and requires a run with the rasteriser
+  removed to fail: `.venv/bin/python .scratch/3369-haul/verify.py`. The documented negative result is
+  that no reader in four rounds could see a hand enclose the load's edge — `READERS-ON-THE-FRAME.md`
+  quotes them and names the one line of measurement that decides it.
 
 ## Architecture
 
