@@ -83,10 +83,21 @@ replaces `draft-fullres.png`, `draft.png` and `report.txt` with the rebuild's ow
 reference-free bundle writes no side-by-side, leaves the shipped `side-by-side.png` sitting beside
 stale images it no longer matches — hence `$OUT/check` here.
 
-What you get: the rebuild is `da4925dc…`, deterministic and not the shipped `82e5d2d4…` — same
-drawing, different bytes. That difference is real and unexplained, not a rendering artefact: the
-source in this package rebuilds the picture but not those exact bytes, and no committed change to the
-source has ever moved it. The shipped check bundle is `$PKG/check/`; `$OUT/check/` is the rebuild's own.
+What you get: the rebuild is `da4925dc…`, deterministic and not the shipped `82e5d2d4…`. The two are
+not byte-identical, not triangle-for-triangle identical, and not pixel-identical: 22 of the 61 filled
+parts are cut into a different number of triangles (32,058 vs 32,065 for the whole figure), so the same
+source state would not reproduce the shipped file byte for byte. What is unchanged is the drawing as a
+picture — the same 64 parts in the same order with the same fill attributes, the same 134 stroke paths
+byte for byte, every part's own filled area to within 6·10⁻⁴ px² of ~656,000 px² in total, and a
+silhouette that is identical at 1024×1024 (0 px difference over 602,169 covered pixels). What does
+change is which part owns a boundary pixel: 231 of 1,048,576 pixels differ at native resolution, and
+they are ownership swaps between adjacent parts (for example 68 px where `fill-A-fold-shadow` and
+`fill-A-left-sleeve` trade places; 186 of the 231 sit on a colour edge in the shipped frame and 45
+just inside one), not a change of shape. The honest
+wording is "same drawing, different tessellation, different bytes", not "same drawing, different bytes".
+Which epsilon or input ordering moved between the state that produced `82e5d2d4…` and the source in
+this package is not identified here, and no committed change to the source has ever moved the bytes.
+The shipped check bundle is `$PKG/check/`; `$OUT/check/` is the rebuild's own.
 
 ## What it can do now
 
