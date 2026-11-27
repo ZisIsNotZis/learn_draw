@@ -22,10 +22,18 @@ compares all of them against the committed PNG/SVG. `PASS` / exit 0 only on a fu
 no strokes, no clip, no paint order. Rasterised by `limb.raster` (librsvg-2 via cairo); no browser is
 involved and no image is read. Needs `.venv/` at the repository root with `numpy`.
 
-Two people who had not seen the source, the prose, or each other's notes were shown that PNG alone and
-asked the same seven questions. Their full reports are `evidence/r32/READ-e.md` and `READ-g.md`,
-reproduced unedited — so their headers still name the path the PNG had before it was published here,
-and their hashes are the check that they read this PNG.
+Two **independent AI reader agents**, each one started in its own directory with no more than that
+PNG's path and the same seven questions and told to open nothing else, answered from the pixels; each
+made its own magnified crops and closed its report with a line confirming it had opened no other file.
+Their full reports are `evidence/r32/READ-e.md` and `READ-g.md`, reproduced unedited — so their headers
+still name the path the PNG had before it was published here, and the hashes they record are the check
+that the bytes they read are the bytes shipped.
+
+**They are not people: no human has read this frame.** What they were blind to is the author's source,
+prose and each other's notes; what they were not blind to is the question list, which the coordinator
+wrote and which names the scene's elements (a carried object, a door, rain, who gives way). So the test
+here is whether the picture answers those questions — not whether a reader given no question at all
+would volunteer the same story.
 
 **What both got, from pixels only.** A wooden chair, carried, both hands on the back rail, legs
 hanging clear of the ground ("not a guess", `READ-e`; "Not a guess", `READ-g`). One doorway and one
@@ -52,8 +60,9 @@ courtesy. `§10` lists the measured causes and which of them were left in on pur
 ## The rejected frame, kept because it is evidence
 
 `rejected/r34/` is a later build that moved the brass onto the leaf's free stile and laid the pale
-figure's boots flat. Two fresh cold readers found the grip **worse** — "a hovering yellow dot beside a
-flat hand" — so r32 stayed the shipped frame. `rejected/r34-src/` rebuilds it byte for byte
+figure's boots flat. Two further reader agents, each given only the r34 PNG, agreed that the fix had
+made nothing clearer: one measured the grip as \*\*worse\*\* — "a hovering yellow dot beside a flat hand" —
+and the other did not name the hand at all. So r32 stayed the shipped frame. `rejected/r34-src/` rebuilds it byte for byte
 (PNG `c24fce10…`, SVG `e64b306b…`); `rejected/r34/READ-h.md` and `READ-i.md` are the reads that
 decided against it, and `READERS-ON-THE-FRAME.md` §10 has the reasoning. The lesson kept at the line
 that matters: **moving a symbol to the right place is not drawing contact** — draw the curled fingers
@@ -71,7 +80,7 @@ and the shadow under them first, place the brass last.
 | `door/parts_b.py` | B, the person entering, and the chair |
 | `door/parts_a.py` | A, the person giving way, and the hand on the leaf |
 | `vendor/` | `vector_visibility.py` and `limb.py` copied unmodified; hashes in `vendor/PROVENANCE.md` |
-| `evidence/r32/` | the shipped frame and both blind reads of it |
+\| `evidence/r32/` \| the shipped frame and both no-context reads of it (AI readers; see above) \|
 | `rejected/r34/`, `rejected/r34-src/` | the built-then-rejected follow-up, its reads, its source |
 | `READERS-ON-THE-FRAME.md` | reader claim → change, the whole revision history, and §10 on what is still wrong |
 | `REBUILD.md` | the entry, the hashes, and what a run needs and writes |

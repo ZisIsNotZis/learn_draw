@@ -1,4 +1,13 @@
-# What two cold readers saw, and why
+# What two no-context reader agents saw, and why
+
+**Provenance, added on publication.** Every reader named in this file is an independent AI agent. Each
+was started in its own directory, given one PNG path and the same question list, and told to open no
+other file; each closed its report with a confirmation line. No human has read any frame here. The
+question list is the coordinator's and names the scene's elements (a carried object, a door, rain, who
+gives way), so a read answers *those* questions — it is not a record of what a stranger would
+volunteer. Where this file says "stranger" or "seen nothing", it means "given no source, prose or
+other reader's notes".
+
 
 Written 2026-11-27 by the reader-b investigator, **before** touching any drawing code. It records
 evidence, not a fix. The picture it describes is not mine to change until the ownership question in
@@ -212,12 +221,12 @@ Two things this round taught, which the earlier rounds could not:
 
 Where the yielded-ground reading now stands is recorded in the reader reports for r32, which are
 kept beside this file's evidence. This section states the changes and their reasons, not a verdict
-about what a stranger sees.
+about what a reader with no context sees.
 
 ## §10 The two r32 reads, and what is still wrong in the shipped frame
 
-Two readers who had not seen r26, the source, or each other's notes were shown
-`evidence/r32/artwork.png` (`23a79a85…`) and asked the same seven questions.
+Two independent reader agents, each given only `evidence/r32/artwork.png` (`23a79a85…`) and the same
+seven questions — no source, no prose, no other reader's notes — were asked to answer from the pixels.
 
 **What the frame now carries without help.** Reader-e: "A person in a dark hooded coat… carrying a
 wooden chair upright against their chest… A second person in a pale long coat stands just outside
@@ -226,7 +235,7 @@ leaf." Reader-g, independently: the chair is "unambiguous and clearly lifted… 
 back rail"; one doorway, one floor ("floor values are identical at x=8 and x=450"); rain reads as
 "now".
 
-**Corrected on publication: that is not "the brief's sentence in two strangers' words."** The nouns
+**Corrected on publication: that is not "the brief's sentence in two readers' words."** The nouns
 survive both reads — a chair, a doorway, one floor, a hand on the leaf — but the sentence does not.
 Reader-e concluded "one arrives with a chair, the other holds the door open for them"; reader-g
 concluded two people **passing each other in a narrow gap**, with the dark figure leaving, and
@@ -266,7 +275,7 @@ than agreement but is not the same thing as a pass. Compare `evidence/r32/READ-e
    keeping: "one figure must be visibly stopped with both feet flat and weight back, and a lit floor
    strip must run between their feet." Reader-e read the same figure as "mid-step, not waiting: her
    left heel is down with the toe lifted". Both are reading the toe-off added in r26 — a cue meant to
-   say *yielding* that two strangers read as *leaving*. A cue that inverts its own meaning is worse
+   say *yielding* that two readers read as *leaving*. A cue that inverts its own meaning is worse
    than no cue, and it should come out if the frame is opened again.
 5. **Smaller, measured, unfixed:** no shoe in the frame casts a shadow (reader-g, by value probe — the
    light stripe at y≈743–744 is a floorboard highlight); two pale-cyan dots at (167,452) and (180,452)
@@ -282,8 +291,9 @@ leaf's own iron, so the only yellow in the frame is the thing a hand is closed o
 r34 = r33 + a second change (finding 4): A's boots turned to point at the doorway and both laid flat
 on the boards, the r26 toe-off removed, a lit sole edge and one contact shadow added under each boot.
 
-Two readers who had seen nothing were then shown `rejected/r34/artwork.png` (`c24fce10…`) and asked
-the same questions (`rejected/r34/READ-h.md`, `READ-i.md`). What they said decided against shipping it:
+Two further reader agents, each given only `rejected/r34/artwork.png` (`c24fce10…`), were shown that
+frame and asked the same kind of question list (six items, slightly reworded; their headings are in
+the two reports) (`rejected/r34/READ-h.md`, `READ-i.md`). What they said decided against shipping it:
 
 - **The grip got worse, not better, in both reads.** Reader-i, at 8x: "the knob is drawn on the door's
   *edge*, not its face, and is clipped by the palm's lower contour instead of being enclosed by it;
@@ -298,8 +308,8 @@ the same questions (`rejected/r34/READ-h.md`, `READ-i.md`). What they said decid
   not remove the walking reading; it moved it to the legs.
 - **The blurbs that carry the frame fell over.** Reader-h read the *chair as upside down* and said it
   first read as a ladder at 1x; reader-i could not tell in from out at all. Neither is a new defect of
-  r34 — both are in the r32 reads too — but a second blind round adds no evidence for r32 and the r34
-  frame is measurably weaker on the one element (the grip) it was built to fix.
+  r34 — both are in the r32 reads too — but a second no-context round adds no evidence for r32 and the
+  r34 frame is measurably weaker on the one element (the grip) it was built to fix.
 
 So **r32 stays the shipped frame**, and the two cold reads of r34 are kept in `rejected/r34/` rather
 than thrown away, because they are the evidence for this decision. The r34 source is kept in
