@@ -5,14 +5,14 @@ thing it wraps. This measures, per column through each grip, the vertical run of
 of the darker side band, and the run of skin, so we can say how much of the object's thickness is
 still visible while the hand is on it.
 
-    .venv/bin/python .scratch/3369-haul/look/measure_grip_budget.py
+    .venv/bin/python .scratch/3369-haul/probes/measure_grip_budget.py
 """
 from pathlib import Path
 
 import numpy as np
 from PIL import Image
 
-HERE = Path("/mnt/d/vibe/learn_draw/.scratch/3369-haul")
+HERE = Path(__file__).resolve().parent.parent
 FACE = {(217, 211, 195), (206, 200, 185)}
 BAND = {(180, 174, 158), (161, 154, 130), (158, 151, 130), (184, 176, 144)}
 SKIN = {(154, 108, 82), (160, 117, 92), (108, 76, 57), (111, 78, 59), (140, 96, 72),

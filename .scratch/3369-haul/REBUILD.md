@@ -130,13 +130,16 @@ It does **not** guarantee that a hand *reads* as gripping — see `NOTES.md`, wh
 Neither is asserted by any report field, and both were found by looking at pixels rather than at the
 source. Both are **fixed in r9**; they are kept here because the fix is the interesting part.
 
-1. **`shade()` overflows and emits an invalid colour. — FIXED (r7, `figure.py::_chan`).**
+1. **`shade()` overflowed and emitted an invalid colour. — FIXED in r6 (`figure.py::_chan`).**
    `shade(code, k)` with `k > 1` used to map `v + (255-v)*(k-1)` without clamping, so a bright request
    crossed 255 and the three channels concatenated into a nine-digit string: `shade("#3c3a36", 2.1)`
    returned `"#112112113"`. `rail-top` was drawn with it, librsvg dropped the invalid fill, and the
-   handrail's lit edge rendered as **86 px of pure black** (bbox x 304–389, y 374–452 on r5). The clamp
-   lives in `_chan()` now, so no caller can emit an out-of-range colour. Measured on r9: **0 pure black
-   pixels in the whole PNG**, and the rail's lit edge is present.
+   handrail's lit edge rendered as pure black (bbox x 304–389, y 374–452 on r5). The clamp lives in
+   `_chan()` now, so no caller can emit an out-of-range colour.
+
+   Measured on the shipped files, all ten revisions (`REUSE.md` has the table): the invalid hex is
+   present in r0–r5 and gone from r6 on; pure-black pixels are 163 / 139 / 139 / 120 / 86 / 86 for
+   r0–r5 and **0 in r6–r9**. An earlier draft of this line said r7; the PNGs say r6.
 
 2. **The handrail's lower end. — changed in r7, still softened by B's sleeve.** `parts_stair.wall()`
    used to run the rail to `(BOTTOM_X, STREET_Y + RAIL_RISE)` with no terminating post. r7 moved the

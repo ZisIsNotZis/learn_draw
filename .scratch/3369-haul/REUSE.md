@@ -39,8 +39,8 @@ reason the picture exists. Unchanged from the doorway's verdict: the most valuab
 for this kind of work.
 
 **5. The unprimed-reader loop — transferred as an instrument, and it is the reason this frame improved
-at all.** Eleven cold-read reports across r0–r4 drove four of the five revisions (r1 exists purely to
-answer three reads of r0). The r0 round found the detached far hand, the collar-knob and the shoulder
+at all.** Eleven cold-read reports across r0–r4 drove four revisions — r1, r2, r3 and r4 (r1 exists
+purely to answer three reads of r0; r5 is the answer to r4's three). The r0 round found the detached far hand, the collar-knob and the shoulder
 wing — none of which the author could see. That mechanism works.
 
 ---
@@ -143,14 +143,24 @@ only an unprimed reader proves the sentence. The two checks are not substitutes 
 A slice that ships with a green `verify.py` and no cold read has checked nothing about whether the
 picture works.
 
-**A defect class nothing in the loop catches: the invalid colour.** `haul/figure.py::shade()` does not
-clamp above 255, so `shade("#3c3a36", 2.1)` returns the nine-digit string `#112112113`. `rail-top` uses
-it; librsvg drops the fill and 86 px render pure black, so the handrail's lit edge — the one
-high-contrast line that makes a rail read — has never been in the picture. `verify.py` is green on it,
-every report field is green on it, and six revisions and eleven reader reports passed over it. It was found by
-grepping the shipped SVG for colours that are not six hex digits. **That grep belongs in the method's
-checks**, alongside the byte comparison, because it is cheap, mechanical, and caught something four cold
-reads did not.
+**A defect class nothing in the loop catches: the invalid colour.** Until r5, `haul/figure.py::shade()`
+did not clamp above 255, so `shade("#3c3a36", 2.1)` returned the nine-digit string `#112112113`.
+`rail-top` used it; librsvg dropped the fill and the handrail's lit edge — the one high-contrast line
+that makes a rail read — was **not in the picture**. `verify.py` was green on it, every report field
+was green on it, and **six revisions and eleven reader reports** passed over it (r0–r5 shipped the
+invalid colour; all eleven reads of r0–r4 missed it).
+
+Measured, per revision, on the shipped SVGs and PNGs (`grep` for non-6-digit hex; count of pure-black
+pixels):
+
+| r0 | r1 | r2 | r3 | r4 | r5 | r6 | r7 | r8 | r9 |
+|---|---|---|---|---|---|---|---|---|---|
+| 1 bad hex, 163 black px | 1 / 139 | 1 / 139 | 1 / 120 | 1 / 86 | 1 / 86 | 0 / 0 | 0 / 0 | 0 / 0 | 0 / 0 |
+
+The clamp (`figure.py::_chan`) landed in **r6**, not r7 — `REBUILD.md` said r7 in its first draft and
+the PNGs disagree. It was found by grepping the shipped SVG for colours that are not six hex digits.
+**That grep belongs in the method's checks**, alongside the byte comparison, because it is cheap,
+mechanical, and caught something eleven cold reads did not.
 
 **Stale pointers.** `verify.py` once hard-coded `evidence/r0` and reported four false `MISMATCH` lines
 against a correct tree (false failure, not false pass — fixed to pick the highest `rN`). And this file
@@ -163,18 +173,21 @@ would have caught it, and belongs next to the byte comparison.
 
 ## The cost, honestly
 
-Five revisions, eleven cold-read reports, one subject. Three of the five (r1, r2, r5) fixed defects
-that were *invisible to the author and obvious to a reader*: r1 answered three r0 reads in one pass, r2
-killed the sleeve cape via the tube fillet, r5 gave the landing the mass a reader had measured as
-missing. That is the loop working at its best.
+Five revisions were read (r0–r4): eleven cold-read reports, one subject. r5 was never read — it was the
+answer to r4's reads. Across the whole slice that is nineteen reads of nine revisions by sixteen agents
+(`READERS-ON-THE-FRAME.md` has the index). Three revisions (r1, r2, r5) fixed defects that were
+*invisible to the author and obvious to a reader*: r1 answered three r0 reads in one pass, r2 killed the
+sleeve cape via the tube fillet, r5 gave the landing the mass a reader had measured as missing. That is
+the loop working at its best.
 
 One revision (r3) attacked the weight failure and did **not** succeed — readers still do not see weight
 in r3, r4 or r5. One (r4) added the thickness the r3 reader explicitly asked for and delivered it: two
 readers independently measured a 76–86 px perpendicular section with an 8–9 px near-edge face.
 
-The ratio is the honest headline: four of five revisions were reader-driven, and the one the author
-drove from a number (r3, the weight fix) is the one that failed. Weight is not addressable by editing
-the figure that does not read as heavy; it needs a new element, which is why it is still open.
+The ratio is the honest headline: of the five revisions after r0, four were driven by a read (r1, r2,
+r4, r5) and one by a number (r3, the weight fix) — and the one driven by a number is the one that
+failed. Weight is not addressable by
+editing the figure that does not read as heavy; it needs a new element, which is why it is still open.
 
 What I would do differently: run the invalid-colour and stale-citation greps first, before the first
 reader, because both are one-line checks and both stayed in through six builds. And accept earlier that

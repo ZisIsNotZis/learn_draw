@@ -1,6 +1,10 @@
 """Measure the grips in any render of this picture: is the skin on the load, or in the air?
 
-    python look/measure_grips.py OUTDIR [PREFIX]
+    .venv/bin/python .scratch/3369-haul/probes/measure_grips.py OUTDIR [PREFIX]
+
+OUTDIR must contain artwork.png - an --out directory from build-haul.py is the intended input.
+It writes OUTDIR/grip-measure.json, so pointing it at evidence/rN leaves an extra file inside the
+shipped revision; copy the PNG elsewhere if you want to keep the tree clean.
 
 Reads OUTDIR/artwork.png and the slice's own world module, and reports for each hand how many skin
 pixels lie on the load's pale face, on its side band, and past the band over bare background. The
@@ -20,7 +24,7 @@ from pathlib import Path
 import numpy as np
 from PIL import Image
 
-HERE = Path("/mnt/d/vibe/learn_draw/.scratch/3369-haul")
+HERE = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(HERE / "vendor"))
 from haul import world as W  # noqa: E402
@@ -29,6 +33,10 @@ SKIN = [(154, 108, 82), (160, 117, 92), (132, 93, 71), (108, 76, 57), (111, 78, 
 
 
 def main():
+    if len(sys.argv) < 2:
+        print("usage: measure_grips.py OUTDIR [PREFIX]  (OUTDIR must contain artwork.png;\n"
+              "it writes OUTDIR/grip-measure.json, so do not point it at evidence/rN)")
+        sys.exit(2)
     out = Path(sys.argv[1])
     png = out / "artwork.png"
     if len(sys.argv) > 2:

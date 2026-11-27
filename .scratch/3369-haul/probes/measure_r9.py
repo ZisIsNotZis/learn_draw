@@ -7,7 +7,7 @@ Questions it answers, all from pixels:
   3. how much sag does the spine show, and does either trunk counter-lean?
   4. how many skin px sit over bare background (the r8 defect TIP_BANDS fixed)?
 
-    .venv/bin/python .scratch/3369-haul/look/measure_r9.py
+    .venv/bin/python .scratch/3369-haul/probes/measure_r9.py
 """
 import json
 from pathlib import Path
@@ -15,7 +15,7 @@ from pathlib import Path
 import numpy as np
 from PIL import Image
 
-HERE = Path("/mnt/d/vibe/learn_draw/.scratch/3369-haul")
+HERE = Path(__file__).resolve().parent.parent
 
 FACE = {(217, 211, 195), (206, 200, 185)}          # the slab's two face tones
 BAND = {(180, 174, 158), (161, 154, 130), (158, 151, 130)}

@@ -7,7 +7,9 @@ and a third time with the rasteriser deliberately removed, which must **fail** a
 third run is the check that cannot be fooled, not a third successful build (`REBUILD.md`).
 
 Revision history, in one line: r0–r5 fixed the load's *shape* (thickness, side band, the landing's
-mass) from six cold reads; r6–r9 fixed the *grip* and the *posture* from eight more. Everything from
+mass) from eleven cold reads of r0–r4; r6–r9 fixed the *grip* and the *posture* from eight more.
+Nineteen reads of nine revisions by sixteen agents in all; r5 was never read (it was the answer to r4's
+reads). Everything from
 "What the measured numbers say" to "r5 — what changed" below is the r4/r5 round and is kept because
 cold reports quote its coordinates; the r6–r9 section is the current state of the claims.
 
@@ -221,7 +223,9 @@ note makes.
 
 **Two stale claims earlier in this file, corrected here rather than deleted.** (1) The `shade()`
 overflow under "Deliberately not fixed" and "Known defects" is **fixed**: the clamp landed in
-`haul/figure.py::_chan()` in r7, and r9 renders **0 pure black pixels**. The r5 note argued for one
+`haul/figure.py::_chan()` in **r6**, not r7 (measured on the shipped SVGs and PNGs: the invalid
+`#112112113` is present in r0–r5 and gone from r6 on; pure black px run 163/139/139/120/86/86 for
+r0–r5 and 0 in r6–r9), and r9 renders **0 pure black pixels**. The r5 note argued for one
 defect per revision; that was right for r5 and is now spent. (2) The r5 section says the weight
 failure needs "a new element" (a shadow or a contact patch). r9 took the cheaper half instead — a real
 counter-lean. No cast shadow is drawn in any revision, and none is claimed.
@@ -231,7 +235,9 @@ counter-lean. No cast shadow is drawn in any revision, and none is claimed.
 All three measured on `evidence/r9/artwork.png`.
 
 - **The grip is painted on the load's face, not across its edge.** Measured: pale face visible on both
-  sides of the skin in 14 rows at A, 6 at B. This is the honest limit after nine blind reads, and it
+  sides of the skin in 14 rows at A, 6 at B (`probes/enclosure_test.py`, TEST 3). This is the honest
+  limit after eight blind reads that asked exactly this question (r6–r9), two of which had already
+  measured it unprompted on r3 and r4, and it
   is not fixable by moving the hand: shifting `GRIP_U` or lengthening `HEEL_CM` was tried and rejected
   by measurement (the palm buries under the carrier's own coat, or the mitt collapses to a sliver).
   The fix is for the hand to straddle the contour — tips on the side band, palm on the face — and

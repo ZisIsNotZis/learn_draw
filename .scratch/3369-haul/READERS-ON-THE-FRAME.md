@@ -13,14 +13,24 @@ posture did and did not move them.
 
 ## The rounds
 
+**19 reads of 9 revisions, by 16 reader agents.** Three early readers read two revisions each, so the
+count of reads is not the count of agents. This table is the whole index; `readers/` ships the last
+eight verbatim, and the earlier eleven are summarised in `NOTES.md` with their quotes.
+
 | revision | PNG sha256 (first 8) | readers | what the round was for |
 |---|---|---|---|
+| `r0` | `c7738894` | a, b, c | first build |
+| `r1` | `54f2e880` | d, e, f | answered r0's reads: far hands dropped, collars reseated, sleeve leak fixed |
+| `r2` | `268b6967` | g | `tube.limb()` — the sleeve stopped being a cape |
+| `r3` | `fe43001e` | h | knee joints, sag, pinched/bulged load |
+| `r4` | `7a50d680` | b, c, g | side band → thickness (b and c re-read; g read r2 before) |
+| `r5` | `9aed4261` | *none* | the landing's mass — the answer to r4's reads, never read itself |
 | `r6` | `397ea372` | j, k | grip rewritten as one hook; arms solved to the solved wrist |
 | `r7` | `b3ab5908` | l, m | hand datums from `world.contour()`; droop windowed between the grips |
 | `r8` | `f8af0c65` | n, p | `TIP_BANDS` 1.55 → 1.02 — no fingertip over bare background |
 | `r9` | `006b8845` | q, r | `SAG` 12 → 15 cm; B's hip 8 cm toward the load |
 
-`r0`–`r5` had eleven readers of their own; their findings are summarised in `NOTES.md`.
+There is no `r10`, and no reader has ever seen a revision that is not in this table.
 
 ---
 
@@ -47,10 +57,19 @@ This is the frame's single persistent failure, and every reader found it without
   the painted surface, not gripping an edge." That sentence turned out to be the correct diagnosis
   and the others were symptoms.
 
-Eight readers, four revisions, one sentence each. This is not a disagreement about taste; it is a
-measurement they all reproduced. The one thing they do not agree on is *why*: for q, l and m the hand
-is beside the edge; for p and r, above and below it. Both can be true at once, and the pixels at A
-say they are — a thumb above, fingers below, and no pressure between.
+These eight readers, four revisions, one sentence each. This is not a disagreement about taste; it is a
+measurement all eight reproduced. The one thing they do not agree on is *why*: for q, l and m the hand
+is beside the edge; for p and r, above and below it. Both can be true at once, and the pixels at A say
+they are — a thumb above, fingers below, and no pressure between.
+
+**What the eleven earlier reads do and do not add.** They were asked different questions — the object's
+material, the stair, who is where — and their grip remarks are not uniform: h (r3) measured it hardest
+("one grip is over the face, the other under the edge; neither closes round anything"), b (r4) found
+the right hand overlapping the slab in only **3 columns**, c (r4) found the band instead of the grip, a
+(r0) described both hands as in front of the near face and did **not** call that a failure. So the
+honest statement is narrower than "nineteen readers agreed": the eight readers asked *does a hand
+enclose the edge* all said no, and three of the eleven earlier ones measured the same thing without
+being asked. The rest never put the question. The archive is nineteen reads; the vote is eight.
 
 **The test they converged on, and why it was the wrong question.** Most readers of r7/r8 phrased it
 as: *in any row through a hand, is a run of the object's pale face strictly between two runs of
@@ -78,7 +97,8 @@ simply stops in the middle of the pale surface."
 (`GRIP_U`) pushes the palm heel under the carrier's own coat. Lengthening the heel reach puts the mitt
 outside the arm's span. The one experiment with a physical argument — drawing the slab's edge as a
 crease **across** the hand, since a closed hand hides the edge it grips — was built with
-`probes/r9try.py` (a variant build; the trial PNGs are not shipped) and rejected at the time on the
+`probes/r9try.py` (a variant build; the trial PNGs are not shipped, and the script is historical — it
+needs the author's `look/` tree, see `probes/README.md`) and rejected at the time on the
 0-rows test. That rejection now has to be
 re-examined, because the test it was judged by is the one this document has just shown to be wrong.
 Re-measured with the both-sides test, on the variant's own PNG: **crease 10 rows at A and 6 at B,
