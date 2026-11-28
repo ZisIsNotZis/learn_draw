@@ -1,0 +1,12 @@
+{
+  "version": "v001",
+  "label": "发布版《叶下》",
+  "parent": null,
+  "base": "c0170171141a0f44b139a5a2e724e40225c1a61b",
+  "scene": "pond",
+  "placement": "published",
+  "sha256": {
+    "art.png": "7f32eafd0887f1d04778af3b7dea16387b7135c2fa12c16237f9c74660ff0fd9",
+    "art.svg": "ef95618d86896d82ab227f00772b721c9771a9429759e93da55ffbff979e677e"
+  }
+}

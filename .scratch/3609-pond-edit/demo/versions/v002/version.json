@@ -1,0 +1,12 @@
+{
+  "version": "v002",
+  "label": "露一只眼",
+  "parent": "v001",
+  "base": "c0170171141a0f44b139a5a2e724e40225c1a61b",
+  "scene": "pond",
+  "placement": "peek",
+  "sha256": {
+    "art.png": "03fce5fa22472f33fdd48883a929c58d8b97ec3fdbe45b3e66e9ed2569a5278a",
+    "art.svg": "263d7c4da1f9be7beeff473c6aa301e4e2f096f5c5922104ed7b4148fbced099"
+  }
+}

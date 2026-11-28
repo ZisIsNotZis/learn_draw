@@ -1,10 +1,7 @@
 #!/usr/bin/env python3
 """在《末班以前》里选部件、预览、调整遮挡关系和保存版本。"""
 import argparse
-from hashlib import sha256
-import json
 from pathlib import Path
-import re
 import sys
 import tempfile
 
@@ -12,6 +9,9 @@ HERE = Path(__file__).resolve().parent
 # The one scene adapter is private to the editor; edit commands are the user API.
 sys.path.insert(0, str(HERE.parent / '3586-scene'))
 import scene
+
+sys.path.insert(0, str(HERE.parent / '3628-edit-versions'))
+from edit_versions import ART_FILES, Document
 
 NAMES = {'fox': '狐狸', 'side-glass': '右侧透明挡板', 'post': '不透明立柱'}
 RELATIONS = {'published': '发布原样（未指定新的狐狸／挡板关系）',
@@ -21,102 +21,17 @@ RELATION = 'fox / side-glass'
 FIXED = 'post 在 fox 前（固定，保持原遮挡）'
 
 
-def write_json(path, data):
-    with tempfile.NamedTemporaryFile(mode='w', encoding='utf-8', dir=path.parent,
-                                     prefix='.' + path.name, delete=False) as out:
-        tmp = Path(out.name)
-        json.dump(data, out, ensure_ascii=False, indent=2)
-        out.write('\n')
-    try:
-        tmp.replace(path)
-    finally:
-        tmp.unlink(missing_ok=True)
-
-
-def read_json(path):
-    return json.loads(path.read_text(encoding='utf-8'))
-
-
-def digest(path):
-    return sha256(path.read_bytes()).hexdigest()
-
-
-class Document:
-    def __init__(self, folder):
-        self.folder = folder.resolve()
-        self.state_file = self.folder / 'document.json'
-        self.versions = self.folder / 'versions'
-
-    def state(self):
-        if not self.state_file.is_file():
-            raise ValueError('这不是编辑文档，请先运行 init。')
-        state = read_json(self.state_file)
-        if state.get('base') != BASE or state.get('draft') not in RELATIONS:
-            raise ValueError('不是此发布版的有效编辑文档。')
-        return state
-
-    def update(self, current, draft):
-        write_json(self.state_file, {'base': BASE, 'current': current, 'draft': draft})
-
-    def version_dir(self, version):
-        if not isinstance(version, str) or not re.fullmatch(r'v[0-9]{3,}', version):
-            raise ValueError('版本号写作 v001、v002 …')
-        folder = self.versions / version
-        if not (folder / 'version.json').is_file():
-            raise ValueError(f'找不到版本 {version}。')
-        return folder
-
-    def version(self, version):
-        folder = self.version_dir(version)
-        meta = read_json(folder / 'version.json')
-        if (meta.get('version') != version or meta.get('base') != BASE
-                or meta.get('relation') not in RELATIONS):
-            raise ValueError(f'{version} 不是有效版本。')
-        return folder, meta
-
-    def ids(self):
-        return sorted((p.name for p in self.versions.iterdir()
-                       if p.is_dir() and re.fullmatch(r'v[0-9]{3,}', p.name)),
-                      key=lambda v: int(v[1:]))
-
-    def store(self, relation, label, parent):
-        version = f'v{max((int(v[1:]) for v in self.ids()), default=0) + 1:03d}'
-        target = self.versions / version
-        with tempfile.TemporaryDirectory(prefix='.render-', dir=self.versions) as stage:
-            rendered = Path(stage) / 'version'
-            rendered.mkdir()
-            paths = render(relation, rendered)
-            write_json(rendered / 'version.json', {
-                'version': version, 'label': label, 'parent': parent, 'base': BASE,
-                'relation': relation, 'sha256': {p.name: digest(p) for p in paths},
-            })
-            rendered.rename(target)
-        self.update(version, relation)
-        return version
-
-    def existing(self, version):
-        folder, meta = self.version(version)
-        for name in ('art.svg', 'art.png'):
-            path = folder / name
-            if not path.is_file() or digest(path) != meta['sha256'].get(name):
-                raise ValueError(f'{version} 的 {name} 缺失或已更改；未修改文档。')
-        return folder, meta
-
-
-def render(relation, folder):
+def render(relation, svg, png):
     if relation != 'published' and not __debug__:
         raise RuntimeError('请不要用 python -O 运行 CPU 渲染。')
-    svg, png = folder / 'art.svg', folder / 'art.png'
     scene.render(relation, svg, png)
-    return svg, png
 
 
-def show(doc, version):
-    folder, meta = doc.existing(version)
-    print(f'{version}  {meta["label"]}  ← {meta["parent"] or "发布源"}')
-    print(RELATIONS[meta['relation']] + '；' + FIXED)
-    for name in ('art.png', 'art.svg'):
-        print(f'{name}: {folder / name}')
+def show(version):
+    print(f'{version.id}  {version.label}  ← {version.parent or "发布源"}')
+    print(RELATIONS[version.edit] + '；' + FIXED)
+    for name in ART_FILES:
+        print(f'{name}: {version.folder / name}')
 
 
 def preview(doc, relation, parts):
@@ -124,13 +39,12 @@ def preview(doc, relation, parts):
 
     # Every preview is an actual render. Native-scale crop, no labels or overlay.
     rendered = doc.folder / 'previews' / relation
+    png = doc.open('v001').folder / 'art.png' if relation == 'published' else None
     rendered.mkdir(parents=True, exist_ok=True)
-    if relation == 'published':
-        frozen, _ = doc.existing('v001')
-        png = frozen / 'art.png'
-    else:
+    if png is None:
         with tempfile.TemporaryDirectory(prefix='.render-', dir=rendered) as stage:
-            _, raster = render(relation, Path(stage))
+            raster = Path(stage) / 'art.png'
+            render(relation, Path(stage) / 'art.svg', raster)
             png = rendered / 'art.png'
             raster.replace(png)
     boxes = [scene.PARTS[p] for p in parts]
@@ -175,53 +89,38 @@ def parser():
 def main(argv=None):
     p = parser()
     args = p.parse_args(argv)
-    doc = Document(args.doc)
     try:
+        doc = Document(args.doc, identity={'base': BASE}, edit_key='relation',
+                       variants=RELATIONS, render=render)
         cmd = args.command
         if cmd == 'init':
-            # Don't reuse a folder with unrelated files or an existing document.
-            if doc.folder.exists() and (not doc.folder.is_dir() or any(doc.folder.iterdir())):
-                raise ValueError('init 需要一个新的或空的目录，不会覆盖已有文件。')
-            doc.versions.mkdir(parents=True)
-            show(doc, doc.store('published', '发布版《末班以前》', None))
-            return 0
-        state = doc.state()
-        current, draft = state['current'], state['draft']
-        if cmd == 'layers':
-            _, saved = doc.version(current)
-            print(f'当前：{current}；草稿：{RELATIONS[draft]}' + ('（未保存）' if draft != saved['relation'] else ''))
+            show(doc.init('发布版《末班以前》'))
+        elif cmd == 'layers':
+            saved, draft = doc.status()
+            print(f'当前：{saved.id}；草稿：{RELATIONS[draft]}' + ('（未保存）' if draft != saved.edit else ''))
             for key, label in NAMES.items():
                 print(f'  {key:12} {label}')
             print(f'可改：{RELATION}（move fox front|behind side-glass）。{FIXED}。')
             print('选部件看局部：preview PART [PART ...]；含 fox 时对准与狐狸相接的区域。')
         elif cmd == 'preview':
+            _, draft = doc.status()
             preview(doc, draft, list(dict.fromkeys(args.parts)))
         elif cmd == 'move':
             if (args.part, args.anchor) != ('fox', 'side-glass'):
                 raise ValueError(f'这个切片只开放 {RELATION}。{FIXED}。')
-            doc.update(current, args.where)
+            doc.move(args.where)
             print(f'草稿：{RELATIONS[args.where]}；{FIXED}。运行 preview 看图，save 保存。')
         elif cmd == 'save':
-            _, saved = doc.existing(current)
-            if draft == saved['relation']:
-                raise ValueError('没有未保存的关系变动。')
-            if not args.label.strip():
-                raise ValueError('版本名不能为空。')
-            show(doc, doc.store(draft, args.label.strip(), current))
+            show(doc.save(args.label))
         elif cmd == 'open':
-            show(doc, args.version or current)
+            show(doc.open(args.version))
         elif cmd == 'history':
-            for version in doc.ids():
-                _, meta = doc.version(version)
-                mark = '*' if version == current else ' '
-                print(f'{mark} {version} ← {meta["parent"] or "发布源"}：{meta["label"]}；{RELATIONS[meta["relation"]]}')
+            current, versions = doc.history()
+            for version in versions:
+                mark = '*' if version.id == current else ' '
+                print(f'{mark} {version.id} ← {version.parent or "发布源"}：{version.label}；{RELATIONS[version.edit]}')
         elif cmd == 'restore':
-            _, saved = doc.version(current)
-            if draft != saved['relation'] and not args.discard:
-                raise ValueError('有未保存的草稿；先保存，或加 --discard 明确丢弃。')
-            _, meta = doc.existing(args.version)
-            doc.update(args.version, meta['relation'])
-            show(doc, args.version)
+            show(doc.restore(args.version, discard=args.discard))
     except (OSError, RuntimeError, ValueError, AssertionError) as exc:
         p.exit(1, f'编辑器：{exc}\n')
     return 0

@@ -4,7 +4,7 @@
 
 # learn_draw
 
-> **开发中。** 已发布八幅原创画。[《末班以前》](.scratch/3567-transfer/RESULT.md)由第一次接手的作者用简短画法和现成 CPU 工具完成。两位盲读者都看出立柱遮住的是同一只狐狸。可以用[本地编辑入口](.scratch/3586-edit/README.md)预览狐狸和挡板的前后关系、另存并恢复。 [《叶下》](.scratch/3546-pond/README.md)保留了深度对照。
+> **开发中。** 已发布八幅原创画。[《末班以前》](.scratch/3567-transfer/RESULT.md)由第一次接手的作者用简短画法和现成 CPU 工具完成。两位盲读者都看出立柱遮住的是同一只狐狸。可以用[本地编辑入口](.scratch/3586-edit/README.md)预览狐狸和挡板的前后关系、另存并恢复。 [《叶下》](.scratch/3546-pond/README.md)保留了深度对照，也可以[挪动大睡莲叶](.scratch/3609-pond-edit/README.md)让鱼眼露出来。两幅画共用[版本核对与恢复规则](.scratch/3628-edit-versions/README.md)。
 
 *把绘画当作一项可计算的手艺来学——每张图都由声明的部件、关系和深度构成，并按照事先写好的验收线逐条评判。*
 
