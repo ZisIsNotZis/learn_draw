@@ -4,13 +4,15 @@
 
 # learn_draw
 
+> **In development.** Five original drawings are published. The latest [stair-haul study](.scratch/3369-haul/README.md) keeps revisions r0–r15, independent readings and a command to rebuild r15.
+
 *Learning to draw as a computed skill — every picture built from declared parts, relations and depth, and judged one term at a time.*
 
 **No diffusion, no pixel generation, no traced endpoint: the drawing itself is the deliverable, so each image is assembled from named components whose geometry is computed, whose visible cuts are decided by 3D depth, and whose quality is read against a written six-axis rubric by independent sighted reviewers before the person whose judgement it awaits ever looks at it.**
 
 ![The reference (left) and the project's own render of it (right), 1024×1024 each](.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/check/side-by-side.png)
 
-*The current advance: the reference `image.jpg` (left) beside `A-full-figure-v2` (right) — 62 parts in 32 objects, every landmark a relation, every visible cut computed by the depth engine, the reference closed after it seeded the layout. Side-by-side produced by `scripts/draw check`. The picture is whole and unfinished: its own independent review pair scores it A3 / B4 / C3 / D1–3 / E4–5 / F3–4, so it is not yet at the milestone bar, and its remaining defects are the person's reading to rank.*
+*An earlier articulated-figure study: the reference `image.jpg` (left) beside `A-full-figure-v2` (right) — 62 parts in 32 objects, every landmark a relation, every visible cut computed by the depth engine, the reference closed after it seeded the layout. Side-by-side produced by `scripts/draw check`. The picture is whole and unfinished: its own independent review pair scores it A3 / B4 / C3 / D1–3 / E4–5 / F3–4, so it is not yet at the milestone bar, and its remaining defects are the person's reading to rank.*
 
 ## See it, then check it — two original plates, no browser needed
 
