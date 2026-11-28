@@ -1,0 +1,108 @@
+{
+  "title": "Lowering a beam onto a trestle: one person carries it, one steadies it",
+  "svg_sha256": "249235b40f1e7432f37e24c131962e6c7d7046a8d490aabd1577dbdfe6e8b91e",
+  "png_sha256": "106f3bf87a82697f1895a13b18f7f495f14881d779bd093a70a27bd79fb52c95",
+  "pieces": 75,
+  "faces": 2681,
+  "visible_paths": 120,
+  "a_trunk_lean_deg": -16.0,
+  "a_trunk_lean_deg_legend": "hip->neck off vertical, measured toward the load; NEGATIVE = shoulders behind the hips",
+  "beam_mid_x_cm": 122.9,
+  "a_stance_cm": [
+    31.0,
+    61.0
+  ],
+  "beam_mid_outside_stance_cm": 61.9,
+  "beam_axis_at_carrier_cm": 112.8,
+  "beam_against_chest": true,
+  "a-arm-far_elbow_cm": [
+    39.6,
+    101.5
+  ],
+  "a-arm-far_wrist_cm": [
+    62.0,
+    88.3
+  ],
+  "a-arm-far_wrist_below_beam_cm": 7.57,
+  "a-arm-far_wrist_depth": 25.5,
+  "a-arm-far_hand_depth": 27.4,
+  "a-arm-far_hand_clear_of_sleeve": 1.9,
+  "a-arm-far_hand_clear_of_beam": 0.4,
+  "a-arm-far_hand_profile": "far",
+  "a-arm-far_hand_palm_px": [
+    23.0,
+    20.24
+  ],
+  "a-arm-far_hand_lobe_widths_px": [
+    8.74,
+    6.67
+  ],
+  "a-arm-far_hand_finger_rises_px": [
+    7.09,
+    9.49
+  ],
+  "a-arm-far_hand_valley_px": 1.89,
+  "a-arm-far_hand_thumb_rise_px": 4.09,
+  "a-arm-far_hand_shade_band": 0.5,
+  "a-arm-near_elbow_cm": [
+    51.1,
+    94.5
+  ],
+  "a-arm-near_wrist_cm": [
+    76.0,
+    87.1
+  ],
+  "a-arm-near_wrist_below_beam_cm": 7.57,
+  "a-arm-near_wrist_depth": 25.0,
+  "a-arm-near_hand_depth": 27.4,
+  "a-arm-near_hand_clear_of_sleeve": 2.4,
+  "a-arm-near_hand_clear_of_beam": 0.4,
+  "a-arm-near_hand_profile": "near",
+  "a-arm-near_hand_palm_px": [
+    25.0,
+    23.0
+  ],
+  "a-arm-near_hand_lobe_widths_px": [
+    7.5,
+    7.75
+  ],
+  "a-arm-near_hand_finger_rises_px": [
+    8.6,
+    11.2
+  ],
+  "a-arm-near_hand_valley_px": 2.0,
+  "a-arm-near_hand_thumb_rise_px": 4.2,
+  "a-arm-near_hand_shade_band": 0.5,
+  "depth_legend": "larger depth = nearer the viewer (measured in vendor/vector_visibility.py); a POSITIVE 'clear' means the hand is nearer than that thing",
+  "b_trunk_lean_deg": 0.0,
+  "b_guide_hand_x_cm": 193.0,
+  "b_guide_wrist_above_top_cm": 11.4,
+  "b_guide_knuckle_above_top_cm": 5.2,
+  "b_guide_palm_is_above_not_below": true,
+  "b_guide_wrist_depth": 17.6,
+  "b_guide_hand_depth": 27.6,
+  "b_guide_hand_clear_of_sleeve": 10.0,
+  "b_guide_palm_mass_above_top_edge_cm": 6.6,
+  "b_guide_fingertip_below_top_edge_cm": 2.6,
+  "b_guide_hand_depth_vs_beam": 0.6,
+  "b_guide_hand_depth_vs_beam_legend": "the palm is drawn in front of the beam's near face because the camera is level with the beam: there is no visible top surface to rest on. What makes it read as ON TOP is that the palm's mass is ABOVE the beam's top edge line, against background, and only the fingertips cross that line.",
+  "b_free_hand_x_cm": 242.4,
+  "b_free_hand_under_load": false,
+  "beam_right_end_x_cm": 197.8,
+  "beam_right_end_y_cm": 103.6,
+  "beam_under_end_cm": 88.6,
+  "trestle_x_cm": 198.0,
+  "trestle_saddle_y_cm": 84.6,
+  "saddle_gap_cm": 4.0,
+  "saddle_gap_px": 9.6,
+  "saddle_off_beam_end_cm": 0.2,
+  "beam_tip_deg_down_right": 3.2,
+  "trestle_past_receiver_cm": -35.0,
+  "beam_len_cm": 150.0,
+  "px_per_cm": 2.4,
+  "paper": [
+    700,
+    470
+  ],
+  "head_px": 55.2
+}

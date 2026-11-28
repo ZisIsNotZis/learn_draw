@@ -4,7 +4,7 @@
 
 # learn_draw
 
-> **In development.** Five original drawings are published. The latest [stair-haul study](.scratch/3369-haul/README.md) keeps revisions r0–r15, independent readings and a command to rebuild r15.
+> **In development.** Six original drawings are published. In the latest [beam handoff](.scratch/3446-handoff/README.md), four independent readers saw the left figure supporting the beam from below and the right figure steadying it from above. The drawing and its rebuild command are included. The [stair-haul study](.scratch/3369-haul/README.md) keeps revisions r0–r15.
 
 *Learning to draw as a computed skill — every picture built from declared parts, relations and depth, and judged one term at a time.*
 

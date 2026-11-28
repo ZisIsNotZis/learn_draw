@@ -1,0 +1,76 @@
+{
+  "title": "Lowering a beam onto a trestle: one person carries it, one steadies it",
+  "svg_sha256": "2883dac227ef09ec79d5f0e87ac3f99833cb9b42203dece8ca96ae739c0632f6",
+  "png_sha256": "1b8b075548f02d311e0989b5ca184ca58f9d6e585f7bf87604540ab45ad070e1",
+  "pieces": 68,
+  "faces": 2397,
+  "visible_paths": 111,
+  "a_trunk_lean_deg": 9.0,
+  "a_trunk_lean_deg_legend": "hip->neck off vertical; POSITIVE = leaned back over the heels",
+  "beam_mid_x_cm": 122.9,
+  "a_stance_cm": [
+    31.0,
+    61.0
+  ],
+  "beam_mid_outside_stance_cm": 61.9,
+  "beam_axis_at_carrier_cm": 99.6,
+  "beam_against_chest": true,
+  "a-arm-far_elbow_cm": [
+    54.9,
+    105.6
+  ],
+  "a-arm-far_wrist_cm": [
+    54.0,
+    80.7
+  ],
+  "a-arm-far_wrist_below_beam_cm": 4.0,
+  "a-arm-far_wrist_depth": 25.5,
+  "a-arm-far_hand_depth": 30.0,
+  "a-arm-far_hand_clear_of_sleeve": 4.5,
+  "a-arm-far_hand_clear_of_beam": 3.0,
+  "a-arm-near_elbow_cm": [
+    61.9,
+    103.0
+  ],
+  "a-arm-near_wrist_cm": [
+    71.0,
+    79.7
+  ],
+  "a-arm-near_wrist_below_beam_cm": 4.0,
+  "a-arm-near_wrist_depth": 25.0,
+  "a-arm-near_hand_depth": 30.0,
+  "a-arm-near_hand_clear_of_sleeve": 5.0,
+  "a-arm-near_hand_clear_of_beam": 3.0,
+  "depth_legend": "larger depth = nearer the viewer (measured in vendor/vector_visibility.py); a POSITIVE 'clear' means the hand is nearer than that thing",
+  "b_trunk_lean_deg": 0.0,
+  "b_guide_hand_x_cm": 193.0,
+  "b_guide_palm_above_top_cm": 1.4,
+  "b_guide_palm_above_beam_top_cm": 1.4,
+  "b_guide_palm_is_above_not_below": true,
+  "b_guide_wrist_depth": 17.6,
+  "b_guide_hand_depth": 27.6,
+  "b_guide_hand_clear_of_sleeve": 10.0,
+  "b_guide_palm_mass_above_top_edge_cm": 6.6,
+  "b_guide_fingertip_below_top_edge_cm": 1.3,
+  "b_guide_hand_depth_vs_beam": 0.6,
+  "b_guide_hand_depth_vs_beam_legend": "the palm is drawn in front of the beam's near face because the camera is level with the beam: there is no visible top surface to rest on. What makes it read as ON TOP is that the palm's mass is ABOVE the beam's top edge line, against background, and only the fingertips cross that line.",
+  "b_free_hand_x_cm": 242.4,
+  "b_free_hand_under_load": false,
+  "beam_right_end_x_cm": 197.8,
+  "beam_right_end_y_cm": 91.6,
+  "beam_under_end_cm": 76.6,
+  "trestle_x_cm": 198.0,
+  "trestle_saddle_y_cm": 72.6,
+  "saddle_gap_cm": 4.0,
+  "saddle_gap_px": 9.6,
+  "saddle_off_beam_end_cm": 0.2,
+  "beam_tip_deg_down_right": 3.2,
+  "trestle_past_receiver_cm": -35.0,
+  "beam_len_cm": 150.0,
+  "px_per_cm": 2.4,
+  "paper": [
+    700,
+    470
+  ],
+  "head_px": 55.2
+}
