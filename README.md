@@ -52,6 +52,8 @@ differs from the shipped bytes, or if a plate authors paint order; a deleted art
 explained in that directory's README, which should be read before `./build.sh` (mode `100755`; use
 `bash build.sh` if a checkout lost it).
 
+**One independent reuse:** [《渐深》 ("Deepening")](teaching/r1-reference-free-method/deepening/README.md) — one ray, two poses, read as such by two independent AI first readers. The page has the finished image, which published depth calls it borrowed, what the work wrote itself, and the commands that rebuild both SVG and PNG from a pinned checkout.
+
 ## Quick start
 
 ```bash

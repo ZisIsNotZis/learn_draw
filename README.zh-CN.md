@@ -46,6 +46,8 @@ PYTHON=/path/to/python python3 verify.py            # 默认 python3 缺东西�
 缺件会被点名 `MISSING`，而且跑完仍然缺着。验收与重建是两条分开的命令——为什么必须分开，写在该目录的
 README 里，运行 `./build.sh`（权限位 `100755`；若检出丢了它就用 `bash build.sh`）之前值得先读。
 
+**先看一次独立复用：** [《渐深》](teaching/r1-reference-free-method/deepening/README.md)。
+
 ## 快速开始
 
 ```bash
