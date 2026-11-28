@@ -6,6 +6,8 @@
 
 > **In development.** Eight original drawings are published. In [Before the Last Bus](.scratch/3567-transfer/RESULT.md), a first-time contributor used the shared CPU tools and a short brief to draw an original scene. Two cold readers saw the same fox partly hidden by the station post. The local [fox-and-glass edit](.scratch/3586-edit/README.md) shows preview, save, and restore without changing drawing code. The [pond study](.scratch/3546-pond/README.md) keeps its paired depth control and has a [lily-pad edit](.scratch/3609-pond-edit/README.md). Both editors share the [version checks and recovery rules](.scratch/3628-edit-versions/README.md).
 
+**Before the Last Bus — [compare the published original and the fox-passing revision, then recover either version](.scratch/3688-late-stop/README.md).** The revision is a separate take; it does not replace the published painting.
+
 *Learning to draw as a computed skill — every picture built from declared parts, relations and depth, and judged one term at a time.*
 
 **No diffusion, no pixel generation, no traced endpoint: the drawing itself is the deliverable, so each image is assembled from named components whose geometry is computed, whose visible cuts are decided by 3D depth, and whose quality is read against a written six-axis rubric by independent sighted reviewers before the person whose judgement it awaits ever looks at it.**
