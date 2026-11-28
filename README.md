@@ -10,6 +10,8 @@
 
 **At the Waterline — [see how a new painting changed after a cold read, and recover either version](.scratch/3708-shore/README.md).**
 
+**Under the Eaves — [see what two cold readers found in a rainy courtyard with a sleeping cat](.scratch/3750-eaves/README.md).** This fixed-view study uses SVG clipping rather than a 3D visibility pass.
+
 *Learning to draw as a computed skill — every picture built from declared parts, relations and depth, and judged one term at a time.*
 
 **No diffusion, no pixel generation, no traced endpoint: the drawing itself is the deliverable, so each image is assembled from named components whose geometry is computed, whose visible cuts are decided by 3D depth, and whose quality is read against a written six-axis rubric by independent sighted reviewers before the person whose judgement it awaits ever looks at it.**
