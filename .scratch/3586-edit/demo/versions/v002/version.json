@@ -1,0 +1,11 @@
+{
+  "version": "v002",
+  "label": "狐狸在挡板前",
+  "parent": "v001",
+  "base": "3c1d307041ec752f0a21675717ba6d3118bab073",
+  "relation": "front",
+  "sha256": {
+    "art.svg": "5d78b87578a32bec0eb33b14fa892e0d6805cda8c2f3744c6275e77468c9fc7b",
+    "art.png": "dcfaccaf24259c3baeae7f2cda1c7c7fc91c8072e8c7ebc273f88f87417d11e1"
+  }
+}

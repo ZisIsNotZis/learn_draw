@@ -1,0 +1,83 @@
+
+$ edit.py init
+v001  发布版《末班以前》  ← 发布源
+发布原样（未指定新的狐狸／挡板关系）；post 在 fox 前（固定，保持原遮挡）
+art.png: ./my-late-stop-replay/versions/v001/art.png
+art.svg: ./my-late-stop-replay/versions/v001/art.svg
+
+$ edit.py layers
+当前：v001；草稿：发布原样（未指定新的狐狸／挡板关系）
+  fox          狐狸
+  side-glass   右侧透明挡板
+  post         不透明立柱
+可改：fox / side-glass（move fox front|behind side-glass）。post 在 fox 前（固定，保持原遮挡）。
+选部件看局部：preview PART [PART ...]；含 fox 时对准与狐狸相接的区域。
+
+$ edit.py preview fox side-glass post
+部件：fox + side-glass + post；发布原样（未指定新的狐狸／挡板关系）
+局部 PNG（原尺寸，裁区 (668, 555, 1083, 730)）：./my-late-stop-replay/previews/published/fox+side-glass+post.png
+全图 PNG：./my-late-stop-replay/versions/v001/art.png
+
+$ edit.py move fox front post
+编辑器：这个切片只开放 fox / side-glass。post 在 fox 前（固定，保持原遮挡）。
+
+$ edit.py move fox front side-glass
+草稿：狐狸在透明挡板前；post 在 fox 前（固定，保持原遮挡）。运行 preview 看图，save 保存。
+
+$ edit.py preview fox side-glass post
+部件：fox + side-glass + post；狐狸在透明挡板前
+局部 PNG（原尺寸，裁区 (668, 555, 1083, 730)）：./my-late-stop-replay/previews/front/fox+side-glass+post.png
+全图 PNG：./my-late-stop-replay/previews/front/art.png
+
+$ edit.py save --label 狐狸在挡板前
+v002  狐狸在挡板前  ← v001
+狐狸在透明挡板前；post 在 fox 前（固定，保持原遮挡）
+art.png: ./my-late-stop-replay/versions/v002/art.png
+art.svg: ./my-late-stop-replay/versions/v002/art.svg
+
+$ edit.py open
+v002  狐狸在挡板前  ← v001
+狐狸在透明挡板前；post 在 fox 前（固定，保持原遮挡）
+art.png: ./my-late-stop-replay/versions/v002/art.png
+art.svg: ./my-late-stop-replay/versions/v002/art.svg
+
+$ edit.py move fox behind side-glass
+草稿：狐狸在透明挡板后；post 在 fox 前（固定，保持原遮挡）。运行 preview 看图，save 保存。
+
+$ edit.py preview fox side-glass post
+部件：fox + side-glass + post；狐狸在透明挡板后
+局部 PNG（原尺寸，裁区 (668, 555, 1083, 730)）：./my-late-stop-replay/previews/behind/fox+side-glass+post.png
+全图 PNG：./my-late-stop-replay/previews/behind/art.png
+
+$ edit.py restore v001
+编辑器：有未保存的草稿；先保存，或加 --discard 明确丢弃。
+
+$ edit.py restore v001 --discard
+v001  发布版《末班以前》  ← 发布源
+发布原样（未指定新的狐狸／挡板关系）；post 在 fox 前（固定，保持原遮挡）
+art.png: ./my-late-stop-replay/versions/v001/art.png
+art.svg: ./my-late-stop-replay/versions/v001/art.svg
+
+$ edit.py open
+v001  发布版《末班以前》  ← 发布源
+发布原样（未指定新的狐狸／挡板关系）；post 在 fox 前（固定，保持原遮挡）
+art.png: ./my-late-stop-replay/versions/v001/art.png
+art.svg: ./my-late-stop-replay/versions/v001/art.svg
+
+$ edit.py open v002
+v002  狐狸在挡板前  ← v001
+狐狸在透明挡板前；post 在 fox 前（固定，保持原遮挡）
+art.png: ./my-late-stop-replay/versions/v002/art.png
+art.svg: ./my-late-stop-replay/versions/v002/art.svg
+
+$ edit.py history
+* v001 ← 发布源：发布版《末班以前》；发布原样（未指定新的狐狸／挡板关系）
+  v002 ← v001：狐狸在挡板前；狐狸在透明挡板前
+发布版→正向差分框：(835, 174, 1016, 706)；正向→反向差分框：(835, 599, 952, 678)
+e180579b6e4b474d5aea5f214e092a293cfd8cef9183b728bb19083ba8021e05  ./my-late-stop-replay/versions/v001/art.png
+7242b8560d1c7c51fa0618431322b061982353bf2a651e925780ddb20b1c507b  ./my-late-stop-replay/versions/v001/art.svg
+dcfaccaf24259c3baeae7f2cda1c7c7fc91c8072e8c7ebc273f88f87417d11e1  ./my-late-stop-replay/versions/v002/art.png
+5d78b87578a32bec0eb33b14fa892e0d6805cda8c2f3744c6275e77468c9fc7b  ./my-late-stop-replay/versions/v002/art.svg
+通过：从空目录重跑 CLI；恢复发布版后，两张保存图和 SVG 均保留原字节。
+Front/behind difference in PNG pixels: (835, 599, 952, 678) (all within fox–pane overlap)
+Published bytes, CPU rebuild pixels, unchanged post, and reversible glass order verified.

@@ -1,0 +1,11 @@
+{
+  "version": "v001",
+  "label": "发布版《末班以前》",
+  "parent": null,
+  "base": "3c1d307041ec752f0a21675717ba6d3118bab073",
+  "relation": "published",
+  "sha256": {
+    "art.svg": "7242b8560d1c7c51fa0618431322b061982353bf2a651e925780ddb20b1c507b",
+    "art.png": "e180579b6e4b474d5aea5f214e092a293cfd8cef9183b728bb19083ba8021e05"
+  }
+}
