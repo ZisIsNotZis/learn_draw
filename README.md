@@ -4,7 +4,7 @@
 
 # learn_draw
 
-> **In development.** Seven original drawings are published. [Under the Leaf](.scratch/3546-pond/README.md) transfers the previous occlusion method to a pond. Its paired images show a fish behind or in front of the same leaf, and both rebuild on CPU. Earlier studies include the [beam handoff](.scratch/3446-handoff/README.md) and [stair haul](.scratch/3369-haul/README.md).
+> **In development.** Eight original drawings are published. In [Before the Last Bus](.scratch/3567-transfer/RESULT.md), a first-time contributor used the shared CPU tools and a short brief to draw an original scene. Two cold readers saw the same fox partly hidden by the station post. The [pond study](.scratch/3546-pond/README.md) keeps its paired depth control.
 
 *Learning to draw as a computed skill — every picture built from declared parts, relations and depth, and judged one term at a time.*
 
