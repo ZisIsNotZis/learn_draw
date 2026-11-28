@@ -1,0 +1,12 @@
+This directory is yours. Your job is a blind read of one uncaptioned picture.
+
+Open `plate.png` at its native size (640 x 460) in this directory. Do not zoom, and do not look
+at any other picture in the repository or at `.scratch/3546-pond/` before you have written your answer.
+
+Write `ANSWER.md`:
+1. What is in the picture, in your own words — what is where, and what is happening.
+2. Where the large leaf and the fish meet: which one is in front, and what in the picture tells you.
+3. Anything you cannot make out.
+
+Then write `DONE` (an empty file) so the sender knows the answer is complete. Do not read other
+readers' answers. Do not edit files outside this directory.

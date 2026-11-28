@@ -4,7 +4,7 @@
 
 # learn_draw
 
-> **In development.** Six original drawings are published. In the latest [beam handoff](.scratch/3446-handoff/README.md), four independent readers saw the left figure supporting the beam from below and the right figure steadying it from above. The drawing and its rebuild command are included. The [stair-haul study](.scratch/3369-haul/README.md) keeps revisions r0–r15.
+> **In development.** Seven original drawings are published. [Under the Leaf](.scratch/3546-pond/README.md) transfers the previous occlusion method to a pond. Its paired images show a fish behind or in front of the same leaf, and both rebuild on CPU. Earlier studies include the [beam handoff](.scratch/3446-handoff/README.md) and [stair haul](.scratch/3369-haul/README.md).
 
 *Learning to draw as a computed skill — every picture built from declared parts, relations and depth, and judged one term at a time.*
 
