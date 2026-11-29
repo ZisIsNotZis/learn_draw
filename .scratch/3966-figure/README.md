@@ -26,7 +26,7 @@
 源码、测试和构建脚本都从公开提交 `84b1136f17182cee1c4be728324e2616c0677b40` 取出，
 再应用本目录随包的补丁（`kept/candidate.patch` 或 `trial/candidate.patch`）。
 
-**先核对解释器。** 仓库的通用环境允许 Python 3.11，这个切片的逐字节复建需要更高版本。复用已有环境前，先运行 `.venv/bin/python -V`；从零开始就用下方指定的版本。
+**给这个切片单独建环境。** 仓库的通用环境允许 Python 3.11。下方用 `.tmp/3966-venv` 安装已经验证的组合，根目录的 `.venv` 可以继续用于其他研究。若已建过切片环境，先用 `.tmp/3966-venv/bin/python -V` 核对后从第 2 步继续。
 
 **逐字节复现只承诺 CPython 3.14。** 3.12.16 与 3.13.18（都配 NumPy 2.4.6）我也在本机逐字节跑到了
 下面的同一个哈希；3.12.16 配 NumPy 2.5.5 的一致是另一位复核者测的。这些都不在承诺范围内，别处不保证。
@@ -38,19 +38,19 @@ combination」并继续，低于 3.12 则**退出 3** 并说明这不是画面�
 
 ```sh
 # 1. 只需要一个带 NumPy 和 Pillow 的 Python 3.14；从零建（本机约 4 秒）：
-uv venv .venv --python 3.14.10
-uv pip install --python .venv/bin/python 'numpy==2.4.6' 'pillow==13.0.0'
+uv venv .tmp/3966-venv --python 3.14.10
+uv pip install --python .tmp/3966-venv/bin/python 'numpy==2.4.6' 'pillow==13.0.0'
 
 # 2. 复建保留稿；输出目录必须尚不存在
 bash .scratch/3966-figure/tools/rebuild.sh kept \
-  "$PWD" "$PWD/.venv/bin/python" "$PWD/.tmp/3966-kept"
+  "$PWD" "$PWD/.tmp/3966-venv/bin/python" "$PWD/.tmp/3966-kept"
 
 # 3. 复建试稿（只随包发行它的 PNG）
 bash .scratch/3966-figure/tools/rebuild.sh trial \
-  "$PWD" "$PWD/.venv/bin/python" "$PWD/.tmp/3966-trial"
+  "$PWD" "$PWD/.tmp/3966-venv/bin/python" "$PWD/.tmp/3966-trial"
 
 # 4. 核对并排图与本页引用的那个差异数（只读，不改任何随包文件）
-.venv/bin/python .scratch/3966-figure/tools/compare.py
+.tmp/3966-venv/bin/python .scratch/3966-figure/tools/compare.py
 ```
 
 第 2、3 步各自打印一行结论并核对冻结字节：保留稿的 SVG `c10f69d4…`、PNG `5ecff2cb…`；
