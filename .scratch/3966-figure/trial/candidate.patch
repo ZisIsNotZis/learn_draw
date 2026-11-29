@@ -1,0 +1,398 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -430,25 +430,6 @@
+     streamer=((556.0, 300.0), (446.0, 402.0), (278.0, 516.0), (300.0, 580.0)),
+     lock_right=((760.0, 258.0), (786.0, 492.0), (800.0, 740.0)),
+     fall_wave=(9.0, 1.6, 0.4),
+-    # the seated lower mass: skirt over the knees, under-layer, and the fold bands
+-    # The reference's lower mass, read off ref-lower.png: a large deep-teal field across
+-    # the centre-bottom, pale mint and cream cloth over its upper right, and the pink and
+-    # orange lining ribbons crossing the teal diagonally.
+-    # The reference's lower mass is cloth that has been sat on: its silhouette is not a
+-    # dome.  The near knee pushes a peak out at (872,806), the far knee a second at
+-    # (430,930), the valleys between them are where the cloth falls back, and the mass runs
+-    # off the frame's left and bottom edges instead of closing on itself.
+-    # Four landmarks per cloth shape.  `lap_outline` expands the skirt anchors into the
+-    # two knee peaks, the valley and the off-frame hem; no station table is authored.
+-    skirt=((548.0, 666.0), (812.0, 680.0), (872.0, 810.0), (408.0, 916.0)),
+-    skirt_teal=((340.0, 704.0), (844.0, 770.0), (902.0, 1050.0), (-36.0, 1050.0)),
+-    fold_cream=((520.0, 706.0), (650.0, 772.0), (690.0, 1038.0), (516.0, 1038.0)),
+-    fold_mint=((432.0, 814.0), (596.0, 852.0), (642.0, 1038.0), (410.0, 1038.0)),
+-    fold_shadow=((558.0, 664.0), (810.0, 680.0), (798.0, 738.0), (570.0, 724.0)),
+-    underskirt=((650.0, 936.0), (850.0, 900.0), (812.0, 1040.0), (622.0, 1040.0)),
+-    lining_pink=((214.0, 786.0), (354.0, 824.0), (486.0, 1038.0), (330.0, 1038.0)),
+-    lining_orange=((360.0, 930.0), (542.0, 900.0), (632.0, 1038.0), (454.0, 1038.0)),
+-    fold_lines=((0.14, 0.04), (0.32, 0.08), (0.50, 0.12), (0.68, 0.16)),
+     # the waist: a gathered band across the blouse, with its peplum flaring below
+     waist_band=((590.0, 666.0), (700.0, 660.0), (812.0, 672.0), (809.0, 700.0),
+                 (700.0, 694.0), (587.0, 700.0)),
+@@ -461,11 +442,7 @@
+     # Her left arm carries the visible hand at viewer-right.  Her right arm leaves the
+     # viewer-left cuff and disappears behind the skirt, exactly where the reference hides
+     # the hand; both routes are generated strips from three attachment landmarks.
+-    arm_route=((860.0, 556.0), (876.0, 700.0), (866.0, 790.0)),
+     far_arm_route=((588.0, 544.0), (568.0, 630.0), (548.0, 724.0)),
+-    palm=((846.0, 786.0), (884.0, 790.0), (888.0, 834.0), (846.0, 842.0)),
+-    finger_origin=(850.0, 832.0), finger_step=(9.5, 2.0), finger_r=(6.8, 24.0),
+-    thumb=((842.0, 800.0), (830.0, 812.0), (836.0, 838.0), (850.0, 828.0)),
+ )
+ 
+ 
+@@ -841,117 +818,175 @@
+     return sides, gathers
+ 
+ 
+-def lap_outline(anchors):
+-    """Generate a seated skirt from waist-left/right, near knee and far knee.
++def bodice_to_waist(part):
++    """End the inherited blouse inside the waist band; its old crop had no end here."""
++    # Cut the pattern at the band's internal section, *not* at a computed visible edge.
++    # The lap/band still decide what remains visible, through the ordinary depth pass.
++    section = (LAYOUT["waist_band"][1][1] + LAYOUT["waist_band"][4][1]) / 2 + 13
++    height = HEIGHT - section
++    points = tuple(part.frame.to_plane(p) for p in part.outline)
++    shortened = []
++    for p, q in zip(points[-1:] + points[:-1], points):
++        a, b = p.v >= height, q.v >= height
++        if a != b:
++            f = (height - p.v) / (q.v - p.v)
++            shortened.append(Point(p.u + (q.u - p.u) * f, height))
++        if b:
++            shortened.append(q)
++    return dataclasses.replace(part, outline=tuple(part.frame.to_local(p) for p in shortened),
++                               intent="the blouse ends inside the gathered band above the lap", edges=())
++
++
++# The two flexed legs leave the same loaded hip but turn at their own knees.
++# Shank axes end beyond the crop; no foot geometry is needed in this frame.
++HIP = (730., 817.)
++NEAR_KNEE = (376., 758.)
++FAR_KNEE = (488., 867.)
++NEAR_EXIT = (547., 1070.)
++FAR_EXIT = (651., 1070.)
++
++
++def mix(a, b, t):
++    return tuple(x + (y - x) * t for x, y in zip(a, b))
++
++
++def offset(p, dx, dy):
++    return p[0] + dx, p[1] + dy
++
++
++def profile(name, intent, z, controls, fill, *, authored=()):
++    return planar(name, intent, z, catmull(controls, steps=8), fill=fill, authored=authored)
++
++
++def stocking(name, knee, exit, z, fill):
++    # Round the two limb axes with a tangent circular bend, then sweep the
++    # stocking width along the result. The thigh root is hidden by cloth.
++    def unit(a, b):
++        dx, dy = b[0] - a[0], b[1] - a[1]
++        d = math.hypot(dx, dy)
++        return dx / d, dy / d
+ 
+-    The hem exits left and bottom by relation to the two knees; the intermediate valley
+-    keeps the cloth lateral rather than closing it into a bell.
+-    """
+-    waist_left, waist_right, near_knee, far_knee = anchors
+-    valley = lerp2(near_knee, far_knee, 0.46)
+-    valley = (valley[0], valley[1] + 58.0)
+-    left_exit = (-32.0, min(1010.0, far_knee[1] + 104.0))
+-    bottom_exit = (near_knee[0] - 116.0, 1050.0)
+-    return catmull((waist_left, waist_right, near_knee, bottom_exit,
+-                    valley, far_knee, left_exit))
++    root = mix(knee, HIP, .55)
++    u, v = unit(root, knee), unit(knee, exit)
++    turn = math.atan2(u[0] * v[1] - u[1] * v[0], sum(a * b for a, b in zip(u, v)))
++    radius = 41
++    setback = radius * math.tan(abs(turn) / 2)
++    first = offset(knee, -setback * u[0], -setback * u[1])
++    sign = math.copysign(1, turn)
++    center = offset(first, -sign * radius * u[1], sign * radius * u[0])
++    theta = math.atan2(u[1], u[0])
++    edge_a, edge_b = [], []
++
++    def station(p, dx, dy, width):
++        edge_a.append(offset(p, -dy * width, dx * width))
++        edge_b.append(offset(p, dy * width, -dx * width))
++
++    station(root, *u, 37)
++    for i in range(19):
++        angle = theta + turn * i / 18
++        dx, dy = math.cos(angle), math.sin(angle)
++        station(offset(center, sign * dy * radius, -sign * dx * radius), dx, dy, 32)
++    station(exit, *v, 22)
++    return planar(name, 'a bent stocking swept from thigh over knee to shank',
++                  z, tuple(full(*p) for p in edge_a + edge_b[::-1]), fill=fill,
++                  authored=(('thigh_root', root), ('knee', knee), ('shank_axis_end', exit)))
+ 
+ 
+ def lower_parts():
+-    """The seated lower mass: one mint skirt, a deep-teal fold behind it, cream and mint
+-    wedges crossing it, and the lining bands inside the teal, with fold lines generated
+-    from the waist gather rather than typed as parallel strokes.
+-
+-    The first version of this was five axis-aligned panels with five parallel strokes on
+-    top, which read as a cushion: a fold is a wedge whose two edges are not parallel and
+-    whose boundary curves, so each piece here is a catmull with no two edges parallel and
+-    the strokes fan from one point at the waist.
+-    """
+-    L = LAYOUT
+-    skirt_shape = lap_outline(L["skirt"])
+-    skirt = planar("A-skirt-front", "the pale skirt crossing laterally over two seated knees", 0.262,
+-                   skirt_shape,
+-                   rows=[("silhouette", skirt_shape, "the skirt's outer edge and off-frame hem")],
+-                   fill=MINT, authored=(("skirt_near_knee", L["skirt"][2]),
+-                                        ("skirt_far_knee", L["skirt"][3])))
+-    teal = planar("A-skirt-teal", "the connected deep-teal cloth beneath the skirt", 0.22,
+-                  catmull(L["skirt_teal"]), rows=[], fill=DEEP_TEAL,
+-                  authored=(("teal_top", L["skirt_teal"][0]),
+-                            ("teal_hem", L["skirt_teal"][2])))
+-    cream_shape = catmull(L["fold_cream"])
+-    cream = planar("A-fold-cream", "a cream tonal plane in the same skirt cloth", 0.274,
+-                   cream_shape, rows=[], fill=CREAM,
+-                   authored=(("cream_top", L["fold_cream"][0]),
+-                             ("cream_hem", L["fold_cream"][3])))
+-    mint_shape = catmull(L["fold_mint"])
+-    mint = planar("A-fold-mint", "a mint shaded turn in the same skirt cloth", 0.272,
+-                  mint_shape, rows=[], fill=MINT_SHADE)
+-    shadow_shape = catmull(L["fold_shadow"])
+-    shadow = planar("A-fold-shadow", "the tone under the waist where the skirt turns", 0.268,
+-                    shadow_shape, rows=[], fill=MINT_SHADE)
+-    under = planar("A-underskirt", "the deep-teal under-layer continuing under the hem", 0.24,
+-                   catmull(L["underskirt"]), rows=[], fill=DEEP_TEAL,
+-                   authored=(("under_left", L["underskirt"][0]),
+-                             ("under_right", L["underskirt"][2])))
+-    pink_shape = catmull(L["lining_pink"])
+-    pink = planar("A-lining-pink", "the pink lining ribbon crossing the teal", 0.235,
+-                  pink_shape, rows=[], fill=LINING_PINK)
+-    orange_shape = catmull(L["lining_orange"])
+-    orange = planar("A-lining-orange", "the orange lining ribbon crossing the teal", 0.236,
+-                    orange_shape, rows=[], fill=LINING_ORANGE)
+-    return {"A-skirt-front": skirt, "A-skirt-teal": teal, "A-fold-cream": cream,
+-            "A-fold-mint": mint, "A-fold-shadow": shadow, "A-underskirt": under,
+-            "A-lining-pink": pink, "A-lining-orange": orange}
+-
+-
+-def hem_trim():
+-    """The heavy navy band along the skirt's hem.
+-
+-    The reference's skirt reads as cloth because its hem carries a thick dark border, not
+-    because of its tone: sampling the reference at its hem gives (44,58,85) across a band
+-    about ten pixels wide.  It is one stroke of the `trim` class along the skirt's own hem,
+-    so the band follows whatever shape the skirt is cut to.
+-    """
+-    L = LAYOUT
+-    _waist_left, _waist_right, near_knee, far_knee = L["skirt"]
+-    valley = lerp2(near_knee, far_knee, 0.46)
+-    valley = (valley[0], valley[1] + 58.0)
+-    hem = ((near_knee[0] - 116.0, 1050.0), valley, far_knee,
+-           (-32.0, min(1010.0, far_knee[1] + 104.0)))
+-    return ("A-skirt-hem-trim", "A-skirt-front", "hem",
+-            flat_mark(catmull(hem, steps=14, closed=False), 0.272), CUFF_NAVY)
++    k, f, h = NEAR_KNEE, FAR_KNEE, HIP
++    belt = LAYOUT['waist_band']
++    left, right = belt[-1], belt[3]
++    # Let the upper cloth edge lead into the stocking cap, with a little
++    # more of the cap exposed below the upper edge.
++    far = (mix(f, h, .36), offset(h, 35, -49), offset(h, 14, 48),
++           offset(mix(f, h, .56), 0, 49), offset(f, 86, 2),
++           offset(f, 68, -15), offset(f, 51, -26), offset(f, 54, -42),
++           offset(f, 74, -51), offset(f, 92, -53))
++    near = (offset(left, -24, -14), offset(right, 8, -15), offset(h, 79, -41),
++            offset(h, 66, 29), offset(h, -24, 72),
++            offset(mix(k, h, .54), 0, 55), offset(mix(k, h, .30), 0, 49),
++            offset(k, 84, 57), offset(k, 64, 48), offset(k, 51, 27),
++            offset(k, 52, 3), offset(k, 46, -15), offset(k, 60, -25),
++            offset(k, 84, -24), offset(mix(k, h, .33), 0, -40))
++    # Share the outline around the knee exactly. The two values split along
++    # a descending fold from the waist, not along a rim around the stocking.
++    apron = (near[0], (747., 674.), (738., 724.), (720., 762.),
++             (677., 798.), (628., 827.), near[5], *near[6:])
++    return {
++        'A-leg-far': stocking('A-leg-far', f, FAR_EXIT, .200, '#92acb9'),
++        'A-leg-near': stocking('A-leg-near', k, NEAR_EXIT, .217, '#cedde1'),
++        'A-fold-shadow': profile('A-fold-shadow', 'far skirt hem over the far thigh',
++                                 .213, far, '#648080'),
++        'A-skirt-teal': profile('A-skirt-teal', 'cloth turning under the thigh toward the loaded hip',
++                                .240, near, '#94b2a4'),
++        'A-skirt-front': profile('A-skirt-front', 'the lit face of the skirt draping from the waist',
++                                 .262, apron, '#bcd4c2'),
++    }
+ 
+ 
+ def fold_marks():
+-    """Fold lines: long curves following the drape, each one offset from the last.
++    # The crease turning out of the left gather aims at the exposed knee
++    # cap; it flattens along the thigh and stops inside the skirt.
++    k = NEAR_KNEE
++    folds = (((632., 700.), (609., 728.), (561., 753.), (512., 754.),
++              offset(k, 94, -11)),
++             ((689., 699.), (679., 742.), (659., 765.), (622., 784.)))
++    return [(f'A-skirt-load-fold-{i}', 'A-skirt-front', 'fold_edge',
++             flat_mark(catmull(points, steps=10, closed=False), .265), '#869f94')
++            for i, points in enumerate(folds, 1)]
++
++
++def stone_lip():
++    """Top of the front face; one edge shared by cap, face and palm placement."""
++    left = offset(HIP, -151, 82)
++    load = offset(HIP, 102, 37)
++    right = (WIDTH + 24, HIP[1] + 31)
++    # A quadratic shape controlled by the load station and the crop edge.
++    return tuple(mix(mix(left, load, t), mix(load, right, t), t)
++                 for t in (i / 20 for i in range(21)))
++
++
++def pose_support():
++    lip = stone_lip()
++    crown = tuple(offset(p, 4, -(28 + 14 * math.sin(math.pi * i / 20)))
++                  for i, p in enumerate(lip))
++    toe = (offset(lip[-1], 0, HEIGHT + 52 - lip[-1][1]),
++           (lip[0][0] + 14, HEIGHT + 52), offset(lip[0], -14, 94))
++    a, b = lip[2], lip[12]
++    shade = (offset(a, 2, -8), offset(lip[6], 0, -21), offset(lip[9], 0, -18),
++             offset(b, 0, -5), offset(lip[8], 0, -2), offset(lip[4], 0, -2))
++    facet = (offset(lip[2], 0, 28), offset(lip[8], 0, 33),
++             offset(lip[5], 0, 74), offset(lip[2], -6, 156))
++    return {
++        'A-seat-cap': planar('A-seat-cap', 'the stone top under hip and hand', .157,
++                             tuple(full(*p) for p in crown + lip[::-1]), fill='#b4b6a0'),
++        'A-seat-front': planar('A-seat-front', 'the face dropping from the same lip', .161,
++                               tuple(full(*p) for p in lip + toe), fill='#838e83'),
++        'A-seat-contact': profile('A-seat-contact', 'contact shadow on the stone cap', .166,
++                                  shade, '#697974'),
++        'A-seat-facet': profile('A-seat-facet', 'a fracture on the stone face', .165,
++                                facet, '#939e8f'),
++    }
+ 
+-    The first version radiated them from one point at the waist and they read as a fan.
+-    Cloth folds run *along* the drape: here three curves leave the waist at intervals and
+-    run down-right across the skirt, converging slightly, each with its own sag.
+-    """
+-    L = LAYOUT
+-    top = L["skirt"][0]
+-    marks = []
+-    for i in range(2):
+-        start = (top[0] + 72.0 + 104.0 * i, top[1] + 42.0 + 10.0 * i)
+-        end = (448.0 + 174.0 * i, 1018.0)
+-        a = lerp2(start, end, 0.38)
+-        b = lerp2(start, end, 0.72)
+-        bend = 38.0 - 13.0 * i
+-        marks.append((f"A-skirt-foldline-{i}", "A-skirt-front", "fold_edge",
+-                      flat_mark(catmull((start, (a[0] + bend, a[1]),
+-                                                (b[0] + bend * 0.35, b[1]), end),
+-                                        steps=14, closed=False), 0.285), FOLD_INK))
+-    return marks
++
++def palm_station():
++    lip = stone_lip()
++    # The brace rides the same bank edge as the hip, at the midspan station.
++    return offset(lip[10], -6, -13)
+ 
+ 
+ def arm_parts():
+     L = LAYOUT
+-    surface = _strip(L["arm_route"], lambda t: 31.0 - 13.0 * t ** 1.6, lambda t: 0.29)
+-    arm = SheetPart(name="A-arm", intent="her left arm hanging out of the viewer-right cuff, "
+-                                          "tapering into a readable wrist",
++    px, py = palm_station()
++    wrist = (px - 1, py - 15)
++    cuff = (860.0, 556.0)  # inherited attachment
++    arm_route = (cuff, offset(mix(cuff, wrist, .57), 30, 0), wrist)
++    surface = _strip(arm_route, lambda t: 31.0 - 13.0 * t ** 1.6, lambda t: 0.29)
++    arm = SheetPart(name="A-arm", intent="her left arm slanting from the viewer-right cuff, "
++                                          "bending into the braced wrist",
+                     front_fill=SKIN, back_fill=SKIN_SHADE,
+                     grid=surface.grid(samples=30, cols=3), anchors={},
+-                    authored=tuple((f"arm_{i}", p) for i, p in enumerate(L["arm_route"])))
++                    authored=tuple((f"arm_{i}", p) for i, p in enumerate(arm_route)))
+     far_surface = _strip(L["far_arm_route"], lambda t: 24.0 - 9.0 * t,
+                          lambda t: 0.49 - 0.24 * t)
+     far_arm = SheetPart(name="A-far-arm", intent="her right arm attached to the viewer-left "
+@@ -960,25 +995,24 @@
+                         grid=far_surface.grid(samples=26, cols=3), anchors={},
+                         authored=tuple((f"far_arm_{i}", p)
+                                        for i, p in enumerate(L["far_arm_route"])))
+-    palm_shape = catmull(L["palm"])
+-    palm = planar("A-hand", "the visible hand's palm and heel at the wrist", 0.295,
++    palm_shape = ellipse(px, py, 17, 22, -22)
++    palm = planar("A-hand", "the braced palm resting across the stone lip", 0.295,
+                   palm_shape, rows=[("contact", palm_shape, "the palm's own edge")],
+-                  fill=SKIN, authored=(("wrist", L["palm"][0]),
+-                                       ("finger_root", L["palm"][3])))
+-    thumb_shape = catmull(L["thumb"])
++                  fill=SKIN, authored=(("wrist", wrist), ("brace", (px, py))))
++    thumb_shape = ellipse(px - 20, py + 12, 15, 5.5, -24)
+     thumb = planar("A-thumb", "the thumb separated from the palm's near side", 0.307,
+                    thumb_shape, rows=[("free_edge", thumb_shape, "the thumb's free edge")],
+-                   fill=SKIN, authored=(("thumb_tip", L["thumb"][1]),))
++                   fill=SKIN, authored=(("brace_side", (px - 20, py + 12)),))
+     parts = {"A-arm": arm, "A-far-arm": far_arm, "A-hand": palm, "A-thumb": thumb}
+-    ox, oy = L["finger_origin"]
+-    sx, sy = L["finger_step"]
+-    frx, fry = L["finger_r"]
++    ox, oy = px - 6, py + 19
++    sx, sy = 9.0, -2.7
++    frx, fry = 5.8, 13.0
+     for i in range(4):
+         # Four overlapping capsules share the palm root but retain four outlined tips.  Their
+         # centres and lengths derive from one origin/step/radius relation, not a station table.
+         name = f"A-finger-{i + 1}"
+         shape = ellipse(ox + sx * i, oy + sy * i, frx - 0.45 * i,
+-                        fry - 1.8 * i, -7.0 + 2.0 * i)
++                        fry - 1.2 * i, -28.0 + 2.0 * i)
+         parts[name] = planar(name, f"visible finger {i + 1}, rooted in the palm", 0.304 + i * 0.0005,
+                              shape, rows=[("free_edge", shape, "the finger's separable edge")],
+                              fill=SKIN, authored=(("finger_index", float(i)),))
+@@ -998,6 +1032,7 @@
+     waist, waist_marks = waist_parts()
+     parts.update(waist)
+     parts.update(lower_parts())
++    parts.update(pose_support())
+     inherited_parts, inherited_marks, meta = inherited()
+     # The reference's puff sleeves are cream and the blue at the shoulders is hair.  The
+     # inherited sleeve geometry is untouched; only its fill is re-read here, so
+@@ -1038,6 +1073,9 @@
+                                        for p in row) for row in grid))
+     for dropped in ("A-head-face", "A-hair-sheet", "A-collar-left", "A-collar-right"):
+         inherited_parts.pop(dropped, None)
++    # Preserve blouse continuity above the band, not the old crop's cream slab below it.
++    key = "A-bodice-continuation"
++    inherited_parts[key] = bodice_to_waist(inherited_parts[key])
+     # These are tonal subdivisions of one blouse, not separate objects.  Their inherited
+     # perimeters made a polygon mesh across the torso; keep the fills and omit the seams.
+     same_garment = {"A-bodice-upper", "A-bodice-continuation", "A-derived-waist-band"}
+@@ -1062,7 +1100,7 @@
+     parts.update(arm)
+     marks = (list(inherited_marks) + list(hair_marks) + list(arm_marks)
+              + list(fold_marks()) + list(lash_marks) + list(waist_marks)
+-             + [nose_mark(), hem_trim()])
++             + [nose_mark()])
+     return dict(parts=parts, sheet_marks=tuple(marks), field=tuple(field()), meta=meta)
+ 
+ 
+@@ -1112,16 +1150,14 @@
+                    "A-finger-4"],
+                   "her visible left hand: palm, thumb and four separately outlined fingers"),
+     "skirt-front": (["A-skirt-front"], "the cream skirt over her knees"),
+-    "skirt-folds": (["A-fold-cream", "A-fold-mint", "A-fold-shadow"],
+-                    "the cream and mint wedges crossing the skirt, and its shaded turn"),
+-    "skirt-teal": (["A-skirt-teal"], "the deep-teal fold behind the skirt at her left"),
+-    "underskirt": (["A-underskirt"], "the deep-teal under-layer"),
+-    "lining": (["A-lining-pink", "A-lining-orange"], "the lining bands between the folds"),
++    "skirt-folds": (["A-fold-shadow"], "the rear hem behind the near lap"),
++    "skirt-teal": (["A-skirt-teal"], "one skirt turning from the lifted knee to the seated hip"),
++    "stockings": (["A-leg-far", "A-leg-near"],
++                  "the folded legs emerging below the curved hem"),
++    "bank-stone": (["A-seat-cap", "A-seat-front", "A-seat-contact", "A-seat-facet"],
++                   "a stone with one lip bearing hip and palm"),
+ }
+ 
+-FIELD = ("the frame's flat field: the teal ground and the near green bank, painted behind "
+-         "every part because a full-frame quad put through the depth engine decides nothing")
+-
+ 
+ def declared_parts() -> set:
+     return {part for parts, _why in OBJECTS.values() for part in parts}

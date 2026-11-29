@@ -29,6 +29,10 @@
 standing pair unloading a crate, and a seated figure keeping a record. Both are original, drawn by
 code from declared parts, with every visible edge decided by the depth engine.*
 
+The seated study this round keeps — the skirt-and-bearing reading, with what was tried and
+rejected — is [`.scratch/3966-figure/`](.scratch/3966-figure/README.md): one picture with the trial
+beside it, and a four-step rebuild that needs no reference image, no browser and no network.
+
 The whole slice — both frames, the SVG each was rendered from, the shared builder, the readings and
 the full record — is [`.scratch/3279-original/`](.scratch/3279-original/README.md) (["#3279"](.scratch/3279-original/CANDIDATE.md)
 is only its exercise number; it is not needed to use it). To confirm that what you just looked at is

@@ -28,6 +28,10 @@
 *[`out/plate1.png`](.scratch/3279-original/out/plate1.png) · [`out/plate2.png`](.scratch/3279-original/out/plate2.png)——同一个 builder，两个题材：
 一对站着的人往下卸箱，以及一个人坐着记账。两张都是原创、都由代码从声明的部件画出，每条可见边界都由深度引擎决定。*
 
+这一轮保留的坐姿研究——裙面与承重的那一层读法，以及试过但没换稿的那一版——在
+[`.scratch/3966-figure/`](.scratch/3966-figure/README.md)：一张图与并排的试稿，以及四步复建；
+不需要参考图、不需要浏览器、不需要联网。
+
 整个切片——两张成图、各自渲染所用的 SVG、共享的 builder、外部读图回执和完整记录——都在
 [`.scratch/3279-original/`](.scratch/3279-original/README.zh-CN.md)（[「#3279」](.scratch/3279-original/CANDIDATE.md)
 只是它的练习编号，用它的人不需要知道）。要确认刚才看到的就是源码画出来的，只需一条只读命令：

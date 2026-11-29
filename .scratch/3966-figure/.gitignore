@@ -1,0 +1,7 @@
+# Author scratch: local entry drafts, the pre-freeze work tree, and throwaway builds.
+# None of these are published; `local/` still holds build reports with this host's paths.
+/local/
+/.tmp/
+
+# The independent reviewer's working tree. Published findings go in a report, not here.
+/release-review/
