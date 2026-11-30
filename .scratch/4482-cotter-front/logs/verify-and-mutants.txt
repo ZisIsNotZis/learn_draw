@@ -1,0 +1,39 @@
+# Raw readings for the #4482 entry point
+# Environment: chrome-headless-shell = ~/.cache/hypermaker-chrome/chrome-headless-shell-linux64/chrome-headless-shell
+#              python = the project .venv (numpy 2.4.6, Pillow 13.0.0, yaml)
+# All runs below are in a clean export: git archive c3c2315a -- .scratch/4482-cotter-front .scratch/4444-keeper scripts
+# Invoked from /tmp (not from the checkout), i.e. the way a recipient would.
+
+## 1. clean export, committed artifacts
+$ bash .scratch/4482-cotter-front/verify.sh
+OK  SVG byte-identical  ff016892efde8a9a…
+OK  PNG byte-identical  f7c8f6dacfd9c8fc…
+OK  gates green (gate1 1 body, gate3 0 failure(s))
+OK  negative control N1 red: 2 failure(s), both `lies outside the shaft`
+
+VERIFY PASS
+EXIT=0
+
+## 2. comment-only mutant (a trailing comment line appended to keeper2.yaml)
+# Outputs are unchanged, so this correctly still passes: verify.sh checks artifacts, not file bytes.
+OK  SVG byte-identical  ff016892efde8a9a…
+OK  PNG byte-identical  f7c8f6dacfd9c8fc…
+OK  gates green (gate1 1 body, gate3 0 failure(s))
+OK  negative control N1 red: 2 failure(s), both `lies outside the shaft`
+
+VERIFY PASS
+MUTANT_EXIT=0
+
+## 3. geometry mutant: blade near face removed (size [4, 13.5, 39] -> [4, 5, 39])
+FAIL SVG differs from art/keeper2.svg
+FAIL PNG differs from art/keeper2.png (renderer/parameter dependent: see README)
+OK  gates green (gate1 1 body, gate3 0 failure(s))
+OK  negative control N1 red: 2 failure(s), both `lies outside the shaft`
+
+VERIFY FAIL: 2 problem(s)
+GEOM_MUTANT_EXIT=1
+
+# Note on 3: the gates stay green under this mutant, because neither gate asserts "the cotter is
+# one connected thing on screen" for an arbitrary geometry -- that is the P1 pixel prediction, not a
+# shipped gate. Only the byte comparison catches it. This is the same gap #4444's README records:
+# a green gate is not a readable picture.
