@@ -1,0 +1,38 @@
+
+##############################################################################
+# measure_gate.py
+##############################################################################
+shipped keeper.yaml      gate=RED    pairs<2e-07:  134  worst pin.head|pin.head  min|d|=0.000e+00
+candidate keeper2.yaml   gate=RED    pairs<2e-07:  107  worst pin.head|pin.head  min|d|=0.000e+00
+
+GATE: FAIL  (2/2 scenes below tolerance)
+EXPECTED (PREREG P5): 134 and 107 pairs, both RED, before AND after the patch.
+EXIT=1
+--> measure_gate: exit=1 designed=1 verdict=AS-DESIGNED (0.7s)
+
+##############################################################################
+# measure_carrier.py
+##############################################################################
+
+simulated crash before any verdict
+--> measure_carrier: exit=1 designed=1 verdict=DID-NOT-RUN (0.0s)
+    no completion sentinel: the step stopped before deciding anything (crash, missing file, import error, timeout)
+
+==============================================================================
+REPLAY TABLE
+==============================================================================
+  step             exit design  verdict          what it means
+  measure_gate        1      1  AS-DESIGNED      gate red on both delivered scenes, before and after the patch (P5)
+  measure_carrier     1      1  DID-NOT-RUN      traversal order alone still moves the picture: C2 is a second carrier
+
+  steps run: 2/8   as designed: 1 (1 red by design, 0 green)   problems: 1
+
+  ==========================================================================
+  DID-NOT-RUN: measure_carrier  (exit=1)
+      no completion sentinel: the step stopped before deciding anything (crash, missing file, import error, timeout)
+  ==========================================================================
+
+  measure_carrier never reached a verdict, so nothing it would have measured is established by this run.
+
+REPLAY INVALID -- did-not-run: at least one step stopped before deciding anything (crash, missing input, timeout).
+这次复验无效：有步骤没跑到（崩溃、缺输入或超时），它本应测的东西一项也不成立。

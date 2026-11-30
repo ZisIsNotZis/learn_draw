@@ -46,6 +46,7 @@ def main():
     print(f"\nGATE: {'PASS' if not red else 'FAIL'}  ({len(red)}/2 scenes below tolerance)")
     print("EXPECTED (PREREG P5): 134 and 107 pairs, both RED, before AND after the patch.")
     print(f"EXIT={0 if not red else 1}")
+    print(normalize.STEP_COMPLETE.format(name="measure_gate", code=0 if not red else 1))
     return 0 if not red else 1
 
 

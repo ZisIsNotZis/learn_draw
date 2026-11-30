@@ -87,3 +87,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+    print(N.STEP_COMPLETE.format(name="measure_truth", code=0))

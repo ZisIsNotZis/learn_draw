@@ -28,3 +28,4 @@ twobox gap=160 tilt=20     below-tol  12  picture-relevant   0   <- a genuinely 
 gate as written is red on every scene tried: True
 refined gate has at least one clean scene:    True
 => if both are true, #4516's '0 false positives' was vacuous and the refined form is the one a preregistration should quote.
+@@STEP-COMPLETE@@ measure_gate2 exit=0

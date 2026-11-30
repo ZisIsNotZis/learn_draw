@@ -20,6 +20,9 @@ import normalize as N  # noqa: E402
 
 BG_TOL = 2e-5   # P2 band width in depth units
 REPORT = []
+# Printed only if main() reaches its end. measure_all.py uses it to tell a designed red
+# (this step ran, its verdict is fail) from a step that crashed before deciding anything.
+STEP_COMPLETE = N.STEP_COMPLETE
 
 
 def say(line=""):
@@ -49,7 +52,13 @@ def class_report(label, pics):
 
 
 def per_part(spec, a, b_svg):
-    """Which data-part tags' pixels differ between two pictures (rgb unit)."""
+    """Which data-part tags' pixels differ between two pictures (rgb unit).
+
+    `a` is an rgb picture, `b_svg` the other rendering. The pictures are compared as rgb
+    (not mask) so a pixel that changed hands between two parts is attributed, not just
+    "something moved".
+    """
+    b = N.picture_rgb(b_svg)
     tags = {}
     for tag, _fill, d in N.PATH_RE.findall(b_svg):
         from PIL import Image, ImageDraw
@@ -185,6 +194,7 @@ def main():
 
     say(f"\nCONTROLS/PREDICTIONS FAILED: {failures or 'none'}")
     say(f"EXIT={1 if failures else 0}")
+    print(STEP_COMPLETE.format(name="measure_patch", code=1 if failures else 0))
     return 1 if failures else 0
 
 

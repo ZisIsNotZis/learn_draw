@@ -4,3 +4,4 @@ candidate keeper2.yaml   gate=RED    pairs<2e-07:  107  worst pin.head|pin.head 
 GATE: FAIL  (2/2 scenes below tolerance)
 EXPECTED (PREREG P5): 134 and 107 pairs, both RED, before AND after the patch.
 EXIT=1
+@@STEP-COMPLETE@@ measure_gate exit=1

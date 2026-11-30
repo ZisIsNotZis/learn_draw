@@ -17,3 +17,4 @@ shipped keeper: 134 below-tolerance pairs with clip area >= 1 px
   pin.shaft        pin.shaft         0.00e+00  1.55e+01  1198.9  8.31e+01
   planes parallel (|Δplane| < 1e-12): 14/134
   min area among them: 1.85 px
+@@STEP-COMPLETE@@ measure_gate3 exit=0

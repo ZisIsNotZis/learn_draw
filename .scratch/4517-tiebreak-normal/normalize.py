@@ -30,6 +30,11 @@ import vector_visibility as vv  # noqa: E402
 SHIPPED = REPO / ".scratch/4444-keeper/art/keeper.yaml"
 CANDIDATE = REPO / ".scratch/4482-cotter-front/art/keeper2.yaml"
 PATH_RE = re.compile(r'data-part="([^"]+)" fill="([^"]*)" d="([^"]+)"')
+
+# Every measurement script prints this as its last line iff main() ran to completion.
+# measure_all.py classifies a step by (sentinel present, exit code): a step that raises
+# prints no sentinel, so it is reported as DID-NOT-RUN and never counted as "expected red".
+STEP_COMPLETE = "@@STEP-COMPLETE@@ {name} exit={code}"
 SIG = 12  # significant digits used in the canonical key, per the pre-registration
 
 

@@ -32,17 +32,33 @@ shipped: keeper.yaml
   P2 shipped->canonical: 790 px differ, 767 of them OUTSIDE the |d|<2e-05 band  FAIL-LOCALITY
   P3 vs independent judge R: shipped 645 px, canonical 715 px FAIL-TRUTH
   P4 background inside covered area: shipped 60 px, canonical 65 px  (read-only, no threshold)
-Traceback (most recent call last):
-  File "/mnt/d/vibe/learn_draw/.scratch/4517-tiebreak-normal/measure_patch.py", line 192, in <module>
-    sys.exit(main())
-             ^^^^^^
-  File "/mnt/d/vibe/learn_draw/.scratch/4517-tiebreak-normal/measure_patch.py", line 181, in main
-    moved = per_part(spec, shipped_rgb, N.svg_canonical(spec))
-            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/mnt/d/vibe/learn_draw/.scratch/4517-tiebreak-normal/measure_patch.py", line 61, in per_part
-    diff = (a != b).any(axis=2)
-                 ^
-NameError: name 'b' is not defined
+  step 4 per-part pixels moved: pin.head=107, pin.shaft=105, nut.body=93, cotter.leg_up=64, cotter.blade=58, cotter.leg_dn=48
+
+==============================================================================
+candidate: keeper2.yaml
+==============================================================================
+  shipped   mask classes=5  rgb classes=5
+      [ 2 orders] e.g. file order             vs file order: 0 px
+      [ 2 orders] e.g. parts alpha            vs file order: 7 px
+      [ 2 orders] e.g. boxes reverse          vs file order: 13 px
+      [ 2 orders] e.g. parts z-layered        vs file order: 5 px
+      [ 2 orders] e.g. cotter reversed        vs file order: 9 px
+  N1 RED as predicted  (mask classes 5 > 1 expected)
+  canonical mask classes=5  rgb classes=8
+      [ 2 orders] e.g. file order             vs file order: 0 px
+      [ 2 orders] e.g. parts alpha            vs file order: 5 px
+      [ 2 orders] e.g. boxes alpha            vs file order: 2 px
+      [ 2 orders] e.g. boxes reverse          vs file order: 30 px
+      [ 2 orders] e.g. all alpha              vs file order: 7 px
+  P1 FAIL-SECOND-CARRIER  (mask=5, rgb=8, both must be exactly 1)
+  N2 RED as predicted  (rank=index reproduces the shipped picture: 0 px diff)
+  P2 shipped->canonical: 751 px differ, 750 of them OUTSIDE the |d|<2e-05 band  FAIL-LOCALITY
+  P3 vs independent judge R: shipped 756 px, canonical 831 px FAIL-TRUTH
+  P4 background inside covered area: shipped 62 px, canonical 79 px  (read-only, no threshold)
+  step 4 per-part pixels moved: cotter.blade=151, pin.head=107, pin.shaft=105, cotter.leg_up=70, cotter.leg_dn=49, nut.body=12
+
+CONTROLS/PREDICTIONS FAILED: ['P1 shipped', 'P2 shipped', 'P3 shipped', 'P1 candidate', 'P2 candidate', 'P3 candidate']
+EXIT=1
 
 ##############################################################################
 # measure_carrier.py
@@ -113,11 +129,110 @@ candidate
   fixed    vs R@4x: total   731 px = sliver   682 + area    49
   gap fixed-shipped = +59 px vs judge noise 148 px -> UNRESOLVABLE: the shipped-vs-fixed gap is inside the judge's own noise
 
-==============================================================================
-EXIT CODES
-==============================================================================
-  measure_gate           EXIT=1
-  measure_patch          EXIT=1
-  measure_carrier        EXIT=1
-  measure_fix2           EXIT=0
-  measure_truth          EXIT=0
+##############################################################################
+# measure_gate2.py
+##############################################################################
+==================================================================================
+gate as written (all pairs) vs refined (only pairs that can change colour)
+==================================================================================
+
+shipped keeper: below-tol pairs 134, of which picture-relevant 86
+    pin.head|pin.shaft (min|d|=0.0e+00)
+    pin.head|pin.shaft (min|d|=0.0e+00)
+    pin.head|pin.shaft (min|d|=0.0e+00)
+    pin.head|pin.shaft (min|d|=7.1e-15)
+    pin.head|pin.shaft (min|d|=0.0e+00)
+    pin.head|pin.shaft (min|d|=0.0e+00)
+
+candidate keeper2: below-tol pairs 107, of which picture-relevant 59
+    pin.head|pin.shaft (min|d|=0.0e+00)
+    pin.head|pin.shaft (min|d|=0.0e+00)
+    pin.head|pin.shaft (min|d|=0.0e+00)
+    pin.head|pin.shaft (min|d|=7.1e-15)
+    pin.head|pin.shaft (min|d|=0.0e+00)
+    pin.head|pin.shaft (min|d|=0.0e+00)
+twobox gap=40 tilt=0       below-tol  16  picture-relevant   0   <- a genuinely clean scene exists
+twobox gap=80 tilt=0       below-tol  16  picture-relevant   0   <- a genuinely clean scene exists
+twobox gap=160 tilt=0      below-tol  16  picture-relevant   0   <- a genuinely clean scene exists
+twobox gap=40 tilt=20      below-tol  12  picture-relevant   0   <- a genuinely clean scene exists
+twobox gap=80 tilt=20      below-tol  12  picture-relevant   0   <- a genuinely clean scene exists
+twobox gap=160 tilt=20     below-tol  12  picture-relevant   0   <- a genuinely clean scene exists
+
+==================================================================================
+gate as written is red on every scene tried: True
+refined gate has at least one clean scene:    True
+=> if both are true, #4516's '0 false positives' was vacuous and the refined form is the one a preregistration should quote.
+
+##############################################################################
+# measure_gate3.py
+##############################################################################
+
+shipped keeper: 134 below-tolerance pairs with clip area >= 1 px
+  A                B                   min|d|    max|d|    area  |Δplane|
+  pin.shaft        pin.shaft         0.00e+00  1.55e+01  4571.5  1.95e+02
+  pin.shaft        pin.shaft         0.00e+00  1.13e+01  3702.1  1.95e+02
+  pin.head         pin.head          0.00e+00  1.78e+01  2951.8  5.30e+01
+  nut.body         nut.body          0.00e+00  2.17e+01  2522.2  1.07e+02
+  pin.shaft        nut.body          0.00e+00  1.94e+01  2125.6  1.11e+02
+  pin.shaft        nut.body          0.00e+00  1.94e+01  1939.8  1.26e+02
+  nut.body         nut.body          0.00e+00  2.32e+01  1874.4  1.07e+02
+  pin.head         pin.head          0.00e+00  2.13e+01  1844.1  5.30e+01
+  pin.head         pin.head          3.55e-15  2.13e+01  1572.1  5.30e+01
+  pin.head         pin.shaft         0.00e+00  8.86e+00  1342.1  9.86e+01
+  pin.shaft        nut.body          0.00e+00  1.94e+01  1301.6  1.26e+02
+  pin.head         pin.shaft         7.11e-15  1.42e-14  1198.9  2.84e-14
+  pin.head         pin.shaft         0.00e+00  1.42e-14  1198.9  4.26e-14
+  pin.shaft        pin.shaft         0.00e+00  1.55e+01  1198.9  8.31e+01
+  planes parallel (|Δplane| < 1e-12): 14/134
+  min area among them: 1.85 px
+
+##############################################################################
+# measure_final.py
+##############################################################################
+============================================================================
+P5: gate before vs after the patch (this slice edits nothing in scripts/)
+============================================================================
+  shipped    gate=RED  pairs<2e-7: 134  worst pin.head|pin.head
+  candidate  gate=RED  pairs<2e-7: 107  worst pin.head|pin.head
+  EXPECTED: 134 and 107, RED both times -- unchanged from the pre-patch run.
+
+============================================================================
+N3: a scene with no near-depth pair must be untouched
+============================================================================
+  NOTE (my prereg was wrong here): PREREGISTRATION N3 named `isolated t=1e-3` citing
+  'pairs<tol = 0', but that 0 is the CROSS-PART column of #4516 logs/criterion.txt;
+  the GLOBAL column -- the form I adopted as the gate -- reads 68 for every isolated
+  variant. No scene in the committed corpus is clean under the global form. N3 is
+  therefore run on scenes built here instead, and the original wording is recorded
+  as unsatisfiable rather than quietly replaced.
+  twobox gap=40 tilt=0       overlapping pairs= 24 below tol= 16  patched-vs-shipped: 65 px  FAIL
+  twobox gap=80 tilt=0       overlapping pairs= 24 below tol= 16  patched-vs-shipped: 62 px  FAIL
+  twobox gap=160 tilt=0      overlapping pairs= 24 below tol= 16  patched-vs-shipped: 32 px  FAIL
+  twobox gap=40 tilt=20      overlapping pairs= 20 below tol= 12  patched-vs-shipped: 220 px  FAIL
+  twobox gap=80 tilt=20      overlapping pairs= 20 below tol= 12  patched-vs-shipped: 220 px  FAIL
+  twobox gap=160 tilt=20     overlapping pairs= 20 below tol= 12  patched-vs-shipped: 93 px  FAIL
+  N3 FAIL: 0/6 clean scenes are bit-identical
+
+============================================================================
+Step 4: converged output, per-part movement
+============================================================================
+
+  keeper: wrote .scratch/4517-tiebreak-normal/out/keeper.order-free.svg (37887 bytes), total moved 771 px
+    nut.body             631 px
+    pin.shaft            445 px
+    cotter.leg_up        168 px
+    cotter.blade         151 px
+    pin.head             107 px
+    cotter.leg_dn         58 px
+
+  keeper2: wrote .scratch/4517-tiebreak-normal/out/keeper2.order-free.svg (39190 bytes), total moved 915 px
+    nut.body             487 px
+    pin.shaft            474 px
+    cotter.blade         382 px
+    cotter.leg_up        187 px
+    pin.head             107 px
+    cotter.leg_dn        103 px
+
+published art/ unchanged: out/ is a new directory, nothing under .scratch/4444-keeper or .scratch/4482-cotter-front was opened for writing.
+
+EXIT=1

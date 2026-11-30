@@ -62,6 +62,7 @@ def main():
     for name, spec in clean_scenes():
         if name in ("twobox gap=5 tilt=0", "twobox gap=5 tilt=20"):
             dump(spec, name)
+    print(N.STEP_COMPLETE.format(name="measure_gate3", code=0))
     return 0
 
 

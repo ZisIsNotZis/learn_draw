@@ -76,6 +76,7 @@ def main():
     print(f"refined gate has at least one clean scene:    {any_clean}")
     print("=> if both are true, #4516's '0 false positives' was vacuous and the refined form is "
           "the one a preregistration should quote.")
+    print(N.STEP_COMPLETE.format(name="measure_gate2", code=0))
     return 0
 
 

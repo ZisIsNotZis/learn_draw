@@ -93,6 +93,7 @@ def main():
         print("     unequal pictures means C2 (sequential cut order) is a real second carrier.")
     print(f"\nC2 arms that moved the picture: {bad}")
     print(f"EXIT={1 if bad else 0}")
+    print(N.STEP_COMPLETE.format(name="measure_carrier", code=1 if bad else 0))
     return 1 if bad else 0
 
 

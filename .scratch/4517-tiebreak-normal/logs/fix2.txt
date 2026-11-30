@@ -15,3 +15,4 @@ candidate: canonical bias + canonical traversal
 
 scenes still order-dependent: 0
 EXIT=0
+@@STEP-COMPLETE@@ measure_fix2 exit=0

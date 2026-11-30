@@ -1,0 +1,45 @@
+
+##############################################################################
+# measure_gate.py
+##############################################################################
+shipped keeper.yaml      gate=RED    pairs<2e-07:  134  worst pin.head|pin.head  min|d|=0.000e+00
+candidate keeper2.yaml   gate=RED    pairs<2e-07:  107  worst pin.head|pin.head  min|d|=0.000e+00
+
+GATE: FAIL  (2/2 scenes below tolerance)
+EXPECTED (PREREG P5): 134 and 107 pairs, both RED, before AND after the patch.
+EXIT=1
+--> measure_gate: exit=1 designed=1 verdict=AS-DESIGNED (0.6s)
+
+##############################################################################
+# measure_truth.py
+##############################################################################
+Judge R's own resolution: R@1x vs R@4x (majority)
+
+============================================================================
+shipped
+============================================================================
+  R@1x vs R@4x silhouette difference: 77 px   <- judge's own noise floor
+  shipped  vs R@4x: total   608 px = sliver   583 + area    25
+  fixed    vs R@4x: total   706 px = sliver   652 + area    54
+  gap fixed-shipped = +98 px vs judge noise 77 px -> RESOLVED: the fix is genuinely farther from the reference
+
+============================================================================
+candidate
+============================================================================
+  R@1x vs R@4x silhouette difference: 148 px   <- judge's own noise floor
+  shipped  vs R@4x: total   672 px = sliver   662 + area    10
+  fixed    vs R@4x: total   731 px = sliver   682 + area    49
+  gap fixed-shipped = +59 px vs judge noise 148 px -> UNRESOLVABLE: the shipped-vs-fixed gap is inside the judge's own noise
+--> measure_truth: exit=0 designed=0 verdict=AS-DESIGNED (15.7s)
+
+==============================================================================
+REPLAY TABLE
+==============================================================================
+  step             exit design  verdict          what it means
+  measure_gate        1      1  AS-DESIGNED      gate red on both delivered scenes, before and after the patch (P5)
+  measure_truth       0      0  AS-DESIGNED      readout: the judge's own noise floor and the sliver/area split
+
+  steps run: 2/8   as designed: 2 (1 red by design, 1 green)   problems: 0
+
+PARTIAL RUN -- 2/8 steps. This is a debugging aid, not a verification.
+本次是部分运行，不构成复验。

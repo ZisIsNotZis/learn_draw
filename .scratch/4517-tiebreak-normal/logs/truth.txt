@@ -15,3 +15,4 @@ candidate
   shipped  vs R@4x: total   672 px = sliver   662 + area    10
   fixed    vs R@4x: total   731 px = sliver   682 + area    49
   gap fixed-shipped = +59 px vs judge noise 148 px -> UNRESOLVABLE: the shipped-vs-fixed gap is inside the judge's own noise
+@@STEP-COMPLETE@@ measure_truth exit=0

@@ -18,14 +18,31 @@ shipped: keeper.yaml
   P2 shipped->canonical: 790 px differ, 767 of them OUTSIDE the |d|<2e-05 band  FAIL-LOCALITY
   P3 vs independent judge R: shipped 645 px, canonical 715 px FAIL-TRUTH
   P4 background inside covered area: shipped 60 px, canonical 65 px  (read-only, no threshold)
-Traceback (most recent call last):
-  File "/mnt/d/vibe/learn_draw/.scratch/4517-tiebreak-normal/measure_patch.py", line 192, in <module>
-    sys.exit(main())
-             ^^^^^^
-  File "/mnt/d/vibe/learn_draw/.scratch/4517-tiebreak-normal/measure_patch.py", line 181, in main
-    moved = per_part(spec, shipped_rgb, N.svg_canonical(spec))
-            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/mnt/d/vibe/learn_draw/.scratch/4517-tiebreak-normal/measure_patch.py", line 61, in per_part
-    diff = (a != b).any(axis=2)
-                 ^
-NameError: name 'b' is not defined
+  step 4 per-part pixels moved: pin.head=107, pin.shaft=105, nut.body=93, cotter.leg_up=64, cotter.blade=58, cotter.leg_dn=48
+
+==============================================================================
+candidate: keeper2.yaml
+==============================================================================
+  shipped   mask classes=5  rgb classes=5
+      [ 2 orders] e.g. file order             vs file order: 0 px
+      [ 2 orders] e.g. parts alpha            vs file order: 7 px
+      [ 2 orders] e.g. boxes reverse          vs file order: 13 px
+      [ 2 orders] e.g. parts z-layered        vs file order: 5 px
+      [ 2 orders] e.g. cotter reversed        vs file order: 9 px
+  N1 RED as predicted  (mask classes 5 > 1 expected)
+  canonical mask classes=5  rgb classes=8
+      [ 2 orders] e.g. file order             vs file order: 0 px
+      [ 2 orders] e.g. parts alpha            vs file order: 5 px
+      [ 2 orders] e.g. boxes alpha            vs file order: 2 px
+      [ 2 orders] e.g. boxes reverse          vs file order: 30 px
+      [ 2 orders] e.g. all alpha              vs file order: 7 px
+  P1 FAIL-SECOND-CARRIER  (mask=5, rgb=8, both must be exactly 1)
+  N2 RED as predicted  (rank=index reproduces the shipped picture: 0 px diff)
+  P2 shipped->canonical: 751 px differ, 750 of them OUTSIDE the |d|<2e-05 band  FAIL-LOCALITY
+  P3 vs independent judge R: shipped 756 px, canonical 831 px FAIL-TRUTH
+  P4 background inside covered area: shipped 62 px, canonical 79 px  (read-only, no threshold)
+  step 4 per-part pixels moved: cotter.blade=151, pin.head=107, pin.shaft=105, cotter.leg_up=70, cotter.leg_dn=49, nut.body=12
+
+CONTROLS/PREDICTIONS FAILED: ['P1 shipped', 'P2 shipped', 'P3 shipped', 'P1 candidate', 'P2 candidate', 'P3 candidate']
+EXIT=1
+@@STEP-COMPLETE@@ measure_patch exit=1

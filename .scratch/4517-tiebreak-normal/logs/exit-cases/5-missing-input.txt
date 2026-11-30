@@ -1,0 +1,251 @@
+
+##############################################################################
+# measure_gate.py
+##############################################################################
+
+Traceback (most recent call last):
+  File "/mnt/d/vibe/learn_draw/.tmp/4517-faults/.scratch/4517-tiebreak-normal/measure_gate.py", line 54, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/mnt/d/vibe/learn_draw/.tmp/4517-faults/.scratch/4517-tiebreak-normal/measure_gate.py", line 40, in main
+    spec = normalize.load(path)
+           ^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/d/vibe/learn_draw/.tmp/4517-faults/.scratch/4517-tiebreak-normal/normalize.py", line 42, in load
+    return yaml.safe_load(Path(path).read_text(encoding="utf-8"))
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/z/.local/share/uv/python/cpython-3.11.18-linux-x86_64-gnu/lib/python3.11/pathlib.py", line 1058, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/z/.local/share/uv/python/cpython-3.11.18-linux-x86_64-gnu/lib/python3.11/pathlib.py", line 1044, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/mnt/d/vibe/learn_draw/.tmp/4517-faults/.scratch/4444-keeper/art/keeper.yaml'
+--> measure_gate: exit=1 designed=1 verdict=DID-NOT-RUN (0.6s)
+    no completion sentinel: the step stopped before deciding anything (crash, missing file, import error, timeout)
+
+##############################################################################
+# measure_patch.py
+##############################################################################
+
+Traceback (most recent call last):
+  File "/mnt/d/vibe/learn_draw/.tmp/4517-faults/.scratch/4517-tiebreak-normal/measure_patch.py", line 202, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/mnt/d/vibe/learn_draw/.tmp/4517-faults/.scratch/4517-tiebreak-normal/measure_patch.py", line 121, in main
+    spec = N.load(path)
+           ^^^^^^^^^^^^
+  File "/mnt/d/vibe/learn_draw/.tmp/4517-faults/.scratch/4517-tiebreak-normal/normalize.py", line 42, in load
+    return yaml.safe_load(Path(path).read_text(encoding="utf-8"))
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/z/.local/share/uv/python/cpython-3.11.18-linux-x86_64-gnu/lib/python3.11/pathlib.py", line 1058, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/z/.local/share/uv/python/cpython-3.11.18-linux-x86_64-gnu/lib/python3.11/pathlib.py", line 1044, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/mnt/d/vibe/learn_draw/.tmp/4517-faults/.scratch/4444-keeper/art/keeper.yaml'
+--> measure_patch: exit=1 designed=1 verdict=DID-NOT-RUN (0.6s)
+    no completion sentinel: the step stopped before deciding anything (crash, missing file, import error, timeout)
+
+##############################################################################
+# measure_carrier.py
+##############################################################################
+
+Traceback (most recent call last):
+  File "/mnt/d/vibe/learn_draw/.tmp/4517-faults/.scratch/4517-tiebreak-normal/measure_carrier.py", line 101, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/mnt/d/vibe/learn_draw/.tmp/4517-faults/.scratch/4517-tiebreak-normal/measure_carrier.py", line 74, in main
+    spec = N.load(path)
+           ^^^^^^^^^^^^
+  File "/mnt/d/vibe/learn_draw/.tmp/4517-faults/.scratch/4517-tiebreak-normal/normalize.py", line 42, in load
+    return yaml.safe_load(Path(path).read_text(encoding="utf-8"))
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/z/.local/share/uv/python/cpython-3.11.18-linux-x86_64-gnu/lib/python3.11/pathlib.py", line 1058, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/z/.local/share/uv/python/cpython-3.11.18-linux-x86_64-gnu/lib/python3.11/pathlib.py", line 1044, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/mnt/d/vibe/learn_draw/.tmp/4517-faults/.scratch/4444-keeper/art/keeper.yaml'
+--> measure_carrier: exit=1 designed=1 verdict=DID-NOT-RUN (0.8s)
+    no completion sentinel: the step stopped before deciding anything (crash, missing file, import error, timeout)
+
+##############################################################################
+# measure_fix2.py
+##############################################################################
+
+Traceback (most recent call last):
+  File "/mnt/d/vibe/learn_draw/.tmp/4517-faults/.scratch/4517-tiebreak-normal/measure_fix2.py", line 86, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/mnt/d/vibe/learn_draw/.tmp/4517-faults/.scratch/4517-tiebreak-normal/measure_fix2.py", line 43, in main
+    spec = N.load(path)
+           ^^^^^^^^^^^^
+  File "/mnt/d/vibe/learn_draw/.tmp/4517-faults/.scratch/4517-tiebreak-normal/normalize.py", line 42, in load
+    return yaml.safe_load(Path(path).read_text(encoding="utf-8"))
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/z/.local/share/uv/python/cpython-3.11.18-linux-x86_64-gnu/lib/python3.11/pathlib.py", line 1058, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/z/.local/share/uv/python/cpython-3.11.18-linux-x86_64-gnu/lib/python3.11/pathlib.py", line 1044, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/mnt/d/vibe/learn_draw/.tmp/4517-faults/.scratch/4444-keeper/art/keeper.yaml'
+--> measure_fix2: exit=1 designed=0 verdict=DID-NOT-RUN (0.7s)
+    no completion sentinel: the step stopped before deciding anything (crash, missing file, import error, timeout)
+
+##############################################################################
+# measure_truth.py
+##############################################################################
+Judge R's own resolution: R@1x vs R@4x (majority)
+
+Traceback (most recent call last):
+  File "/mnt/d/vibe/learn_draw/.tmp/4517-faults/.scratch/4517-tiebreak-normal/measure_truth.py", line 89, in <module>
+    main()
+  File "/mnt/d/vibe/learn_draw/.tmp/4517-faults/.scratch/4517-tiebreak-normal/measure_truth.py", line 61, in main
+    spec = N.load(path)
+           ^^^^^^^^^^^^
+  File "/mnt/d/vibe/learn_draw/.tmp/4517-faults/.scratch/4517-tiebreak-normal/normalize.py", line 42, in load
+    return yaml.safe_load(Path(path).read_text(encoding="utf-8"))
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/z/.local/share/uv/python/cpython-3.11.18-linux-x86_64-gnu/lib/python3.11/pathlib.py", line 1058, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/z/.local/share/uv/python/cpython-3.11.18-linux-x86_64-gnu/lib/python3.11/pathlib.py", line 1044, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/mnt/d/vibe/learn_draw/.tmp/4517-faults/.scratch/4444-keeper/art/keeper.yaml'
+--> measure_truth: exit=1 designed=0 verdict=DID-NOT-RUN (0.7s)
+    no completion sentinel: the step stopped before deciding anything (crash, missing file, import error, timeout)
+
+##############################################################################
+# measure_gate2.py
+##############################################################################
+==================================================================================
+gate as written (all pairs) vs refined (only pairs that can change colour)
+==================================================================================
+
+Traceback (most recent call last):
+  File "/mnt/d/vibe/learn_draw/.tmp/4517-faults/.scratch/4517-tiebreak-normal/measure_gate2.py", line 84, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/mnt/d/vibe/learn_draw/.tmp/4517-faults/.scratch/4517-tiebreak-normal/measure_gate2.py", line 61, in main
+    spec = N.load(path)
+           ^^^^^^^^^^^^
+  File "/mnt/d/vibe/learn_draw/.tmp/4517-faults/.scratch/4517-tiebreak-normal/normalize.py", line 42, in load
+    return yaml.safe_load(Path(path).read_text(encoding="utf-8"))
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/z/.local/share/uv/python/cpython-3.11.18-linux-x86_64-gnu/lib/python3.11/pathlib.py", line 1058, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/z/.local/share/uv/python/cpython-3.11.18-linux-x86_64-gnu/lib/python3.11/pathlib.py", line 1044, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/mnt/d/vibe/learn_draw/.tmp/4517-faults/.scratch/4444-keeper/art/keeper.yaml'
+--> measure_gate2: exit=1 designed=0 verdict=DID-NOT-RUN (0.7s)
+    no completion sentinel: the step stopped before deciding anything (crash, missing file, import error, timeout)
+
+##############################################################################
+# measure_gate3.py
+##############################################################################
+
+Traceback (most recent call last):
+  File "/mnt/d/vibe/learn_draw/.tmp/4517-faults/.scratch/4517-tiebreak-normal/measure_gate3.py", line 70, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/mnt/d/vibe/learn_draw/.tmp/4517-faults/.scratch/4517-tiebreak-normal/measure_gate3.py", line 61, in main
+    dump(N.load(N.SHIPPED), "shipped keeper")
+         ^^^^^^^^^^^^^^^^^
+  File "/mnt/d/vibe/learn_draw/.tmp/4517-faults/.scratch/4517-tiebreak-normal/normalize.py", line 42, in load
+    return yaml.safe_load(Path(path).read_text(encoding="utf-8"))
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/z/.local/share/uv/python/cpython-3.11.18-linux-x86_64-gnu/lib/python3.11/pathlib.py", line 1058, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/z/.local/share/uv/python/cpython-3.11.18-linux-x86_64-gnu/lib/python3.11/pathlib.py", line 1044, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/mnt/d/vibe/learn_draw/.tmp/4517-faults/.scratch/4444-keeper/art/keeper.yaml'
+--> measure_gate3: exit=1 designed=0 verdict=DID-NOT-RUN (0.6s)
+    no completion sentinel: the step stopped before deciding anything (crash, missing file, import error, timeout)
+
+##############################################################################
+# measure_final.py
+##############################################################################
+============================================================================
+P5: gate before vs after the patch (this slice edits nothing in scripts/)
+============================================================================
+
+Traceback (most recent call last):
+  File "/mnt/d/vibe/learn_draw/.tmp/4517-faults/.scratch/4517-tiebreak-normal/measure_final.py", line 156, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/mnt/d/vibe/learn_draw/.tmp/4517-faults/.scratch/4517-tiebreak-normal/measure_final.py", line 88, in main
+    ok, below, worst, gap = gate(N.load(path))
+                                 ^^^^^^^^^^^^
+  File "/mnt/d/vibe/learn_draw/.tmp/4517-faults/.scratch/4517-tiebreak-normal/normalize.py", line 42, in load
+    return yaml.safe_load(Path(path).read_text(encoding="utf-8"))
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/z/.local/share/uv/python/cpython-3.11.18-linux-x86_64-gnu/lib/python3.11/pathlib.py", line 1058, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/z/.local/share/uv/python/cpython-3.11.18-linux-x86_64-gnu/lib/python3.11/pathlib.py", line 1044, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/mnt/d/vibe/learn_draw/.tmp/4517-faults/.scratch/4444-keeper/art/keeper.yaml'
+--> measure_final: exit=1 designed=1 verdict=DID-NOT-RUN (0.6s)
+    no completion sentinel: the step stopped before deciding anything (crash, missing file, import error, timeout)
+
+==============================================================================
+REPLAY TABLE
+==============================================================================
+  step             exit design  verdict          what it means
+  measure_gate        1      1  DID-NOT-RUN      gate red on both delivered scenes, before and after the patch (P5)
+  measure_patch       1      1  DID-NOT-RUN      N1/N2 red as designed; P1/P2/P3 fail for shape B alone
+  measure_carrier     1      1  DID-NOT-RUN      traversal order alone still moves the picture: C2 is a second carrier
+  measure_fix2        1      0  DID-NOT-RUN      canonical bias + canonical traversal converge on one picture and one SVG byte
+  measure_truth       1      0  DID-NOT-RUN      readout: the judge's own noise floor and the sliver/area split
+  measure_gate2       1      0  DID-NOT-RUN      readout: the written gate is degenerate and the refined form has clean scenes
+  measure_gate3       1      0  DID-NOT-RUN      readout: per-pair dump separating geometry from instrument artifact
+  measure_final       1      1  DID-NOT-RUN      P5 unchanged and N3 fails on all six clean scenes (a designed red)
+
+  steps run: 8/8   as designed: 0 (0 red by design, 0 green)   problems: 8
+
+  ==========================================================================
+  DID-NOT-RUN: measure_gate  (exit=1)
+      no completion sentinel: the step stopped before deciding anything (crash, missing file, import error, timeout)
+  DID-NOT-RUN: measure_patch  (exit=1)
+      no completion sentinel: the step stopped before deciding anything (crash, missing file, import error, timeout)
+  DID-NOT-RUN: measure_carrier  (exit=1)
+      no completion sentinel: the step stopped before deciding anything (crash, missing file, import error, timeout)
+  DID-NOT-RUN: measure_fix2  (exit=1)
+      no completion sentinel: the step stopped before deciding anything (crash, missing file, import error, timeout)
+  DID-NOT-RUN: measure_truth  (exit=1)
+      no completion sentinel: the step stopped before deciding anything (crash, missing file, import error, timeout)
+  DID-NOT-RUN: measure_gate2  (exit=1)
+      no completion sentinel: the step stopped before deciding anything (crash, missing file, import error, timeout)
+  DID-NOT-RUN: measure_gate3  (exit=1)
+      no completion sentinel: the step stopped before deciding anything (crash, missing file, import error, timeout)
+  DID-NOT-RUN: measure_final  (exit=1)
+      no completion sentinel: the step stopped before deciding anything (crash, missing file, import error, timeout)
+  ==========================================================================
+
+  measure_gate never reached a verdict, so nothing it would have measured is established by this run.
+
+  measure_patch never reached a verdict, so nothing it would have measured is established by this run.
+
+  measure_carrier never reached a verdict, so nothing it would have measured is established by this run.
+
+  measure_fix2 never reached a verdict, so nothing it would have measured is established by this run.
+
+  measure_truth never reached a verdict, so nothing it would have measured is established by this run.
+
+  measure_gate2 never reached a verdict, so nothing it would have measured is established by this run.
+
+  measure_gate3 never reached a verdict, so nothing it would have measured is established by this run.
+
+  measure_final never reached a verdict, so nothing it would have measured is established by this run.
+
+REPLAY INVALID -- did-not-run: at least one step stopped before deciding anything (crash, missing input, timeout).
+这次复验无效：有步骤没跑到（崩溃、缺输入或超时），它本应测的东西一项也不成立。

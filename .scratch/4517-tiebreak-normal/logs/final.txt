@@ -43,3 +43,6 @@ Step 4: converged output, per-part movement
     cotter.leg_dn        103 px
 
 published art/ unchanged: out/ is a new directory, nothing under .scratch/4444-keeper or .scratch/4482-cotter-front was opened for writing.
+
+EXIT=1
+@@STEP-COMPLETE@@ measure_final exit=1

@@ -21,3 +21,4 @@ candidate: 72 faces, canonical bias in every arm, only traversal varies
 
 C2 arms that moved the picture: 6
 EXIT=1
+@@STEP-COMPLETE@@ measure_carrier exit=1

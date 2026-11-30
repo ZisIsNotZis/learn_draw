@@ -72,6 +72,7 @@ def main():
         print(f"  vs independent judge R: shipped {d_ship} px, fixed {d_fixed} px")
     print(f"\nscenes still order-dependent: {bad}")
     print(f"EXIT={1 if bad else 0}")
+    print(N.STEP_COMPLETE.format(name="measure_fix2", code=1 if bad else 0))
     return 1 if bad else 0
 
 

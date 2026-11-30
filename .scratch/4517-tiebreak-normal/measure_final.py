@@ -99,7 +99,8 @@ def main():
     sys.path.insert(0, str(N.REPO / ".scratch/4503-gauge-boundary"))
     import gauge  # noqa: E402
     clean = 0
-    for name, spec in clean_scenes():
+    all_scenes = clean_scenes()
+    for name, spec in all_scenes:
         pairs = gauge.face_pairs(spec, cross_part_only=False)
         below = sum(1 for _ta, _tb, lo, _hi, _a in pairs if lo <= 2e-7)
         a = N.picture_rgb(N.svg_shipped(spec))
@@ -109,8 +110,9 @@ def main():
         clean += 1 if ok else 0
         print(f"  {name:26s} overlapping pairs={len(pairs):3d} below tol={below:3d}  "
               f"patched-vs-shipped: {d} px  {'PASS' if ok else 'FAIL'}")
-    print(f"  N3 {'PASS' if clean == len(clean_scenes()) else 'FAIL'}: "
-          f"{clean}/{len(clean_scenes())} clean scenes are bit-identical")
+    n3_ok = clean == len(all_scenes)
+    print(f"  N3 {'PASS' if n3_ok else 'FAIL'}: "
+          f"{clean}/{len(all_scenes)} clean scenes are bit-identical")
 
     print(f"\n{'=' * 76}\nStep 4: converged output, per-part movement\n{'=' * 76}")
     OUT.mkdir(exist_ok=True)
@@ -142,7 +144,12 @@ def main():
             print("    none")
     print("\npublished art/ unchanged: out/ is a new directory, nothing under .scratch/4444-keeper "
           "or .scratch/4482-cotter-front was opened for writing.")
-    return 0
+    # N3 failing is this slice's designed result: the fix is a full-scene resampling. Report it
+    # in the exit code as well as the text, so a reader cannot miss it by reading only the status.
+    code = 0 if n3_ok else 1
+    print(f"\nEXIT={code}")
+    print(N.STEP_COMPLETE.format(name="measure_final", code=code))
+    return code
 
 
 if __name__ == "__main__":

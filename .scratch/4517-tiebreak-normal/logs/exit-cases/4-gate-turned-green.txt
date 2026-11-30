@@ -1,0 +1,27 @@
+
+##############################################################################
+# measure_gate.py
+##############################################################################
+GATE: PASS
+--> measure_gate: exit=0 designed=1 verdict=INVARIANT-BROKEN (0.6s)
+    exit=0, designed exit=1
+    missing reading: shipped keeper.yaml reads 134 below-tolerance pairs (found 0, need 1)
+    missing reading: candidate keeper2.yaml reads 107 below-tolerance pairs (found 0, need 1)
+
+==============================================================================
+REPLAY TABLE
+==============================================================================
+  step             exit design  verdict          what it means
+  measure_gate        0      1  INVARIANT-BROKEN gate red on both delivered scenes, before and after the patch (P5)
+
+  steps run: 1/8   as designed: 0 (0 red by design, 0 green)   problems: 1
+
+  ==========================================================================
+  INVARIANT-BROKEN: measure_gate  (exit=0)
+      exit=0, designed exit=1
+      missing reading: shipped keeper.yaml reads 134 below-tolerance pairs (found 0, need 1)
+      missing reading: candidate keeper2.yaml reads 107 below-tolerance pairs (found 0, need 1)
+  ==========================================================================
+
+REPLAY INVALID -- invariant-broken: every step ran, but this checkout does not reproduce the numbers the slice publishes. Either the code moved or the cited readings are wrong; the citation is not established here.
+这次复验无效：步骤都跑到了，但本检出重现不出本片引用的数字——要么代码变了，要么引用本身错了。
