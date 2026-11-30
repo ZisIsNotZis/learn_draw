@@ -1,0 +1,660 @@
+{
+  "attachments": [
+    {
+      "at": [
+        623.8695,
+        402.8239
+      ],
+      "from": "can-neck",
+      "front_at_contact": "can-neck",
+      "intent": "rose fitting overlaps the spout outlet",
+      "to": "can-spout"
+    },
+    {
+      "at": [
+        373.1998,
+        434.9095
+      ],
+      "from": "brace-hand",
+      "front_at_contact": "brace-hand",
+      "intent": "second hand rests on raised knee",
+      "to": "near-trouser"
+    },
+    {
+      "at": [
+        517.401,
+        292.8025
+      ],
+      "from": "pour-hand",
+      "front_at_contact": "pour-hand",
+      "intent": "palm closes around the top of the handle",
+      "to": "can-handle"
+    },
+    {
+      "at": [
+        352.0725,
+        566.1983
+      ],
+      "from": "near-trouser",
+      "front_at_contact": "near-trouser",
+      "intent": "shared ankle socket",
+      "to": "near-boot"
+    },
+    {
+      "at": [
+        256.8858,
+        571.2146
+      ],
+      "from": "far-trouser",
+      "front_at_contact": "far-trouser",
+      "intent": "shared ankle socket",
+      "to": "far-boot"
+    },
+    {
+      "at": [
+        768.1016,
+        544.2484
+      ],
+      "from": "stem",
+      "front_at_contact": "stem",
+      "intent": "plant grows out of the soil inside the lip",
+      "to": "soil"
+    }
+  ],
+  "canvas": [
+    960,
+    680
+  ],
+  "components": [
+    {
+      "depth": 33,
+      "id": "can-handle",
+      "intent": "open bail returns to two sockets on the vessel",
+      "vertices": 62,
+      "visible": true
+    },
+    {
+      "depth": 34,
+      "id": "can-spout",
+      "intent": "tapered spout emerges at the lower wall and reaches outward",
+      "vertices": 46,
+      "visible": true
+    },
+    {
+      "depth": 38,
+      "id": "can-body",
+      "intent": "tipped elliptical watering vessel encloses the bottom of the spout",
+      "vertices": 15,
+      "visible": true
+    },
+    {
+      "depth": 39,
+      "id": "can-rim",
+      "intent": "ellipse exposes the dark filling mouth of the tipped can",
+      "vertices": 42,
+      "visible": true
+    },
+    {
+      "depth": 35,
+      "id": "can-neck",
+      "intent": "rose fitting seats on the tapered spout",
+      "vertices": 4,
+      "visible": true
+    },
+    {
+      "depth": 36,
+      "id": "rose",
+      "intent": "oval sprinkler face gives the water multiple exits",
+      "vertices": 24,
+      "visible": true
+    },
+    {
+      "depth": 11,
+      "id": "far-boot",
+      "intent": "flat rubber boot follows the ankle down to the floor",
+      "vertices": 16,
+      "visible": true
+    },
+    {
+      "depth": 12,
+      "id": "far-trouser",
+      "intent": "folded rear leg drops toward the heel",
+      "vertices": 34,
+      "visible": true
+    },
+    {
+      "depth": 16,
+      "id": "near-boot",
+      "intent": "flat rubber boot follows the ankle down to the floor",
+      "vertices": 16,
+      "visible": true
+    },
+    {
+      "depth": 21,
+      "id": "near-trouser",
+      "intent": "foreground knee folds right and comes back toward its boot",
+      "vertices": 34,
+      "visible": true
+    },
+    {
+      "depth": 28,
+      "id": "shirt",
+      "intent": "lean from hip to collar sends weight forward",
+      "vertices": 38,
+      "visible": true
+    },
+    {
+      "depth": 30,
+      "id": "bib",
+      "intent": "wide bib joins at the hip and rises into workwear straps",
+      "vertices": 8,
+      "visible": true
+    },
+    {
+      "depth": 31,
+      "id": "strap",
+      "intent": "diagonal bib strap lives on the front shoulder",
+      "vertices": 4,
+      "visible": true
+    },
+    {
+      "depth": 26,
+      "id": "neck",
+      "intent": "forward neck meets the collar and turns the gaze right",
+      "vertices": 4,
+      "visible": true
+    },
+    {
+      "depth": 39,
+      "id": "face",
+      "intent": "right-facing profile with cheek and jaw",
+      "vertices": 31,
+      "visible": true
+    },
+    {
+      "depth": 41,
+      "id": "hair",
+      "intent": "dark curls tuck under cap and form a low knot",
+      "vertices": 26,
+      "visible": true
+    },
+    {
+      "depth": 34,
+      "id": "knot",
+      "intent": "gathered hair at nape",
+      "vertices": 22,
+      "visible": true
+    },
+    {
+      "depth": 42,
+      "id": "ear",
+      "intent": "ear sits where jaw meets hairline",
+      "vertices": 20,
+      "visible": true
+    },
+    {
+      "depth": 43,
+      "id": "cap",
+      "intent": "curved work cap crown hugs the swept hair",
+      "vertices": 15,
+      "visible": true
+    },
+    {
+      "depth": 45,
+      "id": "visor",
+      "intent": "short brim projects in the direction of the gaze",
+      "vertices": 25,
+      "visible": true
+    },
+    {
+      "depth": 29,
+      "id": "brace-upper",
+      "intent": "work-shirt sleeve stops before the elbow",
+      "vertices": 68,
+      "visible": true
+    },
+    {
+      "depth": 29.2,
+      "id": "brace-fore",
+      "intent": "exposed forearm runs from solved elbow to wrist",
+      "vertices": 68,
+      "visible": true
+    },
+    {
+      "depth": 31,
+      "id": "brace-hand",
+      "intent": "palm continues from wrist toward the contact",
+      "vertices": 24,
+      "visible": true
+    },
+    {
+      "depth": 46,
+      "id": "pour-upper",
+      "intent": "work-shirt sleeve stops before the elbow",
+      "vertices": 68,
+      "visible": true
+    },
+    {
+      "depth": 46.2,
+      "id": "pour-fore",
+      "intent": "exposed forearm runs from solved elbow to wrist",
+      "vertices": 68,
+      "visible": true
+    },
+    {
+      "depth": 48,
+      "id": "pour-hand",
+      "intent": "palm continues from wrist toward the contact",
+      "vertices": 24,
+      "visible": true
+    },
+    {
+      "depth": 20,
+      "id": "pot-wall",
+      "intent": "tapered ceramic vessel shares its lip and ground with the plant",
+      "vertices": 15,
+      "visible": true
+    },
+    {
+      "depth": 23,
+      "id": "pot-lip",
+      "intent": "open elliptical lip cradles dark soil",
+      "vertices": 40,
+      "visible": true
+    },
+    {
+      "depth": 24,
+      "id": "soil",
+      "intent": "dark inset remains visible around the stem and water",
+      "vertices": 40,
+      "visible": true
+    },
+    {
+      "depth": 26,
+      "id": "stem",
+      "intent": "main live stem grows upward and leans toward the light",
+      "vertices": 58,
+      "visible": true
+    },
+    {
+      "depth": 27,
+      "id": "leaf-1-petiole",
+      "intent": "stalk grows from a station on the main stem",
+      "vertices": 4,
+      "visible": true
+    },
+    {
+      "depth": 29.15,
+      "id": "leaf-1",
+      "intent": "pointed leaf grows from its own petiole",
+      "vertices": 36,
+      "visible": true
+    },
+    {
+      "depth": 27,
+      "id": "leaf-2-petiole",
+      "intent": "stalk grows from a station on the main stem",
+      "vertices": 4,
+      "visible": true
+    },
+    {
+      "depth": 29.3,
+      "id": "leaf-2",
+      "intent": "pointed leaf grows from its own petiole",
+      "vertices": 36,
+      "visible": true
+    },
+    {
+      "depth": 27,
+      "id": "leaf-3-petiole",
+      "intent": "stalk grows from a station on the main stem",
+      "vertices": 4,
+      "visible": true
+    },
+    {
+      "depth": 29.45,
+      "id": "leaf-3",
+      "intent": "pointed leaf grows from its own petiole",
+      "vertices": 36,
+      "visible": true
+    },
+    {
+      "depth": 27,
+      "id": "leaf-4-petiole",
+      "intent": "stalk grows from a station on the main stem",
+      "vertices": 4,
+      "visible": true
+    },
+    {
+      "depth": 29.6,
+      "id": "leaf-4",
+      "intent": "pointed leaf grows from its own petiole",
+      "vertices": 36,
+      "visible": true
+    },
+    {
+      "depth": 27,
+      "id": "leaf-5-petiole",
+      "intent": "stalk grows from a station on the main stem",
+      "vertices": 4,
+      "visible": true
+    },
+    {
+      "depth": 29.75,
+      "id": "leaf-5",
+      "intent": "pointed leaf grows from its own petiole",
+      "vertices": 36,
+      "visible": true
+    },
+    {
+      "depth": 27,
+      "id": "leaf-6-petiole",
+      "intent": "stalk grows from a station on the main stem",
+      "vertices": 4,
+      "visible": true
+    },
+    {
+      "depth": 29.9,
+      "id": "leaf-6",
+      "intent": "pointed leaf grows from its own petiole",
+      "vertices": 36,
+      "visible": true
+    },
+    {
+      "depth": 27,
+      "id": "leaf-7-petiole",
+      "intent": "stalk grows from a station on the main stem",
+      "vertices": 4,
+      "visible": true
+    },
+    {
+      "depth": 30.05,
+      "id": "leaf-7",
+      "intent": "pointed leaf grows from its own petiole",
+      "vertices": 36,
+      "visible": true
+    },
+    {
+      "depth": 37.0,
+      "id": "water-1-1",
+      "intent": "water falls under a common gravity curve from rose to soil",
+      "vertices": 18,
+      "visible": true
+    },
+    {
+      "depth": 37.0,
+      "id": "water-1-2",
+      "intent": "water falls under a common gravity curve from rose to soil",
+      "vertices": 18,
+      "visible": true
+    },
+    {
+      "depth": 37.0,
+      "id": "water-1-3",
+      "intent": "water falls under a common gravity curve from rose to soil",
+      "vertices": 18,
+      "visible": true
+    },
+    {
+      "depth": 37.0,
+      "id": "water-1-4",
+      "intent": "water falls under a common gravity curve from rose to soil",
+      "vertices": 18,
+      "visible": true
+    },
+    {
+      "depth": 37.0,
+      "id": "water-1-5",
+      "intent": "water falls under a common gravity curve from rose to soil",
+      "vertices": 18,
+      "visible": true
+    },
+    {
+      "depth": 37.03,
+      "id": "water-2-1",
+      "intent": "water falls under a common gravity curve from rose to soil",
+      "vertices": 18,
+      "visible": true
+    },
+    {
+      "depth": 37.03,
+      "id": "water-2-2",
+      "intent": "water falls under a common gravity curve from rose to soil",
+      "vertices": 18,
+      "visible": true
+    },
+    {
+      "depth": 37.03,
+      "id": "water-2-3",
+      "intent": "water falls under a common gravity curve from rose to soil",
+      "vertices": 18,
+      "visible": true
+    },
+    {
+      "depth": 37.03,
+      "id": "water-2-4",
+      "intent": "water falls under a common gravity curve from rose to soil",
+      "vertices": 18,
+      "visible": true
+    },
+    {
+      "depth": 37.03,
+      "id": "water-2-5",
+      "intent": "water falls under a common gravity curve from rose to soil",
+      "vertices": 18,
+      "visible": true
+    },
+    {
+      "depth": 37.06,
+      "id": "water-3-1",
+      "intent": "water falls under a common gravity curve from rose to soil",
+      "vertices": 18,
+      "visible": true
+    },
+    {
+      "depth": 37.06,
+      "id": "water-3-2",
+      "intent": "water falls under a common gravity curve from rose to soil",
+      "vertices": 18,
+      "visible": true
+    },
+    {
+      "depth": 37.06,
+      "id": "water-3-3",
+      "intent": "water falls under a common gravity curve from rose to soil",
+      "vertices": 18,
+      "visible": true
+    },
+    {
+      "depth": 37.06,
+      "id": "water-3-4",
+      "intent": "water falls under a common gravity curve from rose to soil",
+      "vertices": 18,
+      "visible": true
+    },
+    {
+      "depth": 37.06,
+      "id": "water-3-5",
+      "intent": "water falls under a common gravity curve from rose to soil",
+      "vertices": 18,
+      "visible": true
+    },
+    {
+      "depth": 37.09,
+      "id": "water-4-1",
+      "intent": "water falls under a common gravity curve from rose to soil",
+      "vertices": 18,
+      "visible": true
+    },
+    {
+      "depth": 37.09,
+      "id": "water-4-2",
+      "intent": "water falls under a common gravity curve from rose to soil",
+      "vertices": 18,
+      "visible": true
+    },
+    {
+      "depth": 37.09,
+      "id": "water-4-3",
+      "intent": "water falls under a common gravity curve from rose to soil",
+      "vertices": 18,
+      "visible": true
+    },
+    {
+      "depth": 37.09,
+      "id": "water-4-4",
+      "intent": "water falls under a common gravity curve from rose to soil",
+      "vertices": 18,
+      "visible": true
+    },
+    {
+      "depth": 37.09,
+      "id": "water-4-5",
+      "intent": "water falls under a common gravity curve from rose to soil",
+      "vertices": 18,
+      "visible": true
+    },
+    {
+      "depth": 37.12,
+      "id": "water-5-1",
+      "intent": "water falls under a common gravity curve from rose to soil",
+      "vertices": 18,
+      "visible": true
+    },
+    {
+      "depth": 37.12,
+      "id": "water-5-2",
+      "intent": "water falls under a common gravity curve from rose to soil",
+      "vertices": 18,
+      "visible": true
+    },
+    {
+      "depth": 37.12,
+      "id": "water-5-3",
+      "intent": "water falls under a common gravity curve from rose to soil",
+      "vertices": 18,
+      "visible": true
+    },
+    {
+      "depth": 37.12,
+      "id": "water-5-4",
+      "intent": "water falls under a common gravity curve from rose to soil",
+      "vertices": 18,
+      "visible": true
+    },
+    {
+      "depth": 37.12,
+      "id": "water-5-5",
+      "intent": "water falls under a common gravity curve from rose to soil",
+      "vertices": 18,
+      "visible": true
+    },
+    {
+      "depth": 38,
+      "id": "splash-1",
+      "intent": "impact droplet flies up from the wetted soil",
+      "vertices": 4,
+      "visible": true
+    },
+    {
+      "depth": 38,
+      "id": "splash-2",
+      "intent": "impact droplet flies up from the wetted soil",
+      "vertices": 4,
+      "visible": true
+    },
+    {
+      "depth": 38,
+      "id": "splash-3",
+      "intent": "impact droplet flies up from the wetted soil",
+      "vertices": 4,
+      "visible": true
+    },
+    {
+      "depth": 38,
+      "id": "splash-4",
+      "intent": "impact droplet flies up from the wetted soil",
+      "vertices": 4,
+      "visible": true
+    },
+    {
+      "depth": 38,
+      "id": "splash-5",
+      "intent": "impact droplet flies up from the wetted soil",
+      "vertices": 4,
+      "visible": true
+    }
+  ],
+  "faces": 1545,
+  "joints": {
+    "brace": {
+      "elbow": [
+        363.3017,
+        369.656
+      ],
+      "palm": [
+        373.1998,
+        434.9095
+      ],
+      "shoulder": [
+        326,
+        314
+      ],
+      "wrist": [
+        372,
+        427
+      ]
+    },
+    "legs": {
+      "far_ankle": [
+        258,
+        574
+      ],
+      "far_knee": [
+        224,
+        489
+      ],
+      "hip": [
+        280,
+        432
+      ],
+      "near_ankle": [
+        351,
+        569
+      ],
+      "near_knee": [
+        400,
+        441
+      ]
+    },
+    "pour": {
+      "elbow": [
+        409.8749,
+        347.9258
+      ],
+      "palm": [
+        515.502,
+        293.118
+      ],
+      "shoulder": [
+        313,
+        316
+      ],
+      "wrist": [
+        508.401,
+        296.8025
+      ]
+    },
+    "water": {
+      "nozzle": [
+        631.811,
+        407.5072
+      ],
+      "soil_target": [
+        737,
+        548
+      ]
+    }
+  },
+  "regions": 74
+}

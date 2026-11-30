@@ -297,6 +297,8 @@ while preserving the core figure, its pose, attachment and art quality.
 
 ### R4 — Transfer to new subjects and original creation
 
+[Watering Before Dusk](evidence/2026-11-30-original/README.md) is a published study for the original direction. The reader notes and offline rebuild cover this one composition. The frozen task group and milestone review remain open.
+
 **Visible work:** a bounded portfolio of frozen tasks — a held-out reference imitation, a substantial
 variation or transfer to a different subject or proportions, and a reference-free original from a short
 intent brief, culminating in a Starry-Night-class composition only when the prior results justify it.

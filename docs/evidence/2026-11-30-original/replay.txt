@@ -1,0 +1,18 @@
+2026-11-30 | Independent replay | Python 3.14.10
+
+From .tmp/4164-original/proof/foreign-cwd, ran:
+  python3 /absolute/repo/docs/evidence/2026-11-30-original/verify.py \
+    --scratch /absolute/repo/.tmp/4164-original/proof
+No package argument; the CLI located the kit relative to the script. Exit 0.
+
+isolated: both outputs match byte-for-byte
+hash seed 1: both outputs match byte-for-byte
+hash seed 2: both outputs match byte-for-byte
+sha256 4f366ea7906e9d2793a98ef01270ffdbcaa85f2d3f879d52476070275562ba74  artwork.svg
+sha256 6a791217fbcc751b21881a07e5d80e570f158a7044381008faeaea6e6a84a198  construction.json
+
+Negative: appended a newline to a scratch copy of the shipped artwork.svg. Exit 1.
+verification failed: isolated: artwork.svg differs: shipped sha256=38afcdc9701ffaa083093789e1e39e0e996836668588baa6f666504778c14d45, replayed sha256=4f366ea7906e9d2793a98ef01270ffdbcaa85f2d3f879d52476070275562ba74
+
+Local optional rasterizer check (not part of portable replay): a rebuilt 960x680 PNG matched the shipped preview byte-for-byte on this host.
+sha256 4a413ceec65fbfc533dcb356ae223533c01f45052f1fb1da360842eaf81f7ae1  artwork.png

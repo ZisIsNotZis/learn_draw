@@ -4,13 +4,15 @@
 
 # learn_draw
 
-> **In development.** Eight original drawings are published. In [Before the Last Bus](.scratch/3567-transfer/RESULT.md), a first-time contributor used the shared CPU tools and a short brief to draw an original scene. Two cold readers saw the same fox partly hidden by the station post. The local [fox-and-glass edit](.scratch/3586-edit/README.md) shows preview, save, and restore without changing drawing code. The [pond study](.scratch/3546-pond/README.md) keeps its paired depth control and has a [lily-pad edit](.scratch/3609-pond-edit/README.md). Both editors share the [version checks and recovery rules](.scratch/3628-edit-versions/README.md).
+> **In development.** Original drawings and reader notes are available below. In [Before the Last Bus](.scratch/3567-transfer/RESULT.md), a first-time contributor used the shared CPU tools and a short brief to draw an original scene. Two cold readers saw the same fox partly hidden by the station post. The local [fox-and-glass edit](.scratch/3586-edit/README.md) shows preview, save, and restore without changing drawing code. The [pond study](.scratch/3546-pond/README.md) keeps its paired depth control and has a [lily-pad edit](.scratch/3609-pond-edit/README.md). Both editors share the [version checks and recovery rules](.scratch/3628-edit-versions/README.md).
 
 **Before the Last Bus — [compare the published original and the fox-passing revision, then recover either version](.scratch/3688-late-stop/README.md).** The revision is a separate take; it does not replace the published painting.
 
 **At the Waterline — [see how a new painting changed after a cold read, and recover either version](.scratch/3708-shore/README.md).**
 
 **Under the Eaves — [see what two cold readers found in a rainy courtyard with a sleeping cat](.scratch/3750-eaves/README.md).** This fixed-view study uses SVG clipping rather than a 3D visibility pass.
+
+**Watering Before Dusk** follows the hand, tilted can and water into the soil. See the painting, both rounds of reader notes and a standalone offline rebuild. [Original study](docs/evidence/2026-11-30-original/README.md)
 
 *Learning to draw as a computed skill — every picture built from declared parts, relations and depth, and judged one term at a time.*
 
