@@ -1,0 +1,23 @@
+
+========================================================================
+shipped: 72 faces, canonical bias in every arm, only traversal varies
+========================================================================
+  identity                     picture vs identity:     0 px
+  reversed                     picture vs identity:    92 px
+  evens-then-odds              picture vs identity:    32 px
+  sorted by canonical rank     picture vs identity:    70 px
+  -> equal pictures but different SVG bytes means the carrier is C3 (emission order);
+     unequal pictures means C2 (sequential cut order) is a real second carrier.
+
+========================================================================
+candidate: 72 faces, canonical bias in every arm, only traversal varies
+========================================================================
+  identity                     picture vs identity:     0 px
+  reversed                     picture vs identity:   112 px
+  evens-then-odds              picture vs identity:    11 px
+  sorted by canonical rank     picture vs identity:    84 px
+  -> equal pictures but different SVG bytes means the carrier is C3 (emission order);
+     unequal pictures means C2 (sequential cut order) is a real second carrier.
+
+C2 arms that moved the picture: 6
+EXIT=1

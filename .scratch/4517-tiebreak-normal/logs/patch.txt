@@ -1,0 +1,31 @@
+
+==============================================================================
+shipped: keeper.yaml
+==============================================================================
+  shipped   mask classes=5  rgb classes=5
+      [ 2 orders] e.g. file order             vs file order: 0 px
+      [ 2 orders] e.g. parts alpha            vs file order: 25 px
+      [ 2 orders] e.g. boxes reverse          vs file order: 19 px
+      [ 2 orders] e.g. parts z-layered        vs file order: 23 px
+      [ 2 orders] e.g. cotter reversed        vs file order: 13 px
+  N1 RED as predicted  (mask classes 5 > 1 expected)
+  canonical mask classes=3  rgb classes=5
+      [ 2 orders] e.g. file order             vs file order: 0 px
+      [ 2 orders] e.g. parts alpha            vs file order: 42 px
+      [ 2 orders] e.g. boxes reverse          vs file order: 11 px
+  P1 FAIL-SECOND-CARRIER  (mask=3, rgb=5, both must be exactly 1)
+  N2 RED as predicted  (rank=index reproduces the shipped picture: 0 px diff)
+  P2 shipped->canonical: 790 px differ, 767 of them OUTSIDE the |d|<2e-05 band  FAIL-LOCALITY
+  P3 vs independent judge R: shipped 645 px, canonical 715 px FAIL-TRUTH
+  P4 background inside covered area: shipped 60 px, canonical 65 px  (read-only, no threshold)
+Traceback (most recent call last):
+  File "/mnt/d/vibe/learn_draw/.scratch/4517-tiebreak-normal/measure_patch.py", line 192, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/mnt/d/vibe/learn_draw/.scratch/4517-tiebreak-normal/measure_patch.py", line 181, in main
+    moved = per_part(spec, shipped_rgb, N.svg_canonical(spec))
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/d/vibe/learn_draw/.scratch/4517-tiebreak-normal/measure_patch.py", line 61, in per_part
+    diff = (a != b).any(axis=2)
+                 ^
+NameError: name 'b' is not defined

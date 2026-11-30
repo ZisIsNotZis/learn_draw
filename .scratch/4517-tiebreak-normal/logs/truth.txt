@@ -1,0 +1,17 @@
+Judge R's own resolution: R@1x vs R@4x (majority)
+
+============================================================================
+shipped
+============================================================================
+  R@1x vs R@4x silhouette difference: 77 px   <- judge's own noise floor
+  shipped  vs R@4x: total   608 px = sliver   583 + area    25
+  fixed    vs R@4x: total   706 px = sliver   652 + area    54
+  gap fixed-shipped = +98 px vs judge noise 77 px -> RESOLVED: the fix is genuinely farther from the reference
+
+============================================================================
+candidate
+============================================================================
+  R@1x vs R@4x silhouette difference: 148 px   <- judge's own noise floor
+  shipped  vs R@4x: total   672 px = sliver   662 + area    10
+  fixed    vs R@4x: total   731 px = sliver   682 + area    49
+  gap fixed-shipped = +59 px vs judge noise 148 px -> UNRESOLVABLE: the shipped-vs-fixed gap is inside the judge's own noise

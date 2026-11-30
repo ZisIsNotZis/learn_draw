@@ -1,0 +1,45 @@
+============================================================================
+P5: gate before vs after the patch (this slice edits nothing in scripts/)
+============================================================================
+  shipped    gate=RED  pairs<2e-7: 134  worst pin.head|pin.head
+  candidate  gate=RED  pairs<2e-7: 107  worst pin.head|pin.head
+  EXPECTED: 134 and 107, RED both times -- unchanged from the pre-patch run.
+
+============================================================================
+N3: a scene with no near-depth pair must be untouched
+============================================================================
+  NOTE (my prereg was wrong here): PREREGISTRATION N3 named `isolated t=1e-3` citing
+  'pairs<tol = 0', but that 0 is the CROSS-PART column of #4516 logs/criterion.txt;
+  the GLOBAL column -- the form I adopted as the gate -- reads 68 for every isolated
+  variant. No scene in the committed corpus is clean under the global form. N3 is
+  therefore run on scenes built here instead, and the original wording is recorded
+  as unsatisfiable rather than quietly replaced.
+  twobox gap=40 tilt=0       overlapping pairs= 24 below tol= 16  patched-vs-shipped: 65 px  FAIL
+  twobox gap=80 tilt=0       overlapping pairs= 24 below tol= 16  patched-vs-shipped: 62 px  FAIL
+  twobox gap=160 tilt=0      overlapping pairs= 24 below tol= 16  patched-vs-shipped: 32 px  FAIL
+  twobox gap=40 tilt=20      overlapping pairs= 20 below tol= 12  patched-vs-shipped: 220 px  FAIL
+  twobox gap=80 tilt=20      overlapping pairs= 20 below tol= 12  patched-vs-shipped: 220 px  FAIL
+  twobox gap=160 tilt=20     overlapping pairs= 20 below tol= 12  patched-vs-shipped: 93 px  FAIL
+  N3 FAIL: 0/6 clean scenes are bit-identical
+
+============================================================================
+Step 4: converged output, per-part movement
+============================================================================
+
+  keeper: wrote .scratch/4517-tiebreak-normal/out/keeper.order-free.svg (37887 bytes), total moved 771 px
+    nut.body             631 px
+    pin.shaft            445 px
+    cotter.leg_up        168 px
+    cotter.blade         151 px
+    pin.head             107 px
+    cotter.leg_dn         58 px
+
+  keeper2: wrote .scratch/4517-tiebreak-normal/out/keeper2.order-free.svg (39190 bytes), total moved 915 px
+    nut.body             487 px
+    pin.shaft            474 px
+    cotter.blade         382 px
+    cotter.leg_up        187 px
+    pin.head             107 px
+    cotter.leg_dn        103 px
+
+published art/ unchanged: out/ is a new directory, nothing under .scratch/4444-keeper or .scratch/4482-cotter-front was opened for writing.

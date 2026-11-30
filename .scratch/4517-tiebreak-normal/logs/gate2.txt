@@ -1,0 +1,30 @@
+==================================================================================
+gate as written (all pairs) vs refined (only pairs that can change colour)
+==================================================================================
+
+shipped keeper: below-tol pairs 134, of which picture-relevant 86
+    pin.head|pin.shaft (min|d|=0.0e+00)
+    pin.head|pin.shaft (min|d|=0.0e+00)
+    pin.head|pin.shaft (min|d|=0.0e+00)
+    pin.head|pin.shaft (min|d|=7.1e-15)
+    pin.head|pin.shaft (min|d|=0.0e+00)
+    pin.head|pin.shaft (min|d|=0.0e+00)
+
+candidate keeper2: below-tol pairs 107, of which picture-relevant 59
+    pin.head|pin.shaft (min|d|=0.0e+00)
+    pin.head|pin.shaft (min|d|=0.0e+00)
+    pin.head|pin.shaft (min|d|=0.0e+00)
+    pin.head|pin.shaft (min|d|=7.1e-15)
+    pin.head|pin.shaft (min|d|=0.0e+00)
+    pin.head|pin.shaft (min|d|=0.0e+00)
+twobox gap=40 tilt=0       below-tol  16  picture-relevant   0   <- a genuinely clean scene exists
+twobox gap=80 tilt=0       below-tol  16  picture-relevant   0   <- a genuinely clean scene exists
+twobox gap=160 tilt=0      below-tol  16  picture-relevant   0   <- a genuinely clean scene exists
+twobox gap=40 tilt=20      below-tol  12  picture-relevant   0   <- a genuinely clean scene exists
+twobox gap=80 tilt=20      below-tol  12  picture-relevant   0   <- a genuinely clean scene exists
+twobox gap=160 tilt=20     below-tol  12  picture-relevant   0   <- a genuinely clean scene exists
+
+==================================================================================
+gate as written is red on every scene tried: True
+refined gate has at least one clean scene:    True
+=> if both are true, #4516's '0 false positives' was vacuous and the refined form is the one a preregistration should quote.

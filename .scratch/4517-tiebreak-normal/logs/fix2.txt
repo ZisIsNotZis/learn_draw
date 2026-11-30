@@ -1,0 +1,17 @@
+
+============================================================================
+shipped: canonical bias + canonical traversal
+============================================================================
+  mask classes=1   rgb classes=1   distinct SVG bytes=1
+  convergence: PASS (C2 was the second carrier)
+  vs independent judge R: shipped 645 px, fixed 753 px
+
+============================================================================
+candidate: canonical bias + canonical traversal
+============================================================================
+  mask classes=1   rgb classes=1   distinct SVG bytes=1
+  convergence: PASS (C2 was the second carrier)
+  vs independent judge R: shipped 756 px, fixed 815 px
+
+scenes still order-dependent: 0
+EXIT=0
