@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """draw.py — toolkit for learning to draw via programmatic art (SVG/CSS).
 
-Subcommands: render | compare | diff | ref | log | measure | check | baseline
+Subcommands: assemble | render | compare | diff | ref | log | measure | check | baseline
 Renderer: chrome-headless-shell (playwright cache) — renders SVG and HTML/CSS alike.
 The ratchet: `baseline` records the best artifact so far; `check` reports the delta against it,
 so a drawing that regresses is visible as a regression instead of being called progress.
@@ -680,9 +680,25 @@ def smooth_path(pts, closed=True):
     return d
 
 
+def cmd_assemble(a):
+    import yaml
+    from assemble import AssemblyError, write_svg
+
+    try:
+        write_svg(a.study, a.out)
+    except (AssemblyError, OSError, UnicodeError, yaml.YAMLError) as exc:
+        raise ToolError(f"draw assemble: {exc}") from exc
+    print(a.out)
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
     sub = ap.add_subparsers(dest="cmd", required=True)
+
+    p = sub.add_parser("assemble", help="build an editable rigid-part YAML study into SVG")
+    p.add_argument("study", help="study .yaml or .yml (see the README's small 3D sketch)")
+    p.add_argument("-o", "--out", required=True, help="output .svg (no browser needed)")
+    p.set_defaults(fn=cmd_assemble)
 
     p = sub.add_parser("render"); p.add_argument("src"); p.add_argument("-o", "--out", default="/tmp/_render.png"); p.add_argument("--size")
     p.set_defaults(fn=lambda a: print(a.out, render(a.src, a.out, size_arg(a.size))))

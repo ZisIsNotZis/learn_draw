@@ -1,0 +1,20 @@
+# A small sign on a desktop; the panel tips at the top of the stand.
+frame: [520, 360]
+background: '#f5ecd9'
+camera: {origin: [260, 243], yaw: 26, pitch: 29, scale: 3}
+parts:
+  desk: # Broad work surface under the stand.
+    boxes:
+      top: {at: [-69, -45, -4], size: [138, 90, 4], fill: '#d4b38e'}
+  stand: # Weighted foot and a crossbar; its coordinate system is centred on the table.
+    boxes:
+      foot: {at: [-30, -17, 0], size: [60, 34, 5], fill: '#536761'}
+      bar: {at: [-25, -3, 5], size: [50, 6, 7], fill: '#536761'}
+  sign: # Its bottom edge stays on the crossbar when the panel tips.
+    parent: stand
+    at: [0, 0, 12]
+    tip: 62
+    boxes:
+      panel: {at: [-25, 0, 0], size: [50, 30, 2], fill: '#337b79'}
+      title-mark: {at: [-18, 16, -0.5], size: [34, 4, 0.5], fill: '#ebd593'}
+      subtitle-mark: {at: [-18, 8, -0.5], size: [22, 2, 0.5], fill: '#ebd593'}

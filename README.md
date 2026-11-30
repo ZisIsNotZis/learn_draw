@@ -4,6 +4,8 @@
 
 # learn_draw
 
+**[Small 3D studies](docs/evidence/2026-11-30-author-loop/GUIDE.md)** · Assemble named parts from YAML, revise a pose, and rebuild an earlier version.
+
 **[R4 exhibition: Three Ways to Support an Object](docs/evidence/2026-11-30-r4-gallery/README.md)** · See three finished drawings, the comparison images and the offline review.
 
 > **In development.** Original drawings and reader notes are available below. In [Before the Last Bus](.scratch/3567-transfer/RESULT.md), a first-time contributor used the shared CPU tools and a short brief to draw an original scene. Two cold readers saw the same fox partly hidden by the station post. The local [fox-and-glass edit](.scratch/3586-edit/README.md) shows preview, save, and restore without changing drawing code. The [pond study](.scratch/3546-pond/README.md) keeps its paired depth control and has a [lily-pad edit](.scratch/3609-pond-edit/README.md). Both editors share the [version checks and recovery rules](.scratch/3628-edit-versions/README.md).
