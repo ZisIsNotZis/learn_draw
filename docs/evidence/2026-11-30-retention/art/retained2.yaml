@@ -1,0 +1,14 @@
+frame: [520, 560]
+background: '#e5ebec'
+camera: {origin: [260.0, 573.7], scale: 14.911, yaw: 18, pitch: 10}
+parts:
+  fork:
+    boxes:
+      plate_left: {at: [-9, -4, 4], size: [3, 8, 26], fill: '#3a6470'}
+      plate_right: {at: [6, -4, 4], size: [3, 8, 26], fill: '#315762'}
+      top_bar: {at: [-9, -4, 30], size: [18, 8, 6], fill: '#2f5560'}
+  pin:
+    boxes:
+      shaft: {at: [-13.5, -1.6, 16.4], size: [27.0, 3.2, 3.2], fill: '#cdd7d9'}
+      keeper_left: {at: [-12.6, -1.7, 10.4], size: [1.6, 3.4, 15.2], fill: '#c0392b'}
+      keeper_right: {at: [11.0, -1.7, 10.4], size: [1.6, 3.4, 15.2], fill: '#c0392b'}

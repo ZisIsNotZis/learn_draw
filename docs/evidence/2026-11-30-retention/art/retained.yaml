@@ -1,0 +1,17 @@
+frame: [460, 640]
+background: '#e5ebec'
+camera: {origin: [230.0, 517.6], scale: 12.613, yaw: 18, pitch: 12}
+parts:
+  fork:
+    boxes:
+      plate_left: {at: [-9, -4, 2], size: [3, 8, 30], fill: '#3a6470'}
+      plate_right: {at: [6, -4, 2], size: [3, 8, 30], fill: '#315762'}
+      top_bar: {at: [-9, -4, 32], size: [18, 8, 7], fill: '#2f5560'}
+  pin:
+    boxes:
+      shaft: {at: [-11, -1.6, 18.4], size: [22, 3.2, 3.2], fill: '#cdd7d9'}
+      flange_left: {at: [-11.2, -6, 13], size: [2.2, 12, 12], fill: '#c9a227'}
+      flange_right: {at: [9.0, -6, 13], size: [2.2, 12, 12], fill: '#c9a227'}
+  load:
+    boxes:
+      strap: {at: [-1.8, -1.2, -8], size: [3.6, 2.4, 26.4], fill: '#6a6657'}
