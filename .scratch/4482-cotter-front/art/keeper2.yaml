@@ -1,0 +1,16 @@
+frame: [720, 400]
+background: '#e9edef'
+camera: {origin: [498.0, 212.0], scale: 6.1, yaw: 20, pitch: 16}
+parts:
+  pin:
+    boxes:
+      head: {at: [-64, -15, -15], size: [7, 30, 30], fill: '#8d9ca1'}
+      shaft: {at: [-57, -7, -7], size: [71, 14, 14], fill: '#d6e0e3'}
+  nut:
+    boxes:
+      body: {at: [-48, -10.5, -10.5], size: [10, 21, 21], fill: '#5d6b72'}
+  cotter:
+    boxes:
+      blade: {at: [-38, -2.5, -19.5], size: [4, 13.5, 39], fill: '#8a5a2c'}
+      leg_up: {at: [-40, 6.5, 9.5], size: [16, 5, 7], fill: '#96642f'}
+      leg_dn: {at: [-40, 6.5, -16.5], size: [16, 5, 7], fill: '#96642f'}
