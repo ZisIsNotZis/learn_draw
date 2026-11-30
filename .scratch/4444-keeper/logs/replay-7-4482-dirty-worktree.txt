@@ -1,0 +1,43 @@
+=== tracked-only mode: export HEAD into a disposable tree ===
+exported 3097 tracked files (HEAD=f1837ebc)
+pack taken from the commit at .scratch/4444-keeper (25 files)
+=== rebuild: art/keeper.yaml -> SVG ===
+    toolchain: /mnt/d/vibe/learn_draw/.tmp/praxis2/run-fv8ti1ji/keeper-replay.kNPvIo/scripts/draw.py
+/mnt/d/vibe/learn_draw/.tmp/praxis2/run-fv8ti1ji/keeper-replay.kNPvIo/rebuild.svg
+OK  SVG byte-identical  acc8ab89a291e757…
+=== render: 720x400, 1:1 ===
+/mnt/d/vibe/learn_draw/.tmp/praxis2/run-fv8ti1ji/keeper-replay.kNPvIo/rebuild.png (720, 400)
+OK  PNG byte-identical  fd022aaed7fe44e6…
+=== gate 1: one body (pixels) ===
+image keeper.png 720x400, bg #e9edef, 75665 object px (> 6 from bg)
+  BODY  75665 px  x[99,592] y[113,360]
+PASS 1 connected body/bodies of >= 200 px (expected 1)
+=== gate 3: visible face (from YAML) ===
+boxes: cotter.blade, cotter.leg_dn, cotter.leg_up, nut.body, pin.head, pin.shaft
+PASS camera yaw 20 keeps the pin axis horizontal on screen
+PASS nut straddles the shaft in y and z: nut y(-10.5, 10.5) z(-10.5, 10.5) vs shaft y(-7, 7) z(-7, 7)
+PASS head 30.0x30.0 exceeds nut 21.0x21.0: head blocks the nut's leftward travel
+PASS nut sits outboard of the head face: +9.0 units of exposed shaft between head and nut (the head is what stops the nut sliding left)
+PASS blade spans the shaft section: blade y(-2.5, 2.5) z(-19.5, 19.5) vs shaft y(-7, 7) z(-7, 7)
+PASS blade meets nut face: gap +0.0 units (<= 0.5 means contact)
+PASS blade protrudes both sides of the shaft: 12.5 above, 12.5 below (>= 8 units each = clearly outside the silhouette)
+PASS cotter.leg_up lies outside the shaft (z(9.5, 16.5) vs shaft z(-7, 7)) and meets the blade (x overlap +4.0)
+PASS cotter.leg_dn lies outside the shaft (z(-16.5, -9.5) vs shaft z(-7, 7)) and meets the blade (x overlap +4.0)
+PASS cotter.leg_up folds outward past the blade (leg ends -24.0 > blade ends -34.0)
+PASS cotter.leg_dn folds outward past the blade (leg ends -24.0 > blade ends -34.0)
+PASS shaft free end visible beyond the split pin: shaft ends 14.0, blade ends -34.0
+
+0 failure(s)
+=== gate 2: negative control (both gates must fail on a split twin) ===
+  PASS cotter.leg_up folds outward past the blade (leg ends 46.0 > blade ends 36.0)
+  FAIL shaft free end visible beyond the split pin: shaft ends 14.0, blade ends 36.0
+  
+  2 failure(s)
+  
+  NEGATIVE CONTROL OK: both gates went red on the deliberately split twin.
+OK  negative control red on both gates
+
+REPLAY PASS: byte-identical rebuild, gates green, negative control red.
+Scope: this proves the drawing and the gates reproduce, NOT that a reader can
+read the keeper. Both blind reads are FAIL-SLIP -- see RESULT.md §1-§2.
+PREREG §6 tracked-only clause: MET in this run (tracked files + this pack only).

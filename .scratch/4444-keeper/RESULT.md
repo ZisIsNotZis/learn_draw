@@ -1,6 +1,6 @@
 # RESULT · #4444「可见保持件」片
 
-判词对着 `PREREGISTRATION.md`（落盘 sha `c811583d…`，落盘后未编辑）报，不重分类。
+判词对着 `PREREGISTRATION.md`（落盘 blob `d73dd9fb…`，在 `c7138ac9` 与 `9db87bc1` 上同值，落盘后未编辑）报，不重分类。
 交付件：`art/keeper.{yaml,svg,png}`、`check/{one_body,visible_face}.py` + `negative_control.sh`、
 `check/logs/{gate-green,gate-red}.txt`、`reads/a/READ.md`、`reads/b/READ.md`、本文件。
 
@@ -129,26 +129,36 @@ B 甚至用它的「立板比轴高得多」把这个独立板当成了止推件
 ⇒ 下一张该改的是**接点本身**（让保持面不再穿过任何板、整段露在前面），而不是在
 这条基线上把某个盒平移。§7 第 2 条只作为「曾这样想过」保留，不再是执行建议。
 
-## 8. §6 复测：在发布基线 `d005788a` 上**达成**（原判基于分叉的旧树）
+## 8. §6 复测：在发布**分支** `evidence/4444-keeper`（`9db87bc1`）上**达成**
 
-**结论先行：§6 达成。** 在 `origin/master` = `d005788a` 的 tracked-only 检出里，
-`bash .scratch/4444-keeper/replay.sh --tracked-only` **exit 0**，SVG 与 PNG 均逐字节重建。
+**结论先行：§6 达成，但成立范围是证据分支 `9db87bc1`，不是 `master`。**
+在 `9db87bc1` 的 tracked-only 检出里，`bash .scratch/4444-keeper/replay.sh --tracked-only`
+**exit 0**，SVG 与 PNG 均逐字节重建（`logs/replay-6-published-tip-9db87bc1.txt`）。
 
-复测做法（只加本片自己的路径，工具链全部来自导出树）：
-
-1. `git worktree add --detach … origin/master` → HEAD = `d005788aa71775ed…`（与远端 `refs/heads/master` 同值）。
-2. 只把 `.scratch/4444-keeper/` 以未跟踪状态放进该检出；其余 `git status` 改动为 **0**。
-3. `replay.sh --tracked-only` 自己 `git archive HEAD` 导出 **3072** 个被跟踪文件，把本片路径 rsync 进导出树，
-   **用导出树里的 `scripts/draw.py`** 跑 assemble/render/门（日志里 `toolchain:` 指向临时导出目录，不是工作树）。
-
-原文（连跑两次同值）：
+范围必须说清，因为本片的包**不在 `master` 里**：
 
 ```
+git ls-tree -r --name-only d005788a -- .scratch/4444-keeper | wc -l   →  0
+c7138ac9 → 22 文件   d7147ead → 23   9db87bc1 → 24
+```
+
+按 §8.2/§8.4 定下的规则（包只从提交取，提交里没有就 exit 1），在 `master` 的 `d005788a` 上跑
+`--tracked-only` **会 exit 1**，报 `the pack is not tracked, so §6 cannot be tested`。
+**那是预期行为，不是回归**；能被复现的是证据分支。
+
+复测做法：
+
+1. `git archive 9db87bc1` 导出被跟踪文件到一次性目录（该次读到 3096，此数随提交浮动），工具链全部来自导出树。
+2. 本片包**从同一提交取**（`git archive 9db87bc1 -- .scratch/4444-keeper`，该次 24 文件），
+   **不从工作树拷**——见 §8.4 为什么选 A 而不是 B。
+3. 日志里 `toolchain:` 指向临时导出目录，不是工作树，证明导出树真的被用上了。
+```
 === tracked-only mode: export HEAD into a disposable tree ===
-exported 3072 tracked files (HEAD=d005788a)
-pack added at .scratch/4444-keeper (18 files)
+=== tracked-only mode: export 9db87bc1 into a disposable tree ===
+exported 3096 tracked files (9db87bc1=9db87bc1)
+pack taken from the commit at .scratch/4444-keeper (24 files)
 === rebuild: art/keeper.yaml -> SVG ===
-    toolchain: …/keeper-replay.9k3Jaa/scripts/draw.py
+    toolchain: …/keeper-replay.AfemBx/scripts/draw.py
 OK  SVG byte-identical  acc8ab89a291e757…
 === render: 720x400, 1:1 ===
 OK  PNG byte-identical  fd022aaed7fe44e6…
@@ -157,11 +167,13 @@ PASS 1 connected body/bodies of >= 200 px (expected 1)
 === gate 3: visible face (from YAML) ===
 0 failure(s)
 === gate 2: negative control ===
-OK  negative control red on both gates
+  FAIL shaft free end visible beyond the split pin: shaft ends 14.0, blade ends 36.0
+  2 failure(s)
+  NEGATIVE CONTROL OK: both gates went red on the deliberately split twin.
 
 REPLAY PASS: byte-identical rebuild, gates green, negative control red.
 PREREG §6 tracked-only clause: MET in this run (tracked files + this pack only).
-EXIT=0
+REAL_EXIT=0
 ```
 
 **红臂（这条绿之所以有意义的前提）**：同一个脚本、同一份 pack，换成 `5b8b1f7` 的 tracked 检出
@@ -205,19 +217,19 @@ assemble/render，导出树从头到尾没被用过；它只查了一眼 `$work/
 也就是说，**即使基座正确，那个脚本也不可能产出 §6 的证据**。已改：
 
 - `toolroot` / `pack` 分开；tracked-only 下两者都指向导出树；
-- 本片路径按相对路径 rsync 进导出树（`--exclude .tmp/.praxis2/__pycache__`）；
+- 本片包**从提交取**（`git archive "$rev" -- "$rel"`），**不再 rsync 工作树**；
+  包不在该提交里就直接 `FAIL: the pack is not tracked` 并 exit 1（见 §8.4 的 A/B 取舍）；
 - 导出 `PYTHON`，否则子脚本回落到没有 numpy/PIL/yaml 的 `python3`；
 - 结尾那行硬编码的 `§6 UNMET` 改为按模式如实报告——它在 exit 0 的日志里自相矛盾。
 
-### 8.3 发布形态也测了（§6 字面读法）
 ### 8.3 发布形态也测了（§6 字面读法）
 
 §6 的原文是「只含被跟踪文件」。本片还在工作树里没提交时，它是未跟踪的，所以两种形态都测：
 
 | 形态 | 做法 | 结果 |
 |---|---|---|
-| 自述态（未跟踪） | 导出 `d005788a` 的被跟踪文件，包用时拷进导出树 | **exit 0** |
-| 发布态（已跟踪） | 把本片作为**一个提交**加到 `d005788a` 之上，`git archive` 自带本片 | **exit 0** |
+| 自述态（未跟踪） | 旧实现：导出基线被跟踪文件，包用 rsync 从工作树拷进导出树 | **exit 0**（实现已被 §8.4 的 A 方案取代） |
+| 发布态（已跟踪） | 把本片作为一个提交加到基线之上，`git archive` 自带本片 | **exit 0**：`d7147ead`（23 文件）与 `9db87bc1`（24 文件）各一次 |
 
 发布态那次的读数是：`untracked_after=0`、同一个 `REPLAY PASS`、同一对哈希（`acc8ab89…` / `fd022aae…`）。
 ⇒ 本片一旦被提交，§6 就是「`git archive <发布提交>` 出来的树里直接跑得通」，不需要任何额外拷贝。
@@ -225,33 +237,51 @@ assemble/render，导出树从头到尾没被用过；它只查了一眼 `$work/
 > 注：自述态那一行是**当时**的实现，靠 rsync 把工作树的包拷进去；它已经被 §8.4 的 A 方案取代
 > （现在包只从提交取），保留它是为了记录「上一轮为什么能绿」。
 
+五臂对照表在 §8.4。
+### 8.4 五臂对照：工作树脏不算，提交脏必须红
+
+要求在 A / B 之间选一个并证明它有牙。**选了 A**：包从提交取，不从工作树拷。
+
+为什么不是 B：B 是「仍 rsync，但逐件比 blob，不等就 exit 1」。那样**工作树脏也会判红**，
+把工作区纪律混进 §6，而 §6 问的是「提交里那棵树能不能重建」。A 让「工作树脏」自然不影响结论，
+同时保留牙：包不在提交里等于无从测起，exit 1。
+
 | # | 日志 | 造了什么 | 退出码 | 判词 |
 |---|---|---|---|---|
-| 1 | `replay-1-published-commit.txt` | 发布提交 `d7147ead`，工作树干净 | **0** | `acc8ab89…` / `fd022aae…` 逐字节 |
+| 0 | `replay-6-published-tip-9db87bc1.txt` | 发布 tip `9db87bc1`，包 24 文件全部取自提交 | **0** | `exported 3096`；`acc8ab89…` / `fd022aae…` 逐字节 |
+| 1 | `replay-1-published-commit.txt` | 较早的发布提交 `d7147ead`（23 文件，已被 `9db87bc1` 取代） | **0** | 同上 |
 | 2 | `replay-2-worktree.txt` | 同一棵树，默认模式 | **0** | 同上 |
 | 3 | `replay-3-dirty-worktree-ignored.txt` | **只**往工作树 `art/keeper.yaml` 追加一行注释 | **0** | SVG 仍逐字节一致 —— 工作树字节**没有**参与 |
 | 4 | `replay-4-committed-mutant-red.txt` | 把 `cotter.blade` 改成 `#ff0000` 并**提交** | **1** | `FAIL: SVG differs from art/keeper.svg` |
 | 5 | `replay-5-untracked-pack-red.txt` | `5b8b1f7` 的检出（包不在该提交里） | **1** | `the pack is not tracked, so §6 cannot be tested` |
+| 6 | `replay-7-4482-dirty-worktree.txt` | 修正后在 `f1837ebc` 上，**只**改工作树 `art/keeper.yaml` | **0** | 工作树字节被忽略，SVG 仍逐字节一致 |
+| 7 | `replay-8-4482-committed-mutant-red.txt` | 同上，把 `blade` 填色改 `#ff0000` 并**提交** | **1** | `FAIL: SVG differs from art/keeper.svg` |
+
+第 6/7 行是在**改过的新脚本**上重跑的，不是因为旧脚本的读数不算。
+另外一条我自己犯的错：README 里曾写 `exported 3072`，那是在 `d005788a` 上跑的数，
+而被捡的当前提交是 `9db87bc1`（**3096**）。根因是**这个数随提交内容浮动**——本片每提交一个
+证据文件，导出就多一件（`9db87bc1`=3096/24、`f1837ebc`=3097/25、`6447ba06`=3099/27）。
+所以文档里**只写不变量**（那两个哈希 + `EXIT=0` + `pack taken from the commit`），
+具体 N/M 一律以 `logs/replay-*.txt` 原文件为准。别再往文档里钉那一刻的数。
+
 
 外加一条不在这份脚本路径上的红臂：`5b8b1f7` 那棵树也没有 `scripts/assemble.py`，
-报 `assemble.py is absent from the tracked tree`（见 §8 正文）。
+报 `assemble.py is absent from the tracked tree`（见 §8.1）。
 
-第 3 与第 4 行的分工是这次堵漏的要害：**工作树脏不影响结论（也不该影响），提交脏必须红**。
-这正是选 A 而不是 B 的理由——B（rsync + 逐件比 blob）会把「工作树脏」也判红，
-那是把工作区纪律混进 §6，而 §6 问的是「提交里那棵树能不能重建」。
-
-## 8.5 「上一轮说做不到 / 这一轮说做到」不是翻烧饼，是换了基线
+### 8.5 「上一轮说做不到 / 这一轮说做到」不是翻烧饼，是换了基线
 
 两句话并列写在这里，下一位不要以为上一轮报错了：
 
 - **当时**工作树 HEAD = detached `5b8b1f7`，那个提交里 `scripts/assemble.py` 的命中数是 **0**
   （`git ls-tree -r 5b8b1f7 --name-only | grep -cx 'scripts/assemble.py'` = 0）⇒ 在任何 tracked-only 检出里
   都不可能 `draw assemble`，**§6 不满足**。那次 `EXIT=1` 是真读数。
-- **现在** HEAD = `d005788a`（`origin/master`，与 `5b8b1f7` 互不为祖先，merge-base `1a72fe43`），
-  该提交跟踪 `scripts/assemble.py`（blob `bf7262a2…`，与工作树 `git hash-object` 同值）
-  ⇒ 同一份 `replay.sh`、同一条判据，**§6 满足**。
+- **现在** 被检提交 = `9db87bc1`（`evidence/4444-keeper` 的 tip，父 `c7138ac9`，再父 `d005788a`）。
+  包本身首次出现在 `c7138ac9`（22 文件），`9db87bc1` 为 24 文件；`d005788a`（`master`）**不含包**，
+  所以 §6 的成立范围是**证据分支**，不是 `master`。`9db87bc1` 跟踪 `scripts/assemble.py`
+  （blob `bf7262a2…`，与工作树 `git hash-object` 同值）⇒ 同一份 `replay.sh`、同一条判据，**§6 满足**。
 
-判据文本一个字没动（`PREREGISTRATION.md` 仍 `c811583d…`）。变的是**被检的那棵树**，不是验收标准。
+判据文本一个字没动（`PREREGISTRATION.md` 在 `c7138ac9` 与 `9db87bc1` 上 blob 同为 `d73dd9fb…`）。
+变的是**被检的那棵树**，不是验收标准。
 
 ## 9. 「这条接点现在能声称什么、不能声称什么」
 **能声称：**
@@ -305,8 +335,7 @@ EXIT=0
 |---|---|
 | `art/*.yaml`、`*.svg`、`*.png`（1:1） | 有，`keeper.yaml`/`keeper.svg`/`keeper.png`（720×400） |
 | `check/*.py` + 负控图 | 有 `one_body.py`、`visible_face.py`、`negative_control.sh`（负控图每次生成到 `.tmp/`，未交付） |
-| `PREREGISTRATION.md`、`RESULT.md` | 有，预登记 sha `c811583d…` 未被编辑 |
+| `PREREGISTRATION.md`、`RESULT.md` | 有，预登记 blob `d73dd9fb…` 未被编辑 |
 | `reads/reader-*.md` | 读者写的是 `reads/a/READ.md`、`reads/b/READ.md`（不改名，避免动读者原文） |
 | `RESULT.md` 含门/负控红绿原文 | 有 §3 与 §11 |
-| `RESULT.md` 含门/负控红绿原文 | 有 §3 与 §11 |
-| `replay.sh` 在 tracked-only 里 exit 0 | **已达成**：`d005788a` 上 exit 0、两次同值；红臂（`5b8b1f7`）exit 1 —— 见 §8 |
+| `replay.sh` 在 tracked-only 里 exit 0 | **已达成**：`9db87bc1`（证据分支）上 exit 0；`master` 的 `d005788a` **不含包**，跑会 exit 1（预期）；红臂（`5b8b1f7`）exit 1 —— 见 §8 |

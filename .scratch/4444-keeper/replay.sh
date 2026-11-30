@@ -2,18 +2,22 @@
 # Replay for #4444 "visible keeper".
 #
 # Default: replay against THIS working tree (the checkout that encloses the pack).
-# --tracked-only: `git archive HEAD` into a disposable tree, copy the pack in at the same
-#          relative path, and run the SAME checks there -- every line of toolchain code
-#          comes from the export, none from the working tree. PREREGISTRATION §6 asks for
-#          exactly this: exit 0 and a byte-identical SVG from tracked files only.
+# --tracked-only: `git archive <rev>` into a disposable tree and run the SAME checks there --
+#          every line of toolchain code comes from the export, none from the working tree.
+#          PREREGISTRATION §6 asks for exactly this: exit 0 and a byte-identical SVG from
+#          tracked files only.
 #
-# Why the pack is copied into the export: §6 attaches the pack to a tracked checkout, and
-# while a pack is being authored it is not yet in HEAD. "Tracked files only" therefore
-# means HEAD plus this one path, not HEAD alone.
+# The pack comes from the COMMIT too (`git archive <rev> -- <rel>`), never from the working
+# tree. So a dirty working tree cannot change the verdict, and a pack that is not in the
+# commit is reported as untestable (exit 1) rather than silently copied in.
+#          §6 therefore holds on the commit that CONTAINS the pack (the evidence branch),
+#          not on master, which does not.
 #
 # Environment the host must supply (these are not tracked files):
 #   PYTHON                interpreter with numpy/PIL/yaml (a tracked checkout has no .venv)
-#   CHROME_HEADLESS_SHELL renderer binary
+#   CHROME_HEADLESS_SHELL path to a chrome-headless-shell binary. Unset falls back to this
+#                         host's cache path, which is meaningless elsewhere -- pass it.
+#   REV                   commit to export in --tracked-only mode (default HEAD)
 #
 # usage: replay.sh [--tracked-only]
 set -uo pipefail
@@ -57,7 +61,6 @@ toolroot=$repo
 pack=$pkg
 
 if [[ $want_tracked -eq 1 ]]; then
-if [[ $want_tracked -eq 1 ]]; then
     rev=${REV:-HEAD}
     note "=== tracked-only mode: export $rev into a disposable tree ==="
     rel=$(cd "$pkg" && realpath --relative-to="$repo" .)
@@ -77,17 +80,6 @@ if [[ $want_tracked -eq 1 ]]; then
     git -C "$repo" archive "$rev" -- "$rel" | tar -x -C "$work" \
         || { echo "FAIL: could not extract $rel from commit $rev"; exit 1; }
     note "pack taken from the commit at $rel ($(find "$work/$rel" -type f | wc -l) files)"
-
-    toolroot=$work
-    pack=$work/$rel
-
-    if [[ ! -f $toolroot/scripts/assemble.py ]]; then
-        echo "FAIL: scripts/assemble.py is absent from the tracked tree"
-        echo "  PREREG §6 CANNOT be met: the tracked checkout has no assembler."
-        "$python" "$toolroot/scripts/draw.py" assemble "$pack/art/keeper.yaml" -o "$work/x.svg" 2>&1 | sed 's/^/  /'
-        exit 1
-    fi
-fi
 
     toolroot=$work
     pack=$work/$rel
