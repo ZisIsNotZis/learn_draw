@@ -1,0 +1,50 @@
+$ unset CHROME_HEADLESS_SHELL
+$ /path/to/venv/python .scratch/4482-cotter-front/measure_order.py
+EXIT=0
+
+==============================================================================
+SHIPPED keeper: keeper.yaml
+==============================================================================
+  parser check: 203 subpaths in SVG, 203 parsed
+
+  order                      blade    leg_dn    leg_up      body      head     shaft   segs  occluder  svg
+  file order                  3073      3144      3725     11023     20279     33953      2  blade     acc8ab89a2
+  parts alpha                 3074      3142      3725     11021     20279     33985      2  blade     ed6434c548
+  parts reverse               3073      3144      3725     11023     20279     33953      2  blade     acc8ab89a2
+  boxes alpha                 3073      3144      3725     11023     20279     33953      2  blade     cc9749d42f
+  boxes reverse               1527      3739      4632     11021     20279     33953      2  nut       895d1b9a1b
+  parts z-layered             3075      3142      3725     11024     20279     33967      2  blade     2f44e78b72
+  all alpha                   3073      3142      3725     11021     20279     33985      2  blade     a7235eb685
+  all reverse                 1527      3739      4632     11021     20279     33953      2  nut       895d1b9a1b
+  cotter reversed             1527      3739      4632     11023     20279     33953      2  nut       e7cf931a29
+  legs before blade           1527      3739      4632     11023     20279     33953      2  nut       7304b61dcc
+
+  largest-occluder tally across orders: {'blade': 6, 'nut': 4}
+
+==============================================================================
+CANDIDATE keeper2: keeper2.yaml
+==============================================================================
+  parser check: 209 subpaths in SVG, 209 parsed
+
+  order                      blade    leg_dn    leg_up      body      head     shaft   segs  occluder  svg
+  file order                  5325      4633      4756     10891     20279     30560      1  blade     ff016892ef
+  parts alpha                 5322      4633      4755     10889     20279     30563      1  blade     553a008d18
+  parts reverse               5325      4633      4756     10891     20279     30560      1  blade     ff016892ef
+  boxes alpha                 5324      4633      4756     10891     20279     30560      1  blade     a06cfe51c2
+  boxes reverse               5327      4632      4755     10887     20279     30562      1  blade     8164228bd9
+  parts z-layered             5322      4633      4755     10891     20279     30562      1  blade     0c991a70c5
+  all alpha                   5321      4633      4755     10889     20279     30563      1  blade     f8f5111540
+  all reverse                 5327      4632      4755     10887     20279     30562      1  blade     8164228bd9
+  cotter reversed             5328      4632      4755     10889     20279     30562      1  blade     b02a931f1a
+  legs before blade           5327      4632      4755     10889     20279     30562      1  blade     3b1993ba00
+
+  largest-occluder tally across orders: {'blade': 10}
+
+Notes:
+  * Run from the published tree of this pack, with CHROME_HEADLESS_SHELL unset.
+    No browser was involved; the whole sweep is assemble.compile_svg + vector_visibility.
+  * "occluder" = net leg pixels this part alone accounts for in the FULL scene
+    (remove-one-part). It is one of three gauges that answer three different questions;
+    see RESULT.md section 8.4 before quoting any "largest occluder" number.
+  * Absolute counts differ from chrome-rendered PNG counts. Order-to-order comparisons
+    are valid; cross-instrument comparisons are not.

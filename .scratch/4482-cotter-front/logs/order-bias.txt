@@ -1,0 +1,38 @@
+$ unset CHROME_HEADLESS_SHELL
+$ /path/to/venv/python .scratch/4482-cotter-front/measure_bias.py
+EXIT=0
+
+============================================================================
+SHIPPED keeper
+============================================================================
+       bias  distinct  blade/file  blade/rev  leg_up/file  leg_up/rev
+      1e-05         8        3073       1527         3725        4632
+      1e-03         8        3071       1525         3726        4632
+      1e-01         8        3088       1523         3709        4632
+      1e+00         8        3174       1453         3610        4650
+      1e-30         8        1524       1526         3727        3719
+
+============================================================================
+CANDIDATE keeper2
+============================================================================
+       bias  distinct  blade/file  blade/rev  leg_up/file  leg_up/rev
+      1e-05         8        5325       5327         4756        4755
+      1e-03         8        5322       5321         4755        4754
+      1e-01         8        5336       5310         4744        4754
+      1e+00         8        7349       5231         3709        4755
+      1e-30         8        5322       5323         4753        4755
+
+How to read this:
+
+  * This copy of the solver is verbatim from scripts/vector_visibility.py except that
+    `bias` is a parameter. The repository file is not modified by this script.
+  * For shipped geometry, blade's visible area at file order vs boxes-reverse is
+    3073 vs 1527 while bias >= 1e-5. Push the bias below the between-face depth
+    differences (1e-30) and the two collapse to 1524 vs 1526.
+    => the +/-1e-5 tie-break is the cause of the flip.
+  * "distinct" stays 8 at every bias: ~8 distinct SVG byte streams but only two
+    distinct pictures. Byte diversity comes from low-digit float residue and must not
+    be read as an image difference.
+  * The candidate never flips at any bias, but note bias=1.0 changes its blade area
+    from 5325 to 7349: the tie-break is absent from the candidate's occluder answer,
+    not from its pixels.
