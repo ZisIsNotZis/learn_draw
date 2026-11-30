@@ -96,19 +96,39 @@ git fetch origin evidence/4401-joint && git cat-file -e af1ae155 && echo 'frozen
 
 这个包现在也在 **master** 上。入口行与 R4 的跟进段落是照 master 当时的写法重写的，不是拿旧分支那版覆盖。分支 `evidence/4401-joint` 保留作历史，但它落后 master 很多提交，**不要 merge 它**：那会把 master 上别人这几天的入口与路线图段落回退掉。
 
-进 master 分两步，好让「逐字节相同」能在一个具体提交上被核对：
+**冻结件的身份在 `4f4c8eec`，这是一个不会再动的提交。** 那一个提交里，这个目录的 **17 个文件全部与 `dfe1384b` 逐字节相同**（逐文件 `git rev-parse` 对过）。要核对冻结件，就用这个提交，不要用分支头。
 
-- **`4f4c8eec`** 只搬这个目录：17 个文件与 `dfe1384b` 那份**逐字节相同**（逐文件 `git rev-parse` 对过）。要核对冻结件，用这个提交。
-- 之后的提交只改说明文字：`README.md`、`RESULT.md`（补全 `before.*` 的 sha256，原先只有缩写，核不了）、`replay.sh` 的提示消息。四个图像与两份 YAML 不受影响。
+**之后的提交只动文字，不动任何冻结件。** 所以按目录整体和 `dfe1384b` 比，会看到三个文字文件不同：`README.md`、`RESULT.md`、`replay.sh`。差异内容是：
 
-三处入口文件相对 master 原文**只增不删**：
+- `README.md`、`RESULT.md`：把「不能从干净 clone 重建」改成实测结果，并保留一行明写的更正（见页首）；另补全 `before.*` 的 sha256，原先只有缩写，核不了。
+- `replay.sh`：只改缺工具时的提示消息，现在指名 `26b8d784` 而不是声称模块不存在。检查逻辑未变。
+
+四个图像、两份 YAML 与 `rejected/` 与 `dfe1384b` 逐字节相同。自己核对：
 
 ```sh
-git diff d79bc0a -- README.md README.zh-CN.md docs/0_ROADMAP.md | grep -c '^-[^-]'   # 0
-git diff 4f4c8eec^ 4f4c8eec -- docs/evidence/2026-11-30-joint                          # 17 文件全新增
+git fetch origin master
+# 1. 冻结件：与旧分支逐字节相同（应为空输出）
+git diff dfe1384b FETCH_HEAD -- docs/evidence/2026-11-30-joint/before.svg \
+    docs/evidence/2026-11-30-joint/after.svg docs/evidence/2026-11-30-joint/before.png \
+    docs/evidence/2026-11-30-joint/after.png docs/evidence/2026-11-30-joint/before.yaml \
+    docs/evidence/2026-11-30-joint/after.yaml
+
+# 2. 入口文件只增不删（应打印 0）
+git diff d79bc0a FETCH_HEAD -- README.md README.zh-CN.md docs/0_ROADMAP.md | grep -c '^-[^-]'
 ```
 
-六个文件的 sha256 都完整列在 [RESULT.md](RESULT.md)，可以直接核对。上一版写在这里的 `ls-remote` 回执只是一个时间点的快照，不应当成长期有效的引用。
+**推送回执（一个时间点的快照，不应当成长期有效的引用）**：推送时远端 master 仍是 `d79bc0a`，本地 HEAD 是它的严格后代，所以这次是快进，未用 force。推完当场读到：
+
+```
+e5b76bf16c38a576d6a7fb0b47f924c72e70ee9d	refs/heads/master
+```
+
+那次推送之后再改文字，master 会继续前进；`e5b76bf1` 只是当时那一下的值。要确认现在能不能重建，重跑下面这条，不要比对上面的哈希：
+
+```sh
+git clone --branch master <repo> /tmp/joint-check && cd /tmp/joint-check
+bash docs/evidence/2026-11-30-joint/replay.sh   # exit 0, 两版 SVG byte match
+```
 
 ## 相关
 
