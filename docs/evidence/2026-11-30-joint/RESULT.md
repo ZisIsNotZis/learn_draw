@@ -25,12 +25,12 @@ bash docs/evidence/2026-11-30-joint/replay.sh
 
 | 文件 | 字节 | sha256 |
 |---|---|---|
-| `after.yaml` | — | `7a3dbd8ddd78ebbfacf605a12eb15cf583276a64451345065adbf89640822f86` |
-| `after.svg` | — | `76402221d57e1e4ca13b3464397e650f7317bc75b84d7210f021ef2c1d2fcd31` |
+| `after.yaml` | 1714 | `7a3dbd8ddd78ebbfacf605a12eb15cf583276a64451345065adbf89640822f86` |
+| `after.svg` | 106733 | `76402221d57e1e4ca13b3464397e650f7317bc75b84d7210f021ef2c1d2fcd31` |
 | `after.png` | 33990 | `f235d48a92a13871556102ca15aeddfe33a090fe5424d37deabf98c7545a1c7a` |
-| `before.yaml` | — | `48f3d537…` |
-| `before.svg` | — | `9ae0f9ea…` |
-| `before.png` | — | `1a653a04…` |
+| `before.yaml` | 1923 | `48f3d53761b335b0ff66217f0396e3e1cd7bc3c38a04076cfe21c1e4334b6bb3` |
+| `before.svg` | 99334 | `9ae0f9ead659e97ea61a5fc6f648c2de960a0998f0e615d05b4b2416ddd20beb` |
+| `before.png` | 45080 | `1a653a048a50c730193c4bb4635a4cd7148e768e0879082e6cb7bde4ec55bc4a` |
 | `rejected/` | — | 被否的候选（凸柱版、穿板深销版、加长销版）原样留存，作反例 |
 
 `before.*` 与 `docs/evidence/2026-11-30-transfer/` 同名文件逐字节相同。`after.png` 与盲读判定所用的那张图 **逐字节相同**（`f235d48a…`），像素差 0 —— 被判读的就是交付的这张图。

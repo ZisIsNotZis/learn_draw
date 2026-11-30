@@ -10,6 +10,8 @@
 
 **动手练习** · [看一幅，换一题，改一处](docs/evidence/2026-11-30-transfer/TRY.md)。
 
+**一处接点怎么改到读得出来** · [一根穿过两块耳板的销](docs/evidence/2026-11-30-joint/README.md)：相机和画法都不动，只换箱顶那一处，并记下一位没看过说明的读者能说出什么。那页第一屏就写明前提：冻结的 YAML/SVG/PNG 可逐字节核对，但**目前还不能从干净 clone 重建**，因为 `scripts/assemble.py` 未被 Git 跟踪。
+
 > **开发中。** 下方收有原创成图和读图记录。[《末班以前》](.scratch/3567-transfer/RESULT.md)由第一次接手的作者用简短画法和现成 CPU 工具完成。两位盲读者都看出立柱遮住的是同一只狐狸。可以用[本地编辑入口](.scratch/3586-edit/README.md)预览狐狸和挡板的前后关系、另存并恢复。 [《叶下》](.scratch/3546-pond/README.md)保留了深度对照，也可以[挪动大睡莲叶](.scratch/3609-pond-edit/README.md)让鱼眼露出来。两幅画共用[版本核对与恢复规则](.scratch/3628-edit-versions/README.md)。
 
 **《末班以前》｜[看原版与「狐狸从亭外经过」的新稿，自己找回原版](.scratch/3688-late-stop/README.md)。** 原版照旧发布，新稿独立保留。

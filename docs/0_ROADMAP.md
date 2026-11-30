@@ -299,6 +299,8 @@ while preserving the core figure, its pose, attachment and art quality.
 
 **Three-work review:** [the exhibition](evidence/2026-11-30-r4-gallery/README.md) groups the original, the held-out still life and the suspension transfer. Independent readers recognized the three support relationships. The bail seating remains visually ambiguous, including after a change of viewpoint. The fourth, larger composition is deferred while that smaller question remains open.
 
+**Detail-joint follow-up (not an R4 pass):** [one joint made readable](evidence/2026-11-30-joint/README.md) takes the bail-seating ambiguity named above and works one instance of it — the crate-top joint, where two same-coloured pieces read as "standing on the plate" rather than as an engagement. A light pin crossing both lugs changed what a reader who saw nothing else could say. Two limits are recorded rather than smoothed over: the pin reads as seating the lugs, not clamping them, and only one reader was clean. This closes no roadmap item and leaves R1a suspended.
+
 **Transfer exercise:** [One image, a new subject, one critique](evidence/2026-11-30-transfer/README.md) records a named drawing technique from observation through a new subject and one revision. Independent readers recognized the lift. The revised clasp remained ambiguous. Both drawings and the replay are preserved.
 
 **Visible work:** a bounded portfolio of frozen tasks — a held-out reference imitation, a substantial

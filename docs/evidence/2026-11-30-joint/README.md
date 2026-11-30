@@ -69,6 +69,15 @@ bash docs/evidence/2026-11-30-joint/replay.sh --png
 4. **不是受力、夹持或实际运动的验证**，只是一张图在 1:1 下能否被读出结构关系。
 5. **R1a 仍暂缓**，这份证据不解除它。
 
+## 工具入库需要什么
+
+这一节存在的理由是：下面两条**现在都还不成立**，所以公开 clone 仍然只能核对冻结件、不能重建。写下来是为了让下一个人知道卡在哪，而不是靠读 `replay.sh` 的报错去猜。
+
+1. **作者认可 `scripts/assemble.py` 这一版就是收尾版。** 冻结时它在作者的工作树里，可能还在改。没有人声明它稳定之前，把它提交进仓库等于把一个在途文件当成标准。
+2. **用提交后的工具，能从干净 clone 逐字节重建本包的两版 SVG。** 判据是 `replay.sh` 在只含被跟踪文件的检出里 exit 0，并打印 `before: SVG byte match` / `after: SVG byte match`；不是「在作者机器上能跑」。
+
+两条都不需要改这个包：包内的 YAML / SVG / PNG / `replay.sh` 已经是可核对的成品。等它们成立时，`replay.sh` 不需要改一行，缺工具的那条分支自然不再触发。
+
 ## 远端状态
 
 **冻结件的锚点是 `af1ae155589591a532ebd9d233413b7d82d04919`**，在分支 `evidence/4401-joint` 上（未进 master）。YAML / SVG / PNG 与 `replay.sh` 都在这个提交里，其哈希列在 [RESULT.md](RESULT.md)；要核对文件就按这个提交取，不要用会继续移动的分支头。
@@ -82,6 +91,19 @@ git fetch origin evidence/4401-joint && git cat-file -e af1ae155 && echo 'frozen
 ```
 
 冻结件是否等于本地交付件，用 [RESULT.md](RESULT.md) 里的哈希对：远端取回的六个文件与本地 SHA-256 全部相同（`git fetch` 后逐文件比对过）。上一条写在这里的 `ls-remote` 回执只是一个时间点的快照，不应当成长期有效的引用。
+
+### 进了 master（2026-11-30）
+
+这个包现在也在 **master** 上，入口行与 R4 的跟进段落已经照 master 当时的写法重写，而不是用旧分支那版覆盖。分支 `evidence/4401-joint` 保留作历史，但它落后 master 很多提交，**不要 merge 它**：那会把 master 上别人这几天的入口与路线图段落回退掉。
+
+master 上这份证据目录与 `dfe1384b` 那份**逐字节相同**；差异只在三处入口文件，且相对 master 原文**只增不删**：
+
+```sh
+git diff d79bc0a -- README.md README.zh-CN.md docs/0_ROADMAP.md   # 删除行 0
+git diff d79bc0a -- docs/evidence/2026-11-30-joint               # 空
+```
+
+六个文件的 sha256 都完整列在 [RESULT.md](RESULT.md)，可以直接核对；`before.*` 原先只有缩写，这次补全了，因为缩写核不了。
 
 ## 相关
 
