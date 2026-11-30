@@ -15,8 +15,8 @@ draw="$repo/scripts/draw"
 
 # Tooling dependency, stated rather than discovered as a traceback.
 # These YAMLs use the `assemble` schema (camera + named boxes); its compiler is
-# scripts/assemble.py. When this pack was frozen that module was present in the
-# author's tree but NOT tracked by Git, so a bare clone cannot rebuild yet.
+# scripts/assemble.py. That module has been tracked by Git since 26b8d784, so a
+# checkout at or after it can rebuild; only an older checkout cannot.
 if [[ ! -f $repo/scripts/assemble.py ]]; then
     cat >&2 <<'MSG'
 replay: scripts/assemble.py is missing from this checkout.

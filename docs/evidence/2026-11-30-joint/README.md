@@ -45,7 +45,9 @@
 
 ## 从普通入口复验
 
-**前置条件（必读）**：这两份 YAML 用的是 `assemble` 语法（`camera` + 具名盒），编译器是 `scripts/assemble.py`，自 `26b8d784` 起已被 Git 跟踪。所以**现在的干净 clone 可以直接重放**：只含被跟踪文件、解释器有 numpy 的树里，`replay.sh` 退出 0。在早于 `26b8d784` 的检出里，它会先说明缺什么并以退出码 1 停下，不抛 traceback。
+**前置条件（必读）**：这两份 YAML 用的是 `assemble` 语法（`camera` + 具名盒），编译器是 `scripts/assemble.py`，自 `26b8d784` 起已被 Git 跟踪。所以**现在的干净 clone 可以直接重放**：只含被跟踪文件、解释器有 numpy 的树里，`replay.sh` 退出 0。**早于 `26b8d784`** 的检出才会缺这个模块，那时它会先说明缺什么并以退出码 1 停下，不抛 traceback。
+
+**用哪个解释器（很容易踩）**：`scripts/draw` 会优先用仓库里的 `.venv/bin/python`；如果你的检出没有 `.venv`，它会退回系统的 `python3`，而系统 Python 通常没有 `numpy` / `cv2`，于是先报 `ModuleNotFoundError`——看起来像工具坏了，其实只是解释器不对。遇到就先建一个带 `numpy` 的虚拟环境再跑。
 
 本包冻结时所用的工具版本：`assemble.py de5ab618…`、`draw.py 0c6cba8e…`、`scripts/draw 856a4081…`。今天 master 上的 `assemble.py` 与 `scripts/draw` 与冻结时**逐字节相同**；`draw.py` 已前进到 `f9b927aa…`，但它重建出的两版 SVG 仍与冻结件逐字节一致（实测）。
 
@@ -80,7 +82,7 @@ bash docs/evidence/2026-11-30-joint/replay.sh --png
 
 ## 远端状态
 
-**冻结件的锚点是 `af1ae155589591a532ebd9d233413b7d82d04919`**，在分支 `evidence/4401-joint` 上（未进 master）。YAML / SVG / PNG 与 `replay.sh` 都在这个提交里，其哈希列在 [RESULT.md](RESULT.md)；要核对文件就按这个提交取，不要用会继续移动的分支头。
+**冻结件的身份锚点是 `4f4c8eec`，也在 master 上**（该目录 17 个文件与旧分支 `dfe1384b` 逐字节相同）；更早的交付提交是 `af1ae155589591a532ebd9d233413b7d82d04919`，在分支 `evidence/4401-joint` 上。YAML / SVG / PNG 与 `replay.sh` 都在这些提交里，其哈希列在 [RESULT.md](RESULT.md)；要核对文件就按锚点提交取，不要用会继续移动的分支头（详见下一节「进了 master」）。
 
 分支头本身只承载文字：回执、勘误、这一节。这些提交不碰任何冻结件，所以 `af1ae155` 才是文件身份的依据，分支头会一直往下走——包括因为这一页自己的修改而前进。
 
@@ -127,8 +129,12 @@ e5b76bf16c38a576d6a7fb0b47f924c72e70ee9d	refs/heads/master
 
 ```sh
 git clone --branch master <repo> /tmp/joint-check && cd /tmp/joint-check
+# 新 clone 没有 .venv，而系统 python3 通常缺 numpy/cv2；先给一个带 numpy 的解释器。
+python3 -m venv .venv && .venv/bin/pip -q install numpy
 bash docs/evidence/2026-11-30-joint/replay.sh   # exit 0, 两版 SVG byte match
 ```
+
+不建 `.venv` 直接跑也能验证这套说法，只是会先看到 `ModuleNotFoundError: numpy`——那说明的是解释器不对，不是工具缺失，更不是重建失败。
 
 ## 相关
 
