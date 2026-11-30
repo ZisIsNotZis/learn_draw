@@ -1,0 +1,28 @@
+
+==========================================================================
+shipped: moving `nut`
+==========================================================================
+  probe displacement: 0.0001 model units
+    axis    min coplanar gap left
+  x+             fully separated  <- chosen
+  x-             fully separated
+  y+                   1.421e-14
+  y-                   1.421e-14
+  z+                   1.421e-14
+  z-                   2.842e-14
+
+  chosen axis: x+   separates
+
+==========================================================================
+candidate: moving `nut`
+==========================================================================
+  probe displacement: 0.0001 model units
+    axis    min coplanar gap left
+  x+             fully separated  <- chosen
+  x-             fully separated
+  y+                   1.421e-14
+  y-                   1.421e-14
+  z+                   1.421e-14
+  z-                   0.000e+00
+
+  chosen axis: x+   separates

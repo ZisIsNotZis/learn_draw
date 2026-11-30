@@ -1,0 +1,46 @@
+
+==============================================================================
+shipped: N1 control
+==============================================================================
+  as shipped
+    uniform-coplanar pairs: cotter|nut
+    classes @bias=1e-5: 5    @bias=0: 4    FAIL-CAUSE (bias=0 still >= 2 classes)
+  `nut` x+1e-4 (no coplanar pairs left)
+    uniform-coplanar pairs: none
+    classes @bias=1e-5: 5    @bias=0: 5    FAIL-CAUSE (bias=0 still >= 2 classes)
+  `nut` x+0.1
+    uniform-coplanar pairs: none
+    classes @bias=1e-5: 3    @bias=0: 5    FAIL-CAUSE (bias=0 still >= 2 classes)
+
+  where the orders disagree (bias=1e-5, vs file order):
+    boxes reverse          19 px   cotter.blade=2, cotter.leg_dn=7, nut.body=4, pin.shaft=2
+    cotter reversed        13 px   cotter.blade=2, cotter.leg_dn=7
+    parts z-layered        23 px   cotter.blade=3, nut.body=2, pin.shaft=11
+  same rows with the tie-break off (bias=0):
+    boxes reverse          53 px   cotter.blade=24, cotter.leg_dn=9, cotter.leg_up=22, nut.body=6, pin.shaft=1
+    cotter reversed        46 px   cotter.blade=24, cotter.leg_dn=9, cotter.leg_up=22
+    parts z-layered        44 px   cotter.blade=8, pin.shaft=21
+
+==============================================================================
+candidate: N1 control
+==============================================================================
+  as shipped
+    uniform-coplanar pairs: cotter|nut
+    classes @bias=1e-5: 5    @bias=0: 4    FAIL-CAUSE (bias=0 still >= 2 classes)
+  `nut` x+1e-4 (no coplanar pairs left)
+    uniform-coplanar pairs: none
+    classes @bias=1e-5: 5    @bias=0: 5    FAIL-CAUSE (bias=0 still >= 2 classes)
+  `nut` x+0.1
+    uniform-coplanar pairs: none
+    classes @bias=1e-5: 3    @bias=0: 4    FAIL-CAUSE (bias=0 still >= 2 classes)
+
+  where the orders disagree (bias=1e-5, vs file order):
+    boxes reverse          13 px   cotter.blade=2, nut.body=7
+    cotter reversed         9 px   cotter.blade=2, nut.body=3
+    parts z-layered         5 px   cotter.blade=1, nut.body=2
+  same rows with the tie-break off (bias=0):
+    boxes reverse          13 px   cotter.blade=2, cotter.leg_up=1, nut.body=6
+    cotter reversed         7 px   cotter.blade=2, cotter.leg_up=1
+    parts z-layered         5 px   cotter.blade=2, nut.body=1, pin.shaft=2
+
+N1 failures: 6

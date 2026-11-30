@@ -1,0 +1,50 @@
+
+============================================================================
+shipped: moving `nut` along x+
+============================================================================
+  x+0       classes=5  surviving uniform-coplanar: cotter|nut 1285px
+  x+0.0001  classes=5  surviving uniform-coplanar: none
+  x+0.01    classes=5  surviving uniform-coplanar: none
+  x+0.1     classes=3  surviving uniform-coplanar: none
+  x+0.5     classes=5  surviving uniform-coplanar: none
+
+  single-part probes at 0.02 model units (baseline 5 classes):
+    pin      x+  classes=4
+    pin      x-  classes=3
+    pin      y+  classes=4
+    pin      y-  classes=3
+    pin      z+  classes=4
+    nut      x+  classes=4
+    nut      y+  classes=3
+    nut      y-  classes=4
+    nut      z+  classes=4
+
+  'separate every surviving pair' probe (greedy, 3 rounds):
+    round 1: contacts 1 -> 0
+    after: classes=4  cost=26 px
+
+============================================================================
+candidate: moving `nut` along x+
+============================================================================
+  x+0       classes=5  surviving uniform-coplanar: cotter|nut 3340px
+  x+0.0001  classes=5  surviving uniform-coplanar: none
+  x+0.01    classes=5  surviving uniform-coplanar: none
+  x+0.1     classes=3  surviving uniform-coplanar: none
+  x+0.5     classes=5  surviving uniform-coplanar: none
+
+  single-part probes at 0.02 model units (baseline 5 classes):
+    pin      x+  classes=4
+    pin      x-  classes=3
+    pin      y+  classes=4
+    pin      y-  classes=3
+    pin      z+  classes=3
+    nut      x+  classes=3
+    nut      x-  classes=4
+    nut      y+  classes=3
+    nut      y-  classes=3
+    nut      z+  classes=4
+    nut      z-  classes=4
+
+  'separate every surviving pair' probe (greedy, 3 rounds):
+    round 1: contacts 1 -> 0
+    after: classes=4  cost=11 px
