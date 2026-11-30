@@ -1,0 +1,44 @@
+$ unset CHROME_HEADLESS_SHELL
+$ /path/to/venv/python .scratch/4482-cotter-front/measure_classes.py
+
+======================================================================
+SHIPPED keeper
+======================================================================
+  orders: 10   distinct pictures: 5
+    picture 1 (3 orders): file order, parts reverse, boxes alpha
+    picture 2 (2 orders): parts alpha, all alpha
+    picture 3 (2 orders): boxes reverse, all reverse
+    picture 4 (1 orders): parts z-layered
+    picture 5 (2 orders): cotter reversed, legs before blade
+  delta vs file order:
+    file order                0 px
+    parts alpha              25 px
+    parts reverse             0 px
+    boxes alpha               0 px
+    boxes reverse            19 px
+    parts z-layered          23 px
+    all alpha                25 px
+    all reverse              19 px
+    cotter reversed          13 px
+    legs before blade        13 px
+
+======================================================================
+CANDIDATE keeper2
+======================================================================
+  orders: 10   distinct pictures: 5
+    picture 1 (3 orders): file order, parts reverse, boxes alpha
+    picture 2 (2 orders): parts alpha, all alpha
+    picture 3 (2 orders): boxes reverse, all reverse
+    picture 4 (1 orders): parts z-layered
+    picture 5 (2 orders): cotter reversed, legs before blade
+  delta vs file order:
+    file order                0 px
+    parts alpha               7 px
+    parts reverse             0 px
+    boxes alpha               0 px
+    boxes reverse            13 px
+    parts z-layered           5 px
+    all alpha                 7 px
+    all reverse              13 px
+    cotter reversed           9 px
+    legs before blade         9 px

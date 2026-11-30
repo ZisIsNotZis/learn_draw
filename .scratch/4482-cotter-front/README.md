@@ -39,7 +39,7 @@ EXIT=0
 | `art/keeper2.{yaml,svg,png}` | 唯一的源与产物（720×400，1:1） |
 | `reads/{a,b}/READ.md`、`view.png` | 两位盲读者原话；两份 `view.png` 与 `art/keeper2.png` 逐字节相同 |
 | `measure_shipped.py`、`measure_cover.py` | 像素量具与「按件拆遮挡」量具 |
-| `measure_order.py`、`measure_bias.py` | 键序不变性与 bias 因果探针（零浏览器，SVG 层）；读数见 `RESULT.md` §8 |
+| `measure_order.py`、`measure_classes.py`、`measure_bias.py` | 键序不变性、画面等价类、bias 因果探针（零浏览器，SVG 层）；读数见 `RESULT.md` §8 |
 | `run_gates.py`、`ship.py`、`verify.sh` | 出图、过门、复验 |
 
 ## 一条要带走的话
