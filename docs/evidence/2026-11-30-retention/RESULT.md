@@ -77,7 +77,9 @@ PYTHON=/path/to/python-with-numpy bash docs/evidence/2026-11-30-retention/replay
 | `reads/cand1-reader-b.md` | `c680cc2ea3ade3f413ec689484f08b424c1a518e4a1dca8575ef2832c13877d2` |
 | `reads/cand3-reader-c.md` | `7c223409b6a490d55e5c4e02bd5a3374e82563acdff36a0f1655935def9f0490` |
 | `reads/cand3-reader-d.md` | `d8db5437b7026c9fbf399a3dde2f1f3fa54e0b3f86c48cf9c82bee562fa4bb5e` |
-| `PREREGISTRATION.md` / `-2` / `-3` | `f1a16fad…` / `dd68ba66…` / `8837f445…` |
+| `PREREGISTRATION.md` / `-2` / `-3` | `c989b5f3…` / `dd68ba66…` / `8837f445…` |
+
+**关于 `PREREGISTRATION.md` 的哈希变动**：初版是 `f1a16fad…`。交付后按父级 #4430 的更正要求，把 §5 末句改为「只按原尺寸，不放大」。原句是在**否认**做过放大复核，但父级要求证据页里不再出现放大复核的说法，故整句改掉。判据、分档、提问原文、协议均未改动。这是本包唯一一处事后文本修改，记在此处以便核对。
 
 ## 已知限制
 
