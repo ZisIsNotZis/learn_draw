@@ -196,6 +196,12 @@ cd <tmp> && CHROME_HEADLESS_SHELL=<你的 chrome-headless-shell> \
 两条都零浏览器。`measure_order.py` 跑出的表就是 §8.1/§8.2；`measure_bias.py` 跑出的表就是 §8.3。
 两件都从仓库根、用项目 `.venv` 跑，不需要 chrome，也不需要 `CHROME_HEADLESS_SHELL`。
 
+**前置条件（我本人撞过一次）**：脚本会 `sys.path.insert(0, <repo>/scripts)`，所以仓库里
+必须存在 `scripts/assemble.py` 与 `scripts/vector_visibility.py`。**用 `--filter=blob:none --sparse`
+只取包目录的复现者会得到 `ModuleNotFoundError: No module named 'assemble'`**，那不是本片坏了，
+是没取工具链。加一行即可：`git sparse-checkout set --no-cone /.scratch/4482-cotter-front /scripts`，
+之后上面两条命令 `EXIT=0`。
+
 **方法**：全部在 SVG 层，`assemble.compile_svg()` 直接把面投影成路径，不过 chrome。
 同一份几何只改键序，共 10 种合法排列（文件序／字母序／反字母序／`boxes` 字母序／
 `boxes` 反序／按 z 分层／全字母／全反序／只反 `cotter` 内部／腿排到 blade 前）。
