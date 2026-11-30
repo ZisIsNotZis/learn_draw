@@ -6,6 +6,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+import yaml
 from xml.etree import ElementTree
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -86,6 +87,54 @@ class AssemblyTests(unittest.TestCase):
                 self.assertIn(expected, result.stderr)
                 self.assertNotIn('Traceback', result.stderr)
                 self.assertEqual(out.read_bytes(), svgs[0])  # no loss on invalid edit
+
+    def test_cli_tip_comparison_is_read_only_and_matches_normal_builds(self):
+        scratch = ROOT / '.tmp'
+        scratch.mkdir(exist_ok=True)
+        with tempfile.TemporaryDirectory(prefix='test-poses-', dir=scratch) as run:
+            work = Path(run)
+            source, out = work / 'study.yaml', work / 'poses.svg'
+            document = SAMPLE.read_bytes()
+            source.write_bytes(document)
+
+            def command(*angles):
+                return subprocess.run([str(ROOT / 'scripts/draw'), 'assemble', str(source),
+                                       '-o', str(out), '--compare-tip', *angles],
+                                      cwd=work, text=True, capture_output=True, timeout=15)
+
+            result = command('sign', '62', '48', '-5')
+            self.assertEqual(result.returncode, 0, result.stderr)
+            sheet = out.read_bytes()
+            root = ElementTree.fromstring(sheet)
+            ns = {'s': 'http://www.w3.org/2000/svg'}
+            self.assertEqual([el.text for el in root.findall('s:text', ns)], ['62°', '48°', '-5°'])
+            panels = root.findall('s:svg', ns)
+            self.assertEqual(len(panels), 3)
+            self.assertEqual(len({panel.attrib['viewBox'] for panel in panels}), 1)
+            ids = [el.attrib['id'] for el in root.iter() if 'id' in el.attrib]
+            self.assertEqual(len(ids), len(set(ids)))
+            for angle, panel in zip((62, 48, -5), panels):
+                spec = yaml.safe_load(document)
+                spec['parts']['sign']['tip'] = angle
+                normal = ElementTree.fromstring(compile_svg(spec))
+                attrs = lambda tile: [{k: v for k, v in el.attrib.items() if k != 'id'} for el in tile]
+                self.assertEqual(attrs(panel), attrs(normal))
+            for args, error in [
+                (('missing', '1', '2'), 'unknown part'),
+                (('sign', '12'), '2–5 angles'),
+                (('sign', '1', '2', '3', '4', '5', '6'), '2–5 angles'),
+                (('sign', '1', 'flat'), 'invalid angle'),
+                (('sign', '1', 'nan'), 'expected a number'),
+                (('sign', '1', '361'), 'expected a number'),
+            ]:
+                with self.subTest(args=args):
+                    result = command(*args)
+                    self.assertNotEqual(result.returncode, 0)
+                    self.assertIn(error, result.stderr)
+                    self.assertNotIn('Traceback', result.stderr)
+                    self.assertEqual(out.read_bytes(), sheet)
+            self.assertEqual(source.read_bytes(), document)
+
 
 if __name__ == '__main__':
     unittest.main()

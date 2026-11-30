@@ -685,7 +685,7 @@ def cmd_assemble(a):
     from assemble import AssemblyError, write_svg
 
     try:
-        write_svg(a.study, a.out)
+        write_svg(a.study, a.out, compare_tip=a.compare_tip)
     except (AssemblyError, OSError, UnicodeError, yaml.YAMLError) as exc:
         raise ToolError(f"draw assemble: {exc}") from exc
     print(a.out)
@@ -698,6 +698,8 @@ def main():
     p = sub.add_parser("assemble", help="build an editable rigid-part YAML study into SVG")
     p.add_argument("study", help="study .yaml or .yml (see the README's small 3D sketch)")
     p.add_argument("-o", "--out", required=True, help="output .svg (no browser needed)")
+    p.add_argument("--compare-tip", nargs="+", metavar="PART/ANGLE",
+                   help="preview one part at 2–5 tip angles: PART DEG DEG [DEG ...]; does not edit YAML")
     p.set_defaults(fn=cmd_assemble)
 
     p = sub.add_parser("render"); p.add_argument("src"); p.add_argument("-o", "--out", default="/tmp/_render.png"); p.add_argument("--size")

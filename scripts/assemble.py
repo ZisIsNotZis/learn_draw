@@ -135,14 +135,51 @@ def scene(spec):
     return int(width), int(height), background, faces
 
 
-def compile_svg(spec):
+def compile_svg(spec, *, id_prefix=""):
     width, height, background, faces = scene(spec)
     rows = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" '
             f'viewBox="0 0 {width} {height}">', '<!-- background: canvas ground -->',
-            f'<rect id="background" width="{width}" height="{height}" fill="{background}"/>']
+            f'<rect id="{id_prefix}background" width="{width}" height="{height}" fill="{background}"/>']
     for index, (path, fill, tag) in enumerate(visible_regions(faces)):
         rows.append(f'<!-- {tag}: computed visible face fragments -->')
-        rows.append(f'<path id="face-{index}" data-part="{tag}" fill="{fill}" d="{path}"/>')
+        rows.append(f'<path id="{id_prefix}face-{index}" data-part="{tag}" fill="{fill}" d="{path}"/>')
+    return "\n".join(rows + ["</svg>", ""])
+
+
+def compile_tip_comparison(spec, part, angles):
+    """Show temporary poses at a shared scale, without creating alternate studies."""
+    if not 2 <= len(angles) <= 5:
+        raise AssemblyError("--compare-tip: supply a part name and 2–5 angles in degrees")
+    poses = []
+    for raw in angles:
+        try:
+            value = float(raw)
+        except ValueError as exc:
+            raise AssemblyError(f"--compare-tip: invalid angle {raw!r}") from exc
+        poses.append(number(value, "--compare-tip angle", -360, 360))
+
+    width, height, _, _ = scene(spec)
+    parts = spec["parts"]
+    if part not in parts:
+        raise AssemblyError(f"--compare-tip: unknown part {part!r}; choose from {', '.join(parts)}")
+    # Two columns keep the image readable at a normal browser width. A nested SVG clips
+    # each tile to the original framing; all tiles use the same camera and scale.
+    gutter, label = 12, 30
+    cell_width = max(width, 230)
+    sheet_w = 2 * cell_width + 3 * gutter
+    sheet_h = ((len(poses) + 1) // 2) * (height + label + gutter) + gutter
+    scale = min(1, 4096 / max(sheet_w, sheet_h))
+    rows = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{round(sheet_w * scale)}" '
+            f'height="{round(sheet_h * scale)}" viewBox="0 0 {sheet_w} {sheet_h}">',
+            '<rect width="100%" height="100%" fill="#f5f3ef"/>']
+    for i, tip in enumerate(poses):
+        y = gutter + (i // 2) * (height + label + gutter)
+        x = gutter + (i % 2) * (cell_width + gutter)
+        tile = {**spec, "parts": {**parts, part: {**parts[part], "tip": tip}}}
+        panel = compile_svg(tile, id_prefix=f"pose-{i}-").removeprefix('<svg ')
+        rows.append(f'<text x="{x + 4}" y="{y + 21}" fill="#262522" '
+                    f'font-family="sans-serif" font-size="16">{tip:g}°</text>')
+        rows.append(f'<svg x="{x}" y="{y + label}" overflow="hidden" {panel.rstrip()}')
     return "\n".join(rows + ["</svg>", ""])
 
 
@@ -156,7 +193,7 @@ class StudyLoader(yaml.SafeLoader):
         return out
 
 
-def write_svg(src, out):
+def write_svg(src, out, *, compare_tip=None):
     src, out = Path(src), Path(out)
     if src.suffix.lower() not in {".yaml", ".yml"}:
         raise AssemblyError("study must end in .yaml or .yml")
@@ -166,7 +203,9 @@ def write_svg(src, out):
         raise AssemblyError("output must not be a symbolic link")
     if out.exists() and out.samefile(src):
         raise AssemblyError("output must not point to the study")
-    svg = compile_svg(yaml.load(src.read_text(encoding="utf-8"), Loader=StudyLoader))
+    spec = yaml.load(src.read_text(encoding="utf-8"), Loader=StudyLoader)
+    svg = (compile_svg(spec) if compare_tip is None
+           else compile_tip_comparison(spec, compare_tip[0], compare_tip[1:]))
     # Replace a directory entry, never truncate a linked file or expose a half-written SVG.
     tmp = None
     try:

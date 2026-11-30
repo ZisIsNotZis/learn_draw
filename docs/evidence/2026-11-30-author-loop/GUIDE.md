@@ -44,6 +44,22 @@ cmp "$work/before.svg" "$work/restored.svg"
 scripts/draw check "$work/after.svg" --outdir "$work/review"
 ```
 
+## 不用先算铰角 / Compare hinge poses by eye
+
+如果反馈是「再盖住纸边一点」，不必先把屏幕像素换算成角度。保持原 YAML，在同一机位并排看几档 `tip`（指定一个已有部件及 2–5 个角度，按输入顺序排列）：
+
+To revise a pose by eye, compare 2–5 tip angles for one named part without editing the source:
+
+```sh
+scripts/draw assemble "$work/study.yaml" --compare-tip sign 62 54 48 40 -o "$work/poses.svg"
+```
+
+直接用浏览器打开 `poses.svg`，先选大致角度，需要时再看一组更密的档位。对照图不是作品：选好后只改 `study.yaml` 里对应部件的 `tip`，用不带 `--compare-tip` 的命令出正式 SVG。各格保留原机位与画框，相关子部件照常跟转；工具算遮挡，不决定哪档好，也不检测接触。
+
+Open `poses.svg` in a browser; if needed, try a narrower set. Copy the chosen angle into the part’s `tip` and build the drawing normally without the option. The comparison keeps the original camera and framing, and children inherit the rotation. It does not pick a pose or check physical contact.
+
+[看订书机的五档对照、独立盲读和版本取回 / See a stapler pose comparison, blind read, and replay](../2026-11-30-stapler/README.md).
+
 ## 自己搭一个 / Build your own
 
 | 字段 / Field | 含义 / Meaning |
