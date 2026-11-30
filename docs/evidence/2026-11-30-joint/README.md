@@ -73,16 +73,15 @@ bash docs/evidence/2026-11-30-joint/replay.sh --png
 
 **冻结件的锚点是 `af1ae155589591a532ebd9d233413b7d82d04919`**，在分支 `evidence/4401-joint` 上（未进 master）。YAML / SVG / PNG 与 `replay.sh` 都在这个提交里，其哈希列在 [RESULT.md](RESULT.md)；要核对文件就按这个提交取，不要用会继续移动的分支头。
 
-分支头上还有只改文字的回执与勘误提交（例如 "record the remote receipt"、"fix a garbled word"）。它们不动任何冻结件，所以 `af1ae155` 仍然是文件身份的准。
+分支头本身只承载文字：回执、勘误、这一节。这些提交不碰任何冻结件，所以 `af1ae155` 才是文件身份的依据，分支头会一直往下走——包括因为这一页自己的修改而前进。
 
-推送回执（写这一页时实跑）：
+所以要自己核对远端，跑：
 
+```sh
+git fetch origin evidence/4401-joint && git cat-file -e af1ae155 && echo 'frozen commit present'
 ```
-git ls-remote origin refs/heads/evidence/4401-joint
-→ 3c6fa33cd99c19a755d2073de845a0da75745b23	refs/heads/evidence/4401-joint
-```
 
-远端可取已用 `git fetch` 到本地临时检出并逐文件比对过：六个冻结件与本地交付件 SHA-256 全部相同。
+冻结件是否等于本地交付件，用 [RESULT.md](RESULT.md) 里的哈希对：远端取回的六个文件与本地 SHA-256 全部相同（`git fetch` 后逐文件比对过）。上一条写在这里的 `ls-remote` 回执只是一个时间点的快照，不应当成长期有效的引用。
 
 ## 相关
 
