@@ -129,6 +129,18 @@ $P .scratch/4503-gauge-boundary/measure_narrow.py   # EXIT=0
 $P .scratch/4503-gauge-boundary/measure_band.py     # EXIT=0
 ```
 
+## 5. 从推送后的提交里干净导出再跑一遍（不是在我编辑的工作树里）
+
+```
+git archive <推送后的 tip> | tar -x -C .tmp/4562-check     # 没有 .git，没有工作区残留
+12 步全跑：pairs 0, axis 0, contacts 0, depth_gap 0, bias_control 1（设计上的红）,
+          synth 0, threshold 0, criterion 0, quad 0, narrow 0, band 0, form 0
+五个日志与仓库里提交的逐字节相同（md5）：
+  criterion 49cf48f7…  quad cdcfeb37…  narrow 41267852…  band 1a25ace6…  form 3f40998f…
+```
+
+下面这份日志说明是第一次试跑时记下的，保留作过程记录：
+
 日志：`logs/quad.txt`、`logs/narrow.txt`、`logs/band.txt`（都在 `bdcaeac6` + 本提交的共享检出上跑，
 `.scratch/4444-keeper/art/` 与 `.scratch/4482-cotter-front/art/` 用 `git sparse-checkout add` 取回；
 对本目录里先前的 `.venv/bin/python` 实测是 **exit=127**，那是解释器不存在，不是脚本失败）。
