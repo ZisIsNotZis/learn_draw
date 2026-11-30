@@ -2,10 +2,10 @@
 
 这一页记录一次**接点改稿**：同样的吊机、同样的相机、同样的画法，只把箱顶那一处换掉，然后请一位没看过说明的人看图。
 
-> **能不能重建：`docs/` 里的这份包可以核对，但从公开 HEAD 或它的干净 clone 里还不能重建这两个 SVG。**
-> 这两份 YAML 用的是 `assemble` 语法（`camera` + 具名盒），编译器 `scripts/assemble.py` 以及 `scripts/draw` 的 `assemble` 子命令，在冻结这份证据时都只存在于作者的工作树里、**未被 Git 跟踪**。
-> 所以这一页能说的是：冻结的 YAML / SVG / PNG 哈希可查、可逐字节比对；重建这一步要等工具入库。工具入库待定，**未包含在本提交**。
-> `replay.sh` 会先查这一点，缺了就按这条说明退出 1，不会抛 traceback，也不会假装通过。
+> **能不能重建：能。** 这两份 YAML 用的是 `assemble` 语法（`camera` + 具名盒）；编译器 `scripts/assemble.py` 与 `scripts/draw` 的 `assemble` 子命令现在都在仓库里——`assemble.py` 自 `26b8d784` 起已被 Git 跟踪。
+> 在只含被跟踪文件的检出里跑 `replay.sh`，两版 SVG 都**逐字节**重建出来，退出 0。唯一额外前提是解释器里有 numpy（`draw.py` 需要它），这不是代码缺失。
+> **更正**：本页最初写的是「从公开 HEAD 或它的干净 clone 里不能重建」。那句话对作者当时的分支基线 `5b8b1f7` 成立，但对**公开 HEAD 不成立**：`26b8d784`（12:18）已经把 `assemble.py` 提交进 master，而冻结在 18:24。也就是说这条限制在写下时就不成立，不是后来才过时；已按实测改正。
+> `replay.sh` 仍会先查 `assemble.py`：在早于 `26b8d784` 的检出里它按说明退出 1，不抛 traceback，也不假装通过。
 
 ## 问题
 
@@ -45,9 +45,9 @@
 
 ## 从普通入口复验
 
-**前置条件（必读）**：这两份 YAML 用的是 `assemble` 语法（`camera` + 具名盒），编译器是 `scripts/assemble.py`。**冻结这份证据时，该模块只存在于作者的工作树里、尚未被 Git 跟踪**，所以**直接 clone 公开仓库还跑不了重放**。脚本会先检查这一点，缺了就直接说明原因并以退出码 1 停下，而不是抛一个 traceback 或假装通过。`scripts/draw` 的 `assemble` 子命令同样来自未提交的改动（`draw.py` 相对 HEAD 有 348 行新增）。
+**前置条件（必读）**：这两份 YAML 用的是 `assemble` 语法（`camera` + 具名盒），编译器是 `scripts/assemble.py`，自 `26b8d784` 起已被 Git 跟踪。所以**现在的干净 clone 可以直接重放**：只含被跟踪文件、解释器有 numpy 的树里，`replay.sh` 退出 0。在早于 `26b8d784` 的检出里，它会先说明缺什么并以退出码 1 停下，不抛 traceback。
 
-本包冻结时所用的工具版本：`assemble.py de5ab618…`、`draw.py 0c6cba8e…`、`scripts/draw 856a4081…`。要么在带有这些文件的检出里重放，要么等它们入库后再跑。
+本包冻结时所用的工具版本：`assemble.py de5ab618…`、`draw.py 0c6cba8e…`、`scripts/draw 856a4081…`。今天 master 上的 `assemble.py` 与 `scripts/draw` 与冻结时**逐字节相同**；`draw.py` 已前进到 `f9b927aa…`，但它重建出的两版 SVG 仍与冻结件逐字节一致（实测）。
 
 ```sh
 bash docs/evidence/2026-11-30-joint/replay.sh
@@ -71,12 +71,12 @@ bash docs/evidence/2026-11-30-joint/replay.sh --png
 
 ## 工具入库需要什么
 
-这一节存在的理由是：下面两条**现在都还不成立**，所以公开 clone 仍然只能核对冻结件、不能重建。写下来是为了让下一个人知道卡在哪，而不是靠读 `replay.sh` 的报错去猜。
+上一版这一节写的是「两条都还不成立」。现在一条成立、一条不成立，据实改写：
 
-1. **作者认可 `scripts/assemble.py` 这一版就是收尾版。** 冻结时它在作者的工作树里，可能还在改。没有人声明它稳定之前，把它提交进仓库等于把一个在途文件当成标准。
-2. **用提交后的工具，能从干净 clone 逐字节重建本包的两版 SVG。** 判据是 `replay.sh` 在只含被跟踪文件的检出里 exit 0，并打印 `before: SVG byte match` / `after: SVG byte match`；不是「在作者机器上能跑」。
+1. **作者认可 `scripts/assemble.py` 这一版就是收尾版。** 仍**未**得到这个声明。它在 `26b8d784` 里被提交，之后未改动（blob 与冻结时同为 `de5ab618…`），所以证据上已稳定，但不等于作者对它说了「收尾」。
+2. **用提交后的工具，能从干净 clone 逐字节重建两版 SVG。** 这一条**已成立**：只含被跟踪文件、再加一个带 numpy 的解释器，`replay.sh` 打印 `before: SVG byte match` / `after: SVG byte match`，退出 0。判据不是「在作者机器上能跑」。
 
-两条都不需要改这个包：包内的 YAML / SVG / PNG / `replay.sh` 已经是可核对的成品。等它们成立时，`replay.sh` 不需要改一行，缺工具的那条分支自然不再触发。
+原来最紧的那条限制已解除；剩下的只是作者对工具版本的口头确认，不影响任何人核对或重建这个包。
 
 ## 远端状态
 
@@ -94,16 +94,21 @@ git fetch origin evidence/4401-joint && git cat-file -e af1ae155 && echo 'frozen
 
 ### 进了 master（2026-11-30）
 
-这个包现在也在 **master** 上，入口行与 R4 的跟进段落已经照 master 当时的写法重写，而不是用旧分支那版覆盖。分支 `evidence/4401-joint` 保留作历史，但它落后 master 很多提交，**不要 merge 它**：那会把 master 上别人这几天的入口与路线图段落回退掉。
+这个包现在也在 **master** 上。入口行与 R4 的跟进段落是照 master 当时的写法重写的，不是拿旧分支那版覆盖。分支 `evidence/4401-joint` 保留作历史，但它落后 master 很多提交，**不要 merge 它**：那会把 master 上别人这几天的入口与路线图段落回退掉。
 
-master 上这份证据目录与 `dfe1384b` 那份**逐字节相同**；差异只在三处入口文件，且相对 master 原文**只增不删**：
+进 master 分两步，好让「逐字节相同」能在一个具体提交上被核对：
+
+- **`4f4c8eec`** 只搬这个目录：17 个文件与 `dfe1384b` 那份**逐字节相同**（逐文件 `git rev-parse` 对过）。要核对冻结件，用这个提交。
+- 之后的提交只改说明文字：`README.md`、`RESULT.md`（补全 `before.*` 的 sha256，原先只有缩写，核不了）、`replay.sh` 的提示消息。四个图像与两份 YAML 不受影响。
+
+三处入口文件相对 master 原文**只增不删**：
 
 ```sh
-git diff d79bc0a -- README.md README.zh-CN.md docs/0_ROADMAP.md   # 删除行 0
-git diff d79bc0a -- docs/evidence/2026-11-30-joint               # 空
+git diff d79bc0a -- README.md README.zh-CN.md docs/0_ROADMAP.md | grep -c '^-[^-]'   # 0
+git diff 4f4c8eec^ 4f4c8eec -- docs/evidence/2026-11-30-joint                          # 17 文件全新增
 ```
 
-六个文件的 sha256 都完整列在 [RESULT.md](RESULT.md)，可以直接核对；`before.*` 原先只有缩写，这次补全了，因为缩写核不了。
+六个文件的 sha256 都完整列在 [RESULT.md](RESULT.md)，可以直接核对。上一版写在这里的 `ls-remote` 回执只是一个时间点的快照，不应当成长期有效的引用。
 
 ## 相关
 

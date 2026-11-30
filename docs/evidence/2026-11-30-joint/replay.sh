@@ -22,13 +22,12 @@ if [[ ! -f $repo/scripts/assemble.py ]]; then
 replay: scripts/assemble.py is missing from this checkout.
 
   These YAMLs use the `assemble` schema (camera + named boxes), and the compiler for
-  that schema lives in scripts/assemble.py. At the time this pack was frozen, that
-  module existed in the author's working tree but was not tracked by Git, so a fresh
-  clone cannot rebuild the SVGs yet.
+  that schema lives in scripts/assemble.py. That module has been tracked by Git since
+  26b8d784, so any checkout at or after that commit can rebuild the SVGs; a checkout
+  older than it cannot.
 
-  Re-run inside a checkout that has scripts/assemble.py, or once that module and the
-  `assemble` subcommand are committed. Do not reconstruct the SVGs by hand; the frozen
-  hashes in RESULT.md are the reference.
+  Re-run on 26b8d784 or later. Do not reconstruct the SVGs by hand; the frozen hashes
+  in RESULT.md are the reference.
 
 MSG
     exit 1

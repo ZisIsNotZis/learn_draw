@@ -6,7 +6,7 @@
 
 ## 入口（从这里开始）
 
-**先看这条前提**：包内的 YAML / SVG / PNG 可核对、可逐字节比对；**但从公开 HEAD 或它的干净 clone 里还不能重建这两个 SVG**。重建要 `scripts/assemble.py`（`assemble` 语法的编译器）和带 `assemble` 子命令的 `scripts/draw`，冻结时这两样都只在作者工作树里、未被 Git 跟踪。工具入库待定，未包含在本提交。`replay.sh` 先查这一点，缺了就按说明退出 1。
+**先看这条前提**：包内的 YAML / SVG / PNG 可核对、可逐字节比对，且**现在的干净 clone 能逐字节重建**这两个 SVG。重建要 `scripts/assemble.py`（`assemble` 语法的编译器）和带 `assemble` 子命令的 `scripts/draw`，两者自 `26b8d784` 起已在仓库里；实测在只含被跟踪文件、解释器有 numpy 的树里，`replay.sh` 退出 0 且两版均为 `SVG byte match`。早于 `26b8d784` 的检出会先说明缺什么并退出 1。
 
 ```sh
 # 能重建时的写法（在带上述工具的检出里）
