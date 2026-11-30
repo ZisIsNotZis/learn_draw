@@ -69,6 +69,17 @@ bash docs/evidence/2026-11-30-joint/replay.sh --png
 4. **不是受力、夹持或实际运动的验证**，只是一张图在 1:1 下能否被读出结构关系。
 5. **R1a 仍暂缓**，这份证据不解除它。
 
+## 远端状态
+
+本包所在的提交是 `af1ae155589591a532ebd9d233413b7d82d04919`，推在分支 `evidence/4401-joint` 上（未进 master）。
+
+```
+git ls-remote origin refs/heads/evidence/4401-joint
+→ af1ae155589591a532ebd9d233413b7d82d04919	refs/heads/evidence/4401-joint
+```
+
+这一行回执写在后续提交里，所以本页不在 `af1ae155` 之内；`af1ae155` 里是冻结件与当时版本的这一页。上面那条 `ls-remote` 在写回执时实际跑过，返回的 SHA 与预期一致。
+
 ## 相关
 
 - [完整裁决与自我更正](JUDGMENT.md) —— 含三处作者自己收回的错判与两处算错的 z 高度。
