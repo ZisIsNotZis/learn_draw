@@ -8,6 +8,8 @@
 
 **[R4 exhibition: Three Ways to Support an Object](docs/evidence/2026-11-30-r4-gallery/README.md)** · See three finished drawings, the comparison images and the offline review.
 
+**Try it:** [Study one image, draw a new subject, and revise from one critique](docs/evidence/2026-11-30-transfer/TRY.md) (Chinese).
+
 > **In development.** Original drawings and reader notes are available below. In [Before the Last Bus](.scratch/3567-transfer/RESULT.md), a first-time contributor used the shared CPU tools and a short brief to draw an original scene. Two cold readers saw the same fox partly hidden by the station post. The local [fox-and-glass edit](.scratch/3586-edit/README.md) shows preview, save, and restore without changing drawing code. The [pond study](.scratch/3546-pond/README.md) keeps its paired depth control and has a [lily-pad edit](.scratch/3609-pond-edit/README.md). Both editors share the [version checks and recovery rules](.scratch/3628-edit-versions/README.md).
 
 **Before the Last Bus — [compare the published original and the fox-passing revision, then recover either version](.scratch/3688-late-stop/README.md).** The revision is a separate take; it does not replace the published painting.

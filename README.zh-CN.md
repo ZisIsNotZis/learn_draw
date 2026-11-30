@@ -8,6 +8,8 @@
 
 **[R4 小展：三种支承](docs/evidence/2026-11-30-r4-gallery/README.md)** · 先看三幅作品，再看参考、失败稿和离线复建。
 
+**动手练习** · [看一幅，换一题，改一处](docs/evidence/2026-11-30-transfer/TRY.md)。
+
 > **开发中。** 下方收有原创成图和读图记录。[《末班以前》](.scratch/3567-transfer/RESULT.md)由第一次接手的作者用简短画法和现成 CPU 工具完成。两位盲读者都看出立柱遮住的是同一只狐狸。可以用[本地编辑入口](.scratch/3586-edit/README.md)预览狐狸和挡板的前后关系、另存并恢复。 [《叶下》](.scratch/3546-pond/README.md)保留了深度对照，也可以[挪动大睡莲叶](.scratch/3609-pond-edit/README.md)让鱼眼露出来。两幅画共用[版本核对与恢复规则](.scratch/3628-edit-versions/README.md)。
 
 **《末班以前》｜[看原版与「狐狸从亭外经过」的新稿，自己找回原版](.scratch/3688-late-stop/README.md)。** 原版照旧发布，新稿独立保留。

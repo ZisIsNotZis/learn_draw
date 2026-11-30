@@ -299,6 +299,8 @@ while preserving the core figure, its pose, attachment and art quality.
 
 **Three-work review:** [the exhibition](evidence/2026-11-30-r4-gallery/README.md) groups the original, the held-out still life and the suspension transfer. Independent readers recognized the three support relationships. The bail seating remains visually ambiguous, including after a change of viewpoint. The fourth, larger composition is deferred while that smaller question remains open.
 
+**Transfer exercise:** [One image, a new subject, one critique](evidence/2026-11-30-transfer/README.md) records a named drawing technique from observation through a new subject and one revision. Independent readers recognized the lift. The revised clasp remained ambiguous. Both drawings and the replay are preserved.
+
 **Visible work:** a bounded portfolio of frozen tasks — a held-out reference imitation, a substantial
 variation or transfer to a different subject or proportions, and a reference-free original from a short
 intent brief, culminating in a Starry-Night-class composition only when the prior results justify it.

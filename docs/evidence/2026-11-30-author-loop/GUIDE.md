@@ -75,3 +75,5 @@ Open `poses.svg` in a browser; if needed, try a narrower set. Copy the chosen an
 Use at most 64 boxes and name each for its role. Build an open tray from a floor and four thin walls, not a dark painted hole. To move pieces together put them in one part; to make a hinge place the part origin on the axis, then extend the panel from that edge. Visibility comes from the opaque-depth solver; there is no collision/support validation or hand-authored clip. Build this YAML with `assemble` first, then pass the SVG (not the YAML) to `check`. Avoid names like `on` and `off`, or quote them both in definitions and parent references. Use a regular output path, not a symbolic link.
 
 [看工具箱的两次独立试画、改稿和取回证据 / See the independent toolbox trials](README.md)
+
+[看一幅，换一题，改一处 / Try a technique on a new subject](../2026-11-30-transfer/TRY.md).
