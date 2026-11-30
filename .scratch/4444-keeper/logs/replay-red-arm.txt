@@ -1,0 +1,8 @@
+=== tracked-only mode: export HEAD into a disposable tree ===
+exported 2501 tracked files (HEAD=5b8b1f7e)
+pack added at .scratch/4444-keeper (20 files)
+FAIL: scripts/assemble.py is absent from the tracked tree
+  PREREG §6 CANNOT be met: the tracked checkout has no assembler.
+  usage: draw.py [-h]
+                 {render,compare,diff,ref,check,log,baseline,freeze,measure} ...
+  draw.py: error: argument cmd: invalid choice: 'assemble' (choose from 'render', 'compare', 'diff', 'ref', 'check', 'log', 'baseline', 'freeze', 'measure')
