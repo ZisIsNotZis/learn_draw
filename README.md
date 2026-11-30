@@ -33,6 +33,8 @@ The seated study this round keeps — the skirt-and-bearing reading, with what w
 rejected — is [`.scratch/3966-figure/`](.scratch/3966-figure/README.md): one picture with the trial
 beside it, and a four-step rebuild that needs no reference image, no browser and no network.
 
+The next seated construction study adds a hand against the stone, both shoes, and an offline rebuild. A separate stage-floor kit replays strict CLI checks against the historical waist drawing. [Drawing study and stage-floor kit](docs/evidence/2026-11-30-drawing-study/README.md)
+
 The whole slice — both frames, the SVG each was rendered from, the shared builder, the readings and
 the full record — is [`.scratch/3279-original/`](.scratch/3279-original/README.md) (["#3279"](.scratch/3279-original/CANDIDATE.md)
 is only its exercise number; it is not needed to use it). To confirm that what you just looked at is

@@ -1,0 +1,419 @@
+diff --git a/scripts/draw.py b/scripts/draw.py
+index 54a02ad55a1ff3c68a8fdc67a6e782ff889286c4..2bc420d0af399c216cce07c1ecb64f3d536dc9ae 100644
+--- a/scripts/draw.py
++++ b/scripts/draw.py
+@@ -19,6 +19,21 @@ from renderer import chrome_path  # resolved lazily in render(), never at import
+ BASELINE_DIR = ".scratch/00-tooling/baseline"
+ BASELINE_PNG = os.path.join(BASELINE_DIR, "best.png")
+ BASELINE_JSON = os.path.join(BASELINE_DIR, "best.json")
++# Stage registers: `.scratch/00-tooling/baseline/stages/<NAME>/` holds one stage's own floor. A
++# stage draft is a legitimate intermediate state, so comparing it to the finished-figure floor is
++# a category error (P44: a real waist-stage PNG exited 1 against best.json with no way to say
++# "this is a stage"). Each register is written only by `baseline ART --stage NAME`, so a stage can
++# never be promoted into, or mistaken for, the finished floor; the finished gate has no
++# `--stage` spelling and keeps its old meaning. Local evidence by design, not committed.
++STAGES_DIR = os.path.join(BASELINE_DIR, "stages")
++
++
++def stage_floor(stage: str) -> tuple[str, str]:
++    """(json, png) for a stage register; a plain name only, so a stage cannot name another path."""
++    if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_.-]*", stage or ""):
++        raise ToolError(f"--stage must be a plain register name (letters, digits, _.-), not {stage!r}")
++    d = os.path.join(STAGES_DIR, stage)
++    return os.path.join(d, "best.json"), os.path.join(d, "best.png")
+ 
+ 
+ class ToolError(SystemExit):
+@@ -390,6 +405,8 @@ def cmd_check(a):
+     """Emit the visual feedback bundle: images + numbers, and never a verdict."""
+     outdir = a.outdir or _check_dir(a.art)
+     ensure_dir(outdir)
++    # Set only when --ref is given and a floor is readable; --strict reads them afterwards.
++    a.floor_state, a.regression = "absent", []
+     draft_path, meta = _rasterize(a.art, outdir, a.ref, a.resolver)
+     draft = imread(draft_path)
+     written: list[tuple[str, str]] = []
+@@ -413,10 +430,55 @@ def cmd_check(a):
+         written.append((p, f"whole frame, ref beside draft (panes <= {a.pane}px, layout only)"))
+         lines.append(f"metrics (breakage alarm only, never a target): {m}")
+ 
+-        best = load_baseline()
+-        if best and best.get("metrics"):
+-            lines.append(f"vs recorded best: {delta(best['metrics'], m)}"
+-                         f"   [best recorded {best.get('recorded', '?')}: {best.get('source', '?')}]")
++        # A floor that is UNREADABLE must be as loud as a floor that was beaten. The `.scratch/`
++        # sparse checkout can leave best.json in HEAD but not on disk; the old code then dropped
++        # this line silently, so a regression read as a clean run and the gate reported success.
++        a.floor_state, a.regression = "absent", []
++        stage = getattr(a, "stage", None)
++        if stage:
++            # A stage has its own floor. Nothing here reads best.json, so a stage draft is never
++            # red for being a stage; and the stage line is never mistakable for the finished one.
++            floor_json, _floor_png = stage_floor(stage)
++            best = load_baseline(floor_json)
++            if best is None:
++                lines.append(f"vs stage {stage}: STAGE FLOOR ABSENT - {floor_json} is not readable, "
++                             "so NO stage comparison was made; this run cannot show a stage regression")
++            elif not best.get("metrics"):
++                a.floor_state = "unusable"
++                lines.append(f"vs stage {stage}: STAGE FLOOR UNUSABLE - {floor_json} carries no metrics")
++            else:
++                a.floor_state = "present"
++                a.floor_raster_state, note = floor_raster_state(best, floor_json)
++                lines.append(f"floor image: {note}")
++                a.regression = regressions(best["metrics"], m)
++                lines.append(f"vs stage {stage}: {delta(best['metrics'], m)}"
++                             f"   [stage recorded {best.get('recorded', '?')}; "
++                             f"{provenance_note(best, floor_json)}]")
++                if a.regression:
++                    lines.append(f"STAGE REGRESSION vs {stage}: {', '.join(a.regression)}")
++                else:
++                    lines.append(f"no regression vs stage {stage} on any gated metric; no finished-figure"
++                                 " comparison was made (declare the finished gate to get one)")
++        else:
++            best = load_baseline(BASELINE_JSON)
++            if best is None:
++                lines.append(f"vs recorded best: FLOOR ABSENT - {BASELINE_JSON} is not readable, so "
++                             "NO ratchet comparison was made; this run cannot show a regression")
++            elif not best.get("metrics"):
++                a.floor_state = "unusable"
++                lines.append(f"vs recorded best: FLOOR UNUSABLE - {BASELINE_JSON} carries no metrics")
++            else:
++                a.floor_state = "present"
++                a.floor_raster_state, note = floor_raster_state(best, BASELINE_JSON)
++                lines.append(f"floor image: {note}")
++                a.regression = regressions(best["metrics"], m)
++                lines.append(f"vs recorded best: {delta(best['metrics'], m)}"
++                             f"   [best recorded {best.get('recorded', '?')}; "
++                             f"{provenance_note(best, BASELINE_JSON)}]")
++                if a.regression:
++                    lines.append(f"REGRESSION vs recorded best: {', '.join(a.regression)}")
++                else:
++                    lines.append("no regression vs recorded best on any gated metric")
+ 
+         dist = np.linalg.norm(ref.astype(np.int16) - draft.astype(np.int16), axis=2)
+         # Raw worst-distance always picks the largest MISSING mass; the small detail the drawing did
+@@ -489,6 +551,71 @@ def cmd_check(a):
+     for path, what in written:
+         print(f"  {what:52s} {path}")
+     print(f"  {'report + reviewer protocol':52s} {report}")
++    for line in lines:
++        if line.startswith(("vs recorded best", "floor image", "REGRESSION", "vs stage",
++                            "STAGE REGRESSION")):
++            print(f"  {line}")
++
++    # Without --strict, check keeps its old contract: it prints, it never judges. With it, the two
++    # conditions that make a run unbumpable become an exit code, so a green receipt cannot stand
++    # where the floor was missing or beaten.
++    if getattr(a, "strict", False):
++        state, reg = getattr(a, "floor_state", "absent"), getattr(a, "regression", [])
++        stage = getattr(a, "stage", None)
++        if stage and not a.ref:
++            # A declared stage is a measured register, unlike the finished path's reference-free
++            # not-applicable: with no --ref there is nothing to compare, so a green exit would be
++            # a receipt for work not done. This is what separates the two strict contracts.
++            sys.exit(f"strict: stage {stage} declared but no --ref given - a stage register is measured, "
++                     "so this run cannot show it did not regress")
++        if not a.ref:
++            # Reference-free is a legitimate stage, not a failed comparison: neither verified nor
++            # could-not-run. It gets its own line and a passing exit, so --strict stays usable at
++            # exactly the stage where a drawing is judged rather than measured.
++            print("strict: no --ref given - ratchet not applicable at the reference-free stage")
++            return
++        if state != "present":
++            where = f"stage {stage} floor" if stage else "ratchet floor"
++            sys.exit(f"strict: {where} {state} - this run cannot prove it did not regress")
++        # The floor's METRICS live in the JSON, so a comparison can be genuine while the floor
++        # IMAGE beside it is a different file. Measured before this check existed: swap best.png on
++        # disk, change nothing else, and --strict exited 0 while the receipt read `verified` - so a
++        # reader could not tell the recorded floor and the image they were shown were two artifacts.
++        raster = getattr(a, "floor_raster_state", "absent")
++        if raster == "mismatch":
++            sys.exit("strict: the floor image on disk is not the recorded artifact (see the floor "
++                     "image line) - refusing to pass a floor that is not the one recorded")
++        if raster == "gone-now":
++            # A raster this checkout materialised and lost. The floor that was there when the last
++            # run compared is not the one on disk now, so a green exit would be a receipt for a
++            # floor that no longer exists.
++            sys.exit("strict: the floor image this checkout materialised is gone - restore it from "
++                     "HEAD, or the floor you are measured against is not the one on disk")
++        if raster not in ("verified", "never-here"):
++            # `never-here`: the sparse patterns exclude it, so there was nothing here to swap and
++            # refusing would make --strict unusable in a cone checkout - green, and the passing line
++            # says which case it is. Everything else (unrecorded, outside, unknown) is unproven,
++            # which is not a skip.
++            sys.exit(f"strict: floor image {raster} - this run cannot show the floor it compared "
++                     "against is the recorded one")
++        if reg and stage:
++            sys.exit(f"strict: stage {stage} regressed: {', '.join(reg)}")
++        if reg:
++            sys.exit(f"strict: regressed vs recorded best: {', '.join(reg)}")
++        # A green --strict is a claim about a specific floor, so the passing receipt names it: the
++        # register that was read, the image digest that was hashed on disk, and nothing weaker. Two
++        # runs against different floors were previously indistinguishable in a transcript, which is
++        # exactly how a swapped raster went unnoticed.
++        where = f"stage {stage}" if stage else "recorded best"
++        register = stage_floor(stage)[0] if stage else BASELINE_JSON
++        entry = load_baseline(register) or {}
++        digest = (entry.get("artifact_sha256") or "")[:16] or "(none recorded)"
++        reg_rel = rel_to_repo(register if os.path.isabs(register)
++                              else os.path.join(repo_root(), register)) or register
++        read = ("floor image " + digest + " hashed on disk" if raster == "verified"
++                else "no floor image in this checkout (never selected)")
++        print(f"strict: PASS vs {where} - {read}, register {reg_rel}, "
++              "no gated metric worse than it")
+ 
+ 
+ def cmd_freeze(a):
+@@ -522,17 +649,185 @@ def _sha256(path: str) -> str:
+     return h.hexdigest()
+ 
+ 
+-def load_baseline() -> dict | None:
+-    """The recorded best artifact's metadata, or None when nothing has been recorded yet."""
+-    if not os.path.exists(BASELINE_JSON):
++def load_baseline(path: str = BASELINE_JSON) -> dict | None:
++    """The recorded best artifact's metadata, or None when nothing has been recorded yet.
++
++    `path` selects the register: the finished floor by default, or a stage's own best.json — same
++    parser, same absence handling, so a stage cannot fail differently from the finished gate.
++    """
++    if not os.path.exists(path):
+         return None
+     try:
+-        with open(BASELINE_JSON) as f:
++        with open(path) as f:
+             return json.load(f)
+     except (OSError, ValueError):
+         return None
+ 
+ 
++def _git(*args: str) -> tuple[int, bytes]:
++    """Run git in the repository holding this file; (exit code, stdout bytes), never raising."""
++    try:
++        out = subprocess.run(["git", "-C", repo_root(), *args], capture_output=True, timeout=20)
++    except (OSError, subprocess.SubprocessError):
++        return 1, b""
++    return out.returncode, out.stdout
++
++
++def provenance_note(entry: dict, register_json: str) -> str:
++    """What a READER of the receipt can check about the floor's provenance — in-repo only.
++
++    The register stores the recording machine's absolute paths. They are true provenance for the
++    session that made them and unverifiable for everyone else: a clean checkout at another root
++    printed `[best recorded 2026-09-15: /home/z/vibe/learn_draw/...]`, a path that exists nowhere
++    here, so the one line meant to let a reader audit the floor carried no checkable fact (P45).
++
++    So the receipt names what git can settle about the register's byte copy. The path is derived
++    from the register file beside us, never from the recorded `artifact` string: `best.png` sits in
++    the register's own directory, and on a clean checkout the commit under test is what a reader
++    has. Four states stay distinct — verified against the commit under test, recorded-but-not-in-
++    repo (nothing holds it to its digest, said plainly), and a real MISMATCH, which means the floor
++    does not carry the digest that was recorded. A register outside the repo says so.
++    """
++    artifact_sha = entry.get("artifact_sha256") or ""
++    short = artifact_sha[:16]
++    # A relative register name is repo-relative (BASELINE_JSON is), never cwd-relative: resolving it
++    # against the cwd nested the path inside a caller's worktree and made a committed floor read as
++    # "NOT in HEAD", which is the very confusion this line exists to end.
++    reg = register_json if os.path.isabs(register_json) else os.path.join(repo_root(), register_json)
++    rel = rel_to_repo(os.path.join(os.path.dirname(reg), "best.png"))
++    if not rel:
++        return f"byte copy {short}… outside this repo, so unverified here"
++    # Measure against the commit under test, so a clean checkout of this very revision verifies.
++    rc_head, head = _git("rev-parse", "--verify", "HEAD")
++    head_sha = head.decode().strip() if rc_head == 0 else ""
++    rc, blob = _git("cat-file", "-p", f"{head_sha or 'HEAD'}:./{rel}")
++    if rc != 0:
++        return (f"byte copy {rel} is NOT in {head_sha[:7] or 'the repo'}, so nothing in-repo holds it "
++                f"to the recorded {short}… — recorded, unverified")
++    if hashlib.sha256(blob).hexdigest() != artifact_sha:
++        return (f"MISMATCH: {rel} at {head_sha[:7]} carries a different digest than the recorded "
++                f"{short}… — the floor is not the artifact that was recorded")
++    return (f"byte copy verified at {head_sha[:7]}:{rel} = {short}… (the register's recorded source "
++            "path is the recording machine's, not checkable here; this committed copy is)")
++
++
++def floor_raster_state(entry: dict, register_json: str) -> tuple[str, str]:
++    """Whether the floor image ON DISK is the one the register recorded: (state, sentence).
++
++    `provenance_note` settles the register JSON against `HEAD` and never opens the raster beside
++    it, so its `verified` answers a different question than the one a reader asks. Measured on an
++    isolated checkout: replacing only `best.png` on disk, with the commit, the register and the
++    checked input all unchanged, still printed `byte copy verified at <rev>` and `--strict` still
++    exited 0. The comparison itself was real (the metrics live in the JSON), but the one file a
++    reader opens to see what the floor *looks* like was the only one nothing hashed.
++
++    States stay distinct because collapsing them is how a green receipt covers an unmeasured
++    floor: `verified` (disk digest equals the recorded one), `mismatch` (a real disagreement — the
++    image is not the recorded floor), `never-here` / `gone-now` (the raster is absent, and git's
++    index says whether this checkout ever materialised it — the two are different facts and only
++    one of them is a legitimate skip), `unknown` (git could not say), `unrecorded` (the register
++    names no digest to compare), `outside` (the path is not this repo's, so nothing here can bind it).
++    """
++    artifact_sha = (entry.get("artifact_sha256") or "").strip()
++    reg = register_json if os.path.isabs(register_json) else os.path.join(repo_root(), register_json)
++    png = os.path.join(os.path.dirname(reg), "best.png")
++    rel = rel_to_repo(png)
++    shown = rel or png
++    short = artifact_sha[:16]
++    if not rel:
++        return "outside", f"floor raster {shown} outside this repo, so unverified here"
++    if not artifact_sha:
++        return "unrecorded", (f"floor raster {rel} unverified: the register records no "
++                               "artifact_sha256 to hold it to")
++    if not os.path.isfile(png):
++        # Two absences, two facts. Measured in this repo: with a cone checkout that explicitly
++        # includes `.scratch/00-tooling/`, git reports the raster as `H`, and deleting only that
++        # file leaves the tag `H`; in this workspace (cone excludes `.scratch/`) the tag is `S`.
++        # The tag is in the index, so it cannot be produced by the deletion it must distinguish.
++        selected = index_materialised(rel)
++        if selected is False:
++            return "never-here", (f"floor raster {rel} was never selected into this checkout (git "
++                                  "index says S) - the recorded metrics were compared, and there "
++                                  "was no raster here to swap")
++        if selected is True:
++            return "gone-now", (f"floor raster {rel} was materialised by this checkout and is gone "
++                                "now (git index still says H) - restore it from HEAD, or the floor "
++                                "you are measured against is not the one on disk")
++        return "unknown", (f"floor raster {rel} is absent and git could not say whether this "
++                           "checkout ever materialised it - treating that as unproven, not a skip")
++    got = _sha256(png)
++    if got != artifact_sha:
++        return "mismatch", (f"MISMATCH: floor raster {rel} on disk is {got[:16]}… but the register "
++                             f"recorded {short}… - the image beside the register is not the floor "
++                             "that was recorded")
++    return "verified", (f"floor raster {rel} on disk = {short}… (hashed in this run, byte-identical "
++                         "to the register)")
++
++
++def index_materialised(rel: str) -> bool | None:
++    """Whether THIS path was selected into this checkout: True, False, or None when git cannot say.
++
++    `git ls-files -t` prints one tag per file: `S` = skip-worktree (the sparse patterns exclude it,
++    so it was never written here), `H` = a normal entry this checkout materialised. The tag comes
++    from the index, so deleting the file does not change it -- which is the whole point: "absent
++    because never selected" and "absent because deleted" are the same bytes on disk and two
++    different facts.
++
++    This replaces `sparse_checkout()`, which asked the repository-wide `core.sparseCheckout` flag.
++    That flag is true for ANY sparse tree, including one whose patterns explicitly select this
++    directory, so it answered "this tree is sparse" and not "this file was ever here". Measured
++    before the change: a cone checkout including `.scratch/00-tooling/`, with only `best.png`
++    deleted, printed `--strict: PASS` and exited 0.
++
++    None means git gave no answer (no repository, no index, unknown path), and callers must not read
++    it as either answer.
++    """
++    rc, out = _git("ls-files", "-t", "--", rel)
++    if rc != 0:
++        return None
++    for line in out.decode("utf-8", "replace").splitlines():
++        if not line.strip():
++            continue
++        tag, _, name = line.partition(" ")
++        if name.strip() == rel:
++            return not tag.startswith("S")
++    return None
++
++
++def repo_root() -> str:
++    """The repository this script lives in — the root every repo-relative path here is read from."""
++    return os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
++
++
++def rel_to_repo(path: str) -> str:
++    """`path` relative to this repo's root with forward slashes, or "" when it is not inside it."""
++    root = repo_root()
++    try:
++        rel = os.path.relpath(os.path.abspath(path), root)
++    except ValueError:  # different drive
++        return ""
++    if os.path.isabs(rel) or rel.startswith(os.pardir):
++        return ""
++    return rel.replace(os.sep, "/")
++
++
++def regressions(before: dict, after: dict) -> list[str]:
++    """Metrics that got worse than the recorded floor, by sign convention.
++
++    edge_f1, precision, recall and coverage are higher-is-better; color_dist is lower-is-better.
++    The tolerance is deliberately small: this is a breakage alarm, so a real drop must not hide
++    inside it, while rounding and re-render noise must not manufacture one.
++    """
++    worse = []
++    for key in ("edge_f1", "precision", "recall", "coverage", "color_dist"):
++        if key not in before or key not in after:
++            continue
++        drop = before[key] - after[key] if key != "color_dist" else after[key] - before[key]
++        if drop > 0.005:
++            worse.append(f"{key} {drop:+.3f} worse")
++    return worse
++
++
+ def delta(before: dict, after: dict) -> str:
+     """before -> after per metric, so a regression reads as a regression."""
+     parts = []
+@@ -554,29 +849,34 @@ def cmd_baseline(a):
+     if not os.path.exists(a.art):
+         raise ToolError(f"baseline: no such artifact: {a.art}")
+     draft = imread(a.art)
+-    ensure_dir(BASELINE_DIR)
+-    shutil.copyfile(a.art, BASELINE_PNG)
++    stage = getattr(a, "stage", None)
++    # A stage register is a separate file pair, never a promotion of the finished floor: the two
++    # ways to record an artifact cannot overwrite each other, and each receipt names its register.
++    floor_json, floor_png = stage_floor(stage) if stage else (BASELINE_JSON, BASELINE_PNG)
++    ensure_dir(os.path.dirname(floor_png) or ".")
++    shutil.copyfile(a.art, floor_png)
+     entry = {
+         "recorded": datetime.date.today().isoformat(),
++        "register": f"stage:{stage}" if stage else "finished",
+         "source": os.path.abspath(a.art),
+-        "artifact": os.path.abspath(BASELINE_PNG),
++        "artifact": os.path.abspath(floor_png),
+         "source_sha256": _sha256(a.art),
+-        "artifact_sha256": _sha256(BASELINE_PNG),
++        "artifact_sha256": _sha256(floor_png),
+         "note": a.note,
+     }
+     if a.ref:
+         ref = imread(a.ref, (draft.shape[1], draft.shape[0]))
+         entry["ref"] = os.path.abspath(a.ref)
+         entry["metrics"] = metrics(ref, draft)
+-    write_text(BASELINE_JSON, json.dumps(entry, indent=2) + "\n")
+-    print(f"recorded best: {BASELINE_PNG}")
++    write_text(floor_json, json.dumps(entry, indent=2) + "\n")
++    print(f"recorded {'stage ' + stage if stage else 'best'}: {floor_png}")
+     print(f"  from      : {a.art}")
+     assert entry["source_sha256"] == entry["artifact_sha256"], \
+         "baseline: byte copy did not reproduce the source — the artifact is not reproducible"
+     print(f"  sha256    : {entry['artifact_sha256'][:16]}…  (byte-identical to the source)")
+     if entry.get("metrics"):
+         print(f"  metrics   : {entry['metrics']}")
+-    print(f"  provenance: {BASELINE_JSON}")
++    print(f"  provenance: {floor_json}")
+ 
+ 
+ def xdog(img: np.ndarray, sigma=1.0, k=1.6, p=25, eps=0.005, phi=10) -> np.ndarray:
+@@ -710,6 +1010,10 @@ def main():
+     p.add_argument("--regions", type=int, default=3, help="worst regions to crop (default 3)")
+     p.add_argument("--pane", type=int, default=256, help="max px per pane (default 256)")
+     p.add_argument("--zoom-max", type=float, default=3.0, dest="zoom_max")
++    p.add_argument("--strict", action="store_true",
++                   help="exit non-zero when the ratchet floor is unusable/absent or a metric regressed")
++    p.add_argument("--stage", default=None, metavar="NAME",
++                   help="measure against stage NAME's own register, not the finished-figure floor")
+     p.set_defaults(fn=cmd_check)
+ 
+     p = sub.add_parser("log"); p.add_argument("exdir"); p.add_argument("--iter", type=int)
+@@ -718,6 +1022,8 @@ def main():
+ 
+     p = sub.add_parser("baseline", help="record ART as the project's best artifact (ratchet floor)")
+     p.add_argument("art"); p.add_argument("--ref", default=None); p.add_argument("--note", default="")
++    p.add_argument("--stage", default=None, metavar="NAME",
++                   help="record ART as stage NAME's floor; never written into best.json")
+     p.set_defaults(fn=cmd_baseline)
+ 
+     p = sub.add_parser("freeze", help="materialize `region` nodes into frozen `traced` sidecars")

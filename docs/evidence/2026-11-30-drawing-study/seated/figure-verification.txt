@@ -1,0 +1,24 @@
+2026-11-30 — c9x offline replay against the cached public base
+
+From the learn_draw checkout root, using the prepared interpreter:
+  python docs/evidence/2026-11-30-drawing-study/seated/rebuild_figure.py --out rebuilt
+(The final package smoke used an absolute scratch output, then removed it.)
+
+Exit 0. CPython 3.14.10, NumPy 2.4.6, Pillow 13.0.0; librsvg 2.63.3, Cairo 1.18.4.
+Git transports disabled; pinned 93cd64d48a1ee744a7c1baf628f56e6ea2aa590b.
+Materialized 37 Python files only from local Git objects; overlay figure.py SHA-256:
+  fc942f1d425d9c43205d04922efc0b1cffc85cd7ea8091d39ce446b1416f7f0d
+
+PASS: c9x SVG/PNG byte-identical, both shoes declared and visible.
+0be3940bd3694d84cdff75752db3c52a705bedac11ae1c7e11e54b9b930c12fb  artwork.svg
+93328d7b80150c1277cf940ad6f83b25939f492b8848a37d449fa117f3b9468d  artwork.png
+7bd93af91707491b9451957f6f3ac7eb54deff914908069e8837f734a64e71b5  build-report.json
+The rebuilt PNG and JSON matched the packaged files via cmp. JSON also matched
+an earlier independent reconstruction; 5,739 faces, 33 object groups and 67 visible
+fill regions, with both shoes present, missing_objects=[] and undeclared_parts=[].
+
+An empty shallow cache failed with exit 1, an explicit manual fetch command and
+no output directory; a Python without NumPy failed with exit 1, import/install
+guidance for that Python and no output directory. See review/REVIEW.md for an
+independent run with an unrelated HEAD and deliberately unusable working sources,
+including direct cmp against the frozen SVG and PNG and missing-tree/blob controls.

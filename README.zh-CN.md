@@ -32,6 +32,8 @@
 [`.scratch/3966-figure/`](.scratch/3966-figure/README.md)：一张图与并排的试稿，以及四步复建；
 不需要参考图、不需要浏览器、不需要联网。
 
+新的坐姿构造研究保留扶石、两腿和两只鞋，可离线复建。独立的阶段底图工具包用历史腰部图核对严格退出码。[坐姿研究与阶段底图工具包](docs/evidence/2026-11-30-drawing-study/README.md)
+
 整个切片——两张成图、各自渲染所用的 SVG、共享的 builder、外部读图回执和完整记录——都在
 [`.scratch/3279-original/`](.scratch/3279-original/README.zh-CN.md)（[「#3279」](.scratch/3279-original/CANDIDATE.md)
 只是它的练习编号，用它的人不需要知道）。要确认刚才看到的就是源码画出来的，只需一条只读命令：

@@ -1,0 +1,159 @@
+### Offline public-base replay (invoked from /tmp, no --repo)
+$ python /path/to/tooling/verify.py
+local object store: <checkout>/.git/objects (Git transports disabled)
+base: 93cd64d48a1ee744a7c1baf628f56e6ea2aa590b
+patched scripts/draw.py sha256: 2599847105a5d89bf44a7220ae354b3921a9bdd6ac4074659e821271e33d9220
+patch sha256: dffdf83936aeacfd52bba8874fcc22ba995447c457347b0936f97a5bdd8a4fa0
+Python / OpenCV / NumPy: 3.11.18 5.1.0 2.4.6
+reference image.jpg sha256: 322ad77c0cfd28fa040c625c55c592a54b3052ac4bea61fc31d967d8acff81fb
+
+### Record waist stage — exit 0
+$ draw.py baseline .tmp/waist-stage-source.png --stage waist --ref image.jpg --note Release candidate: waist-stage byte copy; not the finished floor
+recorded stage waist: .scratch/00-tooling/baseline/stages/waist/best.png
+  from      : .tmp/waist-stage-source.png
+  sha256    : 01e58232b11c30a7…  (byte-identical to the source)
+  metrics   : {'precision': 0.233, 'recall': 0.169, 'edge_f1': 0.196, 'color_dist': 84.1, 'coverage': 0.47}
+  provenance: .scratch/00-tooling/baseline/stages/waist/best.json
+
+### Local untracked floor: positive — exit 0
+$ draw.py check .tmp/waist-stage-source.png --strict --stage waist --ref image.jpg --outdir .tmp/local-positive
+bundle: .tmp/local-positive
+  DRAFT at full resolution (1:1, no downscale) - judge detail here .tmp/local-positive/draft-fullres.png
+  whole frame, ref beside draft (panes <= 256px, layout only) .tmp/local-positive/side-by-side.png
+  worst-region #1 at (448,832,64,64) mean-dist 241, 2.0x .tmp/local-positive/region-1.png
+  worst-region #2 at (576,960,64,64) mean-dist 213, 2.0x .tmp/local-positive/region-2.png
+  worst-on-drawn #3 at (704,0,64,64) mean-dist 212, 2.0x .tmp/local-positive/region-3.png
+  report + reviewer protocol                           .tmp/local-positive/report.txt
+  floor image: floor raster .scratch/00-tooling/baseline/stages/waist/best.png on disk = 01e58232b11c30a7… (hashed in this run, byte-identical to the register)
+  vs stage waist: edge_f1 0.196 -> 0.196 (+0.000) | coverage 0.47 -> 0.47 (+0.000) | precision 0.233 -> 0.233 (+0.000) | recall 0.169 -> 0.169 (+0.000) | color_dist 84.1 -> 84.1 (+0.000)   [stage recorded 2026-11-30; byte copy .scratch/00-tooling/baseline/stages/waist/best.png is NOT in 93cd64d, so nothing in-repo holds it to the recorded 01e58232b11c30a7… — recorded, unverified]
+strict: PASS vs stage waist - floor image 01e58232b11c30a7 hashed on disk, register .scratch/00-tooling/baseline/stages/waist/best.json, no gated metric worse than it
+
+### Untracked raster absent: unknown, not a skip — exit 1
+$ draw.py check .tmp/waist-stage-source.png --strict --stage waist --ref image.jpg --outdir .tmp/unknown
+bundle: .tmp/unknown
+  DRAFT at full resolution (1:1, no downscale) - judge detail here .tmp/unknown/draft-fullres.png
+  whole frame, ref beside draft (panes <= 256px, layout only) .tmp/unknown/side-by-side.png
+  worst-region #1 at (448,832,64,64) mean-dist 241, 2.0x .tmp/unknown/region-1.png
+  worst-region #2 at (576,960,64,64) mean-dist 213, 2.0x .tmp/unknown/region-2.png
+  worst-on-drawn #3 at (704,0,64,64) mean-dist 212, 2.0x .tmp/unknown/region-3.png
+  report + reviewer protocol                           .tmp/unknown/report.txt
+  floor image: floor raster .scratch/00-tooling/baseline/stages/waist/best.png is absent and git could not say whether this checkout ever materialised it - treating that as unproven, not a skip
+  vs stage waist: edge_f1 0.196 -> 0.196 (+0.000) | coverage 0.47 -> 0.47 (+0.000) | precision 0.233 -> 0.233 (+0.000) | recall 0.169 -> 0.169 (+0.000) | color_dist 84.1 -> 84.1 (+0.000)   [stage recorded 2026-11-30; byte copy .scratch/00-tooling/baseline/stages/waist/best.png is NOT in 93cd64d, so nothing in-repo holds it to the recorded 01e58232b11c30a7… — recorded, unverified]
+strict: floor image unknown - this run cannot show the floor it compared against is the recorded one
+
+### Tracked floor: positive — exit 0
+$ draw.py check .tmp/waist-stage-source.png --strict --stage waist --ref image.jpg --outdir .tmp/tracked-positive
+bundle: .tmp/tracked-positive
+  DRAFT at full resolution (1:1, no downscale) - judge detail here .tmp/tracked-positive/draft-fullres.png
+  whole frame, ref beside draft (panes <= 256px, layout only) .tmp/tracked-positive/side-by-side.png
+  worst-region #1 at (448,832,64,64) mean-dist 241, 2.0x .tmp/tracked-positive/region-1.png
+  worst-region #2 at (576,960,64,64) mean-dist 213, 2.0x .tmp/tracked-positive/region-2.png
+  worst-on-drawn #3 at (704,0,64,64) mean-dist 212, 2.0x .tmp/tracked-positive/region-3.png
+  report + reviewer protocol                           .tmp/tracked-positive/report.txt
+  floor image: floor raster .scratch/00-tooling/baseline/stages/waist/best.png on disk = 01e58232b11c30a7… (hashed in this run, byte-identical to the register)
+  vs stage waist: edge_f1 0.196 -> 0.196 (+0.000) | coverage 0.47 -> 0.47 (+0.000) | precision 0.233 -> 0.233 (+0.000) | recall 0.169 -> 0.169 (+0.000) | color_dist 84.1 -> 84.1 (+0.000)   [stage recorded 2026-11-30; byte copy verified at 7ac88f7:.scratch/00-tooling/baseline/stages/waist/best.png = 01e58232b11c30a7… (the register's recorded source path is the recording machine's, not checkable here; this committed copy is)]
+strict: PASS vs stage waist - floor image 01e58232b11c30a7 hashed on disk, register .scratch/00-tooling/baseline/stages/waist/best.json, no gated metric worse than it
+
+### Swap only the on-disk raster — exit 1
+$ draw.py check .tmp/waist-stage-source.png --strict --stage waist --ref image.jpg --outdir .tmp/swap
+bundle: .tmp/swap
+  DRAFT at full resolution (1:1, no downscale) - judge detail here .tmp/swap/draft-fullres.png
+  whole frame, ref beside draft (panes <= 256px, layout only) .tmp/swap/side-by-side.png
+  worst-region #1 at (448,832,64,64) mean-dist 241, 2.0x .tmp/swap/region-1.png
+  worst-region #2 at (576,960,64,64) mean-dist 213, 2.0x .tmp/swap/region-2.png
+  worst-on-drawn #3 at (704,0,64,64) mean-dist 212, 2.0x .tmp/swap/region-3.png
+  report + reviewer protocol                           .tmp/swap/report.txt
+  floor image: MISMATCH: floor raster .scratch/00-tooling/baseline/stages/waist/best.png on disk is b06e3dca0e35f356… but the register recorded 01e58232b11c30a7… - the image beside the register is not the floor that was recorded
+  vs stage waist: edge_f1 0.196 -> 0.196 (+0.000) | coverage 0.47 -> 0.47 (+0.000) | precision 0.233 -> 0.233 (+0.000) | recall 0.169 -> 0.169 (+0.000) | color_dist 84.1 -> 84.1 (+0.000)   [stage recorded 2026-11-30; byte copy verified at 7ac88f7:.scratch/00-tooling/baseline/stages/waist/best.png = 01e58232b11c30a7… (the register's recorded source path is the recording machine's, not checkable here; this committed copy is)]
+strict: the floor image on disk is not the recorded artifact (see the floor image line) - refusing to pass a floor that is not the one recorded
+
+### Tracked raster deleted (H) — exit 1
+$ draw.py check .tmp/waist-stage-source.png --strict --stage waist --ref image.jpg --outdir .tmp/deleted
+bundle: .tmp/deleted
+  DRAFT at full resolution (1:1, no downscale) - judge detail here .tmp/deleted/draft-fullres.png
+  whole frame, ref beside draft (panes <= 256px, layout only) .tmp/deleted/side-by-side.png
+  worst-region #1 at (448,832,64,64) mean-dist 241, 2.0x .tmp/deleted/region-1.png
+  worst-region #2 at (576,960,64,64) mean-dist 213, 2.0x .tmp/deleted/region-2.png
+  worst-on-drawn #3 at (704,0,64,64) mean-dist 212, 2.0x .tmp/deleted/region-3.png
+  report + reviewer protocol                           .tmp/deleted/report.txt
+  floor image: floor raster .scratch/00-tooling/baseline/stages/waist/best.png was materialised by this checkout and is gone now (git index still says H) - restore it from HEAD, or the floor you are measured against is not the one on disk
+  vs stage waist: edge_f1 0.196 -> 0.196 (+0.000) | coverage 0.47 -> 0.47 (+0.000) | precision 0.233 -> 0.233 (+0.000) | recall 0.169 -> 0.169 (+0.000) | color_dist 84.1 -> 84.1 (+0.000)   [stage recorded 2026-11-30; byte copy verified at 7ac88f7:.scratch/00-tooling/baseline/stages/waist/best.png = 01e58232b11c30a7… (the register's recorded source path is the recording machine's, not checkable here; this committed copy is)]
+strict: the floor image this checkout materialised is gone - restore it from HEAD, or the floor you are measured against is not the one on disk
+
+### Raster excluded by sparse checkout (S) — exit 0
+$ draw.py check .tmp/waist-stage-source.png --strict --stage waist --ref image.jpg --outdir .tmp/sparse
+bundle: .tmp/sparse
+  DRAFT at full resolution (1:1, no downscale) - judge detail here .tmp/sparse/draft-fullres.png
+  whole frame, ref beside draft (panes <= 256px, layout only) .tmp/sparse/side-by-side.png
+  worst-region #1 at (448,832,64,64) mean-dist 241, 2.0x .tmp/sparse/region-1.png
+  worst-region #2 at (576,960,64,64) mean-dist 213, 2.0x .tmp/sparse/region-2.png
+  worst-on-drawn #3 at (704,0,64,64) mean-dist 212, 2.0x .tmp/sparse/region-3.png
+  report + reviewer protocol                           .tmp/sparse/report.txt
+  floor image: floor raster .scratch/00-tooling/baseline/stages/waist/best.png was never selected into this checkout (git index says S) - the recorded metrics were compared, and there was no raster here to swap
+  vs stage waist: edge_f1 0.196 -> 0.196 (+0.000) | coverage 0.47 -> 0.47 (+0.000) | precision 0.233 -> 0.233 (+0.000) | recall 0.169 -> 0.169 (+0.000) | color_dist 84.1 -> 84.1 (+0.000)   [stage recorded 2026-11-30; byte copy verified at 7ac88f7:.scratch/00-tooling/baseline/stages/waist/best.png = 01e58232b11c30a7… (the register's recorded source path is the recording machine's, not checkable here; this committed copy is)]
+strict: PASS vs stage waist - no floor image in this checkout (never selected), register .scratch/00-tooling/baseline/stages/waist/best.json, no gated metric worse than it
+
+### Beaten stage floor (public finished PNG as worse draft) — exit 1
+$ draw.py check .scratch/00-tooling/baseline/best.png --strict --stage waist --ref image.jpg --outdir .tmp/beaten
+bundle: .tmp/beaten
+  DRAFT at full resolution (1:1, no downscale) - judge detail here .tmp/beaten/draft-fullres.png
+  whole frame, ref beside draft (panes <= 256px, layout only) .tmp/beaten/side-by-side.png
+  worst-region #1 at (256,768,64,64) mean-dist 191, 2.0x .tmp/beaten/region-1.png
+  worst-region #2 at (512,768,64,64) mean-dist 184, 2.0x .tmp/beaten/region-2.png
+  worst-on-drawn #3 at (640,896,64,64) mean-dist 158, 2.0x .tmp/beaten/region-3.png
+  report + reviewer protocol                           .tmp/beaten/report.txt
+  floor image: floor raster .scratch/00-tooling/baseline/stages/waist/best.png on disk = 01e58232b11c30a7… (hashed in this run, byte-identical to the register)
+  vs stage waist: edge_f1 0.196 -> 0.164 (-0.032) | coverage 0.47 -> 0.571 (+0.101) | precision 0.233 -> 0.335 (+0.102) | recall 0.169 -> 0.108 (-0.061) | color_dist 84.1 -> 59.6 (-24.500)   [stage recorded 2026-11-30; byte copy verified at 7ac88f7:.scratch/00-tooling/baseline/stages/waist/best.png = 01e58232b11c30a7… (the register's recorded source path is the recording machine's, not checkable here; this committed copy is)]
+  STAGE REGRESSION vs waist: edge_f1 +0.032 worse, recall +0.061 worse
+strict: stage waist regressed: edge_f1 +0.032 worse, recall +0.061 worse
+
+### Same waist draft, separate finished floor — exit 1
+$ draw.py check .tmp/waist-stage-source.png --strict --ref image.jpg --outdir .tmp/finished
+bundle: .tmp/finished
+  DRAFT at full resolution (1:1, no downscale) - judge detail here .tmp/finished/draft-fullres.png
+  whole frame, ref beside draft (panes <= 256px, layout only) .tmp/finished/side-by-side.png
+  worst-region #1 at (448,832,64,64) mean-dist 241, 2.0x .tmp/finished/region-1.png
+  worst-region #2 at (576,960,64,64) mean-dist 213, 2.0x .tmp/finished/region-2.png
+  worst-on-drawn #3 at (704,0,64,64) mean-dist 212, 2.0x .tmp/finished/region-3.png
+  report + reviewer protocol                           .tmp/finished/report.txt
+  floor image: floor raster .scratch/00-tooling/baseline/best.png on disk = b06e3dca0e35f356… (hashed in this run, byte-identical to the register)
+  vs recorded best: edge_f1 0.164 -> 0.196 (+0.032) | coverage 0.571 -> 0.47 (-0.101) | precision 0.335 -> 0.233 (-0.102) | recall 0.108 -> 0.169 (+0.061) | color_dist 59.6 -> 84.1 (+24.500)   [best recorded 2026-09-15; byte copy verified at 7ac88f7:.scratch/00-tooling/baseline/best.png = b06e3dca0e35f356… (the register's recorded source path is the recording machine's, not checkable here; this committed copy is)]
+  REGRESSION vs recorded best: precision +0.102 worse, coverage +0.101 worse, color_dist +24.500 worse
+strict: regressed vs recorded best: precision +0.102 worse, coverage +0.101 worse, color_dist +24.500 worse
+
+### Measured stage without reference — exit 1
+$ draw.py check .tmp/waist-stage-source.png --strict --stage waist --outdir .tmp/stage-no-ref
+bundle: .tmp/stage-no-ref
+  DRAFT at full resolution (1:1, no downscale) - judge detail here .tmp/stage-no-ref/draft-fullres.png
+  downscaled preview (width <= 256px) - layout only, never detail .tmp/stage-no-ref/draft.png
+  report + reviewer protocol                           .tmp/stage-no-ref/report.txt
+strict: stage waist declared but no --ref given - a stage register is measured, so this run cannot show it did not regress
+
+### Finished gate without reference — exit 0
+$ draw.py check .tmp/waist-stage-source.png --strict --outdir .tmp/finished-no-ref
+bundle: .tmp/finished-no-ref
+  DRAFT at full resolution (1:1, no downscale) - judge detail here .tmp/finished-no-ref/draft-fullres.png
+  downscaled preview (width <= 256px) - layout only, never detail .tmp/finished-no-ref/draft.png
+  report + reviewer protocol                           .tmp/finished-no-ref/report.txt
+strict: no --ref given - ratchet not applicable at the reference-free stage
+
+PASS: stage register replay and CLI assertions; finished floor unchanged.
+
+### Local replay entry-point checks
+Source checkout reports shallow: true. Frozen patch, PNG and register files match the prior kit byte-for-byte. CLI receipts above match the prior replay except for the disposable commit ID. Temporary repositories were removed.
+
+Copied kit, --repo pointing to a bare object cache, no selected source worktree or branch
+  PASS; all CLI receipts match the original except the disposable commit ID.
+
+Nonrepository location
+  Exit 1: No usable Git repository at /tmp. For a detached package, point --repo at a local Git checkout or cache. Git 2.35 or newer is required.
+
+Empty Git cache
+  Exit 1: Pinned commit missing. The selected repository must have commit 93cd64d48a1ee744a7c1baf628f56e6ea2aa590b and its checkout objects locally. A shallow checkout works if that snapshot is cached; a filtered checkout may lack blobs. See README.md for a manual cache command, then rerun with --repo. No fetch was attempted.
+
+Pinned commit and trees cached, file blobs absent
+  Exit 1: Cannot materialize the pinned snapshot; check local Git objects and disk permissions. The selected repository must have commit 93cd64d48a1ee744a7c1baf628f56e6ea2aa590b and its checkout objects locally. A shallow checkout works if that snapshot is cached; a filtered checkout may lack blobs. See README.md for a manual cache command, then rerun with --repo. No fetch was attempted.
+
+System Python without OpenCV
+  Exit 1: Cannot import OpenCV (cv2) and NumPy with /usr/bin/python3. Use an environment with numpy and opencv-python-headless installed; this verifier does not install dependencies.
+  ModuleNotFoundError: No module named 'cv2'
