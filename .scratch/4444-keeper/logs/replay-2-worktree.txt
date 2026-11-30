@@ -1,12 +1,9 @@
-=== tracked-only mode: export HEAD into a disposable tree ===
-exported 3093 tracked files (HEAD=0d18fb6a)
-pack added at .scratch/4444-keeper (21 files)
 === rebuild: art/keeper.yaml -> SVG ===
-    toolchain: /mnt/d/vibe/learn_draw/.tmp/praxis2/run-djfg9n9w/keeper-replay.UD4e1y/scripts/draw.py
-/mnt/d/vibe/learn_draw/.tmp/praxis2/run-djfg9n9w/keeper-replay.UD4e1y/rebuild.svg
+    toolchain: /mnt/d/vibe/learn_draw/.tmp/4444-base6/base6/scripts/draw.py
+/mnt/d/vibe/learn_draw/.tmp/praxis2/run-fyr65hyu/keeper-replay.TbjT1k/rebuild.svg
 OK  SVG byte-identical  acc8ab89a291e757…
 === render: 720x400, 1:1 ===
-/mnt/d/vibe/learn_draw/.tmp/praxis2/run-djfg9n9w/keeper-replay.UD4e1y/rebuild.png (720, 400)
+/mnt/d/vibe/learn_draw/.tmp/praxis2/run-fyr65hyu/keeper-replay.TbjT1k/rebuild.png (720, 400)
 OK  PNG byte-identical  fd022aaed7fe44e6…
 === gate 1: one body (pixels) ===
 image keeper.png 720x400, bg #e9edef, 75665 object px (> 6 from bg)
@@ -40,4 +37,4 @@ OK  negative control red on both gates
 REPLAY PASS: byte-identical rebuild, gates green, negative control red.
 Scope: this proves the drawing and the gates reproduce, NOT that a reader can
 read the keeper. Both blind reads are FAIL-SLIP -- see RESULT.md §1-§2.
-PREREG §6 tracked-only clause: MET in this run (tracked files + this pack only).
+Worktree mode. PREREG §6 is exercised by: replay.sh --tracked-only

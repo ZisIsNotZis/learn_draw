@@ -1,12 +1,12 @@
 === tracked-only mode: export HEAD into a disposable tree ===
-exported 3072 tracked files (HEAD=d005788a)
-pack added at .scratch/4444-keeper (18 files)
+exported 3095 tracked files (HEAD=d7147ead)
+pack taken from the commit at .scratch/4444-keeper (23 files)
 === rebuild: art/keeper.yaml -> SVG ===
-    toolchain: /mnt/d/vibe/learn_draw/.tmp/praxis2/run-pkcrj_tz/keeper-replay.BdiWuW/scripts/draw.py
-/mnt/d/vibe/learn_draw/.tmp/praxis2/run-pkcrj_tz/keeper-replay.BdiWuW/rebuild.svg
+    toolchain: /mnt/d/vibe/learn_draw/.tmp/praxis2/run-fyr65hyu/keeper-replay.VJwTha/scripts/draw.py
+/mnt/d/vibe/learn_draw/.tmp/praxis2/run-fyr65hyu/keeper-replay.VJwTha/rebuild.svg
 OK  SVG byte-identical  acc8ab89a291e757…
 === render: 720x400, 1:1 ===
-/mnt/d/vibe/learn_draw/.tmp/praxis2/run-pkcrj_tz/keeper-replay.BdiWuW/rebuild.png (720, 400)
+/mnt/d/vibe/learn_draw/.tmp/praxis2/run-fyr65hyu/keeper-replay.VJwTha/rebuild.png (720, 400)
 OK  PNG byte-identical  fd022aaed7fe44e6…
 === gate 1: one body (pixels) ===
 image keeper.png 720x400, bg #e9edef, 75665 object px (> 6 from bg)

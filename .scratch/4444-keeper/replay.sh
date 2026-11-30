@@ -57,17 +57,37 @@ toolroot=$repo
 pack=$pkg
 
 if [[ $want_tracked -eq 1 ]]; then
-    note "=== tracked-only mode: export HEAD into a disposable tree ==="
+if [[ $want_tracked -eq 1 ]]; then
+    rev=${REV:-HEAD}
+    note "=== tracked-only mode: export $rev into a disposable tree ==="
     rel=$(cd "$pkg" && realpath --relative-to="$repo" .)
-    git -C "$repo" archive HEAD | tar -x -C "$work" \
-        || { echo "FAIL: git archive HEAD failed"; exit 1; }
-    note "exported $(find "$work" -type f | wc -l) tracked files (HEAD=$(git -C "$repo" rev-parse --short HEAD))"
+    git -C "$repo" archive "$rev" | tar -x -C "$work" \
+        || { echo "FAIL: git archive $rev failed"; exit 1; }
+    note "exported $(find "$work" -type f | wc -l) tracked files ($rev=$(git -C "$repo" rev-parse --short "$rev"))"
 
-    mkdir -p "$work/$rel"
-    rsync -a --exclude '.tmp' --exclude '.praxis2' --exclude '__pycache__' \
-          "$pkg/" "$work/$rel/" \
-        || { echo "FAIL: could not copy the pack into the export"; exit 1; }
-    note "pack added at $rel ($(find "$work/$rel" -type f | wc -l) files)"
+    # The pack comes from the COMMIT, never from the working tree. Copying it across with
+    # rsync would make every later line a statement about local bytes that happen to sit
+    # next to the checkout, which is not what "tracked files only" means. If the pack is
+    # not in the commit there is nothing to test, and saying so is the honest answer.
+    if ! git -C "$repo" cat-file -e "$rev:$rel" 2>/dev/null; then
+        echo "FAIL: $rel is not in commit $rev -- the pack is not tracked, so §6 cannot be tested"
+        echo "  (replay.sh default mode still works in a working tree)"
+        exit 1
+    fi
+    git -C "$repo" archive "$rev" -- "$rel" | tar -x -C "$work" \
+        || { echo "FAIL: could not extract $rel from commit $rev"; exit 1; }
+    note "pack taken from the commit at $rel ($(find "$work/$rel" -type f | wc -l) files)"
+
+    toolroot=$work
+    pack=$work/$rel
+
+    if [[ ! -f $toolroot/scripts/assemble.py ]]; then
+        echo "FAIL: scripts/assemble.py is absent from the tracked tree"
+        echo "  PREREG §6 CANNOT be met: the tracked checkout has no assembler."
+        "$python" "$toolroot/scripts/draw.py" assemble "$pack/art/keeper.yaml" -o "$work/x.svg" 2>&1 | sed 's/^/  /'
+        exit 1
+    fi
+fi
 
     toolroot=$work
     pack=$work/$rel

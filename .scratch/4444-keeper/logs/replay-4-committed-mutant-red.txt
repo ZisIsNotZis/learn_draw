@@ -1,10 +1,15 @@
+=== tracked-only mode: export HEAD into a disposable tree ===
+exported 3095 tracked files (HEAD=dceb0455)
+pack taken from the commit at .scratch/4444-keeper (23 files)
 === rebuild: art/keeper.yaml -> SVG ===
-    toolchain: /mnt/d/vibe/learn_draw/.tmp/4444-base6/base6/scripts/draw.py
-/mnt/d/vibe/learn_draw/.tmp/praxis2/run-pkcrj_tz/keeper-replay.ma0jdU/rebuild.svg
-OK  SVG byte-identical  acc8ab89a291e757…
+    toolchain: /mnt/d/vibe/learn_draw/.tmp/praxis2/run-r2dp7l7y/keeper-replay.3Roo6P/scripts/draw.py
+/mnt/d/vibe/learn_draw/.tmp/praxis2/run-r2dp7l7y/keeper-replay.3Roo6P/rebuild.svg
+FAIL: SVG differs from art/keeper.svg
+  /mnt/d/vibe/learn_draw/.tmp/praxis2/run-r2dp7l7y/keeper-replay.3Roo6P/.scratch/4444-keeper/art/keeper.svg /mnt/d/vibe/learn_draw/.tmp/praxis2/run-r2dp7l7y/keeper-replay.3Roo6P/rebuild.svg differ: byte 14173, line 35
 === render: 720x400, 1:1 ===
-/mnt/d/vibe/learn_draw/.tmp/praxis2/run-pkcrj_tz/keeper-replay.ma0jdU/rebuild.png (720, 400)
-OK  PNG byte-identical  fd022aaed7fe44e6…
+/mnt/d/vibe/learn_draw/.tmp/praxis2/run-r2dp7l7y/keeper-replay.3Roo6P/rebuild.png (720, 400)
+NOTE PNG differs from art/keeper.png (only same-host/same-params identity was
+     ever claimed; a different Chrome build will not match). Not counted as a failure.
 === gate 1: one body (pixels) ===
 image keeper.png 720x400, bg #e9edef, 75665 object px (> 6 from bg)
   BODY  75665 px  x[99,592] y[113,360]
@@ -34,7 +39,4 @@ PASS shaft free end visible beyond the split pin: shaft ends 14.0, blade ends -3
   NEGATIVE CONTROL OK: both gates went red on the deliberately split twin.
 OK  negative control red on both gates
 
-REPLAY PASS: byte-identical rebuild, gates green, negative control red.
-Scope: this proves the drawing and the gates reproduce, NOT that a reader can
-read the keeper. Both blind reads are FAIL-SLIP -- see RESULT.md §1-§2.
-Worktree mode. PREREG §6 is exercised by: replay.sh --tracked-only
+REPLAY FAIL: see the FAIL lines above.

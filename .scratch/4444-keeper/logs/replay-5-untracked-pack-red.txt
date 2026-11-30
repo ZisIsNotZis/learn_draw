@@ -1,0 +1,4 @@
+=== tracked-only mode: export HEAD into a disposable tree ===
+exported 2501 tracked files (HEAD=5b8b1f7e)
+FAIL: .scratch/4444-keeper is not in commit HEAD -- the pack is not tracked, so §6 cannot be tested
+  (replay.sh default mode still works in a working tree)
