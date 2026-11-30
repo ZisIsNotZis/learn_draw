@@ -254,13 +254,24 @@ assemble/render，导出树从头到尾没被用过；它只查了一眼 `$work/
 | 3 | `replay-3-dirty-worktree-ignored.txt` | **只**往工作树 `art/keeper.yaml` 追加一行注释 | **0** | SVG 仍逐字节一致 —— 工作树字节**没有**参与 |
 | 4 | `replay-4-committed-mutant-red.txt` | 把 `cotter.blade` 改成 `#ff0000` 并**提交** | **1** | `FAIL: SVG differs from art/keeper.svg` |
 | 5 | `replay-5-untracked-pack-red.txt` | `5b8b1f7` 的检出（包不在该提交里） | **1** | `the pack is not tracked, so §6 cannot be tested` |
-| 6 | `replay-7-4482-dirty-worktree.txt` | 修正后在 `f1837ebc` 上，**只**改工作树 `art/keeper.yaml` | **0** | 工作树字节被忽略，SVG 仍逐字节一致 |
+| 6 | `replay-7-4482-dirty-worktree.txt` | 在已推送的 tip 上，**只**改工作树 `art/keeper.yaml` | **0** | 工作树字节被忽略，SVG 仍逐字节一致 |
 | 7 | `replay-8-4482-committed-mutant-red.txt` | 同上，把 `blade` 填色改 `#ff0000` 并**提交** | **1** | `FAIL: SVG differs from art/keeper.svg` |
+
+第 7 行的变异提交是**本地一次性的、故意不推**（日志里是 `bf67ec46`，父为已推送的 `c8168f18`），
+所以它不在分支历史里。两条臂的日志头都能看到基座：第 6 行 `HEAD=c8168f18`（已推送），
+第 7 行 `HEAD=bf67ec46`（它的一次性变异子提交）。
+复现方法（在已推送的 tip 上）：
+
+```bash
+sed -i "s/fill: '#8a5a2c'/fill: '#ff0000'/" .scratch/4444-keeper/art/keeper.yaml
+git commit -am 'MUTANT: blade colour'
+bash .scratch/4444-keeper/replay.sh --tracked-only     # 预期 exit 1 + FAIL: SVG differs
+```
 
 第 6/7 行是在**改过的新脚本**上重跑的，不是因为旧脚本的读数不算。
 另外一条我自己犯的错：README 里曾写 `exported 3072`，那是在 `d005788a` 上跑的数，
 而被捡的当前提交是 `9db87bc1`（**3096**）。根因是**这个数随提交内容浮动**——本片每提交一个
-证据文件，导出就多一件（`9db87bc1`=3096/24、`f1837ebc`=3097/25、`6447ba06`=3099/27）。
+证据文件，导出就多一件（如 `9db87bc1`=3096/24，补了三条日志后的 tip=3099/27）。
 所以文档里**只写不变量**（那两个哈希 + `EXIT=0` + `pack taken from the commit`），
 具体 N/M 一律以 `logs/replay-*.txt` 原文件为准。别再往文档里钉那一刻的数。
 
