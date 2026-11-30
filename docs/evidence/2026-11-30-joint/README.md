@@ -71,14 +71,18 @@ bash docs/evidence/2026-11-30-joint/replay.sh --png
 
 ## 远端状态
 
-本包所在的提交是 `af1ae155589591a532ebd9d233413b7d82d04919`，推在分支 `evidence/4401-joint` 上（未进 master）。
+**冻结件的锚点是 `af1ae155589591a532ebd9d233413b7d82d04919`**，在分支 `evidence/4401-joint` 上（未进 master）。YAML / SVG / PNG 与 `replay.sh` 都在这个提交里，其哈希列在 [RESULT.md](RESULT.md)；要核对文件就按这个提交取，不要用会继续移动的分支头。
+
+分支头上还有只改文字的回执与勘误提交（例如 "record the remote receipt"、"fix a garbled word"）。它们不动任何冻结件，所以 `af1ae155` 仍然是文件身份的准。
+
+推送回执（写这一页时实跑）：
 
 ```
 git ls-remote origin refs/heads/evidence/4401-joint
-→ af1ae155589591a532ebd9d233413b7d82d04919	refs/heads/evidence/4401-joint
+→ 3c6fa33cd99c19a755d2073de845a0da75745b23	refs/heads/evidence/4401-joint
 ```
 
-这一行回执写在后续提交里，所以本页不在 `af1ae155` 之内；`af1ae155` 里是冻结件与当时版本的这一页。上面那条 `ls-remote` 在写回执时实际跑过，返回的 SHA 与预期一致。
+远端可取已用 `git fetch` 到本地临时检出并逐文件比对过：六个冻结件与本地交付件 SHA-256 全部相同。
 
 ## 相关
 

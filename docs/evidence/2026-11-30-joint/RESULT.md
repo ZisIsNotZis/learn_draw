@@ -82,4 +82,4 @@ clevis x[78.6,85.4] y[-1.6,1.6]  z[57,64]   吊钩：底缘坐在销顶，dz = 0
 3. **盲读者读作「灰条搭在耳板上」**，不是「耳板夹住销」——即「托住」而非「夹紧」。这两种都让载荷路径成立，但不是同一句话。
 4. **未做 PNG 跨环境逐字节承诺**：本次同机同参数两次渲染一致，不等于换机器一致。
 5. **工具入库待定**，未包含在本提交：`scripts/assemble.py` 与 `scripts/draw` 的 `assemble` 子命令都不在交付提交里，所以公开 clone 无法重建，只能核对冻结件。
-6. **未进 master**：本包在分支 `evidence/4401-joint` 上，交付提交 `af1ae155589591a532ebd9d233413b7d82d04919`；`git ls-remote origin refs/heads/evidence/4401-joint` 已核对远端可取。
+6. **未进 master**：冻结件的锚点是交付提交 `af1ae155589591a532ebd9d233413b7d82d04919`，在分支 `evidence/4401-joint` 上；分支头另有只改文字的提交，`git ls-remote` 回执写在包内 README 的「远端状态」一节。
