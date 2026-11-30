@@ -1,0 +1,124 @@
+{
+  "canvas": [
+    800,
+    640
+  ],
+  "cavity": {
+    "mouth_radius": 1.205,
+    "ray": {
+      "intersections": [
+        [
+          -1.5193419,
+          "inside-floor"
+        ],
+        [
+          -1.7675843,
+          "foot"
+        ]
+      ],
+      "screen_xy": [
+        421.16467,
+        415.9802
+      ],
+      "visible_fragment": "inside-floor"
+    },
+    "z_of_inner_bottom": -1.477,
+    "z_of_outer_bottom": -1.66
+  },
+  "frame": "orthographic; depth increases toward eye; no ground object",
+  "overlap_ray": {
+    "intersections": [
+      [
+        0.0924998,
+        "wall"
+      ],
+      [
+        -0.0053085,
+        "inside"
+      ],
+      [
+        -0.6365377,
+        "inside-floor"
+      ],
+      [
+        -0.9236592,
+        "foot"
+      ]
+    ],
+    "screen_xy": [
+      423.27661,
+      515.23676
+    ],
+    "visible_fragment": "wall"
+  },
+  "projected_triangles": 4896,
+  "supports": {
+    "bail_to_rolled_rim_x_clearance_lower_bound": 0.09679823,
+    "minimum_facet_clearance_above_peg": 0.0,
+    "mount_above_entire_wire_lower_bound": -0.266,
+    "mount_lift": 0,
+    "nearest_pail_vertex_from_wall": 0.321,
+    "pass": true,
+    "peg_bearing_point": [
+      0.0,
+      0.0,
+      1.688
+    ],
+    "pivot_axis_sections": [
+      {
+        "bail_ear_overlap": 0.07237926,
+        "bail_section_abs_x": [
+          1.271,
+          1.34337926
+        ],
+        "ear_section_abs_x": [
+          1.17012903,
+          1.39312903
+        ],
+        "end_xyz": [
+          1.271,
+          0,
+          -0.085
+        ],
+        "endpoint_inset": 0.10087097,
+        "flange_overlap": 0.008,
+        "part": "ear-right",
+        "shell_section_abs_x": [
+          1.16694464,
+          1.17812903
+        ]
+      },
+      {
+        "bail_ear_overlap": 0.07237926,
+        "bail_section_abs_x": [
+          1.271,
+          1.34337926
+        ],
+        "ear_section_abs_x": [
+          1.17012903,
+          1.39312903
+        ],
+        "end_xyz": [
+          -1.271,
+          0,
+          -0.085
+        ],
+        "endpoint_inset": 0.10087097,
+        "flange_overlap": 0.008,
+        "part": "ear-left",
+        "shell_section_abs_x": [
+          1.16694464,
+          1.17812903
+        ]
+      }
+    ],
+    "wire_bearing_point": [
+      0.0,
+      0.0,
+      1.688
+    ],
+    "wire_bottom_minus_peg_top": 0.0,
+    "wire_to_upturn_y_clearance_lower_bound": 0.13220329
+  },
+  "visible_fragments": 27325
+}
