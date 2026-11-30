@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600">
+  <title>Between pages</title>
+  <defs>
+    <linearGradient id="table" x2="0.88" y2="1" gradientUnits="objectBoundingBox">
+      <stop stop-color="#497e82"/><stop offset="1" stop-color="#31646d"/>
+    </linearGradient>
+    <linearGradient id="paper-left" x1=".11" y1=".14" x2=".99" y2=".38" gradientUnits="objectBoundingBox">
+      <stop stop-color="#fff0d3"/><stop offset=".79" stop-color="#f7e2bd"/><stop offset="1" stop-color="#d8ae83"/>
+    </linearGradient>
+    <linearGradient id="paper-right" x1="0" y1=".45" x2=".79" y2=".27" gradientUnits="objectBoundingBox">
+      <stop stop-color="#e5c098"/><stop offset=".24" stop-color="#f9e5c1"/><stop offset="1" stop-color="#fff0d4"/>
+    </linearGradient>
+    <linearGradient id="edge" x2="0" y2="1" gradientUnits="objectBoundingBox">
+      <stop stop-color="#e6c39a"/><stop offset="1" stop-color="#b88e74"/>
+    </linearGradient>
+    <filter id="book-blur" x="-15%" y="-50%" width="135%" height="200%"><feGaussianBlur stdDeviation="14"/></filter>
+    <filter id="glass-blur" x="-20%" y="-50%" width="145%" height="200%"><feGaussianBlur stdDeviation="4"/></filter>
+    <path id="left-lens" d="M-144-29C-134-41-101-42-78-40c27 2 52 8 60 21 5 9 0 32-6 45-7 15-19 22-42 23l-34-1c-28-1-39-13-44-34-3-11-6-34 0-43Z"/>
+    <path id="right-lens" d="M19-18c7-13 29-19 56-21 25-2 52-1 63 8 10 8 7 34 3 47-6 20-17 30-40 32l-36 2C40 50 30 43 24 29c-6-14-10-36-5-47Z"/>
+    <path id="bridge" d="M-20-16Q-1-32 21-15"/>
+    <path id="hinges" d="M-158-25l13 3m285 0 14-5"/>
+    <path id="left-arm" d="M-157-22q-12-2-9 8 3 7 20 9L45 15q26 3 39-4"/>
+    <path id="right-arm" d="M151-24q16-3 13 8-2 8-19 13L-34 26q-27 4-43-3"/>
+    <clipPath id="lenses"><use href="#left-lens"/><use href="#right-lens"/></clipPath>
+  </defs>
+
+  <path fill="url(#table)" d="M0 0h800v600H0z"/>
+  <path fill="#193d48" opacity=".55" filter="url(#book-blur)" d="M115 347l561-34 70 98q13 15-18 24l-340 85Q376 524 355 518L85 450q-23-6-16-22Z"/>
+  <path fill="#25434d" d="M132 123q100-2 271 41 125-53 248-40l87 268q5 13-8 18l-356 90q-13 3-25-2L75 431q-12-3-10-15Z"/>
+  <path fill="#45676b" d="M132 119q110-3 271 42 125-54 249-40l84 270q4 8-8 11l-356 91q-12 3-24-1L76 425q-12-3-9-15Z"/>
+  <path d="M350 487q6 13-3 29-8 14-5 28l-10-9-12 3q-2-14 7-28 7-11 5-27Z" fill="#a44e42"/>
+  <path d="M338 488q4 11-4 24-6 10-7 22" fill="none" stroke="#df9270" opacity=".7" stroke-width="1.4"/>
+  <path fill="url(#edge)" d="M135 125q104 1 269 41 131-51 241-44l83 266q2 6-6 9l-350 88q-12 4-23 0L81 419q-8-2-7-9Z"/>
+  <path d="M76 409l273 68q11 4 23 0l353-87M75 414l273 67q12 4 25 0l351-88" fill="none" stroke="#9d755e" stroke-width=".85" opacity=".68"/>
+
+  <path fill="url(#paper-left)" d="M136 111c97-2 198 9 267 53-22 102-33 205-42 304-79-42-190-54-283-66Z"/>
+  <path fill="url(#paper-right)" d="M403 164c59-42 148-57 237-55l85 273c-133 17-266 40-364 86 9-99 20-202 42-304Z"/>
+  <path d="M403 164c-22 102-33 205-42 304" fill="none" stroke="#9e704f" stroke-width="1.3" opacity=".65"/>
+  <path d="M136 111c97-2 198 9 267 53 59-42 148-57 237-55" fill="none" stroke="#fff4db" stroke-width="1.7" stroke-linecap="round"/>
+  <path d="M78 402c93 12 204 24 283 66 98-46 231-69 364-86" fill="none" stroke="#fff2d2" stroke-width="1.6"/>
+
+  <g fill="none" stroke="#a98c72" stroke-width=".9" opacity=".38" stroke-linecap="round">
+    <path d="M148 154c82 0 177 13 248 43m-252-24c83 2 181 14 248 45m-252-26c82 2 181 17 248 46m-252-27c85 4 181 18 248 48m-252-30c83 5 180 20 249 50m-253-32c83 5 180 21 249 52m-253-33c83 6 178 22 250 53m-254-34c85 7 180 23 252 54m-255-35c84 8 179 24 252 55m-256-36c85 8 181 25 254 57m-258-38c86 9 181 25 256 59m-260-40c86 9 181 26 258 59m-262-40c88 10 183 27 260 61"/>
+    <path d="M396 197c64-37 146-48 238-55m-242 76c64-37 148-49 247-58m-251 78c64-37 152-50 257-60m-261 81c66-37 156-53 266-62m-269 82c66-37 157-53 275-64m-279 84c68-37 161-55 285-66m-288 86c68-37 165-55 293-68m-295 88c69-38 167-57 301-70m-304 90c70-37 171-58 309-71m-311 92c71-38 175-60 317-74m-319 95c72-38 178-61 325-76m-327 95c74-38 181-62 332-77m-334 98c75-39 185-64 340-80"/>
+  </g>
+  <path d="M168 135c-16 82-35 169-50 252" stroke="#cb8877" stroke-width="1.15" opacity=".49" fill="none"/>
+  <g fill="none" stroke="#7f8878" stroke-linecap="round" stroke-width="1.7" opacity=".62">
+    <path d="M183 168q7-4 11-2l5 1 8-1m5 1 14 1 7-1 15 2m-68 17q9-4 16 0l7-1 8 2 9-1m7 1 9 1 7-1 10 2 14 1m-91 15 14 1 7-1 8 2m7 0 11 1 9-1 13 2"/>
+  </g>
+
+  <g transform="translate(404 283) rotate(22)">
+    <g transform="translate(9 17) skewX(4)" fill="#66473f" stroke="#66473f" opacity=".29" stroke-width="10" stroke-linecap="round" filter="url(#glass-blur)">
+      <use href="#left-lens" fill-opacity=".20"/><use href="#right-lens" fill-opacity=".20"/>
+      <g fill="none"><use href="#bridge"/><use href="#hinges"/><use href="#left-arm"/><use href="#right-arm"/></g>
+    </g>
+    <g fill="#a0b5a3" fill-opacity=".21"><use href="#left-lens"/><use href="#right-lens"/></g>
+    <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <use href="#right-arm" stroke="#643f38" stroke-width="6.3"/>
+      <use href="#left-arm" stroke="#452c2c" stroke-width="7.8"/>
+      <path d="M-155-18q5 8 19 9L52 11q22 2 31-3m66-25L-27 24q-25 4-44 1" stroke="#b27962" opacity=".75" stroke-width="1.5"/>
+    </g>
+    <g clip-path="url(#lenses)">
+      <path d="M-144-53h18l70 109h-17Zm27 0h5l70 109h-5ZM39-52h18l70 110h-18Zm26 0h6l70 110h-6Z" fill="#fff8df" opacity=".29"/>
+    </g>
+    <g fill="none" stroke-linejoin="round" stroke-linecap="round">
+      <g transform="translate(0 2)" stroke="#382628" stroke-width="10"><use href="#left-lens"/><use href="#right-lens"/><use href="#bridge" stroke-width="8"/><use href="#hinges" stroke-width="9"/></g>
+      <g stroke="#603c37" stroke-width="8.5"><use href="#left-lens"/><use href="#right-lens"/><use href="#bridge" stroke-width="6.5"/><use href="#hinges" stroke-width="7"/></g>
+      <path d="M-144-30c11-10 37-13 56-12m13 1q32 3 47 12m-120 22q2 22 9 33m85 21q15-3 22-13m54-52c7-14 28-19 48-21m12-1q38-3 54 8m4 48q-5 17-17 23m-93 0q-7-7-11-27M-15-20q14-9 29 0" stroke="#c98761" stroke-width="2.1" opacity=".89"/>
+      <path d="M-140-27q14-11 45-11m70 25q1 11-4 25m52-24q8-15 33-21m77 19q3 15-3 28" stroke="#ffe6bb" stroke-width="1.2" opacity=".48"/>
+    </g>
+    <g fill="#e4b687"><ellipse cx="-153" cy="-25" rx="3" ry="1.6"/><ellipse cx="148" cy="-25" rx="3" ry="1.6"/></g>
+  </g>
+</svg>

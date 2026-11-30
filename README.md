@@ -14,6 +14,8 @@
 
 **Watering Before Dusk** follows the hand, tilted can and water into the soil. See the painting, both rounds of reader notes and a standalone offline rebuild. [Original study](docs/evidence/2026-11-30-original/README.md)
 
+**Borrowed Light** transfers the construction and depth method to a held-out still life. See the frozen reference, the two independent readings and the reproduction record. [Still-life study](docs/evidence/2026-11-30-held-out/README.md)
+
 *Learning to draw as a computed skill — every picture built from declared parts, relations and depth, and judged one term at a time.*
 
 **No diffusion, no pixel generation, no traced endpoint: the drawing itself is the deliverable, so each image is assembled from named components whose geometry is computed, whose visible cuts are decided by 3D depth, and whose quality is read against a written six-axis rubric by independent sighted reviewers before the person whose judgement it awaits ever looks at it.**

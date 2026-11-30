@@ -1,0 +1,102 @@
+{
+  "canvas": [
+    800,
+    600
+  ],
+  "view": {
+    "center": [
+      396,
+      323
+    ],
+    "scale": 69,
+    "azimuth": -0.225,
+    "elevation": 0.69,
+    "roll": -0.17,
+    "distance": 21
+  },
+  "book_splay_at_far_edge": -0.43,
+  "gutter": {
+    "shared_x": 0,
+    "length": 6.58
+  },
+  "optics": {
+    "span_between_lens_centers": 2.4,
+    "rim_aperture_radii": [
+      0.846,
+      0.756
+    ],
+    "front_supports": {
+      "left": {
+        "xy": [
+          -1.6219,
+          -0.56505
+        ],
+        "mesh_vertex_clearance": 0.006
+      },
+      "right": {
+        "xy": [
+          1.75788,
+          -2.43235
+        ],
+        "mesh_vertex_clearance": 0.006
+      }
+    },
+    "temples": {
+      "left": {
+        "hinge": [
+          -1.4801,
+          0.5408,
+          1.664
+        ],
+        "tip": [
+          0.9625,
+          -1.2884,
+          1.074
+        ],
+        "tip_center_above_paper": 0.039,
+        "min_vertex_clearance": 0.0079
+      },
+      "right": {
+        "hinge": [
+          2.2083,
+          -2.0371,
+          1.4856
+        ],
+        "tip": [
+          -0.4914,
+          -0.4186,
+          0.8539
+        ],
+        "tip_center_above_paper": 0.039,
+        "min_vertex_clearance": 0.0057
+      }
+    }
+  },
+  "components": {
+    "left-page": "Sheet rises from the common bound gutter",
+    "left-fore-edge": "Exposed paper block below the sheet",
+    "left-outer-edge": "Exterior paper block below the sheet",
+    "right-page": "Sheet rises from the common bound gutter",
+    "right-fore-edge": "Exposed paper block below the sheet",
+    "right-outer-edge": "Exterior paper block below the sheet",
+    "cover": "Cover extends slightly beyond the page block",
+    "cover-lip": "Exposed board thickness at the foot of the book",
+    "bookmark": "Warm ribbon descends from the book binding",
+    "left-rim": "Bevelled rim surrounds an unfilled aperture",
+    "right-rim": "Bevelled rim surrounds an unfilled aperture",
+    "bridge": "Arched bridge joins the facing inner walls of both rims",
+    "left-hinge": "Short endpiece connects rim to folding temple",
+    "left-temple": "Folded handle grows from hinge, runs behind the lenses and tapers onto the paper",
+    "right-hinge": "Short endpiece connects rim to folding temple",
+    "right-temple": "Folded handle grows from hinge, runs behind the lenses and tapers onto the paper"
+  },
+  "projected_faces": 1676,
+  "visible_fill_paths": 30,
+  "solver": "shared vector_visibility; affine reciprocal depth after perspective projection; opaque geometry only",
+  "non_mesh_layers": [
+    "desk field",
+    "projected paper strokes under the opaque frame",
+    "computed drop and cast shadows",
+    "clipped translucent lens highlights"
+  ]
+}

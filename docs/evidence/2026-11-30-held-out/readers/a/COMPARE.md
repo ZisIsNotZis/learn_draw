@@ -1,0 +1,11 @@
+# Round 2 — Artwork vs. reference
+
+**Framing and orientation.** Both show the full open notebook and ribbon against teal, from much the same elevated front view. The notebook occupies roughly the same width, with the foot of the crease near lower center. In the artwork, the top-right page corner sits noticeably higher than the top-left; in the reference those corners are nearly level. The back of the crease also sits a little farther right in the artwork. The glasses straddle the crease in both, with the left lens higher than the right. The right lens sits closer to the left one in the artwork, so the pair reads as a slightly steeper diagonal.
+
+**Relative proportions.** The glasses take up a little less of the book’s width in the artwork. In the reference, the two rims are close in apparent width and height; in the artwork the left rim is smaller and the right rim is fuller, especially along its lower curve. The left rim also leans left toward its base more than in the reference.
+
+**Occlusion.** In both, the ruling shows through the lenses, and the front rims interrupt the dark lines of the folded arms. The reference’s bridge reads as a separate arch above the two arms where they converge, and the curved arm tips are easier to pick out inside the lenses. In the artwork, one arm runs diagonally down from the left hinge toward the right lens and the other runs almost horizontally toward the right hinge. The diagonal crowds the bridge and the inner edge of the right rim, so there’s less separation between those contours at a glance.
+
+**Support.** Both sets of glasses read as resting on the open pages, not floating; the soft shadows under the rims separate them from the paper. The reference has darker, more localized shadows beneath the glasses and a stronger shadow under the book. Its layered page edges and dark cover also more clearly show the thickness of the book where it rests on the teal surface.
+
+**What changed from the blind read.** The reference confirms that the cluster of lines comes from a real overlap in the intended arrangement. It also makes the artwork’s arms easier to trace on a second look. I’d keep the round-one observation, but narrow it: the issue is how clearly the bridge separates from the folded arms at the crossing, not whether the glasses are recognizably folded or whether the overall pose is wrong.

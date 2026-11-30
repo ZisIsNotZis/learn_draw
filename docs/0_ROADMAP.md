@@ -297,6 +297,8 @@ while preserving the core figure, its pose, attachment and art quality.
 
 ### R4 — Transfer to new subjects and original creation
 
+[Borrowed Light](evidence/2026-11-30-held-out/README.md) records one held-out still life with a frozen reference, independent readings and a standalone rebuild. The substantive variation and overall body-of-work review remain open.
+
 [Watering Before Dusk](evidence/2026-11-30-original/README.md) is a published study for the original direction. The reader notes and offline rebuild cover this one composition. The frozen task group and milestone review remain open.
 
 **Visible work:** a bounded portfolio of frozen tasks — a held-out reference imitation, a substantial
