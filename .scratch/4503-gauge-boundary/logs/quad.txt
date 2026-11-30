@@ -1,0 +1,49 @@
+============================================================================================
+(1) the coplanar pair of every quad: projected overlap area against the 1 px floor
+============================================================================================
+  a lone box emits 12 triangles from 6 quads
+
+   quad     tris    sat   area px2  counted
+      0      0,1  False   0.000000    False
+      1      2,3   True   0.000000    False
+      2      4,5   True   0.000000    False
+      3      6,7   True   0.000000    False
+      4      8,9  False   0.000000    False
+      5    10,11  False   0.000000    False
+
+  => every same-quad pair has zero overlap area, so the 1 px floor excludes all of
+     them; the coplanar pair never enters the gate's count.
+
+============================================================================================
+(2) a lone box: the pairs the gate DOES count
+============================================================================================
+  counted pairs: 8   picture classes across 10 key orders: 1
+
+       tris   quads  shared corners      min|d|     max|d|  area px2
+        0|6     0|3          [2, 3]   7.105e-15  2.188e+01   572.570   edge
+        0|7     0|3          [2, 3]   0.000e+00  1.776e+01  2468.252   edge
+        0|9     0|4          [0, 3]   0.000e+00  2.188e+01   959.200   edge
+        1|7     0|3          [2, 3]   1.421e-14  2.878e+01  3049.422   edge
+        1|9     0|4          [0, 3]   0.000e+00  2.878e+01   302.571   edge
+        4|9     2|4          [0, 4]   0.000e+00  2.878e+01  1304.331   edge
+        5|8     2|4          [0, 4]   0.000e+00  2.878e+01  4134.945   edge
+        5|9     2|4          [0, 4]   0.000e+00  2.878e+01  1568.844   edge
+
+  counted pairs whose quads share a box edge: 8/8
+  => min|d| = 0 sits on the shared edge; max|d| is 10-30, i.e. the faces CROSS.
+     A lone box still has one picture, so these pairs cannot change a pixel alone.
+
+============================================================================================
+(3) two boxes 160 model units apart: which pairs keep the global gate red?
+============================================================================================
+  below-tolerance pairs: 16  (same box 16, cross-part 0)
+  picture classes across 10 key orders: 1
+  the global gate is green: False
+       back.body #394146 | back.body    #4f5b61 min|d|=0.000e+00 max|d|=2.188e+01 area= 572.570px2
+       back.body #394146 | back.body    #4f5b61 min|d|=0.000e+00 max|d|=1.776e+01 area=2468.252px2
+       back.body #394146 | back.body    #58666c min|d|=0.000e+00 max|d|=2.188e+01 area= 959.200px2
+       back.body #394146 | back.body    #4f5b61 min|d|=1.421e-14 max|d|=2.878e+01 area=3049.422px2
+       back.body #394146 | back.body    #58666c min|d|=0.000e+00 max|d|=2.878e+01 area= 302.571px2
+       back.body #3d474b | back.body    #58666c min|d|=0.000e+00 max|d|=2.878e+01 area=1304.331px2
+
+@@STEP-COMPLETE@@ measure_quad exit=0

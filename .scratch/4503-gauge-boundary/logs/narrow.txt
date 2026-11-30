@@ -1,0 +1,105 @@
+============================================================================================
+below-tolerance face pairs per scene, by classifier (tolerance 2e-07, overlap floor 1 px)
+============================================================================================
+  scene                        classes  A all C cross R tag|fill  T tag S same-tag  U whole
+  -----------------------------------------------------------------------------------------
+  shipped nut x+0                    5    134      43        134     86         48       14
+  shipped nut x+0.0001               5    130      39        130     82         48       10
+  shipped nut x+0.01                 5    130      39        130     82         48       10
+  shipped nut x+0.1                  3    130      39        130     82         48       10
+  shipped nut x+0.5                  5    130      39        130     82         48       10
+  candidate nut x+0                  5    107      38        107     59         48        6
+  candidate nut x+0.0001             5    103      34        103     55         48        2
+  candidate nut x+0.01               5    103      34        103     55         48        2
+  candidate nut x+0.1                3    103      34        103     55         48        2
+  candidate nut x+0.5                5    103      34        103     55         48        2
+  isolated t=0                       4     82      14         82     50         32        8
+  isolated t=1e-06                   3     68       0         68     36         32        4
+  isolated t=1e-05                   3     68       0         68     36         32        4
+  isolated t=0.0001                  3     68       0         68     36         32        4
+  isolated t=0.001                   3     68       0         68     36         32        4
+  isolated t=0.01                    3     68       0         68     36         32        4
+  isolated t=0.1                     2     68       0         68     36         32        4
+  twobox g=0 tilt=0                  2     32      16         32     16         16        6
+  twobox g=0 tilt=20                 1     11       0         11      0         11        0
+  twobox g=0.01 tilt=0               2     29      13         29     13         16        3
+  twobox g=0.01 tilt=20              1     11       0         11      0         11        0
+  twobox g=1 tilt=0                  2     30      14         30     14         16        3
+
+============================================================================================
+each classifier as a gate: green <=> zero below-tolerance pairs of that class
+============================================================================================
+
+A  all face pairs
+  green on 0/22 scenes
+  agrees with (classes == 1): 20/22
+  green but picture flips (false positive): 0 []
+  stable but gate red    (false negative): 2 ['twobox g=0 tilt=20', 'twobox g=0.01 tilt=20']
+
+C  faces from different parts
+  green on 8/22 scenes: ['isolated t=1e-06', 'isolated t=1e-05', 'isolated t=0.0001', 'isolated t=0.001', 'isolated t=0.01', 'isolated t=0.1', 'twobox g=0 tilt=20', 'twobox g=0.01 tilt=20']
+  agrees with (classes == 1): 16/22
+  green but picture flips (false positive): 6 ['isolated t=1e-06', 'isolated t=1e-05', 'isolated t=0.0001', 'isolated t=0.001', 'isolated t=0.01']
+  stable but gate red    (false negative): 0 []
+
+R  faces differing in tag or fill
+  green on 0/22 scenes
+  agrees with (classes == 1): 20/22
+  green but picture flips (false positive): 0 []
+  stable but gate red    (false negative): 2 ['twobox g=0 tilt=20', 'twobox g=0.01 tilt=20']
+
+T  faces differing in data-part tag
+  green on 2/22 scenes: ['twobox g=0 tilt=20', 'twobox g=0.01 tilt=20']
+  agrees with (classes == 1): 22/22
+  green but picture flips (false positive): 0 []
+  stable but gate red    (false negative): 0 []
+
+S  same tag, different fill (residue)
+  green on 0/22 scenes
+  agrees with (classes == 1): 20/22
+  green but picture flips (false positive): 0 []
+  stable but gate red    (false negative): 2 ['twobox g=0 tilt=20', 'twobox g=0.01 tilt=20']
+
+U  whole overlap inside the window (max|d| <= tolerance)
+  green on 2/22 scenes: ['twobox g=0 tilt=20', 'twobox g=0.01 tilt=20']
+  agrees with (classes == 1): 22/22
+  green but picture flips (false positive): 0 []
+  stable but gate red    (false negative): 0 []
+
+============================================================================================
+one solid alone (12 triangles, 6 fills): can same-box pairs ever flip a picture?
+============================================================================================
+              size  pitch   turn  classes    A    R    T
+      [30, 26, 26]   16.0    0.0        1    8    8    0
+      [30, 26, 26]   16.0   20.0        1    3    3    0
+      [30, 26, 26]   28.0    0.0        1    8    8    0
+      [30, 26, 26]   28.0   20.0        1    3    3    0
+      [30, 26, 26]   45.0    0.0        1    8    8    0
+      [30, 26, 26]   45.0   20.0        1    3    3    0
+       [30, 26, 2]   16.0    0.0        1    8    8    0
+       [30, 26, 2]   16.0   20.0        1    3    3    0
+       [30, 26, 2]   28.0    0.0        1    8    8    0
+       [30, 26, 2]   28.0   20.0        1    3    3    0
+       [30, 26, 2]   45.0    0.0        1    7    7    0
+       [30, 26, 2]   45.0   20.0        1    3    3    0
+     [30, 26, 0.5]   16.0    0.0        1    7    7    0
+     [30, 26, 0.5]   16.0   20.0        1    3    3    0
+     [30, 26, 0.5]   28.0    0.0        1    6    6    0
+     [30, 26, 0.5]   28.0   20.0        1    3    3    0
+     [30, 26, 0.5]   45.0    0.0        1    6    6    0
+     [30, 26, 0.5]   45.0   20.0        1    3    3    0
+
+  lone-box scenes with more than one picture: 0
+
+============================================================================================
+the pairs that keep R red in the shipped scene, first eight
+============================================================================================
+      pin.head #565f62 | pin.head     #788589 min|d|=0.000e+00 max|d|=1.297e+01 area=  44.808px2
+      pin.head #565f62 | pin.head     #788589 min|d|=0.000e+00 max|d|=1.159e+01 area= 375.889px2
+      pin.head #565f62 | pin.head     #869499 min|d|=0.000e+00 max|d|=1.297e+01 area= 656.233px2
+      pin.head #565f62 | pin.head     #788589 min|d|=3.553e-14 max|d|=1.781e+01 area= 201.547px2
+      pin.head #565f62 | pin.head     #869499 min|d|=1.776e-14 max|d|=2.129e+01 area= 807.230px2
+      pin.head #5d676a | pin.head     #869499 min|d|=0.000e+00 max|d|=2.129e+01 area=1844.143px2
+      pin.head #5d676a | pin.head     #869499 min|d|=3.553e-15 max|d|=2.129e+01 area=1572.098px2
+      pin.head #5d676a | pin.head     #869499 min|d|=0.000e+00 max|d|=1.781e+01 area=2951.766px2
+@@STEP-COMPLETE@@ measure_narrow exit=0

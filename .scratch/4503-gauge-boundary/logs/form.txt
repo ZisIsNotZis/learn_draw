@@ -1,0 +1,32 @@
+================================================================================================
+criterion(cross_part_only=...): which of the page's two forms does it compute? (tolerance 2e-07)
+================================================================================================
+  scene                       False   True    all  cross  tag-diff  tag|fill
+  --------------------------------------------------------------------------
+  shipped nut x+0               134     43    134     43        86        86
+  shipped nut x+0.0001          130     39    130     39        82        82
+  shipped nut x+0.01            130     39    130     39        82        82
+  shipped nut x+0.1             130     39    130     39        82        82
+  shipped nut x+0.5             130     39    130     39        82        82
+  candidate nut x+0             107     38    107     38        59        59
+  candidate nut x+0.0001        103     34    103     34        55        55
+  candidate nut x+0.01          103     34    103     34        55        55
+  candidate nut x+0.1           103     34    103     34        55        55
+  candidate nut x+0.5           103     34    103     34        55        55
+  isolated t=0                   82     14     82     14        50        50
+  isolated t=1e-06               68      0     68      0        36        36
+  isolated t=1e-05               68      0     68      0        36        36
+  isolated t=0.0001              68      0     68      0        36        36
+  isolated t=0.001               68      0     68      0        36        36
+  isolated t=0.01                68      0     68      0        36        36
+  isolated t=0.1                 68      0     68      0        36        36
+  twobox g=0 tilt=0              32     16     32     16        16        16
+  twobox g=0 tilt=20             11      0     11      0         0         0
+  twobox g=0.01 tilt=0           29     13     29     13        13        13
+  twobox g=0.01 tilt=20          11      0     11      0         0         0
+  twobox g=1 tilt=0              30     14     30     14        14        14
+
+  criterion(cross_part_only=False) differs from 'all face pairs': 0 of 22 scenes
+  criterion(cross_part_only=True)  differs from 'cross-part only': 0 of 22 scenes
+
+@@STEP-COMPLETE@@ measure_form exit=0
