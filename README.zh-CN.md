@@ -4,6 +4,8 @@
 
 # learn_draw
 
+**[R4 小展：三种支承](docs/evidence/2026-11-30-r4-gallery/README.md)** — 先看三幅作品，再看参考、失败稿和离线验收。
+
 *把绘画当作一项可计算的手艺来学——每张图都由声明的部件、关系和深度构成，并按照事先写好的验收线逐条评判。*
 
 **这里没有扩散模型，没有像素生成，也不把描图当作终点：交付物就是画本身，所以每张图都由具名部件拼成，几何由计算得出，可见的遮挡边界由三维深度决定，质量在交到人眼前之前就对照一条书面验收线逐项过关。**
@@ -12,7 +14,16 @@
 
 *当前推进：参考图 `image.jpg`（左）与 `A-full-figure-v1`（右）并列——25 个具名部件，每个定位点都来自关系，每条可见边界都由深度引擎算出，参考图在为布局播种之后即被封闭。并列图由 `scripts/draw check` 生成。*
 
+这对图要看的是两个不同的断言。右图**确实**证明了这张图是算出来的：部件因为规格声明了它才存在，位置来自关系，
+哪一块遮住哪一块是深度测试的结果而不是绘制顺序。它**没有**证明这是一张完成度够的画：把两边并排看，会看到姿态更僵、
+身体比参考更直——因为几何只在被声明的地方是对的，其余地方只是「说得通」。这段差距是路线图里要做的事，不是流水线的故障：
+这是一次老实的方法演示，按事先写好的验收线评判，而不是参赛作品。
+
 ## 快速开始
+
+**想先画一张、改一笔？** 试试 [`scripts/draw assemble` 立体小草图](docs/evidence/2026-11-30-author-loop/GUIDE.md)：搭部件，让板绕接点转动，再用 Git 取回改前的 YAML。编译 SVG 不用浏览器；需要 PNG 读图包时仍用 `draw check`。
+
+**想把在一幅画里看懂的手法用到别处？** 做一遍[看一幅，换一题，改一处](docs/evidence/2026-11-30-transfer/TRY.md)。
 
 **想看一处接点怎么改到读得出来？** [一根穿过两块耳板的销](docs/evidence/2026-11-30-joint/README.md)：相机和画法都不动，只换箱顶那一处，并记下一位没看过说明的读者能说什么。注意那页开头写明的前提：冻结的 YAML/SVG/PNG 可逐字节核对，但**目前还不能从本仓库的干净 clone 重建**，因为 `scripts/assemble.py` 未被 Git 跟踪；`bash docs/evidence/2026-11-30-joint/replay.sh` 会直接说明这一点并以退出码 1 停下，而不是报一个看不懂的错。
 
@@ -27,13 +38,38 @@ scripts/draw --help                       # 整个工具链，不需要浏览器
 `chromium_headless_shell-*`，或用 `CHROME_HEADLESS_SHELL` 指定的那一份。其余部分——度量、差分、棘轮——
 不需要它。
 
-重建截图里那张图及其全部检查包（约 25 秒）：
+重建截图里那张图，或重新生成它的检查包（约 25 秒）：
 
 ```bash
 PKG=.scratch/35-r1-articulated-study/evidence/A-full-figure-v1
-.venv/bin/python $PKG/source/build_full.py --out $PKG/artwork.svg --report $PKG/build-report.json
-scripts/draw check $PKG/artwork.svg --outdir $PWD/$PKG/check
+OUT=.tmp/rebuild                # 写在 $PKG 之外，随包发行的字节得以保持可校验
+.venv/bin/python $PKG/source/build_full.py --out $OUT/artwork.svg --report $OUT/build-report.json
+scripts/draw check $OUT/artwork.svg --ref image.jpg --outdir $PWD/$OUT/check
+.venv/bin/python $PKG/source/manifest_full.py --check   # 仍是 31/31
 ```
+
+**务必写在 `$PKG` 之外。** `manifest_full.py --check` 比的是该包的精确文件清单，所以覆盖
+`$PKG/artwork.svg`（31/31 → 不匹配）或在包内新建哪怕一个子目录，都会让它判红。三个目标实测：
+`--out $PKG/artwork.svg` 不匹配 · `--out $PKG/rebuild/...` 不匹配 · `--out .tmp/...` 31/31 通过。
+写到 `OUT` 就能同时保有随包样图、它的构建报告与清单，便于并列查看与复查。
+
+首页那张左右并列图正是 `--ref image.jpg` 的产物。**不加 `--ref`，检查包照样会写出来、照样能用，但它按设计是另一种包：**
+没有 `side-by-side.png`、也没有 `region-*.png` 放大裁片（没有可比的东西），取而代之的是一张强制产出的 1:1 原尺寸
+`draft-fullres.png` 加一张缩小的 `draft.png` 预览，而 `report.txt` 会写明
+`no --ref given: nothing to compare against (reference-free stage)`。所以漏掉 `--ref` 不会「悄悄产出」无参考的图，
+而是抽掉了比对这一项。
+
+这段命令保证什么、不保证什么（实测，不是设想）：
+
+- **重建是确定的。** 同一份源码逐字节产出同一份 SVG——连跑两次、跨机器、换 `PYTHONHASHSEED`，都是 `8081cf84…`。
+- **随包发行的字节可校验。** `source/manifest_full.py --check` 用 `manifest.sha256` 复算包内 31 个文件（31/31 通过）。
+- **但重建出的 SVG 不等于已提交的 `artwork.svg`。** 那份（`b3ca14fd…`）从本仓库任何已提交的源码状态都重建不出来：
+  在动过该包几何的那三个提交上重放 `build_full.py`，分别得到 `24813b81…`、`45ea9830…`、`8081cf84…`，没有一个是它。
+  首页的 PNG 由那份 `artwork.svg` 渲染而来；你重建出的是它确定的后继版本，而自最后一个这样的提交之后，包内文件一字未改。
+  差异真实但低于可感阈值——librsvg 下 1048576 个像素里 35 个不同（最大通道差 2/255），Chrome 下 544 个（其中 10 个 >8/255，最大 31/255），
+  全在胸前蝴蝶结上——左瓣外缘、结心、以及垂下并横过腰封的那截飘带。数字与探针脚本见 `.scratch/3269-entry-repro/`。
+- **逐像素一致是「按渲染器」的承诺。** Skia 与 cairo 对近乎退化的三角形边缘覆盖方式不同，所以同一份 SVG 在两个渲染器间的差异，
+  比同一份 SVG 重建两次之间的差异更大。
 
 ## 现在能做什么
 
@@ -92,14 +128,28 @@ image.jpg,     参考目标图与从它裁出的部件图版（研究材料，�
 改动代码或画作时的三道提交前关卡（出自 `docs/9_IMPLEMENTATION.md`）：
 
 ```bash
-.venv/bin/python scripts/tests/test_scene.py                                    # 冒烟测试
-scripts/draw check .scratch/00-tooling/baseline/best.png --ref image.jpg        # 所有差值 +0.000
-# 同一份规格渲染两次并比较 sha256                                                # 确定性
+.venv/bin/python scripts/tests/test_scene.py                        # 基础层：63/63，不需要模型
+.venv/bin/python scripts/tests/test_fit.py                          # 拟合层：21/21，需要稀疏检出里的文件
+scripts/draw check .scratch/00-tooling/baseline/best.png --ref image.jpg --strict   # 无回退，exit 0
+# 同一份规格渲染两次并比较 sha256                                     # 确定性
 ```
 
 `scripts/tests/` 里其余套件是 `unittest` 模块，可单独运行，例如 `.venv/bin/python
 scripts/tests/test_ribbon_family.py`；每个画作包把自己的一套测试放在构建脚本旁边（`.scratch/…/tests/`），
 用 `python -m unittest discover` 运行。`pyrightconfig.json` 为读取它的编辑器配置 Pyright。
+
+冒烟测试现在是分层的，因为它原先是一个跑不到自己结账行的文件：第 38 项检查读
+`.scratch/13-assembly/work/fit-family.py`——那是记录下来的实验，稀疏检出里没有——所以读者在本该出现 `N/N` 的地方
+拿到一个 `FileNotFoundError`，而「夹具缺失」和「几何失败」从外面看一模一样。现在 `test_scene.py` 是基础层
+（63/63，不需要模型、不需要 `.scratch`），`test_fit.py` 是拟合层（21/21，用
+`git sparse-checkout add .scratch/13-assembly/work` 恢复输入，否则逐项具名 `SKIP` 并 exit 3），
+`test_similarity.py` 是警报：没有 `open_clip` 就具名说明，打印 `0/0 checks ran` 并 exit 0——什么都没跑时它绝不会
+说 `passed`。三个文件都 import `scripts/tests/_smoke.py`，由它计数、具名跳过，绝不把失败变成无声的绿。
+
+画图需要渲染器：一份 `chrome-headless-shell`（Playwright 缓存里，或用 `CHROME_HEADLESS_SHELL` 指定）在测过的所有窗口尺寸下都能画出冒烟测试的第一个场景
+（200×200，3704 个红色像素）。完整 Chrome 也能在入口跑通，但**新建**的 Chrome 配置在小窗高度下会裁掉内容视口
+（200×200 画出 0 个像素；高度 ≥ 220 就全画出），同一份二进制换到已用过的配置就正常——所以若冒烟测试出空白图，
+把 `CHROME_HEADLESS_SHELL` 指向 headless shell。项目代码从不传 `--user-data-dir`。
 
 ## 参与
 
