@@ -100,6 +100,8 @@ git fetch origin evidence/4401-joint && git cat-file -e af1ae155 && echo 'frozen
 
 **冻结件的身份在 `4f4c8eec`，这是一个不会再动的提交。** 那一个提交里，这个目录的 **17 个文件全部与 `dfe1384b` 逐字节相同**（逐文件 `git rev-parse` 对过）。要核对冻结件，就用这个提交，不要用分支头。
 
+> 一个曾经漏掉的细节：搬运时 `replay.sh` 的**可执行位**掉了（`100755` → `100644`）。字节没变，所以 `git rev-parse` 看不出来，但它会出现在 `git diff --summary` 里。这个位已在后续提交里恢复；现在用 `git ls-tree` 应当读到 `100755`。本仓库在 `core.fileMode=false` 的挂载上，普通 `chmod +x` 不会被 Git 记录，写这个位要用 `git update-index --chmod=+x`。
+
 **之后的提交只动文字，不动任何冻结件。** 所以按目录整体和 `dfe1384b` 比，会看到三个文字文件不同：`README.md`、`RESULT.md`、`replay.sh`。差异内容是：
 
 - `README.md`、`RESULT.md`：把「不能从干净 clone 重建」改成实测结果，并保留一行明写的更正（见页首）；另补全 `before.*` 的 sha256，原先只有缩写，核不了。
