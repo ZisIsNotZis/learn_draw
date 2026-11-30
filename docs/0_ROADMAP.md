@@ -206,6 +206,15 @@ while preserving the core figure, its pose, attachment and art quality.
 
 ### R4 — Transfer to new subjects and original creation
 
+**Detail-joint follow-up (not an R4 pass):** [one joint made readable](evidence/2026-11-30-joint/README.md)
+stays inside the quay crane from the earlier transfer exercise: same camera, same drawing, only the
+crate-top joint replaced by a pin that crosses both lugs and protrudes at each end. A reader who saw
+nothing else could then trace hoist → clevis → pin → lugs → plate → crate, and reported the pin passing
+*behind* the lugs rather than in front of them — the question two earlier revisions left open. Limits
+recorded there: the pin reads as *seated on* the lugs rather than clamped by them, one end protrudes only
+~4 px, and this rests on a single clean reader. Two rejected candidates and three author retractions are
+kept with it. One legible joint at one camera scale is not portfolio acceptance.
+
 **Visible work:** a bounded portfolio of frozen tasks — a held-out reference imitation, a substantial
 variation or transfer to a different subject or proportions, and a reference-free original from a short
 intent brief, culminating in a Starry-Night-class composition only when the prior results justify it.

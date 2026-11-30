@@ -14,6 +14,8 @@
 
 ## Quick start
 
+**Want to see one joint made readable?** [A pin through two lugs](docs/evidence/2026-11-30-joint/README.md) keeps the camera and the drawing, changes only the crate-top joint, and records what a reader who saw nothing else could say (Chinese). Note the limit stated at the top of that page: the frozen YAML/SVG/PNG can be checked byte for byte, but they cannot yet be rebuilt from a clean clone of this repository, because `scripts/assemble.py` is not tracked. `bash docs/evidence/2026-11-30-joint/replay.sh` says so and exits 1 instead of failing obscurely.
+
 ```bash
 git clone --recurse-submodules https://github.com/ZisIsNotZis/learn_draw
 cd learn_draw

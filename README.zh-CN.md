@@ -14,6 +14,8 @@
 
 ## 快速开始
 
+**想看一处接点怎么改到读得出来？** [一根穿过两块耳板的销](docs/evidence/2026-11-30-joint/README.md)：相机和画法都不动，只换箱顶那一处，并记下一位没看过说明的读者能说什么。注意那页开头写明的前提：冻结的 YAML/SVG/PNG 可逐字节核对，但**目前还不能从本仓库的干净 clone 重建**，因为 `scripts/assemble.py` 未被 Git 跟踪；`bash docs/evidence/2026-11-30-joint/replay.sh` 会直接说明这一点并以退出码 1 停下，而不是报一个看不懂的错。
+
 ```bash
 git clone --recurse-submodules https://github.com/ZisIsNotZis/learn_draw
 cd learn_draw
