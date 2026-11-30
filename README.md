@@ -4,6 +4,8 @@
 
 # learn_draw
 
+**[R4 exhibition: Three Ways to Support an Object](docs/evidence/2026-11-30-r4-gallery/README.md)** · See three finished drawings, the comparison images and the offline review.
+
 > **In development.** Original drawings and reader notes are available below. In [Before the Last Bus](.scratch/3567-transfer/RESULT.md), a first-time contributor used the shared CPU tools and a short brief to draw an original scene. Two cold readers saw the same fox partly hidden by the station post. The local [fox-and-glass edit](.scratch/3586-edit/README.md) shows preview, save, and restore without changing drawing code. The [pond study](.scratch/3546-pond/README.md) keeps its paired depth control and has a [lily-pad edit](.scratch/3609-pond-edit/README.md). Both editors share the [version checks and recovery rules](.scratch/3628-edit-versions/README.md).
 
 **Before the Last Bus — [compare the published original and the fox-passing revision, then recover either version](.scratch/3688-late-stop/README.md).** The revision is a separate take; it does not replace the published painting.
@@ -11,12 +13,6 @@
 **At the Waterline — [see how a new painting changed after a cold read, and recover either version](.scratch/3708-shore/README.md).**
 
 **Under the Eaves — [see what two cold readers found in a rainy courtyard with a sleeping cat](.scratch/3750-eaves/README.md).** This fixed-view study uses SVG clipping rather than a 3D visibility pass.
-
-**Watering Before Dusk** follows the hand, tilted can and water into the soil. See the painting, both rounds of reader notes and a standalone offline rebuild. [Original study](docs/evidence/2026-11-30-original/README.md)
-
-**Borrowed Light** transfers the construction and depth method to a held-out still life. See the frozen reference, the two independent readings and the reproduction record. [Still-life study](docs/evidence/2026-11-30-held-out/README.md)
-
-**After the Rain** moves the same depth method from support below to suspension above. See the painting, reader notes and offline rebuild. [Suspended still life](docs/evidence/2026-11-30-suspended/README.md)
 
 *Learning to draw as a computed skill — every picture built from declared parts, relations and depth, and judged one term at a time.*
 
