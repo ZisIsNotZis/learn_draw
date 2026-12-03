@@ -1,5 +1,7 @@
 # A-full-figure-v1 — the girl, whole, built from the parts this project already has
 
+**Python setup:** From the repository root, run `scripts/check-env` first (2: no interpreter; 3: missing Python dependencies; both print setup instructions), then return to the directory specified below.
+
 **Where this starts.** The person's direction of 2026-10-23 named the one output that works —
 `A-cloth-v8/artwork-a.png` (`sha256 da9d92c9…`, 400×480, 13 parts) — and said to continue it directly,
 until a full image. So the torso is not rebuilt: `source/parts/` here is `A-cloth-v8`'s part library,

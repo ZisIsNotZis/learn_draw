@@ -1,5 +1,7 @@
 # 两幅画共用版本读写（#3628）
 
+**Python setup:** From the repository root, run `scripts/check-env` first (2: no interpreter; 3: missing Python dependencies; both print setup instructions), then return to the directory specified below.
+
 [《末班以前》的编辑入口](../3586-edit/README.md) · [《叶下》的编辑入口](../3609-pond-edit/README.md)
 
 旧文档不需要转换，照常用原来的 `edit.py --doc ...`。演示目录可直接查看；想试改，另选空目录，或先复制演示目录再拿副本练习。共用的 `edit_versions.py` 不是新命令。

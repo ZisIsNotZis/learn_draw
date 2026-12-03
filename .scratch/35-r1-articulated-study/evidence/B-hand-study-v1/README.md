@@ -1,5 +1,7 @@
 # B-hand-study-v1 — one hand supporting one shallow dish, filling the frame
 
+**Python setup:** From the repository root, run `scripts/check-env` first (2: no interpreter; 3: missing Python dependencies; both print setup instructions), then return to the directory specified below.
+
 Object study for round R1a of the B track, under
 [`work/r1a-object-study-contracts.md`](../../work/r1a-object-study-contracts.md). The user's
 approved shape (issue 55): draw **only** the hand and the dish, at 900x700, because a figure at

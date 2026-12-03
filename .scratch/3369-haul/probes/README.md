@@ -1,5 +1,7 @@
 # Probes — what still runs, and what is a record
 
+**Python setup:** From the repository root, run `scripts/check-env` first (2: no interpreter; 3: missing Python dependencies; both print setup instructions), then return to the directory specified below.
+
 Two kinds of script live here, and the difference matters when you check this slice out from a
 different path than the author's. **Runnable** probes read the shipped PNG (`evidence/rN/`) and write
 either nothing or a file you name. **Historical** probes were run inside the author's working tree; they

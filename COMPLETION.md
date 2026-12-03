@@ -1,4 +1,6 @@
-# COMPLETION — learn_draw goal (slices #4545, #4600, #4609)
+# Entry audit record (slices #4545, #4600, #4609)
+
+> **Historical entry-audit record, not project acceptance.** The earlier completion claim was not accepted. The public entry, current evidence, and remaining limits are in [Open a drawing, then try the tools](docs/what-a-stranger-can-do.md). Paths under `.scratch/4609-entry-audit/` below refer to local audit records.
 
 ## The goal
 

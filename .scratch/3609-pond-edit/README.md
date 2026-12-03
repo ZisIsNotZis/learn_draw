@@ -1,5 +1,7 @@
 # 《叶下》· 挪一下大睡莲叶
 
+**Python setup:** From the repository root, run `scripts/check-env` first (2: no interpreter; 3: missing Python dependencies; both print setup instructions), then return to the directory specified below.
+
 **要做的事：**挪开大睡莲叶，让红鱼露出眼睛，但鱼身仍有一截被叶遮住。鱼不动，也不把鱼调到叶子上面。
 
 先看全图：[发布版](demo/versions/v001/art.png) → [试摆版](demo/versions/v002/art.png)。再看同一局部：[挪前](demo/previews/published/junction.png) → [挪后](demo/previews/peek/junction.png)。

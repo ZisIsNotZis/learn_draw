@@ -1,5 +1,7 @@
 # #4517 · tie-break 规范化：做到了键序不变，但那不是我们该买的东西
 
+**Python setup:** From the repository root, run `scripts/check-env` first (2: no interpreter; 3: missing Python dependencies; both print setup instructions), then return to the directory specified below.
+
 **这一片要回答的**：能不能改 `vector_visibility.py`，让 10 种合法 YAML 键序给出同一张图。
 
 **答案分两半，都必须读**：
@@ -14,12 +16,11 @@
 ## 怎么复验（零浏览器、零 GPU、约 3 分钟）
 
 ```bash
-git fetch origin evidence/4517-tiebreak-normal
-git checkout --detach FETCH_HEAD
 unset CHROME_HEADLESS_SHELL
-.venv/bin/python .scratch/4517-tiebreak-normal/measure_all.py
-echo "exit=$?"
+scripts/check-env && .venv/bin/python .scratch/4517-tiebreak-normal/measure_all.py
 ```
+
+环境检查未通过时退出 **2（没有解释器）** 或 **3（缺 Python 依赖）**，不会运行复验；下表只解释 `measure_all.py` 的退出码。
 
 **读者凭什么知道自己的复验有效**：看 `measure_all.py` 的**退出码**，不是看它打印的红字。
 

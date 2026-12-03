@@ -1,5 +1,7 @@
 # Beam handoff
 
+**Python setup:** From the repository root, run `scripts/check-env` first (2: no interpreter; 3: missing Python dependencies; both print setup instructions), then return to the directory specified below.
+
 ![Two figures positioning a beam above a trestle](evidence/r32/artwork.png)
 
 Open [`evidence/r32/artwork.png`](evidence/r32/artwork.png) at its native 700 × 470 size. The left figure takes the weight with both hands beneath the beam; the right figure guides it from above. The beam is still short of the trestle. Four independent readers saw the uncaptioned plate at native size before zooming. All four identified the hands below the beam as bearing the load and the hand above it as steadying. They could not reliably make out individual fingers. See [the round notes](evidence/r32/READING.md) for the distinction and reader excerpts.

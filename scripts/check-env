@@ -1,0 +1,16 @@
+#!/usr/bin/env bash
+# Check the repository-local interpreter used by the documented commands.
+root=$(cd -- "$(dirname -- "$0")/.." && pwd) || exit 2
+python="$root/.venv/bin/python"
+if [[ ! -x "$python" ]]; then
+    printf 'NO INTERPRETER: %s\n' "$python" >&2
+    code=2
+elif ! "$python" -c 'import numpy, cv2, PIL, yaml' >/dev/null 2>&1; then
+    printf 'MISSING PYTHON DEPENDENCIES: %s needs NumPy, OpenCV, Pillow and PyYAML.\n' "$python" >&2
+    code=3
+else
+    echo 'OK: repository Python imports NumPy, OpenCV, Pillow and PyYAML.'
+    exit 0
+fi
+printf 'From the repository root, with uv installed: uv venv .venv && uv pip install --python .venv/bin/python -e .\n' >&2
+exit "$code"

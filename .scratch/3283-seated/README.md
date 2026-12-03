@@ -1,5 +1,7 @@
 # 3283 — "Threading the needle": an original seated picture, and the gate that can tell it from a wrong one
 
+**Python setup:** From the repository root, run `scripts/check-env` first (2: no interpreter; 3: missing Python dependencies; both print setup instructions), then return to the directory specified below.
+
 One drawing, made by code: a seated seamstress at a hand-crank sewing machine, a needle held upright in
 her near hand, the thread's end pinched in her far hand a hand's width from its eye. **The picture is the
 deliverable.** The evidence exists so a reader can check the picture without trusting me.

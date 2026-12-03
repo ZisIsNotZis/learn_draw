@@ -1,5 +1,7 @@
 # 叶下 · 一幅小画，一次前后对照
 
+**Python setup:** From the repository root, run `scripts/check-env` first (2: no interpreter; 3: missing Python dependencies; both print setup instructions), then return to the directory specified below.
+
 ![叶下：红鱼斜向右上，鱼身在睡莲叶的边缘处被挡住](evidence/artwork.png)
 
 [原尺寸 PNG，640 × 460](evidence/artwork.png) · [SVG](evidence/artwork.svg) · [翻转遮挡的对照 PNG](evidence/control.png)。如果你要自己做一次冷读，先只开一幅图，不要先看下文或图注。

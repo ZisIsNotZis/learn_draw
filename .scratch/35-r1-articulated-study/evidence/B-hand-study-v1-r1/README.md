@@ -1,5 +1,7 @@
 # B-hand-study-v1-r1 — repair pass on the failed B hand study (SUITE GREEN 25/25, ART VERDICT PENDING)
 
+**Python setup:** From the repository root, run `scripts/check-env` first (2: no interpreter; 3: missing Python dependencies; both print setup instructions), then return to the directory specified below.
+
 This directory is a copy of `../B-hand-study-v1/` (which stays untouched: it is the revision
 the archived image review is bound to by hash) carrying one repair pass against
 [`../../work/r1a-object-study-contracts.md` § B-hand-study-v1](../../work/r1a-object-study-contracts.md),

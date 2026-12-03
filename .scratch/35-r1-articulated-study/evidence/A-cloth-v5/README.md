@@ -1,5 +1,7 @@
 # A-cloth-v5 — one connected object per drawn part (M1a)
 
+**Python setup:** From the repository root, run `scripts/check-env` first (2: no interpreter; 3: missing Python dependencies; both print setup instructions), then return to the directory specified below.
+
 Candidate for the A track of R1: an authored SVG study imitating only the clothing and
 broad composition of the registered reference crop (`image.jpg` source bbox
 `500,320,900,800` → 400×480 crop, crop SHA-256

@@ -4,6 +4,8 @@
 
 # learn_draw
 
+**[Open a drawing and run the examples](docs/what-a-stranger-can-do.md)**: setup and verified limits.
+
 **[Small 3D studies](docs/evidence/2026-11-30-author-loop/GUIDE.md)** · Assemble named parts from YAML, revise a pose, and rebuild an earlier version.
 
 **[R4 exhibition: Three Ways to Support an Object](docs/evidence/2026-11-30-r4-gallery/README.md)** · See three finished drawings, the comparison images and the offline review.

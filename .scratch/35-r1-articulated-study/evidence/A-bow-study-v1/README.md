@@ -1,5 +1,7 @@
 # A-bow-study-v1 — one ribbon, filling the frame
 
+**Python setup:** From the repository root, run `scripts/check-env` first (2: no interpreter; 3: missing Python dependencies; both print setup instructions), then return to the directory specified below.
+
 Object study for round R1a of the A track. The user's approved shape: draw **only** the bow, at
 large scale, because a 400x480 figure is beyond what this vocabulary composes readably while one
 object at 800x560 is not. No figure, no torso, no sleeve, no hair, no lap.

@@ -1,5 +1,7 @@
 # A-full-figure-v2 — the whole figure, drawn
 
+**Python setup:** From the repository root, run `scripts/check-env` first (2: no interpreter; 3: missing Python dependencies; both print setup instructions), then return to the directory specified below.
+
 **Base.** This package is `A-full-figure-v1`'s source and tests copied byte-for-byte
 (`evidence/A-full-figure-v1/`, commit `bfba8e7`, `artwork.svg` sha256 `b3ca14fd…`). v1 stays frozen with
 its own review record; this package is the advance, and its evidence is rebuilt from its own bytes

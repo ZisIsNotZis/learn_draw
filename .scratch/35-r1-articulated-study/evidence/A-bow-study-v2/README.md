@@ -1,5 +1,7 @@
 # A-bow-study-v2 — one ribbon, retuned turns (state after the r2 review repairs)
 
+**Python setup:** From the repository root, run `scripts/check-env` first (2: no interpreter; 3: missing Python dependencies; both print setup instructions), then return to the directory specified below.
+
 Object study for round R1a of the A track: the bow alone, filling an 800x560 canvas. One
 continuous ribbon walked once — left tail, knot wrap, left lobe (out and back), band over the
 knot, right lobe (out and back), lower tail — with one width field, one depth field and one

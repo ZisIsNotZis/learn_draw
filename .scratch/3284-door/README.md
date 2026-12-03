@@ -1,5 +1,7 @@
 # .scratch/3284-door — a doorway, a chair, and a hand on the open leaf
 
+**Python setup:** From the repository root, run `scripts/check-env` first (2: no interpreter; 3: missing Python dependencies; both print setup instructions), then return to the directory specified below.
+
 One 470×760 cel picture: after rain, a person carrying a chair in both hands steps through a bright
 opening, and a second person stands a stride back in the room with a hand on the open leaf, holding
 the door for them.

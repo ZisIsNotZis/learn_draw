@@ -1,5 +1,7 @@
 # 《末班以前》· 编辑一处前后关系
 
+**Python setup:** From the repository root, run `scripts/check-env` first (2: no interpreter; 3: missing Python dependencies; both print setup instructions), then return to the directory specified below.
+
 [打开发布原图（PNG）](../3567-creator/frozen/late-stop.png) · [原作发布记录](../3567-transfer/RESULT.md)
 
 这是给能运行命令、能看图的同伴用的小编辑器。点名画面部件，不用找 SVG 标签或改绘图代码。这个切片只开放**狐狸相对右侧透明挡板**的前后关系。不透明立柱仍在狐狸前面；它原来的遮挡不动。运行和查看均在本地，不需要启动浏览器或服务，也不需要 GPU。此入口面向《末班以前》这一张图，不接收任意 SVG。

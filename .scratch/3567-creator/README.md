@@ -1,5 +1,7 @@
 # 末班以前｜冻结版
 
+**Python setup:** From the repository root, run `scripts/check-env` first (2: no interpreter; 3: missing Python dependencies; both print setup instructions), then return to the directory specified below.
+
 冻结时间：**17:48:02 +0800**。盲读请只打开 [`frozen/late-stop.png`](frozen/late-stop.png)，不要把画名、本说明或过程给读者。只问：「你先看到什么？请指出画里一处让你这样看的地方。」原尺寸 1200 × 840；SVG 同尺寸，画面无字。
 
 | 冻结文件 | 大小 | SHA-256 |

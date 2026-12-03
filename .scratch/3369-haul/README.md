@@ -1,5 +1,7 @@
 # .scratch/3369-haul — two people carrying a long pale thing down an outside stair
 
+**Python setup:** From the repository root, run `scripts/check-env` first (2: no interpreter; 3: missing Python dependencies; both print setup instructions), then return to the directory specified below.
+
 One 640×700 cel picture, built the same way as the doorway frame: cel pieces with one depth each,
 `vector_visibility` resolving occlusion, one SVG, one PNG through librsvg. No strokes, no clip paths,
 no paint order.

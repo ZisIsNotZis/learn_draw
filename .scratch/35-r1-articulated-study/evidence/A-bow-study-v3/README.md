@@ -1,5 +1,7 @@
 # A-bow-study-v3 — the bow rebuilt at the knot and at the junctions
 
+**Python setup:** From the repository root, run `scripts/check-env` first (2: no interpreter; 3: missing Python dependencies; both print setup instructions), then return to the directory specified below.
+
 Object study for round R1a of the A track: the bow alone on an 800x560 canvas, flat cel fill,
 one ribbon tied into a knot with two lobes and two tails. This revision replaces the v2
 construction because the v2 image review found the failure at the knot and at the junctions,
