@@ -4,6 +4,8 @@
 
 # learn_draw
 
+**项目状态：未完成、未验收。** 当前哪些结论读者可核、哪些仍只有证据边界，见[项目状态页](docs/project-status.md)。
+
 **[立体小草图](docs/evidence/2026-11-30-author-loop/GUIDE.md)** · 用 YAML 搭部件、改姿态，从 Git 取回一版。
 
 **[R4 小展：三种支承](docs/evidence/2026-11-30-r4-gallery/README.md)** · 先看三幅作品，再看参考、失败稿和离线复建。

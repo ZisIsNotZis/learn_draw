@@ -4,6 +4,8 @@
 
 # learn_draw
 
+**Project status: not complete — the project is unfinished and not accepted.** See [project status](docs/project-status.md) for what a reader can verify today and what remains evidence-bounded.
+
 **[Open a drawing and run the examples](docs/what-a-stranger-can-do.md)**: setup and verified limits.
 
 **[Small 3D studies](docs/evidence/2026-11-30-author-loop/GUIDE.md)** · Assemble named parts from YAML, revise a pose, and rebuild an earlier version.
