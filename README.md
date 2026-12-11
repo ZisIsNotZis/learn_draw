@@ -75,7 +75,7 @@ explained in that directory's README, which should be read before `./build.sh` (
 ```bash
 git clone --recurse-submodules https://github.com/ZisIsNotZis/learn_draw
 cd learn_draw
-uv venv .venv && uv pip install -e .      # numpy, opencv-python-headless, pillow, pyyaml
+uv venv .venv && VIRTUAL_ENV=.venv uv pip install -e .      # numpy, opencv-python-headless, pillow, pyyaml
 scripts/draw --help                       # the toolchain
 ```
 
@@ -215,7 +215,7 @@ that routes any question to the one document that owns it.
 
 ## How to develop
 
-The environment is `pyproject.toml`'s: `uv venv .venv && uv pip install -e .`, Python ≥ 3.11. Scripts are
+The environment is `pyproject.toml`'s: `uv venv .venv && VIRTUAL_ENV=.venv uv pip install -e .`, Python ≥ 3.11. Scripts are
 run through the `scripts/draw` wrapper, which prefers `.venv/bin/python`.
 
 The three gates before a commit that touches code or a drawing (from `docs/9_IMPLEMENTATION.md`):

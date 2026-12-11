@@ -1,20 +1,84 @@
-# Open a drawing, then try the tools
+# What a stranger can do here
 
-**No setup to view:** open the [R4 gallery](evidence/2026-11-30-r4-gallery/README.md) for three drawings. To build and revise your own small SVG, start with the [rigid-part guide](evidence/2026-11-30-author-loop/GUIDE.md). From the repository root, with Python ≥ 3.11 and `uv` installed:
+This page answers one question: **if you have never seen this project, what can you actually try,
+and what should you not expect from it yet?** No setup is needed to look; a small guided exercise
+is about ten minutes. Everything below is written for a first-time visitor, not for the people
+who built the tools.
 
-```bash
-uv venv .venv && uv pip install --python .venv/bin/python -e .
-scripts/check-env && scripts/draw --help
+## 1. See what the project can do
+
+Open the [R4 gallery](evidence/2026-11-30-r4-gallery/README.md): three finished drawings — a
+person watering a plant, reading glasses resting on an open notebook, an empty bucket hanging from
+a wall peg — each shown next to the drawing it was checked against, plus the first drafts and
+failed drafts kept honest. The gallery's own limit table tells you what each drawing proves and
+what it does not.
+
+## 2. Try one small example yourself
+
+From the repo root, set up the project's own Python environment first (requires
+[uv](https://docs.astral.sh/uv/); `VIRTUAL_ENV=.venv` keeps the dependencies inside the project
+environment even when your shell already has another Python active):
+
+```sh
+uv venv .venv && VIRTUAL_ENV=.venv uv pip install -e .
 ```
 
-The checkout does not contain `.venv`. `scripts/check-env` returns **2 (`no interpreter`)** or **3 (`missing Python dependencies`)** with setup guidance; **0** means the Python imports work, not that any rendering backend is installed.
+Then the shortest path is a two-render angle edit on a desk sign:
 
-| What you can do | What this does not establish | Evidence |
-|---|---|---|
-| Open the shipped art and compile named parts from YAML to SVG without Chrome | Viewing the shipped PNG does not verify how it was generated; the SVG exercise does not grade the drawing | [Gallery](evidence/2026-11-30-r4-gallery/README.md), [guide](evidence/2026-11-30-author-loop/GUIDE.md) |
-| Run the eight geometry checks for #4516 | Not a universal separation threshold, nor a visual acceptance test | [#4516](../.scratch/4503-gauge-boundary/README.md); prior audit matched 8/8 expected exit codes |
-| Replay #4482's SVG, geometry gates and negative control | **PNG replay not verified**: the Chrome step needs `CHROME_HEADLESS_SHELL` | [#4482](../.scratch/4482-cotter-front/README.md); prior audit ran all but the PNG comparison successfully |
-| Replay #4517 with the documented NumPy environment | Reproduces the experiment, including four designed red outcomes; does not endorse or install the tie-break change | [#4517](../.scratch/4517-tiebreak-normal/README.md), `REPLAY VALID` (8/8) |
-| Find interpreter setup on the audited entry pages | This is documentation coverage, not a replay certificate for the other 16 original hits | At `f637bcb1e`, the token scan counted **61 README files / 26 references to `.venv/bin/python` / 17 without a recognized remedy**. All 17 received option **(b)**; two more pages (`3586-edit`, `3609-pond-edit`) that presumed an existing environment received the same check. Option **(a)**: 0. Eight packages also had their README hash and, where recorded, size updated. |
+```sh
+mkdir -p .tmp
+work=$(mktemp -d .tmp/assemble.XXXXXX)
+cp docs/evidence/2026-11-30-author-loop/desk-sign.yaml "$work/study.yaml"
+scripts/draw assemble "$work/study.yaml" -o "$work/before.svg"
 
-Probes outside the main #4517 replay were not a full package audit: on this host the door verifier matched its PNGs but not its SVG bytes; the haul verifier did not match either file; the pond verifier stopped at an SVG hash mismatch. No artwork, renderer, or replay verdict was changed to make those checks pass.
+# open before.svg in a browser, then edit `sign.tip` in study.yaml from 62 to 48
+scripts/draw assemble "$work/study.yaml" -o "$work/after.svg"
+```
+
+**Expected result:** `after.svg` shows the sign lowered around its fixed bottom edge — one angle
+changed, the panel and its two marks move together. That is the whole first loop: one file edited,
+one command re-run, two pictures compared.
+
+If you want to go further, the [rigid-part guide](evidence/2026-11-30-author-loop/GUIDE.md),
+section **“试一遍 / Try it”**, adds an optional byte-reproducibility step: the same input rendered
+twice yields byte-identical SVG, checked with `cmp`. It is a deeper check, not a requirement of
+the first experience. If you would rather do a four-step practice in Chinese, the
+[transfer exercise](evidence/2026-11-30-transfer/TRY.md) walks you through adapting a part to a
+new pose. `scripts/check-env` tells you whether the Python side is ready (exit **2**: no
+interpreter, **3**: missing dependencies, **0**: imports work — a 0 does not mean any rendering
+backend is installed).
+
+## 3. What the limits are, in plain words
+
+### What this project can answer today
+
+- **One fixed evidence package has been rebuilt exactly, on a verified scope.** Its SVG was
+  independently rebuilt from its frozen inputs with zero byte difference. Its PNG was rebuilt
+  pixel-identical (288,000 pixels, zero difference) — but only on one specific environment,
+  WSL x86_64 with Chrome 158. This is a demonstrated scope, not a universal claim about every
+  drawing or every machine.
+- **A guided edit–check–verify loop runs on a clean checkout**, with the commands above.
+- **Three drawings carry independent read-back:** two readers who had not seen the titles or
+  sources could each identify the three supported shapes. The gallery says where each reading is
+  thin.
+
+### What evidence is still missing
+
+- **PNG output on your machine is not verified.** The pixel-identical PNG rebuild was demonstrated
+  on exactly one environment (WSL x86_64, Chrome 158). Everywhere else — including any native
+  Windows or macOS setup — treat PNG output as unverified until you run it yourself.
+- **Some joints genuinely do not read, and that is a property of the drawing method, not of your
+  eyes.** In the bucket drawing, flat-shaded orthographic projection renders the through-rod as
+  four fragments with gaps of 82 px and 91 px, so the peg-and-handle connection reads as four
+  unrelated stubs. A variant with a cotter pin did not read the pin either. These are negative
+  results of the current drawing method; no amount of looking harder fixes them.
+- **The geometry checks that exist are local, not global.** They catch specific designed errors;
+  passing them is not proof a drawing is correct, and there is no global acceptance threshold.
+- **The gallery is three drawings.** It does not establish a general drawing capability, and a
+  larger fourth drawing has been deliberately deferred until the unread joints above are solved.
+
+## Where to go next
+
+- [Gallery](evidence/2026-11-30-r4-gallery/README.md) — the three drawings and their honest limit table.
+- [Try it](evidence/2026-11-30-author-loop/GUIDE.md) — the ten-minute edit–check–verify loop.
+- [Transfer exercise](evidence/2026-11-30-transfer/TRY.md) — a four-step Chinese-language practice.

@@ -67,7 +67,7 @@ README 里，运行 `./build.sh`（权限位 `100755`；若检出丢了它就用
 ```bash
 git clone --recurse-submodules https://github.com/ZisIsNotZis/learn_draw
 cd learn_draw
-uv venv .venv && uv pip install -e .      # numpy、opencv-python-headless、pillow、pyyaml
+uv venv .venv && VIRTUAL_ENV=.venv uv pip install -e .      # numpy、opencv-python-headless、pillow、pyyaml
 scripts/draw --help                       # 整个工具链
 ```
 
@@ -159,7 +159,7 @@ image.jpg,     参考目标图与从它裁出的部件图版（研究材料，�
 
 ## 如何开发
 
-环境由 `pyproject.toml` 声明：`uv venv .venv && uv pip install -e .`，Python ≥ 3.11。脚本通过 `scripts/draw`
+环境由 `pyproject.toml` 声明：`uv venv .venv && VIRTUAL_ENV=.venv uv pip install -e .`，Python ≥ 3.11。脚本通过 `scripts/draw`
 包装器运行，它优先使用 `.venv/bin/python`。
 
 改动代码或画作时的三道提交前关卡（出自 `docs/9_IMPLEMENTATION.md`）：
