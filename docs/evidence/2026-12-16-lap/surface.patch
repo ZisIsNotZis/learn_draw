@@ -1,0 +1,104 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -845 +845,2 @@
+-NEAR_EXIT = (547., 1070.)
++# The relaxed shin hangs from the raised knee along gravity.
++NEAR_EXIT = (NEAR_KNEE[0], HEIGHT + 46.)
+@@ -894,0 +896,37 @@
++def lap_grid():
++    """Span the two stocking crowns and return to the loaded hip on the bank."""
++    from ..parts import families as fam
++    belt = LAYOUT["waist_band"]
++    ease = 49.  # half-width of a thigh and the surrounding fabric
++
++    def bearing(knee, fraction, side):
++        # Each contact is in its own thigh frame, measured back from the knee.
++        dx, dy = HIP[0] - knee[0], HIP[1] - knee[1]
++        scale = side * ease / math.hypot(dx, dy)
++        return offset(mix(knee, HIP, fraction), -dy * scale, dx * scale)
++
++    crown = bearing(NEAR_KNEE, .36, -1)
++    near = bearing(NEAR_KNEE, .31, 0)
++    far = bearing(FAR_KNEE, .29, .16)
++    underside = bearing(FAR_KNEE, .43, 1)
++    lip = stone_lip()
++    # The hem hangs between the two supports and settles on the loaded bank.
++    return_edge = offset(HIP, 1.32 * ease, .47 * ease)
++    stations = (crown, near, offset(mix(near, far, .5), 0, ease * .23),
++                far, underside, lip[5], return_edge)
++    edge = fam._catmull_open(stations, 5)
++    rows = [[] for _ in range(10)]
++    for j, end in enumerate(edge):
++        v = j / (len(edge) - 1)
++        # The waist is tucked under the gathered band. The cloth reaches the
++        # raised leg first, then rolls away over the other knee toward the hip.
++        waist = offset(mix(belt[-1], belt[3], v), 0, -14)
++        support = .247 + .019 * math.cos(math.pi * v)
++        for i, row in enumerate(rows):
++            u = i / (len(rows) - 1)
++            x, y = mix(waist, end, u)
++            z = .28 * (1-u) + support * u + .017 * math.sin(math.pi*u)
++            row.append((x, HEIGHT-y, z))
++    return tuple(tuple(row) for row in rows)
++
++
+@@ -896,19 +934,6 @@
+-    k, f, h = NEAR_KNEE, FAR_KNEE, HIP
+-    belt = LAYOUT['waist_band']
+-    left, right = belt[-1], belt[3]
+-    # Keep the stocking's cap clear of the hem, and keep the deeper fold
+-    # behind it separate from the lit cloth over the near thigh.
+-    far = (mix(f, h, .36), offset(h, 35, -49), offset(h, 14, 48),
+-           offset(mix(f, h, .56), 0, 49), offset(f, 86, 2),
+-           offset(f, 68, -15), offset(f, 51, -26), offset(f, 54, -42),
+-           offset(f, 74, -51), offset(f, 92, -53))
+-    near = (offset(left, -24, -14), offset(right, 8, -15), offset(h, 79, -41),
+-            offset(h, 66, 29), offset(h, -24, 72),
+-            offset(mix(k, h, .54), 0, 55), offset(mix(k, h, .30), 0, 49),
+-            offset(k, 84, 57), offset(k, 64, 48), offset(k, 51, 27),
+-            offset(k, 44, 3), offset(k, 45, -15), offset(k, 62, -24),
+-            offset(k, 84, -24), offset(mix(k, h, .33), 0, -40))
+-    # Share the outline around the knee exactly. The two values split along
+-    # a descending fold from the waist, not along a rim around the stocking.
+-    apron = (near[0], (747., 674.), (738., 724.), (720., 762.),
+-             (677., 798.), (628., 827.), near[5], *near[6:])
++    grid = lap_grid()
++    # Each band shares its boundary row with the next. No dividing ink.
++    def band(name, intent, rows, fill):
++        return SheetPart(name=name, intent=intent, grid=rows,
++                         front_fill=fill, back_fill=fill)
++
+@@ -916,8 +941,8 @@
+-        'A-leg-far': stocking('A-leg-far', f, FAR_EXIT, .200, '#92acb9'),
+-        'A-leg-near': stocking('A-leg-near', k, NEAR_EXIT, .217, '#cedde1'),
+-        'A-fold-shadow': profile('A-fold-shadow', 'far skirt hem over the far thigh',
+-                                 .213, far, '#648080'),
+-        'A-skirt-teal': profile('A-skirt-teal', 'cloth turning under the thigh toward the loaded hip',
+-                                .240, near, '#94b2a4'),
+-        'A-skirt-front': profile('A-skirt-front', 'the lit face of the skirt draping from the waist',
+-                                 .262, apron, '#bcd4c2'),
++        "A-leg-far": stocking("A-leg-far", FAR_KNEE, FAR_EXIT, .200, "#92acb9"),
++        "A-leg-near": stocking("A-leg-near", NEAR_KNEE, NEAR_EXIT, .217, "#cedde1"),
++        "A-skirt-front": band("A-skirt-front", "lit lap from waist over both thighs",
++                              grid[:7], "#bcd4c2"),
++        "A-skirt-teal": band("A-skirt-teal", "cloth rolling down from the thigh ridge",
++                             grid[6:9], "#94b2a4"),
++        "A-fold-shadow": band("A-fold-shadow", "shadow at the continuous skirt opening",
++                              grid[8:], "#648080"),
+@@ -927,10 +951,0 @@
+-def fold_marks():
+-    # Let two soft creases descend from the gathers and turn toward the knee.
+-    # Their tips stop within the lit cloth instead of drawing a second hem.
+-    folds = (((632., 700.), (620., 725.), (580., 752.), (530., 765.)),
+-             ((689., 699.), (679., 742.), (659., 765.), (622., 784.)))
+-    return [(f'A-skirt-load-fold-{i}', 'A-skirt-front', 'fold_edge',
+-             flat_mark(catmull(points, steps=10, closed=False), .265), '#869f94')
+-            for i, points in enumerate(folds, 1)]
+-
+-
+@@ -1100 +1115 @@
+-             + list(fold_marks()) + list(lash_marks) + list(waist_marks)
++             + list(lash_marks) + list(waist_marks)
+@@ -1151 +1166 @@
+-    "skirt-folds": (["A-fold-shadow"], "the rear hem behind the near lap"),
++    "skirt-folds": (["A-fold-shadow"], "the continuous shadow under the lap"),

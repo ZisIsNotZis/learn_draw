@@ -467,8 +467,9 @@ named a bow, but the tie still looks unattached to one. Neither study replaces a
 The collar-relative tie and shoulder-scaled version both followed the collar in perturbation tests.
 Readers still found the tie floating or tangled. Suspend size adjustments. The [lap controls](evidence/2026-12-16-lap/README.md)
 separated the shins, exposed more thigh and tested six contour lines at fixed fills. Readers still
-questioned the pose. One reported crossed legs where the visible polygons are separated. Test a
-shared cloth surface supported by both thighs and the seated hip before adding more lines. Keep the 3966 control for direct comparisons. Sealed material remains closed.
+questioned the pose. One reported crossed legs where the visible polygons are separated. The continuous lap grid followed both knees under perturbation. No reader confirmed the drape.
+These are pose variants only. B5 rules out visible lower limbs in the imitation. Resume from the
+frozen v2 figure with a covered lap, dark skirt and draped pale outer cloth. Sealed material remains closed.
 
 ### Historical checkpoint before the seated study
 
