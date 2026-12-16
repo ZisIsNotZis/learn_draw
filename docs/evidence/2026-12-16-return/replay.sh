@@ -33,10 +33,12 @@ case ${2:-fold} in
     flank) route+=("$flank/flank.patch") ;;
     swept) route+=("$flank/flank.patch" "$here/../2026-12-16-fringe/swept.patch") ;;
     brow) route+=("$flank/flank.patch" "$here/../2026-12-16-fringe/swept.patch" "$here/../2026-12-16-fringe/brow.patch") ;;
-    skull|day) route+=("$flank/flank.patch" "$here/../2026-12-16-fringe/swept.patch" "$here/../2026-12-16-fringe/brow.patch" "$here/../2026-12-16-skull/skull.patch") ;;
+    skull|day|train|shade) route+=("$flank/flank.patch" "$here/../2026-12-16-fringe/swept.patch" "$here/../2026-12-16-fringe/brow.patch" "$here/../2026-12-16-skull/skull.patch") ;;
     *) exit 2 ;;
 esac
-if [[ ${2:-fold} == day ]]; then route+=("$here/../2026-12-16-skull/day.patch"); fi
+if [[ ${2:-fold} == day || ${2:-fold} == train || ${2:-fold} == shade ]]; then route+=("$here/../2026-12-16-skull/day.patch"); fi
+if [[ ${2:-fold} == train || ${2:-fold} == shade ]]; then route+=("$here/../2026-12-16-train/train.patch"); fi
+if [[ ${2:-fold} == shade ]]; then route+=("$here/../2026-12-16-train/shade.patch"); fi
 for edit in "${route[@]}"; do
     patch --batch --fuzz=0 -d "$out" -p1 < "$edit"
 done

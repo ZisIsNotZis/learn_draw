@@ -1,0 +1,58 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -926,0 +927,7 @@
++APRON_KNEE, APRON_LOOP = .18, .64
++
++
++def apron_span(s):
++    return .32 + .64*s
++
++
+@@ -929,2 +936,2 @@
+-    knee = math.exp(-((s - .18)/.13)**2)
+-    loop = math.exp(-((s - .64)/.24)**2)
++    knee = math.exp(-((s - APRON_KNEE)/.13)**2)
++    loop = math.exp(-((s - APRON_LOOP)/.24)**2)
+@@ -935 +942 @@
+-    return on_lap(t * apron_drop(s), .32 + .64*s, .022)
++    return on_lap(t * apron_drop(s), apron_span(s), .022)
+@@ -941 +948 @@
+-                  .32 + .64*s, .017)
++                  apron_span(s), .017)
+@@ -957,0 +965,24 @@
++# The dark train releases from the raised knee and the gathered hip.
++# Each recessed valley has a narrow return toward the hip and a broad face
++# toward the light. Column indices denote material lines, never cut points.
++TRAIN_COLS = 32
++TRAIN_VALLEYS = tuple(round(TRAIN_COLS*apron_span(s)) for s in (APRON_KNEE,APRON_LOOP))
++
++
++def train_point(t,s):
++    u = 2*t
++    drop = max(0.,u-1)
++    x,y,z = lap_point(u,s)
++    if not drop:
++        return x,y,z
++    # Bias the hanging threads toward the far shin. The selvedges and
++    # knee line stay on the original support while the centre swings free.
++    v = s - .19*math.sin(math.pi*s)*drop
++    x,y,z = lap_point(u,v)
++    j = s*TRAIN_COLS
++    def recess(centre):
++        distance = j-centre
++        return max(0.,1-abs(distance)/(5 if distance<0 else 2))
++    return x,y,z-.052*drop*sum(recess(k) for k in TRAIN_VALLEYS)
++
++
+@@ -977 +1008 @@
+-                                 lambda t,s: lap_point(2*t,s), "#29546a", 44, 32),
++                                 train_point, "#29546a", 44, TRAIN_COLS),
+@@ -1010,0 +1042,5 @@
++    # Valley lines travel down the cloth from the knee and hip gathers.
++    # Marks begin at the bend and are occluded by the independent overskirt.
++    valleys = [(f"A-skirt-valley-{name}", "A-skirt-teal", "fold_edge",
++                tuple(row[j] for row in train[len(train)//2:]),FOLD_INK)
++               for j,name in zip(TRAIN_VALLEYS,("knee","hip"))]
+@@ -1021 +1057 @@
+-    ]
++    ] + valleys

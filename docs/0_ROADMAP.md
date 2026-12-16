@@ -514,8 +514,11 @@ face or confusing eye and hair placement. The [shared head projection](evidence/
 coupled the jaw, orbits and cheek locks across nine local poses. One reader saw a seated
 figure, but the head still read frontal. Removing only the foreground light left two
 128-square windows filled by the deep skirt. One reader thought the body was cropped.
-Use day as a structural control. Follow the fabric from belt over knees into the drop.
-Check whether the facing, binding and deep train can turn independently before adding ink.
+The [train study](evidence/2026-12-16-train/README.md) added two
+recessed folds and isolated the colour of their short slopes. The dark panels still read flat.
+The outer binding advances horizontally at all 32 intervals. Test a free edge that turns
+back over its reverse at the knee. Keep the bound edge attached, check for transverse
+crossings and retain independent depth review before carrying over any shading.
 Use draw check with --ref image.jpg --pane 1024 outside
 the isolated build for likeness reviews. A draft-only read can test legibility but not likeness.
 Do not infer expression or a correct seated silhouette from the absence of a complaint. Sealed material remains closed.

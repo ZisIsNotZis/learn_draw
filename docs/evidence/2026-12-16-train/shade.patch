@@ -1,0 +1,34 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -988,0 +989,27 @@
++class PleatedTrain(SheetPart):
++    """Cool light from the hip falls on the long slope of each fold."""
++    def faces(self):
++        faces = super().faces()
++        # Treat the two triangles of a panel together. The short return
++        # faces away from the light when its outer shoulder rises from
++        # the valley. The first row still follows the knee.
++        for centre in TRAIN_VALLEYS:
++            for i,row in enumerate(self.grid[:-1]):
++                if i<=len(self.grid)//2:
++                    continue
++                if row[centre][2] >= min(row[centre-5][2],row[centre+2][2]):
++                    continue
++                for j in range(centre,centre+2):
++                    first = 2*(i*TRAIN_COLS+j)
++                    for k in (first,first+1):
++                        tri,_,owner = faces[k]
++                        faces[k] = (tri,"#193e56",owner)
++        return faces
++
++
++def pleated_train():
++    sheet = cloth_sheet("A-skirt-teal", "deep skirt carried over both knees",
++                        train_point, "#29546a", 44, TRAIN_COLS)
++    return PleatedTrain(**vars(sheet))
++
++
+@@ -1007,2 +1034 @@
+-        "A-skirt-teal": cloth_sheet("A-skirt-teal", "deep skirt carried over both knees",
+-                                 train_point, "#29546a", 44, TRAIN_COLS),
++        "A-skirt-teal": pleated_train(),
