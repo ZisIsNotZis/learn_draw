@@ -1,0 +1,13 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -1020,0 +1021,10 @@
++        # The far side rounds the projecting kneecap before falling.
++        # A quarter turn releases the cloth sideways with a horizontal
++        # tangent, then hands it back to gravity at full vertical speed.
++        radius = (near[0]-far[0])/3
++        reach = (near[0]-far[0])/spread
++        side = max(0.,1-v/reach)**2
++        length = drop*(HEIGHT+90-y)
++        angle = min(math.pi/2,length/radius)
++        px -= side*radius*math.sin(angle)
++        py -= side*radius*(angle-1+math.cos(angle))

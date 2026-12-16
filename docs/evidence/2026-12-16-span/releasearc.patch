@@ -1,0 +1,11 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -1029,2 +1029,6 @@
+-        px -= side*radius*math.sin(angle)
+-        py -= side*radius*(angle-1+math.cos(angle))
++        # The knee supports the cloth until it leaves the bend. Blend
++        # into the wind displacement instead of adding both excursions.
++        release = min(1.,length/(near[0]-far[0]))
++        support = side*(1-release**2*(3-2*release))
++        px += support*(x-1.5*radius*math.sin(angle)-px)
++        py -= support*radius*(angle-1+math.cos(angle))

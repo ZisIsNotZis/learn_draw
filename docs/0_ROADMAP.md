@@ -576,10 +576,15 @@ The whole-frame reader still finds the bow flat and the folds sparse. The
 pass behind the knot. Raising the folds exposed more inner cloth only on the
 left. Four short creases and a rose reverse still leave angular wings.
 Keep facing and rose for comparison. All three new whole-frame readers see
-an enlarged upper body and a weak seated silhouette. Before scaling, compare
-head, shoulder, waist and knee spans and the negative spaces between them
-against the same reference landmarks. Test whether foreshortening of the lap
-can explain the perceived size discrepancy.
+an enlarged upper body and a weak seated silhouette. The
+[span and knee study](evidence/2026-12-16-span/README.md) found no consistent
+scale error across eyes, chin, sleeves and belt. Underarm ease closes the
+excess gap. The far arm now follows shoulder depth through a 36° turn.
+Keep matchrim and kneerim as identical cloth with different ink. The new rim
+is distinguishable locally, yet the upper edge runs almost level for 130 units
+before turning over the far knee. Trace which surface hides the sag between
+knees. Test two distinct load points and a suspended span above the knees
+before changing the hanging train again.
 No exposed leg belongs here (B5).
 The whole-figure gate remains open.
 Use draw check with --ref image.jpg --pane 1024 outside

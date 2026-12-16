@@ -1,0 +1,18 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -1190,0 +1191,3 @@
++    # Share the outer rim stations with the train where it turns back.
++    rows = 44
++    turn_row = round(.68*rows)
+@@ -1193 +1196 @@
+-        u = 1.36+.64*t
++        u = 2*(turn_row+round(t*(rows-turn_row)))/rows
+@@ -1205 +1208 @@
+-                                 train_point, "#29546a", 44, TRAIN_COLS),
++                                 train_point, "#29546a", rows, TRAIN_COLS),
+@@ -1209 +1212 @@
+-                                  facing, MINT, 44, 12),
++                                  facing, MINT, rows, 12),
+@@ -1216 +1219 @@
+-                                      reverse,PALE_BLUE,24,8),
++                                      reverse,PALE_BLUE,rows-turn_row,8),

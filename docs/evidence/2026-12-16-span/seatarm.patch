@@ -1,0 +1,10 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -1312 +1312,3 @@
+-    # The far forearm recedes behind the train.
++    # Start on the far shoulder depth behind the projecting cuff.
++    # The forearm recedes from that rotating support to the resting wrist.
++    shoulder_z = parts["A-left-sleeve"].frame.z0
+@@ -1314 +1316 @@
+-          [row(x-2.5*r*t,y+15*r*t,.291-.105*t,r*(1-.31*t),.16)
++          [row(x-2.5*r*t,y+15*r*t,shoulder_z*(1-t)+.186*t,r*(1-.31*t),.16)

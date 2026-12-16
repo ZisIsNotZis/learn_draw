@@ -1,0 +1,17 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/parts/families.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/parts/families.py
+@@ -425 +425,4 @@
+-    return _sub(c,_mul(n,r)),_add(c,_mul(n,r))
++    # Loose fabric pools along the inside of the elbow before gathering
++    # into the band. The shoulder and the cuff keep their own widths.
++    ease = p.get("underarm_ease",0.)*_beta(t,4,1)
++    return _sub(c,_mul(n,r+ease)),_add(c,_mul(n,r))
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/parts/sleeve.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/parts/sleeve.py
+@@ -57,0 +58 @@
++                      underarm_ease=spec.get("underarm_ease",0.),
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -895 +895 @@
+-            spec.update(cuff_radius=.30*r,band_depth=.41*r)
++            spec.update(cuff_radius=.30*r,band_depth=.41*r,underarm_ease=.40*r)

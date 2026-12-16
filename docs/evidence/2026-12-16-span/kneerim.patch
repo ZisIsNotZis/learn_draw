@@ -1,0 +1,12 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -1272,0 +1273,9 @@
++            # The free silhouette travels over the far knee. A short
++            # tension crease turns beside it and dies before the hem opens.
++            ("A-skirt-knee-rim","A-fold-cream","free_edge",
++             tuple(r[0] for r in far),CONTOUR_INK),
++            ("A-skirt-knee-tension","A-fold-cream","fold_edge",
++             tuple(r[1] for r in far[bend-release//3:bend+release//2+1]),FOLD_INK),
++            # The underside carries the rim past the turn.
++            ("A-skirt-rolled-rim","A-far-reverse","free_edge",
++             tuple(r[0] for r in roll),CONTOUR_INK),
