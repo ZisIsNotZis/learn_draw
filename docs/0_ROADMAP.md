@@ -548,8 +548,13 @@ hem and light changes. The [brim study](evidence/2026-12-16-brim/README.md) reco
 the hat projection from the right frame and joined the right fall to two rear
 hair edges. Keep release as the control. Nine angle pairs pass, but the fringe
 still separates two exposed strips of brim and the face reads frontal. Nose
-and chin positions give little support for moving the whole head. Separate
-gaze within the iris from upper lid coverage before resizing the eyes.
+and chin positions give little support for moving the whole head. The
+[eye controls](evidence/2026-12-16-look/README.md) separated pupil and
+reflection changes from lid movement. The lowered lids now cover part of both
+irises. No clear downcast read. Keep regard for a structural comparison.
+At the far parting, x=630 from y=175 to 215, the face ends short of the gap.
+Reconstruct the forehead from the orbital shelf to the hairline and check hat
+clearance before restyling the side locks. Keep the jaw and neck joint fixed.
 No exposed leg belongs here (B5).
 The whole-figure gate remains open.
 Use draw check with --ref image.jpg --pane 1024 outside

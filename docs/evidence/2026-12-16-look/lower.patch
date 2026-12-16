@@ -1,0 +1,31 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -618,14 +618,19 @@
+         # Arc parameter runs from inside to outside on both eyes. Upper ink
+         # swells towards the outer corner, ending in one swept tapered flick.
+-        lid, ridge, crease = [], [], []
++        lid, ridge, crease, fold = [], [], [], []
+         for i in range(25):
+             t = i/24
+             a = math.pi*(.08+.84*t)
+             u, v = -outward*math.cos(a), -math.sin(a)
+-            lid.append(eye(u, v))
++            # The upper lid descends across the globe between fixed corners.
++            drop = .45*math.sin(math.pi*t)**2
++            lid.append(eye(u, v+drop))
++            fold.append(eye(u, v-.12))
+             width = .05 + .28*math.sin(math.pi*.79*t)
+-            ridge.append(eye(u*(1+width*.42), v-width))
++            ridge.append(eye(u*(1+width*.42), v+drop-width))
+             crease.append(eye(u*.86, v-.49))
+         tip = eye(1.23*outward, -.59)
++        layer("upper-lid", "skin unfurling behind the upper lashes", .378,
++              tuple(lid + fold[::-1]), SKIN)
+         layer("lash", "weighted upper lid and outer lash", .38,
+               tuple(lid + [tip] + ridge[::-1]), EYE_DARK)
+@@ -1399,4 +1404,5 @@
+                    "A-glint-right"],
+                   "the right eye: sclera, iris, its shade, pupil, catchlight, lash and lid"),
++    "upper-lids": (["A-upper-lid-left", "A-upper-lid-right"], "the skin carried forward by the descending lids"),
+     "lashes": (["A-lash-left", "A-lash-right"], "the weighted upper lashes"),
+     "brows": (["A-brow-left", "A-brow-right"], "the eyebrows"),

@@ -1,0 +1,12 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -614 +614,5 @@
+-        layer("pupil", "pupil following the shared gaze", .372, oval(gx,gy-.04,.18,.34), PUPIL_GREEN)
++        # Both pupils look towards the turn. Keep their displacement
++        # relative to the projected iris, including on the far side.
++        focus = gx - .695*span
++        layer("pupil", "pupil turned toward the far cheek", .372,
++              oval(focus,gy-.04,.14,.23), PUPIL_GREEN)
+@@ -616 +620 @@
+-              oval(gx-.34,gy-.2,.127,.159), HIGHLIGHT)
++              oval(focus,gy-.42,.105,.135), HIGHLIGHT)

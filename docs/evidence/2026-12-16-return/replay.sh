@@ -25,10 +25,12 @@ case "$target" in
     rest) stop=axis ;;
     shade) stop=train ;;
     prism) stop=fan ;;
+    shadeonly) stop=release ;;
+    regard) stop=glance ;;
     *) stop=$target ;;
 esac
 steps=(return/light knee/knee knee/bound axis/axis flank/flank fringe/swept
-       fringe/brow skull/skull skull/day train/train curl/curl curl/hitch turnback/turnback turnback/mirror boundary/outline drape/drape fan/fan ink/ink ink/relief ink/nape current/current current/wash lining/lining lining/stream brim/seat brim/branch brim/release)
+       fringe/brow skull/skull skull/day train/train curl/curl curl/hitch turnback/turnback turnback/mirror boundary/outline drape/drape fan/fan ink/ink ink/relief ink/nape current/current current/wash lining/lining lining/stream brim/seat brim/branch brim/release look/glance)
 last=fold
 apply_study() {
     patch --batch --fuzz=0 -d "$out" -p1 < "$here/../2026-12-16-$1.patch"
@@ -45,9 +47,10 @@ case "$target" in
     rest) apply_study axis/rest ;;
     shade) apply_study train/shade ;;
     prism) apply_study fan/prism ;;
+    shadeonly|regard) apply_study look/lower ;;
 esac
 skirt_check=$skirt/proof.py
-if [[ $target == turnback || $target == mirror || $target == outline || $target == drape || $target == fan || $target == prism || $target == ink || $target == relief || $target == nape || $target == current || $target == wash || $target == lining || $target == stream || $target == seat || $target == branch || $target == release ]]; then skirt_check=$here/../2026-12-16-turnback/proof.py; fi
+if [[ $target == turnback || $target == mirror || $target == outline || $target == drape || $target == fan || $target == prism || $target == ink || $target == relief || $target == nape || $target == current || $target == wash || $target == lining || $target == stream || $target == seat || $target == branch || $target == release || $target == glance || $target == shadeonly || $target == regard ]]; then skirt_check=$here/../2026-12-16-turnback/proof.py; fi
 cd "$out"
 export PYTHONDONTWRITEBYTECODE=1
 for check in "$here/../2026-12-16-shoulder/contacts.py" "$here/../2026-12-16-gaze/containment.py" "$here/../2026-12-16-wind/proof.py" "$here/../2026-12-16-gesture/proof.py" "$here/proof.py" "$here/../2026-12-16-hand/proof.py" "$here/../2026-12-16-field/proof.py" "$here/../2026-12-16-throat/proof.py" "$hat/proof.py" "$tie/proof.py" "$skirt_check"; do
