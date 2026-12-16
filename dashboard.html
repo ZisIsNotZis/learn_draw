@@ -11,7 +11,7 @@
 <p>手提起壶，书页托住镜框。换个角度，谁在承重、谁挡住谁，还能一眼看清吗？</p>
 <p>我们从一幅动漫肖像学起，把画法写成可复用的 SVG 与 CSS。最终要合上参考，凭陌生题意独立作画，直至能组织星夜般复杂的光、节奏与空间。</p></div>
 <article><strong>人物关卡仍开放</strong><h2>裙摆下的膝盖在哪里？</h2>
-<p>读者对坐姿的判断分歧很大。有人看见手撑着石沿，也有人觉得手掌脱离了前臂。独立调整手腕与结饰后，读者仍难分清腿和石沿。接下来追踪从髋部到膝盖的轮廓。</p><a href="#study">查看对照设计 ↓</a></article></section>
+<p>读者对坐姿的判断分歧很大。有人看见手撑着石沿，也有人觉得手掌脱离了前臂。独立调整手腕与结饰后，读者仍难分清腿和石沿。让小腿分开后，读者仍然难以追踪大腿到膝盖的转折。</p><a href="#lap">查看对照设计 ↓</a></article></section>
 <section id="gallery"><small>01　/　已获小展认可</small><h2>三种支承</h2>
 <p>点图放大。三幅的主题都被读出，桶提梁具体如何扣住挂点仍不清楚。</p>
 <div class="gallery">
@@ -20,6 +20,17 @@
 <figure><a href='docs/evidence/2026-11-30-suspended/artwork.png'><img src='docs/evidence/2026-11-30-suspended/artwork.png' alt='挂钉承受空桶的重量'></a><figcaption><b>雨停以后</b>　挂钉承受空桶的重量</figcaption></figure>
 </div>
 <details><summary>如何复核这三幅画？</summary>隔离构建中，《暮前浇水》和《雨停以后》用 Python 3.11 通过复验。《借光》在 3.11 下 SVG 字节不同，按约定换用 3.14 后，两次独立构建的 SVG 与构造清单均逐字节吻合。<a href="docs/evidence/2026-11-30-r4-gallery/README.md">小展记录与复建入口</a></details></section>
+<section class="spread" id="lap"><div><small>最新实验　/　从腿的截面看遮挡</small>
+<h2>分开两条腿，为什么还看不清坐姿？</h2>
+<p>从画面上沿向下 920 个单位，横切两条小腿。保留稿里两段轮廓碰在一起。只把近侧小腿放垂，轮廓之间就有了空隙。两位读者依然看不清膝盖如何连向髋部。</p>
+<p>第二稿让裙口沿大腿横向展开，露出膝弯上方的一段腿。读者已经认出坐着的人，却容易把裙子看成搭在腿上的毯子。</p><p>第三稿只加六条边线。一位读者觉得双腿交叉，而在两腿共同可见的高度，填色轮廓至少相距约 81 个单位。下一轮检验裙面能否表现出两腿共同托起布料。</p>
+<a href="docs/evidence/2026-12-16-lap/README.md">读实验记录与复验方法</a></div>
+<article><h3>同一高度的可见范围</h3><p>横轴从画面坐标 330 到 590。橙色为近腿，深绿为远腿，浅底为空隙或其他部件。</p>
+<div>保留稿　两腿相接</div>
+<div role="img" aria-label="近腿432至496，远腿496至570" style="height:28px;background:linear-gradient(to right,#faf7ef 39.23%,#b65736 39.23% 63.85%,#275d55 63.85% 92.31%,#faf7ef 92.31%)"></div>
+<div style="margin-top:1em">垂腿稿　间距约 90</div>
+<div role="img" aria-label="近腿348至404，远腿494至570" style="height:28px;background:linear-gradient(to right,#faf7ef 6.92%,#b65736 6.92% 28.46%,#faf7ef 28.46% 63.08%,#275d55 63.08% 92.31%,#faf7ef 92.31%)"></div>
+<p>由 SVG 裁切后的多边形求交，端点取整。截面只能说明这一行的关系。</p></article></section>
 <section class="spread" id="study"><div><small>02　/　对照实验</small><h2>手掌从哪里开始？</h2>
 <p>原稿用椭圆画掌根。前臂和椭圆虽然重叠，一条横过腕口的边线却可能让人看到两件东西。</p>
 <ol><li><b>先接形。</b> 把小臂末端的截面作为掌根，朝四个指根展开。</li><li><b>再取线。</b> 只沿手掌两侧延续臂线。三角面的深度决定哪些线露出来。</li><li><b>控制变量。</b> 手指、石沿、姿势、色彩保持原样。新读者只看整图。</li></ol></div>
@@ -33,5 +44,5 @@
 <p>单位为画面坐标的平方。条长只反映露出多少，不能衡量美感。</p></div></section>
 <section id="road"><small>03　/　路线与投入</small><h2>从临摹到独立创作</h2>
 <div class="gallery"><div><strong>当前 · 画清人物</strong><p>先看姿态、肩腕连接、服饰和表情能否读懂。保留旧稿，未过评审的试稿不展示。</p></div><div><b>下一步 · 改变姿势</b><p>换动作和视角后，接触点要跟着动，不能穿插，也要认得出同一个人。</p></div><div><b>终点 · 面对新题</b><p>凭意图完成原创插画。小品提供局部证据，封存题仍隔离，完整作品由本人评判。</p></div></div>
-<p>本轮使用本地 CPU 与独立盲读。保留稿及五个试稿各运行 11 项测试，每组约 63–72 秒，不含构建。当前无需协助，封存题须另行释放。</p></section>
+<p>本轮使用本地 CPU 与独立盲读。保留稿及八个试稿各运行 11 项测试，每组约 63–75 秒，不含构建。当前无需协助，封存题须另行释放。</p></section>
 </main><footer><a href="docs/project-status.md">证据索引</a><a href="docs/what-a-stranger-can-do.md">亲手改一次姿态</a><a href="#">返回顶部 ↑</a></footer></html>

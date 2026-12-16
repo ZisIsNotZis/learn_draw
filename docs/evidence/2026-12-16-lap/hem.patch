@@ -1,0 +1,63 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -845 +845,2 @@
+-NEAR_EXIT = (547., 1070.)
++# The relaxed shin hangs from the raised knee along gravity.
++NEAR_EXIT = (NEAR_KNEE[0], HEIGHT + 46.)
+@@ -894,0 +896,18 @@
++def hem_section(knee):
++    """Drape a bowed hem across the thigh, leaving the bend outside it."""
++    axis = (HIP[0] - knee[0], HIP[1] - knee[1])
++    length = math.hypot(*axis)
++    along = tuple(v / length for v in axis)
++    normal = (-along[1], along[0])
++    width = 49.0  # thigh plus ease for the fabric
++
++    def cloth(t, side):
++        return tuple(a + t * v + side * width * n
++                     for a, v, n in zip(knee, axis, normal))
++
++    # Walk from underside to lit ridge. Cloth spills a little farther over the top.
++    edge = tuple(cloth(.40 + .035 * v - .055 * (1 - v*v), v)
++                 for v in (1., .75, .5, .25, 0., -.25, -.5, -.75, -1.))
++    return cloth, edge
++
++
+@@ -899,6 +918,7 @@
+-    # Keep the stocking's cap clear of the hem, and keep the deeper fold
+-    # behind it separate from the lit cloth over the near thigh.
+-    far = (mix(f, h, .36), offset(h, 35, -49), offset(h, 14, 48),
+-           offset(mix(f, h, .56), 0, 49), offset(f, 86, 2),
+-           offset(f, 68, -15), offset(f, 51, -26), offset(f, 54, -42),
+-           offset(f, 74, -51), offset(f, 92, -53))
++    back, far_edge = hem_section(f)
++    front, near_edge = hem_section(k)
++    # The far hem recedes under the lit plane, both returning to the same hip.
++    far = (back(.65, -1), offset(h, 35, -49), offset(h, 14, 48),
++           back(.72, 1), *far_edge)
++    # Both cloth tones share the same turning edge and hanging underside.
++    drape = (front(.63, 1.12), *near_edge, front(.49, -1.15))
+@@ -906,9 +926,3 @@
+-            offset(h, 66, 29), offset(h, -24, 72),
+-            offset(mix(k, h, .54), 0, 55), offset(mix(k, h, .30), 0, 49),
+-            offset(k, 84, 57), offset(k, 64, 48), offset(k, 51, 27),
+-            offset(k, 44, 3), offset(k, 45, -15), offset(k, 62, -24),
+-            offset(k, 84, -24), offset(mix(k, h, .33), 0, -40))
+-    # Share the outline around the knee exactly. The two values split along
+-    # a descending fold from the waist, not along a rim around the stocking.
+-    apron = (near[0], (747., 674.), (738., 724.), (720., 762.),
+-             (677., 798.), (628., 827.), near[5], *near[6:])
++            offset(h, 66, 29), offset(h, -24, 72), *drape)
++    apron = (near[0], mix(right, belt[4], .52), mix(right, h, .56),
++             front(.83, .12), front(.73, .68), *drape)
+@@ -930,2 +944,8 @@
+-    folds = (((632., 700.), (620., 725.), (580., 752.), (530., 765.)),
+-             ((689., 699.), (679., 742.), (659., 765.), (622., 784.)))
++    belt = LAYOUT["waist_band"]
++    front, _ = hem_section(NEAR_KNEE)
++    # Radial pulls from the gathers flatten over the supported thigh.
++    folds = []
++    for t, stop in ((.36, .43), (.84, .55)):
++        origin = mix(belt[-1], belt[4], t)
++        end = front(stop, t - .65)
++        folds.append((origin, mix(origin, HIP, .22), mix(end, HIP, .21), end))

@@ -465,9 +465,10 @@ did not establish a visual improvement. The [bow study](evidence/2026-12-16-bow/
 restored registration of ribbon and marks, then opened the two return bends. Both readers
 named a bow, but the tie still looks unattached to one. Neither study replaces a baseline or clears R1.
 The collar-relative tie and shoulder-scaled version both followed the collar in perturbation tests.
-Readers still found the tie floating or tangled. Suspend size adjustments. Re-enter on the seated
-figure: trace which portions of each flexed leg actually survive the skirt and stone occlusions
-before changing the pose. Keep the 3966 control for direct comparisons. Sealed material remains closed.
+Readers still found the tie floating or tangled. Suspend size adjustments. The [lap controls](evidence/2026-12-16-lap/README.md)
+separated the shins, exposed more thigh and tested six contour lines at fixed fills. Readers still
+questioned the pose. One reported crossed legs where the visible polygons are separated. Test a
+shared cloth surface supported by both thighs and the seated hip before adding more lines. Keep the 3966 control for direct comparisons. Sealed material remains closed.
 
 ### Historical checkpoint before the seated study
 

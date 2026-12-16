@@ -1,0 +1,28 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -861,0 +862,11 @@
++def bound_hem(name, intent, z, controls, edge, fill):
++    # The bound edge is part of the same sampled garment, not a second curve.
++    steps = 8
++    outline = catmull(controls, steps=steps)
++    first = controls.index(edge[0]) * steps
++    last = controls.index(edge[-1]) * steps
++    binding = outline[first:last + 1]
++    return planar(name, intent, z, outline, fill=fill,
++                  rows=[("trim", binding, "binding across the thigh at the open skirt edge")])
++
++
+@@ -892,0 +904,3 @@
++                  rows=[("free_edge", tuple(full(*p) for p in rail),
++                         "continuous stocking contour from thigh around knee to shin")
++                        for rail in (edge_a, edge_b)],
+@@ -932,2 +946,2 @@
+-        'A-fold-shadow': profile('A-fold-shadow', 'far skirt hem over the far thigh',
+-                                 .213, far, '#648080'),
++        'A-fold-shadow': bound_hem('A-fold-shadow', 'far skirt hem over the far thigh',
++                                 .213, far, far_edge, '#648080'),
+@@ -936,2 +950,2 @@
+-        'A-skirt-front': profile('A-skirt-front', 'the lit face of the skirt draping from the waist',
+-                                 .262, apron, '#bcd4c2'),
++        'A-skirt-front': bound_hem('A-skirt-front', 'the lit face of the skirt draping from the waist',
++                                 .262, apron, near_edge, '#bcd4c2'),

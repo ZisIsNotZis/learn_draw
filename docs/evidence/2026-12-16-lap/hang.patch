@@ -1,0 +1,6 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -845 +845,2 @@
+-NEAR_EXIT = (547., 1070.)
++# The relaxed shin hangs from the raised knee along gravity.
++NEAR_EXIT = (NEAR_KNEE[0], HEIGHT + 46.)
