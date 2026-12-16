@@ -568,10 +568,12 @@ The [hand and skirt study](evidence/2026-12-16-grasp/README.md) brings the palm
 in front while the fingertips turn behind the skirt. Keep hook and splay as
 controls. Only splay preserves all three gaps under ink. At triple size the
 fingers are more explicit than the reference. At frame scale the gesture
-remains uncertain and no valid pair of scores was obtained. Hold hand and
-camera fixed. Check where the bow tails, placket and belt lose continuity
-from chest to lap, separating occlusion from lost ink before testing whether
-the seated pose reads more clearly.
+remains uncertain and no valid pair of scores was obtained. The [placket study](evidence/2026-12-16-placket/README.md)
+found one continuous visible opening between ribbon and belt. Both round caps
+crossed onto foreground cloth. Keep facing for the depth-derived fabric clip.
+The whole-frame reader still finds the bow flat and the folds sparse. Hold the
+tails and body scale fixed and check whether the returning loops show their
+inside faces and pass behind the knot.
 No exposed leg belongs here (B5).
 The whole-figure gate remains open.
 Use draw check with --ref image.jpg --pane 1024 outside

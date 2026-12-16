@@ -1,0 +1,18 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/assemble_full.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/assemble_full.py
+@@ -139,0 +140 @@
++    fills = {}
+@@ -141,0 +143 @@
++        fills.setdefault(name, []).append("fill-" + html.escape(region))
+@@ -163,0 +166,8 @@
++        # A sewn band has width on the cloth. Its round caps must recede
++        # with that cloth, including where they meet an oblique foreground edge.
++        if name == "A-blouse-placket":
++            key = html.escape(name) + "-support"
++            out.append("<!-- Keep the entire placket on visible blouse fabric. -->")
++            out.append(f'<defs><clipPath id="{key}">')
++            out.extend(f'<use href="#{ref}"/>' for ref in fills[owner])
++            out.append(f'</clipPath></defs><g id="{key}-ink" clip-path="url(#{key})">')
+@@ -178,0 +189,2 @@
++        if name == "A-blouse-placket":
++            out.append('</g>')
