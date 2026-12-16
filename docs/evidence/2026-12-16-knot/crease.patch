@@ -1,0 +1,6 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/ribbon.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/ribbon.py
+@@ -97,0 +98,3 @@
++    # The entering and departing edges of the cinch separate it from the tails.
++    for label in ("wrap", "knot"):
++        marks.append((f"A-bow-{label}-crease", OWNER, "contact", grid[stations[label]], ink))

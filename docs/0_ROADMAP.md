@@ -484,8 +484,9 @@ sleeve and cuff endpoints. The [field comparison](evidence/2026-12-16-field/READ
 kept the figure byte-identical. Both backgrounds still elicited collar and arm complaints.
 The [throat study](evidence/2026-12-16-throat/README.md) removed the inherited jaw line and
 filler, sharing eleven jaw vertices with the new neck. Both reads still questioned the collar,
-bow and shoulders. The wrap and falling tail show the same face across their join. Isolate
-fold articulation from line selection at the knot, then recheck both sleeve attachments.
+bow and shoulders. The [knot comparison](evidence/2026-12-16-knot/README.md) separated two
+creases from a physical return. Neither established attachment. Use the return as a control.
+Resolve the transverse crossings between the sleeve caps and the flat blouse extensions.
 Do not infer expression or a correct seated silhouette from the absence of a complaint. Sealed material remains closed.
 
 ### Historical checkpoint before the seated study

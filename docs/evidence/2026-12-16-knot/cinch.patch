@@ -1,0 +1,20 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/ribbon.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/ribbon.py
+@@ -45,0 +46,4 @@
++    # The wide face of the cinch rolls inward at its lower lip. The free
++    # tail comes forward through a narrower throat, leaving the lip exposed.
++    yield "barrel", (-PINCH*.25, 0., PINCH*1.33, PINCH*.12, .035)
++    yield "lip", (-PINCH*.44, PINCH*1.43, PINCH*1.18, PINCH*.16, .035)
+@@ -49,0 +54,2 @@
++        if label == "knot":
++            width *= .64
+@@ -67 +73,8 @@
+-    z = .54 + .14 * (index+t)/(len(values)-1)
++    # Subdivide only the original wrap-to-knot depth interval. Preserve
++    # the depth of the pin, the two wings and both ends of the ribbon.
++    names = tuple(name for name, _ in sections())
++    start, end = names.index("wrap"), names.index("knot")
++    along = index+t
++    extra = end-start-1
++    fraction = min(1., max(0., (along-start)/(end-start)))
++    z = .54 + .14 * (along-extra*fraction)/(len(values)-1-extra)
