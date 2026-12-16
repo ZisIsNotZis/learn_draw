@@ -1,0 +1,116 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -159 +159 @@
+-        t = (i+.5)/teeth
++        t = (i+.5+.13*math.sin(i*2.4))/teeth
+@@ -164,2 +164,2 @@
+-        tip = (x+.24*dx, y)
+-        valley = (x-.5*dx, shallow-.16*dx) if i < teeth-1 else left
++        tip = (x+(.19+.08*math.cos(i*2.4))*dx,y)
++        valley = (right[0]-(i+1)*dx, shallow-(.31+.18*math.sin(i))*dx) if i < teeth-1 else left
+@@ -167,3 +167,3 @@
+-        lower.extend(fam._bezier(start, (start[0], y-.2*dx),
+-                                 (tip[0]-.12*dx, y-.26*dx), tip, 8)[1:])
+-        lower.extend(fam._bezier(tip, (x-.1*dx, y-.04*dx),
++        lower.extend(fam._bezier(start, (start[0], lerp2(start,tip,.6)[1]),
++                                 (lerp2(start,tip,.62)[0], y-.14*dx), tip, 8)[1:])
++        lower.extend(fam._bezier(tip, (lerp2(tip,valley,.36)[0], y-.04*dx),
+@@ -296,12 +296,6 @@
+-    # Measured off the reference at 4x (ref/face-4x.png): the far eye is 33 px wide and the
+-    # near eye 47, the chin is at (685,370), the far cheek is behind the hair at 616 and the
+-    # near jaw runs to 775.  The face is a three-quarter view, not a frontal oval with a
+-    # turned gaze: the far side is compressed, the near cheek bulges, and the features sit
+-    # right of the centre line.
+-    # Four landmarks drive the whole three-quarter face: chin, compressed far temple,
+-    # skull top and full near cheek.  The sampled boundary is generated below.
+-    face_ring=((686.0, 374.0), (622.0, 276.0), (690.0, 174.0), (766.0, 292.0)),
+-    eye_left=(642.0, 275.0), eye_right=(734.0, 274.0),
+-    eye_left_r=(16.0, 23.0), eye_right_r=(26.0, 25.0),
+-    bangs_anchors=((552.0, 212.0), (662.0, 116.0), (812.0, 220.0), (688.0, 292.0)),
+-    bang_teeth=5, bang_depth=(234.0, 259.0),
++    # Chin, far temple, vault and near cheek bracket the turned head.
++    face_ring=((681.,379.),(617.,277.),(704.,170.),(775.,290.)),
++    head_turn=32.,  # yaw toward the far temple
++    eye_roll=-7.,   # the far eye sits lower than the near one
++    bangs_anchors=((552.0, 212.0), (662.0, 116.0), (812.0, 220.0), (669., 263.)),
++    bang_teeth=5, bang_depth=(226., 263.),
+@@ -393,4 +387,2 @@
+-    # A generated asymmetric oval through four measured landmarks.  The far side stays
+-    # compressed while the near cheek carries the turn, so the head cannot read frontal.
+-    # Hold the far cheek out through the orbital line and soften the turn
+-    # beneath it. The asymmetrical jaw meets the same chin on both sides.
++    # The far jaw stays almost straight under the foreshortened orbit.
++    # The near cheek turns into a longer slope toward the chin.
+@@ -399,4 +391,9 @@
+-        height = chin[1] - cheek[1]
+-        shoulder = (cheek[0], cheek[1] + .69*height)
+-        tangent = lerp2(chin, (cheek[0], chin[1]), .42)
+-        return fam._bezier(cheek, shoulder, tangent, chin, 18)
++        far = cheek == far_temple
++        height = chin[1]-cheek[1]
++        dx = chin[0]-cheek[0]
++        angle = (cheek[0]+dx*(.26 if far else .33),cheek[1]+height*(.66 if far else .74))
++        lead = (cheek[0],cheek[1]+height*.37)
++        tangent = lerp2(angle,chin,.21)
++        before = (angle[0]-(tangent[0]-angle[0])*.5,angle[1]-(tangent[1]-angle[1])*.5)
++        return fam._bezier(cheek,lead,before,angle,10)+fam._bezier(
++            angle,tangent,lerp2(angle,chin,.87),chin,8)[1:]
+@@ -445,0 +443,11 @@
++def facial_axis():
++    """Locate the projected bridge and nose tip relative to the jaw."""
++    chin,far,top,near = LAYOUT["face_ring"]
++    yaw = math.radians(LAYOUT["head_turn"])
++    radius = (near[0]-far[0])/2
++    centre = lerp2(top,chin,.51)
++    bridge = (centre[0]-.66*radius*math.sin(yaw),centre[1])
++    tip = lerp2(bridge,chin,.44)
++    return bridge,(tip[0]-.27*radius*math.sin(yaw),tip[1]),chin,radius,yaw
++
++
+@@ -447,4 +455,5 @@
+-    """The nose: one short stroke where the face turns, off the centre line."""
+-    return ("A-nose", "A-face", "contact",
+-            flat_mark(catmull(((663.0, 313.0), (659.0, 319.0), (661.0, 322.0)),
+-                              steps=8, closed=False), 0.345), NOSE_SHADE)
++    # The lit bridge disappears. Only the lower turn needs a stroke.
++    _,(x,y),_,r,_ = facial_axis()
++    return ("A-nose","A-face","contact",
++            flat_mark(catmull(((x+.04*r,y-.07*r),(x,y),(x+.02*r,y+.04*r)),
++                              steps=8,closed=False),.345),NOSE_SHADE)
+@@ -454 +463 @@
+-    """Map both eyes from one lid-relative disk, narrowing the far eye in projection."""
++    """Project two orbital centres about the nose, lifting the near corner."""
+@@ -456,4 +465,10 @@
+-    for side in ("left", "right"):
+-        cx, cy = LAYOUT["eye_"+side]
+-        rx, ry = LAYOUT["eye_"+side+"_r"]
+-        outward = -1 if side == "left" else 1
++    bridge,nose,chin,r,yaw = facial_axis()
++    roll = math.radians(LAYOUT["eye_roll"])
++    for side in ("left","right"):
++        outward = -1 if side=="left" else 1
++        span = math.sin(yaw)
++        step = r*(.59+outward*.49*span)
++        cx = bridge[0]+outward*step*math.cos(roll)
++        cy = bridge[1]+outward*step*math.sin(roll)
++        rx = r*(.285+outward*.135*span)
++        ry = r*(.295+outward*.04*span)
+@@ -463 +478,4 @@
+-            return full(cx + rx*u, cy + ry*(v*(.92+.08*v) - .14*u*outward))
++            x = rx*u
++            y = ry*(v*(.91+.09*v)-.16*u*outward)
++            return full(cx+x*math.cos(roll)-y*math.sin(roll),
++                        cy+x*math.sin(roll)+y*math.cos(roll))
+@@ -474 +492 @@
+-        gx, gy = -.135, .055
++        gx, gy = -.196, .108
+@@ -476 +494 @@
+-        layer("iris", "deep upper iris in the lash shadow", .365, oval(gx,gy,.75,.90), HAIR_DEEP)
++        layer("iris", "deep upper iris in the lash shadow", .365, oval(gx,gy,.695,.805), HAIR_DEEP)
+@@ -478 +496 @@
+-              oval(gx,gy+.34,.61,.49), IRIS)
++              oval(gx,gy+.29,.575,.45), IRIS)
+@@ -506,2 +524 @@
+-    chin = LAYOUT["face_ring"][0]
+-    mouth = (chin[0]-3, chin[1]-24)
++    mouth = lerp2(nose,chin,.59)

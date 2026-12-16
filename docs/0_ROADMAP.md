@@ -491,8 +491,12 @@ but the arms still read poorly. Only the centre of each cap is seated, not a ful
 The [wind and crown study](evidence/2026-12-16-wind/README.md) joined the left curl, separated
 the trailing locks and raised the visible crown. Both reference comparisons still found a
 forward-facing, upright figure. The blouse spans nearly the same width at shoulders and belt.
-Use dome as the control. Rebuild the gesture through rib cage, shoulder line, waist and seated
-hip before more local ornament work. Use draw check with --ref image.jpg --pane 1024 outside
+The [gesture comparison](evidence/2026-12-16-gesture/README.md)
+lifted the near shoulder, gathered the blouse onto a narrower belt, tested the placket at fixed
+fills and turned the face. The profile control still reads frontal. Across all three reads the
+lower garment remains a wedge. Reconsider the layer identities over both knees and the return
+at the far hem. Check whether the coloured forms actually share the skirt support before
+redrawing them. Keep the legs covered. Use draw check with --ref image.jpg --pane 1024 outside
 the isolated build for likeness reviews. A draft-only read can test legibility but not likeness.
 Do not infer expression or a correct seated silhouette from the absence of a complaint. Sealed material remains closed.
 

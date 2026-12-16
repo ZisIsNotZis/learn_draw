@@ -1,0 +1,100 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -266 +266 @@
+-    """The A-cloth-v8 assembly, unchanged, moved into this frame."""
++    """Reuse the cropped cloth families with the shoulders of the seated figure."""
+@@ -273 +273 @@
+-    sleeve_parts = sleeve.build(bodice)
++    sleeve_parts = seated_sleeves()
+@@ -314,3 +314 @@
+-    # the waist: a gathered band across the blouse, with its peplum flaring below
+-    waist_band=((590.0, 666.0), (700.0, 660.0), (812.0, 672.0), (809.0, 700.0),
+-                (700.0, 694.0), (587.0, 700.0)),
++    turn=31.,  # chest yaw toward the raised knees
+@@ -678,0 +677,42 @@
++def chest():
++    """Turn the shoulders about the collar stands, lifting the nearer arm."""
++    left,right = (LAYOUT["collar_"+side][0] for side in ("left","right"))
++    neck = lerp2(left,right,.5)
++    yaw = math.radians(LAYOUT["turn"])
++    radius = math.dist(left,right)*2.05
++    centre = (neck[0]+radius*.22*math.sin(yaw),neck[1]+radius*.6)
++    return centre,radius,yaw
++
++
++def seated_sleeves():
++    """Cut both sleeves between the turned chest and the hanging upper arms."""
++    centre,r,yaw = chest()
++    from ..parts.frames import HEIGHT as crop_height
++    result = {}
++    for side,sign,pattern in (("left",-1,sleeve.LEFT),("right",1,sleeve.RIGHT)):
++        x = centre[0]+sign*r*math.cos(yaw)
++        y = centre[1]-sign*r*.22*math.sin(yaw)
++        # The far upper arm foreshortens as it passes behind the rib cage.
++        length = r*(1.32+sign*.26*math.sin(yaw))
++        cuff = (x+sign*length*.29,y+length)
++        origin = full(x,y)
++        seat = Point(origin.u-CROP_SHIFT[0],origin.v-CROP_SHIFT[1])
++        spec = dict(pattern,cuff_xy=(cuff[0]-CROP_SHIFT[0],
++                                   cuff[1]-HEIGHT+CROP_SHIFT[1]+crop_height),
++                    z=.305+sign*.036*math.sin(yaw))
++        result.update(sleeve._sleeve("A-"+side,spec,seat))
++    return result
++
++
++def belt(v,drop):
++    """The belt wraps across the forward side of the loaded hip."""
++    _,knee,hip = LAYOUT["lap_supports"]
++    shoulder,r,yaw = chest()
++    pivot = lerp2(hip,knee,.44)
++    half = .78*r*math.cos(yaw)
++    x = pivot[0]+(2*v-1)*half
++    y = pivot[1]-r*(1.19-.35*drop)
++    y += (hip[1]-knee[1])*.2*(v-.5)+r*.09*math.sin(math.pi*v)
++    return x,y
++
++
+@@ -680,13 +720,9 @@
+-    """The gathered belt receives the lower edge of the blouse."""
+-    L = LAYOUT
+-    band = planar("A-waist-band", "the gathered waist tone, without a boxed perimeter", 0.32,
+-                  catmull(L["waist_band"]), rows=[], fill=CREAM_SHADE,
+-                  authored=(("band_left", L["waist_band"][0]),
+-                            ("band_right", L["waist_band"][2])))
+-    gathers = []
+-    for i in range(6):
+-        x = 606.0 + 33.0 * i
+-        gathers.append((f"A-waist-gather-{i}", "A-waist-band", "fold_edge",
+-                        flat_mark((full(x, 664.0 + 2.0 * (i % 2)),
+-                                   full(x + 3.0, 706.0 - 2.0 * (i % 3))), 0.325), FOLD_INK))
+-    return {band.name: band}, gathers
++    # The belt turns toward the near hip. Only its upper and lower rims carry ink.
++    rims = [tuple(full(*belt(i/24,t)) for i in range(25)) for t in (0,1)]
++    anchor = rims[0][12]
++    slope = .00009*math.sin(chest()[2])
++    band = planar("A-waist-band","belt wrapping around the seated pelvis",
++                  .32-slope*anchor.u,rims[0]+rims[1][::-1],fill=CREAM_SHADE,
++                  grad=(slope,0.),rows=[("contact",rim,why) for rim,why in zip(
++                      rims,("blouse gathers into the belt","skirt leaves the belt"))])
++    return {band.name:band}, []
+@@ -699,2 +735 @@
+-    waist = LAYOUT["waist_band"]
+-    left,right = (lerp2(waist[i],waist[-1-i],.46) for i in (0,2))
++    left,right = belt(0,.42),belt(1,.42)
+@@ -708 +743,2 @@
+-        x,y = lerp2(left,right,v)
++        # Gather the blouse slightly inside the belt ends.
++        x,y = belt(.02+.96*v,.42)
+@@ -714,2 +750,4 @@
+-        depth = a[2]*(1-v)+b[2]*v - .028*span
+-        return px,py,depth*(1-u)+.304*u
++        # The upper seam rolls away from the planes of both sleeve caps.
++        turn = v*v*(3-2*v)
++        depth = a[2]*(1-turn)+b[2]*turn - .032*span
++        return px,py,depth*(1-u)+(.301+.008*v)*u
+@@ -727 +764,0 @@
+-    left, right = LAYOUT["waist_band"][-1], LAYOUT["waist_band"][3]
+@@ -738,2 +775 @@
+-    gather = lerp2(left, right, v)
+-    gather = (gather[0], gather[1] - 15)
++    gather = belt(v,.58)

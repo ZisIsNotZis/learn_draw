@@ -1,0 +1,34 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -759,0 +760,31 @@
++    # The opening follows the forward meridian of the turned rib cage.
++    # Sample on the actual two triangles of each cloth cell, including depth.
++    def on_shirt(u,v):
++        a,b = u*(len(cloth.grid)-1),v*(len(cloth.grid[0])-1)
++        i,j = min(int(a),len(cloth.grid)-2),min(int(b),len(cloth.grid[0])-2)
++        p,q = cloth.grid[i][j:j+2]
++        r,s = cloth.grid[i+1][j:j+2]
++        h,w = a-i,b-j
++        return tuple((1-max(h,w))*x+max(w-h,0)*y+max(h-w,0)*z+min(h,w)*t
++                     for x,y,z,t in zip(p,q,r,s))
++
++    def front(u):
++        return .5-math.sin(chest()[2])*(.29+.13*u)
++    lines.append(("A-blouse-placket",cloth.name,"hem",
++                  tuple(on_shirt(i/96,front(i/96)) for i in range(97)),CUFF_NAVY))
++    # Short compression folds at the two sides of the opening. They splay
++    # away from the gathered foot, with more room on the near side.
++    for sign,side in ((-1,"far"),(1,"near")):
++        def pleat(t):
++            u = 1-(.31+.045*sign)*t
++            v = front(u)+sign*(.095+.075*t+.032*math.sin(math.pi*2*t))
++            return on_shirt(u,v)
++        lines.append(("A-blouse-tuck-"+side,cloth.name,"contact",
++                      tuple(pleat(i/40) for i in range(41)),FOLD_INK))
++        for i in range(2):
++            def pinch(t):
++                u = .9-.12*i+(.035+.019*sign)*t*t
++                v = front(u)+sign*t*(.108+.026*i)
++                return on_shirt(u,v)
++            lines.append((f"A-blouse-pinch-{side}-{i}",cloth.name,"fold_edge",
++                          tuple(pinch(k/16) for k in range(17)),FOLD_INK))
