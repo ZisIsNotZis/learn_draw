@@ -1,0 +1,60 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -1092,17 +1092,34 @@
+-    start = min(range(len(far)),key=lambda i:far_turn(2*i/(len(far)-1)))
+-    turn = 2*start/(len(far)-1)
+-    def tension(t):
+-        # Sample within the same triangle pair as the underlying dark cloth.
+-        u = (turn+(1-turn)*.66*t)*(len(train)-1)/2
+-        v = (far_turn(turn)*(1-t)+.48*t)*(len(train[0])-1)
+-        i,j = int(u),int(v)
+-        h,w = u-i,v-j
+-        a,b = train[i][j:j+2]
+-        c,d = train[i+1][j:j+2]
+-        return tuple((1-max(h,w))*p+max(w-h,0)*q+max(h-w,0)*r+min(h,w)*s
+-                     for p,q,r,s in zip(a,b,c,d))
+-    # Valley lines travel down the cloth from the knee and hip gathers.
+-    # Marks begin at the bend and are occluded by the independent overskirt.
+-    valleys = [(f"A-skirt-valley-{name}", "A-skirt-teal", "fold_edge",
+-                tuple(row[j] for row in train[len(train)//2:]),FOLD_INK)
+-               for j,name in zip(TRAIN_VALLEYS,("knee","hip"))]
++    def thread(start, end):
++        # Follow a pull in material coordinates, splitting at every edge
++        # of the actual triangle pair, including the diagonal u-v = integer.
++        a,b = start
++        c,d = end
++        cuts = {0.,1.}
++        for x,y in ((a,c),(b,d),(a-b,c-d)):
++            for k in range(min(x,y)+1,max(x,y)):
++                cuts.add((k-x)/(y-x))
++        for t in sorted(cuts):
++            u,v = a+t*(c-a),b+t*(d-b)
++            i,j = min(int(u),len(train)-2),min(int(v),len(train[0])-2)
++            h,w = u-i,v-j
++            p,q = train[i][j:j+2]
++            r,s = train[i+1][j:j+2]
++            yield tuple((1-max(h,w))*x+max(w-h,0)*y+max(h-w,0)*z+min(h,w)*l
++                        for x,y,z,l in zip(p,q,r,s))
++
++    # The pale facing and the train share rows but drift laterally.
++    # Locate the thread just beneath the tip, on the covered side.
++    turn = min(range(len(far)),key=lambda i:far_turn(2*i/(len(far)-1)))
++    under = max(j for j,p in enumerate(train[turn]) if p[0]<=far[turn][-1][0])
++    bend = len(train)//2
++    release = turn-bend
++    knee,hip = TRAIN_VALLEYS
++    falls = []
++    for label,origin in (("knee",(bend+release//2,knee)),("hip",(turn,hip))):
++        i,j = origin
++        # Pull down into the deep crease and out along the narrow return.
++        for side,end in (("valley",(i+release,j)),("lip",(i+release//2,j+2))):
++            falls.append((f"A-skirt-{side}-{label}","A-skirt-teal","fold_edge",
++                          tuple(thread(origin,end)),FOLD_INK))
++    # The transverse tension and the knee drop meet at one material knot.
++    tension = tuple(thread((turn,under),(bend+release//2,knee)))
+@@ -1115 +1132 @@
+-             tuple(tension(i/48) for i in range(49)),FOLD_INK)] + [
++             tension,FOLD_INK)] + [
+@@ -1119 +1136 @@
+-    ] + valleys
++    ] + falls

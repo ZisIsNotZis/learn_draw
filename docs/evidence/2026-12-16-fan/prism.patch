@@ -1,0 +1,63 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -336,21 +336,36 @@
+-def glint():
+-    """A prismatic shaft crossing the picture plane, independent of cloth depth."""
+-    # In its own frame the shaft advances steadily, while a folded edge
+-    # sends alternating corners out to either side. No skirt landmarks.
+-    start = (.29*WIDTH,.625*HEIGHT)
+-    end = (.54*WIDTH,1.09*HEIGHT)
+-    dx,dy = end[0]-start[0],end[1]-start[1]
+-    length = math.hypot(dx,dy)
+-    left,right = [],[]
+-    for i in range(13):
+-        t = i/12
+-        x,y = lerp2(start,end,t)
+-        turn = .13*length*math.sin(math.pi*t)
+-        bend = turn*(.58+math.sin(5*math.pi*t))
+-        width = length*(.07+.07*math.sin(math.pi*(t+.1)))
+-        for rail,sign in ((left,-1),(right,1)):
+-            edge = bend + sign*width*(1+.19*math.sin(7*math.pi*t+sign))
+-            rail.append((x-dy/length*edge, y+dx/length*edge))
+-    return dict(name="A-rose-amber-light",intent="a single rose shaft turning to amber across the folds",
+-                axis=(start,end),rim=left+right[::-1],
+-                stops=((0,"#e56155"),(.54,"#dc5048"),(.81,"#e2ad4b"),(1,"#eba940")))
++def prisms():
++    """Faceted foreground reflections, laid out in the camera plane."""
++    def flare(name, intent, start, end, span, spectrum, sign):
++        a,b = start
++        dx,dy = end[0]-a,end[1]-b
++        length = math.hypot(dx,dy)
++        banks = ([],[])
++        # A broken reflection steps sideways at each ripple. The two
++        # banks share its phase but flare more widely on the outside.
++        for i in range(13):
++            t = i/12
++            phase = 4*math.pi*t
++            bend = sign*(.57*math.sin(phase)+.27*math.sin(2*phase))
++            radius = (.44+.55*math.sin(math.pi*t)**.6)
++            for bank,side in zip(banks,(-1,1)):
++                offset = span*(bend+side*radius*(1+.23*side*math.cos(phase)))
++                bank.append((a+dx*t-dy*offset/length,b+dy*t+dx*offset/length))
++        return dict(name=name,intent=intent,axis=(start,end),rim=banks[0]+banks[1][::-1],
++                    stops=tuple((i/(len(spectrum)-1),tone) for i,tone in enumerate(spectrum)))
++
++    # Warm and cool reflections open toward opposite lower corners.
++    # A short blue echo shares the warm axis and dies away above the train.
++    w,h = WIDTH,HEIGHT
++    source = (.32*w,.63*h)
++    foot = (.50*w,1.09*h)
++    echo = (.46*w,source[1])
++    reach = lerp2(source,foot,.36)
++    return (
++        flare("A-rose-amber-light","rose reflection breaking into amber toward the foot",
++              source,foot,.105*w,("#dc7671","#df5056","#d96559","#edb648","#e69345"),1),
++        flare("A-ice-light","blue echo beside the upper rose facet",
++              echo,(echo[0]+reach[0]-source[0],reach[1]),.055*w,
++              ("#809be0","#619bc8","#32617a"),-1),
++        flare("A-mint-light","cool reflection spilling inward from the opposite edge",
++              (.88*w,.75*h),(.78*w,1.09*h),.086*w,
++              ("#4288a0","#52d0bf","#43db97","#9cd834"),-1))
+@@ -1283 +1298 @@
+-    return dict(parts=parts, sheet_marks=tuple(marks), field=tuple(field()), lights=(), meta=meta)
++    return dict(parts=parts, sheet_marks=tuple(marks), field=tuple(field()), lights=prisms(), meta=meta)

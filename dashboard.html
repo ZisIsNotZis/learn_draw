@@ -5,14 +5,14 @@
 *{box-sizing:border-box}body{margin:auto;padding:0 5vw 5em;max-width:1250px;background:#faf7ef;color:#183b3b;font:16px/1.8 system-ui,sans-serif}header,footer{display:flex;gap:1em;justify-content:space-between;flex-wrap:wrap;padding:1em 0;border-bottom:1px solid #9daaa1}a{color:inherit;text-underline-offset:5px}strong,small{color:#983d24}h1,h2{font-family:serif;line-height:1.24;margin:.45em 0}h1{font-size:clamp(36px,5vw,68px)}h2{font-size:30px}h3,p{margin:.5em 0}section{padding:2em 0;border-bottom:1px solid #9daaa1}.spread,.gallery{display:grid;gap:2em;grid-template-columns:1.2fr 1fr;align-items:center}.gallery{grid-template-columns:repeat(3,1fr);gap:1em;align-items:start}article{padding:1.4em;background:#e3ebe3;border-left:4px solid #42766a}figure{margin:0}img{display:block;width:100%;aspect-ratio:4/3;object-fit:contain;background:#eae5d9}figcaption{padding:.5em 0}summary{cursor:pointer;font-weight:bold}details{padding:.7em 0}nav{display:flex;gap:1em}small{letter-spacing:.1em}ol{padding-left:1.4em}li{padding:.25em 0}@media(max-width:740px){.spread,.gallery{grid-template-columns:1fr;gap:1em}section{padding:1.6em 0}}
 #archive{padding:1.6em 0}#archive>details{border-bottom:1px solid #9daaa1}#archive>details>summary{padding:.35em 0}#archive section:last-child{border:0}summary:hover,summary:focus-visible{color:#983d24}
 </style>
-<header><b>learn_draw　/　绘画研究室</b><nav><a href="#gallery">小展</a><a href="#drape">实验</a><a href="#archive">记录</a><a href="#road">路线</a></nav></header>
+<header><b>learn_draw　/　绘画研究室</b><nav><a href="#gallery">小展</a><a href="#fan">实验</a><a href="#archive">记录</a><a href="#road">路线</a></nav></header>
 <main>
 <section class="spread"><div><small>研究手记　·　2026 年 12 月 16 日</small>
 <h1>画出重量落在哪里</h1>
 <p>手提起壶，书页托住镜框。换个角度，谁在承重、谁挡住谁，还能一眼看清吗？</p>
 <p>我们从一幅动漫肖像学起，把画法写成可复用的 SVG 与 CSS。最终要合上参考，凭陌生题意独立作画，直至能组织星夜般复杂的光、节奏与空间。</p></div>
 <article><strong>人物关卡仍开放</strong><h2>隔着长裙，能看出坐姿吗？</h2>
-<p>下巴到腰带的距离和原画接近。把裙面从斜坡改成横铺，两位读者仍觉得人物直立。接下来会检查裙褶线怎样影响人对膝盖和受力方向的判断。</p><a href="#drape">查看坐姿实验 ↓</a></article></section>
+<p>膝下褶线已经从同一个受力点展开，读者仍觉得裙面像一整块。透色实验揭示了另一个问题，画在深裙上的凹褶竟比周围布料更亮。</p><a href="#fan">查看线与透色的对照 ↓</a></article></section>
 <section id="gallery"><small>01　/　已获小展认可</small><h2>三种支承</h2>
 <p>点图放大。三幅的主题都被读出，桶提梁具体如何扣住挂点仍不清楚。</p>
 <div class="gallery">
@@ -21,18 +21,21 @@
 <figure><a href='docs/evidence/2026-11-30-suspended/artwork.png'><img src='docs/evidence/2026-11-30-suspended/artwork.png' alt='挂钉承受空桶的重量'></a><figcaption><b>雨停以后</b>　挂钉承受空桶的重量</figcaption></figure>
 </div>
 <details><summary>如何复核这三幅画？</summary>隔离构建中，《暮前浇水》和《雨停以后》用 Python 3.11 通过复验。《借光》在 3.11 下 SVG 字节不同，按约定换用 3.14 后，两次独立构建的 SVG 与构造清单均逐字节吻合。<a href="docs/evidence/2026-11-30-r4-gallery/README.md">小展记录与复建入口</a></details></section>
-<section class="spread" id="drape"><div><small>02　/　腰与双膝</small>
-<h2>人显得大，要缩小整个人吗？</h2>
-<p>原画从下巴到腰带下缘约 350，试稿为 340。腰带宽度也只差约 2。统一缩小会让这两处偏差更大。</p>
-<p>试稿中，裙子从双膝向腰间斜着升起。固定腰带和膝盖，让布料先横铺，再向腰间收拢。前四个测量点的高度差从约 49 减到 4。浅布随之变窄，深裙仍然占据大片画面。</p>
-<a href="docs/evidence/2026-12-16-drape/README.md">查看支点、布面翻转与两次独立读图</a></div>
-<article><h3>从左向右看裙面上缘</h3>
-<svg viewBox="0 0 320 155" role="img" aria-label="六个投影位置，原来的斜坡变成先平后陡。纵向夸大以便看清差别。">
-<!-- The two profiles connect measured intersections of the visible cloth. -->
-<g fill="none" stroke-width="3"><polyline id="slope-profile" points="18.0,107.0 86.4,84.4 144.0,65.3 201.6,46.1 244.8,31.7 273.6,22.2" stroke="#944963" stroke-dasharray="6 4"/>
-<polyline id="settled-profile" points="18.0,113.3 86.4,111.5 144.0,110.1 201.6,108.1 244.8,72.0 273.6,32.0" stroke="#176860"/></g>
-<g font-size="13"><text x="81" y="62" fill="#944963">原先的斜坡</text><text x="96" y="141" fill="#176860">横铺后</text><text x="274" y="19" fill="#315466">腰侧</text></g></svg>
-<p>六处截线均取自遮挡后的布边。纵向放大以便比较。图中折点不代表骨骼位置。</p></article></section>
+<section class="spread" id="fan"><div><small>02　/　裙褶的方向和明暗</small>
+<h2>凹下去的褶，怎么变成了亮线？</h2>
+<p>先固定衣片，让牵拉线和两条垂褶在膝下相遇。再固定线稿，叠上三束透色。两位读者都觉得彩色折角打断了裙面。腰带附近的像素完全相同，视觉上的干扰却延伸到了腰部。</p>
+<p>灰墨在浅布上是暗线，落在深裙上就成了亮线。透色又削弱了它和底布的差别。下一步会分开处理凹褶和受光边，先在无光稿上核验。</p>
+<a href="docs/evidence/2026-12-16-fan/README.md">查看遮挡检查、四次读图和实验限制</a></div>
+<article><h3>近膝褶谷和相邻布面的颜色</h3>
+<svg viewBox="0 0 320 166" role="img" aria-label="无光时褶线比深蓝布面亮，叠光后变成两种接近的粉色。">
+<!-- Enlarge measured colour samples without showing an unapproved drawing. -->
+<g font-size="13" text-anchor="middle" fill="#315466"><text x="118" y="19">褶线上</text><text x="240" y="19">右侧三格</text>
+<text x="29" y="63">无光</text><text x="29" y="128">叠光</text></g>
+<rect id="knee-ink" x="59" y="31" width="120" height="54" fill="#3c5d6c"/>
+<rect id="knee-cloth" x="179" y="31" width="120" height="54" fill="#29546a"/>
+<rect id="knee-screen-ink" x="59" y="96" width="120" height="54" fill="#e39e9f"/>
+<rect id="knee-screen-cloth" x="179" y="96" width="120" height="54" fill="#df989d"/>
+</svg><p>同一对位置的颜色放大示意，含浏览器的边缘混色。这里只能检验明暗方向，坐姿仍须看整图。</p></article></section>
 <div id="archive"><h2>按问题回看实验</h2>
 <details><summary>肩袖、颈部与胸结</summary>
 <section class="spread" id="shoulder"><div><small>前序研究　/　肩袖</small>
@@ -62,7 +65,19 @@
 <p>一位读者认出蝴蝶结和两条尾带，仍觉得尾带接得不自然。另一位没提到结饰。视觉连接尚未得到确认。</p><a href="docs/evidence/2026-12-16-ribbon/README.md">查看缎带验证记录</a></div>
 <article><h3>从后向前读布带</h3><ol><li>长尾从左侧绕回领口。</li><li>布先向左再向右折出两翼。</li><li>结心绕到前面，短尾顺势垂下。</li></ol><p>检查了 133 排截面的连续性和领片接点。对照 98 项场景记录，只有缎带与两片衣领改变。</p></article></section>
 </details>
-<details><summary>长裙、坐姿与手臂</summary><section class="spread" id="boundary"><div><small>前序研究　/　同色面的接缝</small>
+<details><summary>长裙、坐姿与手臂</summary><section class="spread" id="drape"><div><small>前序研究　/　腰与双膝</small>
+<h2>人显得大，要缩小整个人吗？</h2>
+<p>原画从下巴到腰带下缘约 350，试稿为 340。腰带宽度也只差约 2。统一缩小会让这两处偏差更大。</p>
+<p>试稿中，裙子从双膝向腰间斜着升起。固定腰带和膝盖，让布料先横铺，再向腰间收拢。前四个测量点的高度差从约 49 减到 4。浅布随之变窄，深裙仍然占据大片画面。</p>
+<a href="docs/evidence/2026-12-16-drape/README.md">查看支点、布面翻转与两次独立读图</a></div>
+<article><h3>从左向右看裙面上缘</h3>
+<svg viewBox="0 0 320 155" role="img" aria-label="六个投影位置，原来的斜坡变成先平后陡。纵向夸大以便看清差别。">
+<!-- The two profiles connect measured intersections of the visible cloth. -->
+<g fill="none" stroke-width="3"><polyline id="slope-profile" points="18.0,107.0 86.4,84.4 144.0,65.3 201.6,46.1 244.8,31.7 273.6,22.2" stroke="#944963" stroke-dasharray="6 4"/>
+<polyline id="settled-profile" points="18.0,113.3 86.4,111.5 144.0,110.1 201.6,108.1 244.8,72.0 273.6,32.0" stroke="#176860"/></g>
+<g font-size="13"><text x="81" y="62" fill="#944963">原先的斜坡</text><text x="96" y="141" fill="#176860">横铺后</text><text x="274" y="19" fill="#315466">腰侧</text></g></svg>
+<p>六处截线均取自遮挡后的布边。纵向放大以便比较。图中折点不代表骨骼位置。</p></article></section>
+<section class="spread" id="boundary"><div><small>前序研究　/　同色面的接缝</small>
 <h2>没有画线，帽檐上怎么会有线？</h2>
 <p>两片布共用一条边。裁切后，一侧仍是一条长边，另一侧多了一个交点。浏览器在填色时可能留下极细的缝。</p>
 <p>仅抵消端点相同的边，帽檐内部的异色样本从 437 个变成 439 个。先在交点拆开长边，再逐段抵消，检查的 54,626 个点全部回到指定颜色。深裙也有同样的结果。</p>
@@ -306,5 +321,5 @@
 </div>
 <section id="road"><small>03　/　路线与投入</small><h2>从临摹到独立创作</h2>
 <div class="gallery"><div><strong>当前 · 画清人物</strong><p>先看姿态、肩腕连接、服饰和表情能否读懂。保留旧稿，未过评审的试稿不展示。</p></div><div><b>下一步 · 改变姿势</b><p>换动作和视角后，接触点要跟着动，不能穿插，也要认得出同一个人。</p></div><div><b>终点 · 面对新题</b><p>凭意图完成原创插画。小品提供局部证据，封存题仍隔离，完整作品由本人评判。</p></div></div>
-<p>本轮在本地 CPU 上检查九组支点变化，淘汰了会让布面翻转的方案。隔离重建一幅整图，11 项测试用时 129 秒，两次浏览器输出一致，两人独立读图。通用测试通过 84 项，两项可选告警缺少依赖。当前无需协助，封存题须另行释放。</p></section>
+<p>本轮在本地 CPU 上重建两版整图，每版 11 项测试用时约 118–132 秒，各做两次浏览器检查，共四次独立读图和一次执行复核。通用测试通过 84 项，两项可选告警缺少依赖。当前无需协助，封存题须另行释放。</p></section>
 </main><footer><a href="docs/project-status.md">证据索引</a><a href="docs/what-a-stranger-can-do.md">亲手改一次姿态</a><a href="#">返回顶部 ↑</a></footer></html>
