@@ -462,9 +462,9 @@ drawing iterations are not repaired.
 [seated study](../.scratch/3966-figure/README.md) reproduced from code alone, including SVG and
 PNG under CPython 3.14. A new reader still questioned the pose. The [wrist study](evidence/2026-12-16-wrist/README.md)
 did not establish a visual improvement. The [bow study](evidence/2026-12-16-bow/README.md)
-restored registration of ribbon and marks, but the bow still reads ambiguously. Neither study replaces
-a baseline or clears R1. Investigate why the lobe returns and hanging ends compete with the tie at
-the collar, preserving the corrected attachment of lines to cloth. Sealed material remains closed.
+restored registration of ribbon and marks, then opened the two return bends. Both readers
+named a bow, but the tie still looks unattached to one. Neither study replaces a baseline or clears R1.
+Derive the tie station from the collar leaves, keeping the ribbon, marks and anchor together. Sealed material remains closed.
 
 ### Historical checkpoint before the seated study
 

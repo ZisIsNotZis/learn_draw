@@ -1,0 +1,14 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/parts/bow.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/parts/bow.py
+@@ -91,7 +91,10 @@
+     n = _perp(a)
+     out_start = _add(knot, _mul(n, separation / 2))
+     in_end = _add(knot, _mul(n, -separation / 2))
+-    turn = _fold_turn(tip, a, n, separation)
++    # The tie gathers both limbs. At the free turn they fan apart so the
++    # inside edge still has room to turn around a half-width of daylight.
++    radius = HALF_WIDTH * 1.5
++    turn = _fold_turn(tip, a, n, 2 * radius)
+     out_end, in_start = turn[0], turn[-1]
+     return [
+         fam._bezier(out_start, _add(out_start, _mul(a, 18.0)), _sub(out_end, _mul(a, 12.0)), out_end, 10),
