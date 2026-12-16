@@ -1,0 +1,63 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/hat.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/hat.py
+@@ -42,0 +43,3 @@
++    # A fuller felt shoulder rises from the unchanged seat ring.
++    dome = .505*radius
++    power = .74
+@@ -46 +49 @@
+-        cap.append(ring(opening*cos(theta), thickness + .465*radius*sin(theta)))
++        cap.append(ring(opening*max(0.,cos(theta))**power if j<10 else 0., thickness + dome*sin(theta)))
+@@ -52,3 +55,3 @@
+-    def rosette(name, index, level, size):
+-        # Gather the base at one vertex on the crown. Scallops spread
+-        # tangentially, curling out from the crown as the cloth rises.
++    def rosette(name,index,level,size):
++        # A gathered fabric puff rises along the crown normal. The tangent
++        # ring at its base touches the felt at exactly the fastening point.
+@@ -55,0 +59 @@
++        theta = pi*level/20
+@@ -57,17 +61,22 @@
+-        elevation = pi*level/20
+-        base_height = thickness + .465*radius*sin(elevation)
+-        base_radius = opening*cos(elevation)
+-        rows = [(root,)*25]
+-        for j in range(1, 6):
+-            t = j/5
+-            row = []
+-            for k in range(25):
+-                s = k/12-1
+-                scallop = 1 + .095*cos(3*pi*s)
+-                h = size*t*scallop*(1-.37*s*s)
+-                lateral = size*s*sqrt(t)*.65
+-                radial = base_radius + size*t*(.6+.16*s*s)
+-                row.append(project(radial*cos(phase)-lateral*sin(phase),
+-                                   radial*sin(phase)+lateral*cos(phase), base_height+h))
+-            rows.append(tuple(row))
+-        panel(name, "gathered rose cloth pinned to the crown", tuple(rows), rose)
++        rho = opening*cos(theta)**power
++        altitude = thickness + dome*sin(theta)
++        dr = -opening*power*sin(theta)*cos(theta)**(power-1)
++        dh = dome*cos(theta)
++        length = sqrt(dr*dr+dh*dh)
++        nr,nh = dh/length,-dr/length
++        rows = [(root,)*33]
++        for j in range(1,13):
++            t = pi*j/12
++            section = []
++            for k in range(32):
++                phi = 2*pi*k/32
++                folds = 1 + .085*cos(4*phi)*sin(t)
++                along = size*(1-cos(t))*.7
++                around = size*sin(t)*cos(phi)*folds
++                across = size*sin(t)*sin(phi)*folds*.84
++                radial = rho + along*nr-across*nh
++                h = altitude + along*nh+across*nr
++                section.append(project(radial*cos(phase)-around*sin(phase),
++                                       radial*sin(phase)+around*cos(phase),h))
++            rows.append(tuple(section+section[:1]) if j < 12 else (section[0],)*33)
++        panel(name,"rounded cloth gathered into a single crown fastening",tuple(rows),rose)
+@@ -75,2 +84,2 @@
+-    rosette("A-hat-puff-top", 44, 2, .18*radius)
+-    rosette("A-hat-puff-right", 68, 2, .19*radius)
++    rosette("A-hat-puff-top",41,3,.122*radius)
++    rosette("A-hat-puff-right",68,3,.133*radius)

@@ -3,15 +3,16 @@
 <title>绘画研究室 · learn_draw</title>
 <style>
 *{box-sizing:border-box}body{margin:auto;padding:0 5vw 5em;max-width:1250px;background:#faf7ef;color:#183b3b;font:16px/1.8 system-ui,sans-serif}header,footer{display:flex;gap:1em;justify-content:space-between;flex-wrap:wrap;padding:1em 0;border-bottom:1px solid #9daaa1}a{color:inherit;text-underline-offset:5px}strong,small{color:#983d24}h1,h2{font-family:serif;line-height:1.24;margin:.45em 0}h1{font-size:clamp(36px,5vw,68px)}h2{font-size:30px}h3,p{margin:.5em 0}section{padding:2em 0;border-bottom:1px solid #9daaa1}.spread,.gallery{display:grid;gap:2em;grid-template-columns:1.2fr 1fr;align-items:center}.gallery{grid-template-columns:repeat(3,1fr);gap:1em;align-items:start}article{padding:1.4em;background:#e3ebe3;border-left:4px solid #42766a}figure{margin:0}img{display:block;width:100%;aspect-ratio:4/3;object-fit:contain;background:#eae5d9}figcaption{padding:.5em 0}summary{cursor:pointer;font-weight:bold}details{padding:.7em 0}nav{display:flex;gap:1em}small{letter-spacing:.1em}ol{padding-left:1.4em}li{padding:.25em 0}@media(max-width:740px){.spread,.gallery{grid-template-columns:1fr;gap:1em}section{padding:1.6em 0}}
+#archive{padding:1.6em 0}#archive>details{border-bottom:1px solid #9daaa1}#archive>details>summary{padding:.35em 0}#archive section:last-child{border:0}summary:hover,summary:focus-visible{color:#983d24}
 </style>
-<header><b>learn_draw　/　绘画研究室</b><nav><a href="#gallery">小展</a><a href="#study">实验</a><a href="#road">路线</a></nav></header>
+<header><b>learn_draw　/　绘画研究室</b><nav><a href="#gallery">小展</a><a href="#wind">实验</a><a href="#archive">记录</a><a href="#road">路线</a></nav></header>
 <main>
 <section class="spread"><div><small>研究手记　·　2026 年 12 月 16 日</small>
 <h1>画出重量落在哪里</h1>
 <p>手提起壶，书页托住镜框。换个角度，谁在承重、谁挡住谁，还能一眼看清吗？</p>
 <p>我们从一幅动漫肖像学起，把画法写成可复用的 SVG 与 CSS。最终要合上参考，凭陌生题意独立作画，直至能组织星夜般复杂的光、节奏与空间。</p></div>
 <article><strong>人物关卡仍开放</strong><h2>隔着长裙，能看出坐姿吗？</h2>
-<p>参考图下缘是深色长裙和飘带。露腿的坐姿变式帮助检查遮挡，却改变了原画的服饰。长裙试稿已恢复深色裙身，腰部和裙褶仍难读。胸结与领片已经接上，读者仍觉得尾带脱节。腕掌外缘已接通，仍有读者觉得手臂脱袖。</p><a href="#shoulder">查看肩袖实验 ↓</a></article></section>
+<p>原画中的人物侧身而坐。两位对照原画的读者都觉得试稿像正面直立。现在衣身在肩部宽约 227，腰部仍有 222。下一轮从肩线、收腰和髋部承重一起检查动作。</p><a href="#wind">查看帽发实验 ↓</a></article></section>
 <section id="gallery"><small>01　/　已获小展认可</small><h2>三种支承</h2>
 <p>点图放大。三幅的主题都被读出，桶提梁具体如何扣住挂点仍不清楚。</p>
 <div class="gallery">
@@ -20,7 +21,19 @@
 <figure><a href='docs/evidence/2026-11-30-suspended/artwork.png'><img src='docs/evidence/2026-11-30-suspended/artwork.png' alt='挂钉承受空桶的重量'></a><figcaption><b>雨停以后</b>　挂钉承受空桶的重量</figcaption></figure>
 </div>
 <details><summary>如何复核这三幅画？</summary>隔离构建中，《暮前浇水》和《雨停以后》用 Python 3.11 通过复验。《借光》在 3.11 下 SVG 字节不同，按约定换用 3.14 后，两次独立构建的 SVG 与构造清单均逐字节吻合。<a href="docs/evidence/2026-11-30-r4-gallery/README.md">小展记录与复建入口</a></details></section>
-<section class="spread" id="shoulder"><div><small>最新研究　/　肩袖</small>
+<section class="spread" id="wind"><div><small>02　/　帽子与风中的长发</small>
+<h2>后发让开，露出的是帽冠吗？</h2>
+<p>左边的卷梢从鬓发连续分出，右边的长发分成两束。发束之间露出了背景，但让出的面积主要落在帽檐底面。直到调整帽冠弧度，帽冠才露出更多。</p>
+<p>读者仍觉得长卷像一根孤立的带子。对照原画后，更大的分歧在于人物的朝向。先检查全身动作，暂缓调整花饰。</p>
+<a href="docs/evidence/2026-12-16-wind/README.md">查看轮廓、面积与八份读图结论</a></div>
+<article><h3>画框内能看见多少帽冠？</h3>
+<p>左卷　7,903</p><div style="height:14px;background:#c7d9d3"><div style="width:68.46%;height:100%;background:#394b68"></div></div>
+<p>分束　7,929</p><div style="height:14px;background:#c7d9d3"><div style="width:68.68%;height:100%;background:#394b68"></div></div>
+<p>帽冠隆起　11,544</p><div style="height:14px;background:#394b68"></div>
+<p>只统计帽冠填色面积，单位为画面坐标的平方。三稿的脸部可见面积相同。</p></article></section>
+<div id="archive"><h2>按问题回看实验</h2>
+<details><summary>肩袖、颈部与胸结</summary>
+<section class="spread" id="shoulder"><div><small>前序研究　/　肩袖</small>
 <h2>为什么画在一起的肩和袖会分开？</h2>
 <p>旧衣身的肩点与袖山在纸面重合，实际却一前一后。两块补宽衣身的布还穿过了袖子。现在一片布从两个袖山延伸到腰带，穿插消失了。</p>
 <p>两位读者仍看不清手臂与躯干的关系。袖山中心已经接上，整圈袖窿尚未验证。接下来检查最显眼的帽檐和头发怎样影响人物轮廓。</p>
@@ -42,52 +55,12 @@
 <article><h3>结心被挡住了吗？</h3>
 <p>把缎带按折叠顺序拆开计量，中央包结和下垂尾带都露出了正面。它们颜色相同，交界处没有折痕，容易连成一条。</p>
 <p><strong>实验设想</strong>　保持缎带形状不变，单看折痕能否让人认出结心。再检查折叠本身是否需要重画。</p></article></section>
-<section class="spread" id="field"><div><small>前序研究　/　构图</small>
-<h2>拿走飘带，能看清姿态吗？</h2>
-<p>同一个人物，换两种背景。去掉背景路径后，三稿其余的 SVG 完全相同。四次盲读仍都提到衣领、胸结和手臂的连接问题。</p>
-<p>回查领口，发现旧裁片上标为下巴的线，仍画在新下巴下方 47 个单位。这条线来自上一版肖像的下颌。</p>
-<a href="docs/evidence/2026-12-16-field/README.md">查看背景对照与领口证据</a></div>
-<article><h3>两组读者看到了什么？</h3><p><strong>单一波面</strong></p><p>删去三条短飘线和斜切色块后，波面的边界仍像一道硬色带。</p><p><strong>波面加左卷与宽带</strong></p><p>一位觉得左卷抢眼，另一位觉得左上太空。保留这版作对照，左卷和发丝的关系仍待解决。</p></article></section>
-<section class="spread" id="hand"><div><small>前序研究　/　腕与掌</small>
-<h2>手腕接上了，为什么还像断开？</h2>
-<p>第一稿里，手腕和掌根共用一条边，裙子却把这条边完全挡住。手指从裙边另一个位置冒出来。第二稿让手腕绕向髋侧，前臂、掌缘、小指连成一条线。</p>
-<p>仍有一位读者觉得右臂脱袖。两稿的四位读者都认为背景抢眼。这促成了固定人物的背景对照。</p>
-<a href="docs/evidence/2026-12-16-hand/README.md">查看轮廓端点与四次盲评</a></div>
-<article><h3>裙子遮住了多少掌面？</h3><p>以下按移除裙片后可见的掌面计算。深色表示仍能看见的部分。</p>
-<p>腕在裙后　约 4% 可见</p><div style="background:#dfddd4;height:14px"><div style="width:3.76%;background:#216864;height:100%"></div></div>
-<p>腕在髋侧　约 37% 可见</p><div style="background:#dfddd4;height:14px"><div style="width:37.35%;background:#216864;height:100%"></div></div>
-<p>拇指和两根长指仍在裙后。露出的部分不足以检验整只手的造型。</p></article></section>
-<section class="spread" id="locks"><div><small>前序研究　/　遮挡</small>
-<h2>头发移开了，手臂就接上了吗？</h2>
-<p>分别从两稿里拿走侧发，保持衣服、身体和其他发束原样。旧稿中，远臂有近八成被遮住。新稿已经露出手臂，两位读者却仍觉得它和身体脱节。</p>
-<p>五根手指都搭在掌面上，四个闭合的椭圆却让人看见一排细圈。这个观察促成了后续的手腕实验。</p>
-<a href="docs/evidence/2026-12-16-locks/README.md">查看两次构建与盲评记录</a></div>
-<article><h3>侧发挡住了多少？</h3><p>以拿走侧发后可见的部分为 100%。深色条表示旧稿被挡住的比例。新稿这四处均为 0%。</p><p>远臂　78%</p><div style="background:#dfddd4;height:9px"><div style="width:78%;background:#216864;height:100%"></div></div><p>右袖　68%</p><div style="background:#dfddd4;height:9px"><div style="width:68%;background:#216864;height:100%"></div></div><p>近臂　51%</p><div style="background:#dfddd4;height:9px"><div style="width:51%;background:#216864;height:100%"></div></div><p>颈部　0%</p><div style="background:#dfddd4;height:9px"><div style="width:0%;background:#216864;height:100%"></div></div></article></section>
-<section class="spread" id="gaze"><div><small>前序研究　/　视线</small>
-<h2>眼睛放大后，刘海落在哪里？</h2>
-<p>旧稿里，两只虹膜各有 21 个轮廓点越出了眼白。现在眼白、虹膜、瞳孔和高光都从眼睑的形状推出来，两个眼睛朝同一个方向看。</p>
-<p>最长的发束改落在眉间，睫毛露了出来。一位读者仍觉得眼睛偏大，表情不足。两位都指出侧发挡住了肩颈。</p>
-<a href="docs/evidence/2026-12-16-gaze/README.md">查看读图和验证边界</a></div>
-<article><h3>哪些轮廓越界了？</h3>
-<table style="width:100%;text-align:left;border-spacing:0 8px"><thead><tr><th>检查对象</th><th>旧稿</th><th>新稿</th></tr></thead><tbody>
-<tr><td>远侧眼白超出脸部</td><td>6</td><td>0</td></tr>
-<tr><td>远侧虹膜超出眼白</td><td>21</td><td>0</td></tr>
-<tr><td>近侧虹膜超出眼白</td><td>21</td><td>0</td></tr></tbody></table>
-<p>每条轮廓检查 72 个点。这能发现部件错位，表情是否自然仍需看整幅画。</p></article></section>
-<section class="spread" id="hat"><div><small>部件研究　/　帽子和头发</small><h2>同一根轴，四道接缝</h2>
-<p>将帽檐上下两面、外滚边和内圈合成一只斜戴的圆环。帽冠从内圈长出，后发从圈内垂下。旧帽檐越出画框约 45 个单位，现在顶端留出约 17 个单位。</p>
-<p>两位读者仍觉得帽饰像碎片，头发挡住肩颈。眼和嘴的可见轮廓没有变化。这使它成为后续五官研究的对照稿。</p>
-<a href="docs/evidence/2026-12-16-hat/README.md">复核接缝与遮挡</a></div>
-<article><h3>后发究竟穿过了哪里？</h3>
-<p>共轴初稿中，后发与帽子有 44 对三角形互相横穿。</p>
-<div style="display:flex;height:22px" role="img" aria-label="帽冠17，檐底11，檐面10，内圈6">
-<span style="flex:17;background:#33405c"></span><span style="flex:11;background:#569cae"></span><span style="flex:10;background:#965336"></span><span style="flex:6;background:#d89779"></span></div>
-<p>帽冠 17　檐底 11　檐面 10　内圈 6</p>
-<p>改为共用根部后，这项检查未再检出横穿。其他部件之间的碰撞需要另外验证。</p></article></section>
 <section class="spread" id="ribbon"><div><small>人物研究　/　胸前结饰</small><h2>一条缎带如何折出两翼？</h2>
 <p>把一条宽带平放着急转弯，内边会倒行。现在沿布的长度逐渐向观者靠近，布在深度方向翻回，两片衣领接在第一次回折的上缘。</p>
 <p>一位读者认出蝴蝶结和两条尾带，仍觉得尾带接得不自然。另一位没提到结饰。视觉连接尚未得到确认。</p><a href="docs/evidence/2026-12-16-ribbon/README.md">查看缎带验证记录</a></div>
 <article><h3>从后向前读布带</h3><ol><li>长尾从左侧绕回领口。</li><li>布先向左再向右折出两翼。</li><li>结心绕到前面，短尾顺势垂下。</li></ol><p>检查了 133 排截面的连续性和领片接点。对照 98 项场景记录，只有缎带与两片衣领改变。</p></article></section>
+</details>
+<details><summary>长裙、坐姿与手臂</summary>
 <section class="spread" id="covered"><div><small>临摹　/　长裙与承重</small><h2>深裙重新露出来了</h2>
 <p>上衣原先一直延伸到腰带下方，挡住裙面。将衣片收进腰带，用远膝、近膝和髋部撑起同一张布，再让浅色外裙在膝头抬起，翻出冷色背面。</p>
 <p>翻边稿中深裙占据主位。两位读者仍觉得腰线或衣褶混乱。坐姿问题暂时保留，试稿没有替换基线。</p>
@@ -105,7 +78,53 @@
 <div style="margin-top:1em">垂腿稿　间距约 90</div>
 <div role="img" aria-label="近腿348至404，远腿494至570" style="height:28px;background:linear-gradient(to right,#faf7ef 6.92%,#b65736 6.92% 28.46%,#faf7ef 28.46% 63.08%,#275d55 63.08% 92.31%,#faf7ef 92.31%)"></div>
 <p>由 SVG 裁切后的多边形求交，端点取整。截面只能说明这一行的关系。</p></article></section>
-<section class="spread" id="study"><div><small>02　/　对照实验</small><h2>手掌从哪里开始？</h2>
+<section class="spread" id="hand"><div><small>前序研究　/　腕与掌</small>
+<h2>手腕接上了，为什么还像断开？</h2>
+<p>第一稿里，手腕和掌根共用一条边，裙子却把这条边完全挡住。手指从裙边另一个位置冒出来。第二稿让手腕绕向髋侧，前臂、掌缘、小指连成一条线。</p>
+<p>仍有一位读者觉得右臂脱袖。两稿的四位读者都认为背景抢眼。这促成了固定人物的背景对照。</p>
+<a href="docs/evidence/2026-12-16-hand/README.md">查看轮廓端点与四次盲评</a></div>
+<article><h3>裙子遮住了多少掌面？</h3><p>以下按移除裙片后可见的掌面计算。深色表示仍能看见的部分。</p>
+<p>腕在裙后　约 4% 可见</p><div style="background:#dfddd4;height:14px"><div style="width:3.76%;background:#216864;height:100%"></div></div>
+<p>腕在髋侧　约 37% 可见</p><div style="background:#dfddd4;height:14px"><div style="width:37.35%;background:#216864;height:100%"></div></div>
+<p>拇指和两根长指仍在裙后。露出的部分不足以检验整只手的造型。</p></article></section>
+</details>
+<details><summary>帽子、视线与画面构图</summary>
+<section class="spread" id="hat"><div><small>部件研究　/　帽子和头发</small><h2>同一根轴，四道接缝</h2>
+<p>将帽檐上下两面、外滚边和内圈合成一只斜戴的圆环。帽冠从内圈长出，后发从圈内垂下。旧帽檐越出画框约 45 个单位，现在顶端留出约 17 个单位。</p>
+<p>两位读者仍觉得帽饰像碎片，头发挡住肩颈。眼和嘴的可见轮廓没有变化。这使它成为后续五官研究的对照稿。</p>
+<a href="docs/evidence/2026-12-16-hat/README.md">复核接缝与遮挡</a></div>
+<article><h3>后发究竟穿过了哪里？</h3>
+<p>共轴初稿中，后发与帽子有 44 对三角形互相横穿。</p>
+<div style="display:flex;height:22px" role="img" aria-label="帽冠17，檐底11，檐面10，内圈6">
+<span style="flex:17;background:#33405c"></span><span style="flex:11;background:#569cae"></span><span style="flex:10;background:#965336"></span><span style="flex:6;background:#d89779"></span></div>
+<p>帽冠 17　檐底 11　檐面 10　内圈 6</p>
+<p>改为共用根部后，这项检查未再检出横穿。其他部件之间的碰撞需要另外验证。</p></article></section>
+<section class="spread" id="gaze"><div><small>前序研究　/　视线</small>
+<h2>眼睛放大后，刘海落在哪里？</h2>
+<p>旧稿里，两只虹膜各有 21 个轮廓点越出了眼白。现在眼白、虹膜、瞳孔和高光都从眼睑的形状推出来，两个眼睛朝同一个方向看。</p>
+<p>最长的发束改落在眉间，睫毛露了出来。一位读者仍觉得眼睛偏大，表情不足。两位都指出侧发挡住了肩颈。</p>
+<a href="docs/evidence/2026-12-16-gaze/README.md">查看读图和验证边界</a></div>
+<article><h3>哪些轮廓越界了？</h3>
+<table style="width:100%;text-align:left;border-spacing:0 8px"><thead><tr><th>检查对象</th><th>旧稿</th><th>新稿</th></tr></thead><tbody>
+<tr><td>远侧眼白超出脸部</td><td>6</td><td>0</td></tr>
+<tr><td>远侧虹膜超出眼白</td><td>21</td><td>0</td></tr>
+<tr><td>近侧虹膜超出眼白</td><td>21</td><td>0</td></tr></tbody></table>
+<p>每条轮廓检查 72 个点。这能发现部件错位，表情是否自然仍需看整幅画。</p></article></section>
+<section class="spread" id="locks"><div><small>前序研究　/　遮挡</small>
+<h2>头发移开了，手臂就接上了吗？</h2>
+<p>分别从两稿里拿走侧发，保持衣服、身体和其他发束原样。旧稿中，远臂有近八成被遮住。新稿已经露出手臂，两位读者却仍觉得它和身体脱节。</p>
+<p>五根手指都搭在掌面上，四个闭合的椭圆却让人看见一排细圈。这个观察促成了后续的手腕实验。</p>
+<a href="docs/evidence/2026-12-16-locks/README.md">查看两次构建与盲评记录</a></div>
+<article><h3>侧发挡住了多少？</h3><p>以拿走侧发后可见的部分为 100%。深色条表示旧稿被挡住的比例。新稿这四处均为 0%。</p><p>远臂　78%</p><div style="background:#dfddd4;height:9px"><div style="width:78%;background:#216864;height:100%"></div></div><p>右袖　68%</p><div style="background:#dfddd4;height:9px"><div style="width:68%;background:#216864;height:100%"></div></div><p>近臂　51%</p><div style="background:#dfddd4;height:9px"><div style="width:51%;background:#216864;height:100%"></div></div><p>颈部　0%</p><div style="background:#dfddd4;height:9px"><div style="width:0%;background:#216864;height:100%"></div></div></article></section>
+<section class="spread" id="field"><div><small>前序研究　/　构图</small>
+<h2>拿走飘带，能看清姿态吗？</h2>
+<p>同一个人物，换两种背景。去掉背景路径后，三稿其余的 SVG 完全相同。四次盲读仍都提到衣领、胸结和手臂的连接问题。</p>
+<p>回查领口，发现旧裁片上标为下巴的线，仍画在新下巴下方 47 个单位。这条线来自上一版肖像的下颌。</p>
+<a href="docs/evidence/2026-12-16-field/README.md">查看背景对照与领口证据</a></div>
+<article><h3>两组读者看到了什么？</h3><p><strong>单一波面</strong></p><p>删去三条短飘线和斜切色块后，波面的边界仍像一道硬色带。</p><p><strong>波面加左卷与宽带</strong></p><p>一位觉得左卷抢眼，另一位觉得左上太空。保留这版作对照，左卷和发丝的关系仍待解决。</p></article></section>
+</details>
+<details><summary>早期腕掌和胸结对照</summary>
+<section class="spread" id="study"><div><small>早期对照实验</small><h2>手掌从哪里开始？</h2>
 <p>原稿用椭圆画掌根。前臂和椭圆虽然重叠，一条横过腕口的边线却可能让人看到两件东西。</p>
 <ol><li><b>先接形。</b> 把小臂末端的截面作为掌根，朝四个指根展开。</li><li><b>再取线。</b> 只沿手掌两侧延续臂线。三角面的深度决定哪些线露出来。</li><li><b>控制变量。</b> 手指、石沿、姿势、色彩保持原样。新读者只看整图。</li></ol></div>
 <article><h3>证据边界</h3><p>保留稿在无图目录中重建，SVG 与 PNG 均吻合，11 项测试通过。它能复现，但坐姿还没有获得一致判断。</p>
@@ -116,7 +135,9 @@
 <div>系至领口　5,205<div style="height:14px;width:35.6%;background:#b65736"></div></div>
 <div>按肩定宽　14,614<div style="height:14px;background:#508477"></div></div>
 <p>单位为画面坐标的平方。条长只反映露出多少，不能衡量美感。</p></div></section>
+</details>
+</div>
 <section id="road"><small>03　/　路线与投入</small><h2>从临摹到独立创作</h2>
 <div class="gallery"><div><strong>当前 · 画清人物</strong><p>先看姿态、肩腕连接、服饰和表情能否读懂。保留旧稿，未过评审的试稿不展示。</p></div><div><b>下一步 · 改变姿势</b><p>换动作和视角后，接触点要跟着动，不能穿插，也要认得出同一个人。</p></div><div><b>终点 · 面对新题</b><p>凭意图完成原创插画。小品提供局部证据，封存题仍隔离，完整作品由本人评判。</p></div></div>
-<p>最近的两版胸结和一版衣身使用本地 CPU 构建，共收到六份独立盲读。每版运行 11 项测试，用时约 43–46 秒，不含构建。当前无需协助，封存题须另行释放。</p></section>
+<p>本轮三版帽发试稿在本地 CPU 上构建。每版运行 11 项测试，耗时约 45–47 秒，不含构建。六次独立读图检查辨识度，另两次对照原画检查临摹偏差。当前无需协助，封存题须另行释放。</p></section>
 </main><footer><a href="docs/project-status.md">证据索引</a><a href="docs/what-a-stranger-can-do.md">亲手改一次姿态</a><a href="#">返回顶部 ↑</a></footer></html>

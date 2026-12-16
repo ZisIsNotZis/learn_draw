@@ -1,0 +1,21 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -311 +311 @@
+-    back_reach=(952.,704.),
++    back_reach=(865.,474.),
+@@ -617,2 +617,8 @@
+-    lock("fall-right", "the near mass blowing out behind the arm",
+-         ((rx, HEIGHT-ry), (874,368), (927,564), (1150,690)), 63, .255, True)
++    near_fan = lock("fall-right", "the near mass blowing out behind the arm",
++         ((rx, HEIGHT-ry), (889,329), (885,608), (1090,674)), 45, .255, True)
++    # A narrow underlock falls along the arm before turning away in the
++    # wind. Start inside the fan, then recede behind its lit surface.
++    x,y,z = near_fan[len(near_fan)//4][1]
++    lock("underlock", "the fine inner lock drifting out beyond the elbow",
++         ((x,HEIGHT-y),(866,457),(907,720),(1050,799)),
++         13,lambda t: z-.038*t, count=40)
+@@ -983,2 +989,2 @@
+-    "hair-locks": (["A-hair-lock-left", "A-hair-lock-right"],
+-                   "the fine locks along the cheeks"),
++    "hair-locks": (["A-hair-lock-left", "A-hair-lock-right","A-hair-underlock"],
++                   "the cheek curls and the inner sweep by the elbow"),

@@ -1,0 +1,72 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -332,7 +331,0 @@
+-    # A tightening turn enters from offstage and rolls back into the wave.
+-    radius = .66*far[0]
+-    def curl(t):
+-        angle = math.pi*(1.22-1.58*t)
+-        r = radius*(1-.64*t)
+-        return (.33*far[0]+r*math.cos(angle),level+r*math.sin(angle))
+-
+@@ -352,3 +344,0 @@
+-    ribbon("A-field-rose-turn",curl,
+-           lambda t: radius*(.136+.041*math.cos(3*math.pi*t))*(1-t**7)+.04,
+-           "#c497b0")
+@@ -601,0 +592,3 @@
++            if label == "fall-left":
++                # Retain width at the handoff to the wind.
++                width += .38*radius*t**3
+@@ -621 +614 @@
+-               (temple, (534,286), (600,318), (529,375)), 32, .362, True)
++               (temple, (559,268), (602,313), (566,362)), 32, .362, True)
+@@ -626,3 +619,39 @@
+-    x, y, z = fan[len(fan)//2][1]
+-    lock("streamer", "one fine strand lifted from the far fan by the wind",
+-         ((x, HEIGHT-y), (490,574), (17,401), (132,195)), 6, lambda t: z + .02*t, count=56)
++    # One entire section of the temple fan feeds a windblown lock. Split
++    # it at the turn, each daughter inheriting one interval of the parent.
++    def extend(start, handles, end_width, count, swell=0.):
++        a, b = start[0],start[-1]
++        origin = ((a[0]+b[0])/2, HEIGHT-(a[1]+b[1])/2)
++        radius = math.dist(a,b)/2
++        # The first tangent is perpendicular to the incoming cross-section.
++        lead, control, end = handles
++        first = (origin[0]+lead*(a[1]-b[1])/(2*radius),
++                 origin[1]+lead*(a[0]-b[0])/(2*radius))
++        result = [start]
++        for i in range(1,count+1):
++            t = i/count
++            ab,bc,cd = (lerp2(p,q,t) for p,q in ((origin,first),(first,control),(control,end)))
++            p,q = lerp2(ab,bc,t),lerp2(bc,cd,t)
++            x,y = lerp2(p,q,t)
++            dx,dy = q[0]-p[0],q[1]-p[1]
++            ease = t*t*(3-2*t)
++            half = radius+(end_width-radius)*ease+swell*math.sin(math.pi*t)**2
++            unit = half/math.hypot(dx,dy)
++            result.append(tuple((x-dy*unit*k, HEIGHT-y-dx*unit*k, a[2])
++                                for k in ((-1,0,1) if len(start)==3 else (-1,1))))
++        return result
++
++    def plume(label,intent,grid):
++        name = "A-hair-"+label
++        out[name] = SheetPart(name=name,intent=intent,grid=tuple(grid),
++                              front_fill=HAIR_LIT,back_fill=HAIR_LIT)
++        for col,edge in ((0,"outer"),(-1,"inner")):
++            marks.append((name+"-"+edge,name,"hair_edge",tuple(r[col] for r in grid),HAIR_INK))
++
++    valley = extend(fan[-1], (84,(512,442),(455,442)), 4, 28)
++    wave = valley + extend(valley[-1],(114,(200,309),(107,309)),16,48,-3)[1:]
++    plume("streamer","the full temple lock borne left along the breeze",wave)
++    high = extend(wave[-1][1:], (148,(74,112),(147,207)),.24,44)
++    plume("wisp","the fine upper tip turning back toward the sky",high)
++    low = extend(wave[-1][:2], (144,(-48,529),(67,553)),6,48,10)
++    low += extend(low[-1], (53,(185,512),(126,473)),.38,32,5)[1:]
++    plume("loop","lower end curling under its own weight",low)
+@@ -956,2 +985,2 @@
+-    "hair-streamer": (["A-hair-streamer"],
+-                      "the thin lock sweeping out to her left, hooking at the end"),
++    "hair-streamer": (["A-hair-streamer","A-hair-wisp","A-hair-loop"],
++                      "the long sweep dividing into two curling tips"),
+@@ -990 +1019 @@
+-FIELD = "A rose curl over the swell and two currents behind the seated knees."
++FIELD = "A swell and two currents behind the seated knees."

@@ -488,9 +488,12 @@ bow and shoulders. The [knot comparison](evidence/2026-12-16-knot/README.md) sep
 creases from a physical return. Neither established attachment. The [single blouse](evidence/2026-12-16-shoulder/README.md)
 removed the two side panels piercing the sleeves. The new shoulder centres coincide in depth,
 but the arms still read poorly. Only the centre of each cap is seated, not a full armhole seam.
-Keep this as a control. Revisit the dominant head silhouette as a whole. Establish which lines
-on the brim and rear hair create the ambiguous overlap. Test the left curl as a continuation
-of the windblown hair, keeping the figure below the collar fixed.
+The [wind and crown study](evidence/2026-12-16-wind/README.md) joined the left curl, separated
+the trailing locks and raised the visible crown. Both reference comparisons still found a
+forward-facing, upright figure. The blouse spans nearly the same width at shoulders and belt.
+Use dome as the control. Rebuild the gesture through rib cage, shoulder line, waist and seated
+hip before more local ornament work. Use draw check with --ref image.jpg --pane 1024 outside
+the isolated build for likeness reviews. A draft-only read can test legibility but not likeness.
 Do not infer expression or a correct seated silhouette from the absence of a complaint. Sealed material remains closed.
 
 ### Historical checkpoint before the seated study
