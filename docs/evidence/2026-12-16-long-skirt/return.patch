@@ -1,0 +1,48 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -884,0 +885,7 @@
++def apron_drop(s):
++    # The near knee lifts the binding. A deeper loop hangs beside the hip.
++    knee = math.exp(-((s - .18)/.13)**2)
++    loop = math.exp(-((s - .64)/.24)**2)
++    return 1.11 + .33*loop - .14*knee
++
++
+@@ -886,5 +893,7 @@
+-    # The apron is caught high at one knee, then sags in a single weighted scallop.
+-    v = .30 + .67 * s
+-    hang = .14 + .44 * math.sin(math.pi * s)**2
+-    hang -= .14 * math.sin(2 * math.pi * s)
+-    return on_lap(t * (1 + hang), v, .022)
++    return on_lap(t * apron_drop(s), .32 + .64*s, .022)
++
++
++def turned_edge(t, s):
++    # Blue reverse curls out from underneath at the two ends of the scallop.
++    return on_lap(apron_drop(s) - .07 + t * (.08 + .13*math.cos(math.pi*s)**4),
++                  .32 + .64*s, .017)
+@@ -897,4 +906,6 @@
+-        wave = math.sin(3 * math.pi * t)
+-        offset = .14 if warm else 0.
+-        v = .07 + .28*t + .075*wave + offset + .105*s
+-        return on_lap(1 + t, v, .012 if warm else .008)
++        # The gold tail enters below the rose, each tapering towards its tip.
++        wave = math.sin(2*math.pi*t)
++        drop = .44 if warm else 0.
++        width = .105*(1 - .7*t)
++        v = .09 + .38*t + .064*wave + .055*warm + width*s
++        return on_lap(1 + drop + t*(1-drop), v, .012 if warm else .008)
+@@ -903 +914 @@
+-        return on_lap(t * (1.22 + .14*math.cos(math.pi*s)), .33*s, .015)
++        return on_lap(t * (1.03 + .07*math.cos(math.pi*s)), .34*s, .015)
+@@ -922,2 +933,2 @@
+-        "A-underskirt": lap_sheet("A-underskirt", "cool reverse along the far skirt edge",
+-                                  lambda t,s: on_lap(1+ t, .13*s, .005), MINT_SHADE, 8, 4),
++        "A-underskirt": lap_sheet("A-underskirt", "cool reverse peeking out at the binding",
++                                  turned_edge, PALE_BLUE, 3, 32),
+@@ -932,0 +944 @@
++    far = parts["A-fold-cream"].grid
+@@ -934 +946,2 @@
+-    return [("A-skirt-hem-trim", "A-skirt-front", "hem", apron[-1], CUFF_NAVY)] + [
++    return [("A-skirt-hem-trim", "A-skirt-front", "hem", apron[-1], CUFF_NAVY),
++            ("A-skirt-far-edge", "A-fold-cream", "free_edge", far[-1], CONTOUR_INK)] + [

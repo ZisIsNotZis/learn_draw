@@ -468,8 +468,11 @@ The collar-relative tie and shoulder-scaled version both followed the collar in 
 Readers still found the tie floating or tangled. Suspend size adjustments. The [lap controls](evidence/2026-12-16-lap/README.md)
 separated the shins, exposed more thigh and tested six contour lines at fixed fills. Readers still
 questioned the pose. One reported crossed legs where the visible polygons are separated. The continuous lap grid followed both knees under perturbation. No reader confirmed the drape.
-These are pose variants only. B5 rules out visible lower limbs in the imitation. Resume from the
-frozen v2 figure with a covered lap, dark skirt and draped pale outer cloth. Sealed material remains closed.
+These are pose variants only. B5 rules out visible lower limbs in the imitation. The [covered skirt](evidence/2026-12-16-long-skirt/README.md)
+was rebuilt from v2. The return variant restored the dark lower mass. Readers still questioned
+the folds and the waist. The seated read is unresolved and local lap trials stop here. Keep
+the return as an experimental integration control only. Next, reconstruct the chest tie as one
+continuous ribbon with its turns in depth and its lines following the actual cloth. Sealed material remains closed.
 
 ### Historical checkpoint before the seated study
 

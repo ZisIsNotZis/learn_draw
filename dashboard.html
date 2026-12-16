@@ -11,7 +11,7 @@
 <p>手提起壶，书页托住镜框。换个角度，谁在承重、谁挡住谁，还能一眼看清吗？</p>
 <p>我们从一幅动漫肖像学起，把画法写成可复用的 SVG 与 CSS。最终要合上参考，凭陌生题意独立作画，直至能组织星夜般复杂的光、节奏与空间。</p></div>
 <article><strong>人物关卡仍开放</strong><h2>隔着长裙，能看出坐姿吗？</h2>
-<p>参考图下缘是深色长裙和飘带。露腿的坐姿变式帮助检查遮挡，却改变了原画的服饰。现在回到完整人物，用衣下的支点撑起裙面。</p><a href="#lap">查看对照设计 ↓</a></article></section>
+<p>参考图下缘是深色长裙和飘带。露腿的坐姿变式帮助检查遮挡，却改变了原画的服饰。长裙试稿已恢复深色裙身，腰部和裙褶仍难读。现在检查胸前缎带为什么像几条交缠的带子。</p><a href="#covered">查看长裙研究 ↓</a></article></section>
 <section id="gallery"><small>01　/　已获小展认可</small><h2>三种支承</h2>
 <p>点图放大。三幅的主题都被读出，桶提梁具体如何扣住挂点仍不清楚。</p>
 <div class="gallery">
@@ -20,6 +20,12 @@
 <figure><a href='docs/evidence/2026-11-30-suspended/artwork.png'><img src='docs/evidence/2026-11-30-suspended/artwork.png' alt='挂钉承受空桶的重量'></a><figcaption><b>雨停以后</b>　挂钉承受空桶的重量</figcaption></figure>
 </div>
 <details><summary>如何复核这三幅画？</summary>隔离构建中，《暮前浇水》和《雨停以后》用 Python 3.11 通过复验。《借光》在 3.11 下 SVG 字节不同，按约定换用 3.14 后，两次独立构建的 SVG 与构造清单均逐字节吻合。<a href="docs/evidence/2026-11-30-r4-gallery/README.md">小展记录与复建入口</a></details></section>
+<section class="spread" id="covered"><div><small>临摹　/　长裙与承重</small><h2>深裙重新露出来了</h2>
+<p>上衣原先一直延伸到腰带下方，挡住裙面。将衣片收进腰带，用远膝、近膝和髋部撑起同一张布，再让浅色外裙在膝头抬起，翻出冷色背面。</p>
+<p>翻边稿中深裙占据主位。两位读者仍觉得腰线或衣褶混乱。坐姿问题暂时保留，试稿没有替换基线。</p>
+<a href="docs/evidence/2026-12-16-long-skirt/README.md">读完整记录和局限</a></div>
+<article><h3>深裙与浅色正面的可见面积</h3>
+<p>深蓝为裙身，浅绿为外裙正面。各条使用同一尺度，省略其余衣片和描线。</p><div>原稿　36,424 / 100,004</div><div style="display:flex;height:22px;margin:4px 0 14px"><span style="background:#29546a;width:19.17%"></span><span style="background:#a9cdb7;width:52.63%"></span></div><div>支承稿　65,605 / 81,806</div><div style="display:flex;height:22px;margin:4px 0 14px"><span style="background:#29546a;width:34.53%"></span><span style="background:#a9cdb7;width:43.06%"></span></div><div>翻边稿　133,541 / 55,757</div><div style="display:flex;height:22px;margin:4px 0 14px"><span style="background:#29546a;width:70.28%"></span><span style="background:#a9cdb7;width:29.35%"></span></div><p>面积按画框内 SVG 多边形计算，只回答谁遮住了谁。</p></article></section>
 <section class="spread" id="lap"><div><small>变式研究　/　从腿的截面看遮挡</small>
 <h2>分开两条腿，为什么还看不清坐姿？</h2>
 <p>从画面上沿向下 920 个单位，横切两条小腿。保留稿里两段轮廓碰在一起。只把近侧小腿放垂，轮廓之间就有了空隙。两位读者依然看不清膝盖如何连向髋部。</p>
@@ -44,5 +50,5 @@
 <p>单位为画面坐标的平方。条长只反映露出多少，不能衡量美感。</p></div></section>
 <section id="road"><small>03　/　路线与投入</small><h2>从临摹到独立创作</h2>
 <div class="gallery"><div><strong>当前 · 画清人物</strong><p>先看姿态、肩腕连接、服饰和表情能否读懂。保留旧稿，未过评审的试稿不展示。</p></div><div><b>下一步 · 改变姿势</b><p>换动作和视角后，接触点要跟着动，不能穿插，也要认得出同一个人。</p></div><div><b>终点 · 面对新题</b><p>凭意图完成原创插画。小品提供局部证据，封存题仍隔离，完整作品由本人评判。</p></div></div>
-<p>本轮使用本地 CPU 与独立盲读。保留稿及九个试稿各运行 11 项测试，每组约 60–75 秒，不含构建。当前无需协助，封存题须另行释放。</p></section>
+<p>本轮使用本地 CPU 与独立盲读。保留稿及十一个试稿各运行 11 项测试，每组约 60–75 秒，不含构建。当前无需协助，封存题须另行释放。</p></section>
 </main><footer><a href="docs/project-status.md">证据索引</a><a href="docs/what-a-stranger-can-do.md">亲手改一次姿态</a><a href="#">返回顶部 ↑</a></footer></html>
