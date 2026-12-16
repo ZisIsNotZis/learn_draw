@@ -1,0 +1,74 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -308,10 +308,3 @@
+-    # the neck
+-    neck_q=((660.0, 372.0), (710.0, 372.0), (714.0, 428.0), (658.0, 428.0)),
+-    neck_hollow=((624.0, 398.0), (748.0, 398.0), (756.0, 486.0), (616.0, 486.0)),
+-    # the sailor collar, cut for this frame's neck opening (the inherited pair was cut for a
+-    # chin 58 px lower and reads as a sliver here)
+-    collar_left=((692.0, 386.0), (628.0, 406.0), (566.0, 456.0), (556.0, 528.0),
+-                 (614.0, 506.0), (664.0, 470.0), (686.0, 440.0)),
+-    collar_right=((700.0, 386.0), (766.0, 404.0), (822.0, 452.0), (826.0, 526.0),
+-                  (766.0, 502.0), (718.0, 466.0), (706.0, 438.0)),
+-    _torso_note="the collar, neck and hollow follow TORSO_SCALE, so no seam opens",
++    # Each leaf is set by its stand, shoulder, outer turn and placket.
++    collar_left=((698.,392.), (628.,406.), (566.,456.), (686.,440.)),
++    collar_right=((752.,390.), (766.,404.), (822.,452.), (706.,438.)),
+@@ -401,2 +394,2 @@
+-        inside = fam._bezier(throat, lerp2(throat, shoulder, .36),
+-                             lerp2(neck, shoulder, .64), neck)
++        inside = fam._bezier(throat, lerp2(throat,neck,.34),
++                             (neck[0],lerp2(throat,neck,.67)[1]), neck)
+@@ -439,5 +432,22 @@
+-    neck_q = L["neck_q"]
+-    neck = planar("A-neck", "the neck between the chin and the collar's opening", 0.298,
+-                  catmull(scale_about_xy(neck_q)), fill=SKIN_SHADE,
+-                  rows=[("contact", (full(*neck_q[0]), full(*neck_q[1])), "the jaw's underside")],
+-                  authored=tuple((f"neck_{i}", p) for i, p in enumerate(neck_q)))
++    # Follow the near half of the actual jaw, from just beside the chin to
++    # the angle under the ear. The jaw itself supplies the only ink here.
++    arc = jaw(near_cheek)
++    joint = arc[len(arc)*2//5:-1]
++    collar_out = collar_leaves(pin)
++    left, right = (scale_about_xy(L["collar_"+side]) for side in ("left","right"))
++    throat = (pin[0], (left[-1][1]+right[-1][1])/2)
++    # Sternomastoid contours descend to the collar stands. A triangular
++    # bib of skin continues beneath the two leaves, ending at the pin.
++    def side(start, leaf):
++        stand, shoulder = leaf[:2]
++        base = lerp2(stand, shoulder, .17)
++        bend = (start[0],stand[1])
++        return fam._bezier(start,lerp2(start,bend,.64),lerp2(bend,base,.45),base)
++    front, back = side(joint[-1],left),side(joint[0],right)
++    seat = lerp2(throat,(pin[0],HEIGHT-pin[1]),.65)
++    neck = planar("A-neck", "neck under the near jaw flaring into the sailor collar", .30,
++                  tuple(full(*q) for q in joint + front[1:] + (seat,) + back[:0:-1]),
++                  fill=SKIN_SHADE,
++                  rows=[("silhouette",tuple(full(*q) for q in curve),purpose)
++                        for curve,purpose in ((front,"throat under the chin"),
++                                              (back,"nape behind the ear"))])
+@@ -446,8 +455,0 @@
+-    # The collar's opening is wider than the neck, and the inherited collar was cut for a
+-    # chin 58 px lower, so background showed through the two gaps beside the neck (sampled:
+-    # #56adb8 at (640,395) and (720,415)).  The hollow fills the opening behind the neck.
+-    hollow = planar("A-neck-hollow", "the shadowed hollow of the collar's opening, behind the "
+-                                     "neck", 0.29, catmull(scale_about_xy(L["neck_hollow"])),
+-                    fill=SKIN_SHADE,
+-                    authored=(("hollow_top", L["neck_hollow"][0]),))
+-    collar_out = collar_leaves(pin)
+@@ -458 +460 @@
+-    return {"A-face": face, "A-neck": neck, "A-neck-hollow": hollow,
++    return {"A-face": face, "A-neck": neck,
+@@ -897 +899 @@
+-    # Two inherited parts are dropped here, and the reason is geometric, not aesthetic:
++    # Replace the cropped head, its jaw contact, hair and collar as one assembly.
+@@ -919 +921 @@
+-    for dropped in ("A-head-face", "A-hair-sheet", "A-collar-left", "A-collar-right"):
++    for dropped in ("A-visible-neck-skin", "A-head-face", "A-hair-sheet", "A-collar-left", "A-collar-right"):
+@@ -931 +933 @@
+-                       if m[1] not in ("A-head-face", "A-hair-sheet",
++                       if m[1] not in ("A-visible-neck-skin", "A-head-face", "A-hair-sheet",
+@@ -970,2 +972 @@
+-    "neck": (["A-neck", "A-neck-hollow", "A-visible-neck-skin"],
+-             "the neck between chin and collar, and the hollow of the collar's opening"),
++    "neck": (["A-neck"], "one neck from the near jaw to the placket"),

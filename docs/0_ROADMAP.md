@@ -482,8 +482,10 @@ The [wrist study](evidence/2026-12-16-hand/README.md) connects the visible outer
 cuff to little finger on the second route. A reader still saw a detached arm, despite matching
 sleeve and cuff endpoints. The [field comparison](evidence/2026-12-16-field/README.md)
 kept the figure byte-identical. Both backgrounds still elicited collar and arm complaints.
-Keep the curl as a control. The inherited neck still inks a jaw contact below the new chin.
-Derive one neck from the jaw and collar, then recheck both shoulder attachments.
+The [throat study](evidence/2026-12-16-throat/README.md) removed the inherited jaw line and
+filler, sharing eleven jaw vertices with the new neck. Both reads still questioned the collar,
+bow and shoulders. The wrap and falling tail show the same face across their join. Isolate
+fold articulation from line selection at the knot, then recheck both sleeve attachments.
 Do not infer expression or a correct seated silhouette from the absence of a complaint. Sealed material remains closed.
 
 ### Historical checkpoint before the seated study

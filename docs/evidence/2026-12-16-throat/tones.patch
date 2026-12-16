@@ -1,0 +1,11 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/assemble_full.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/assemble_full.py
+@@ -99,0 +100,3 @@
++    # Each tone has its own path. Keep a common data-part across both faces.
++    from collections import Counter
++    tones = Counter(name for _, _, name in regions)
+@@ -100,0 +104 @@
++        region = name if tones[name] == 1 else name + "-tone-" + color.lstrip("#")
+@@ -103 +107 @@
+-        out.append(f'<path id="fill-{html.escape(name)}" data-part="{html.escape(name)}" '
++        out.append(f'<path id="fill-{html.escape(region)}" data-part="{html.escape(name)}" '
