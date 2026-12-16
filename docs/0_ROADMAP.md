@@ -504,8 +504,12 @@ Keep shared seam knots. The [arm depth study](evidence/2026-12-16-axis/README.md
 found no common enlargement in the eye spacing, chin-to-belt height and belt width.
 Two readers disagreed on overall scale. The wider cuff and bent forearm put the hand
 entirely behind the skirt or entirely in front at identical projected positions.
-Check the negative space inside the elbow and the support of the skirt at the loaded hip.
-A hand turning around the cloth edge needs a free path in depth.
+The [flank experiment](evidence/2026-12-16-flank/README.md)
+separated the lateral cloth turn from the back of the pelvis. Partial hand visibility and
+continuous wrist ink survived three support positions. Both readers still saw a frontal
+head and a flat skirt. They disagreed on the reference turn direction. Check the relative
+eye corners, lashes, jaw and framing locks before changing yaw. Keep the flank support as
+a structural control only.
 Use draw check with --ref image.jpg --pane 1024 outside
 the isolated build for likeness reviews. A draft-only read can test legibility but not likeness.
 Do not infer expression or a correct seated silhouette from the absence of a complaint. Sealed material remains closed.

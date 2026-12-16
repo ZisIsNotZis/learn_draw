@@ -1,0 +1,25 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -306,2 +306,4 @@
+-    # Far knee, near knee, and the loaded hip set the spread of the long skirt.
+-    lap_supports=((197., 766.), (480., 776.), (837., 822.)),
++    # The loaded hip is the lateral turn of the cloth. The pelvis continues
++    # behind it by the projected depth of the seat.
++    seat_depth=42.,
++    lap_supports=((197., 766.), (480., 776.), (795., 822.)),
+@@ -749,0 +752,5 @@
++def pelvis_back():
++    x,y = LAYOUT["lap_supports"][-1]
++    return x+LAYOUT["seat_depth"],y
++
++
+@@ -754 +761 @@
+-    pivot = lerp2(hip,knee,.44)
++    pivot = lerp2(pelvis_back(),knee,.44)
+@@ -861,0 +869,3 @@
++        # The train fans outward from the loaded side, its bias dying
++        # away across the width of the bolt toward the far shin.
++        px += drop * v**4 * LAYOUT["seat_depth"] * 3
+@@ -978 +988 @@
+-    hip = LAYOUT["lap_supports"][-1]
++    hip = pelvis_back()

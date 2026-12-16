@@ -18,23 +18,24 @@ cp "$tie/ribbon.py" "$hat/hat.py" "$out/$p/source/full/"
 for edit in "$here/../2026-12-16-knot/crease.patch" "$here/../2026-12-16-knot/cinch.patch" "$here/../2026-12-16-shoulder/shoulder.patch" "$here/../2026-12-16-wind/gust.patch" "$here/../2026-12-16-wind/sweep.patch" "$here/../2026-12-16-wind/dome.patch" "$here/../2026-12-16-gesture/gesture.patch" "$here/../2026-12-16-gesture/placket.patch" "$here/../2026-12-16-gesture/profile.patch" "$here/fold.patch"; do
     patch --batch --fuzz=0 -d "$out" -p1 < "$edit"
 done
+# A named route ends at one experiment. The two arm studies branch at axis.
+knee=$here/../2026-12-16-knee
+axis=$here/../2026-12-16-axis
+flank=$here/../2026-12-16-flank
+route=( "$here/light.patch" "$knee/knee.patch" "$knee/bound.patch" "$axis/axis.patch" )
 case ${2:-fold} in
-    fold) ;;
-    light|shin|bound|axis|rest) patch --batch --fuzz=0 -d "$out" -p1 < "$here/light.patch" ;;
+    fold) route=() ;;
+    light) route=("${route[@]:0:1}") ;;
+    shin) route=("${route[@]:0:2}") ;;
+    bound) route=("${route[@]:0:3}") ;;
+    axis) ;;
+    rest) route+=("$axis/rest.patch") ;;
+    flank) route+=("$flank/flank.patch") ;;
     *) exit 2 ;;
 esac
-if [[ ${2:-fold} != fold && ${2:-fold} != light ]]; then
-    patch --batch --fuzz=0 -d "$out" -p1 < "$here/../2026-12-16-knee/knee.patch"
-fi
-if [[ ${2:-fold} == bound || ${2:-fold} == axis || ${2:-fold} == rest ]]; then
-    patch --batch --fuzz=0 -d "$out" -p1 < "$here/../2026-12-16-knee/bound.patch"
-fi
-if [[ ${2:-fold} == axis || ${2:-fold} == rest ]]; then
-    patch --batch --fuzz=0 -d "$out" -p1 < "$here/../2026-12-16-axis/axis.patch"
-fi
-if [[ ${2:-fold} == rest ]]; then
-    patch --batch --fuzz=0 -d "$out" -p1 < "$here/../2026-12-16-axis/rest.patch"
-fi
+for edit in "${route[@]}"; do
+    patch --batch --fuzz=0 -d "$out" -p1 < "$edit"
+done
 cd "$out"
 export PYTHONDONTWRITEBYTECODE=1
 for check in "$here/../2026-12-16-shoulder/contacts.py" "$here/../2026-12-16-gaze/containment.py" "$here/../2026-12-16-wind/proof.py" "$here/../2026-12-16-gesture/proof.py" "$here/proof.py" "$here/../2026-12-16-hand/proof.py" "$here/../2026-12-16-field/proof.py" "$here/../2026-12-16-throat/proof.py" "$hat/proof.py" "$tie/proof.py" "$skirt/proof.py"; do
