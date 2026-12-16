@@ -1,0 +1,18 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -715 +715 @@
+-    def lock(label, intent, route, radius, depth, shaded=False, count=24):
++    def lock(label, intent, route, radius, depth, shaded=False, count=24, root=None):
+@@ -719,0 +720,3 @@
++            if i == 0 and root is not None:
++                sections.append(root)
++                continue
+@@ -750 +753,4 @@
+-    rx, ry, _ = rows[len(rows)//4][2*len(roots)//3]
++    # Fork along two successive mesh edges of the rear fall. The lit
++    # and shaded portions share the middle root and then lift free.
++    branch = tuple(row[2*len(roots)//3] for row in rows[2:5])
++    rx, ry, _ = branch[1]
+@@ -752 +758 @@
+-         ((rx, HEIGHT-ry), (889,329), (885,608), (1090,674)), 45, .255, True)
++         ((rx, HEIGHT-ry), (889,329), (885,608), (1090,674)), 45, .255, True, root=branch)

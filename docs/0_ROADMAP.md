@@ -544,9 +544,13 @@ lower mass. The [lining and streamer study](evidence/2026-12-16-lining/README.md
 spread the facing toward the far knee. The entire binding survives occlusion.
 Two curved transparent streamers leave four tested marks distinguishable, yet
 the skirt still reads flat. Keep lining and stream as paired controls. Stop local
-hem and light changes. The upper-right crop contains mostly brim underside and
-very little hair. Check the projection of the crown, hair roots and loose locks
-together before changing the hat size. No exposed leg belongs here (B5).
+hem and light changes. The [brim study](evidence/2026-12-16-brim/README.md) recovered
+the hat projection from the right frame and joined the right fall to two rear
+hair edges. Keep release as the control. Nine angle pairs pass, but the fringe
+still separates two exposed strips of brim and the face reads frontal. Nose
+and chin positions give little support for moving the whole head. Separate
+gaze within the iris from upper lid coverage before resizing the eyes.
+No exposed leg belongs here (B5).
 The whole-figure gate remains open.
 Use draw check with --ref image.jpg --pane 1024 outside
 the isolated build for likeness reviews. A draft-only read can test legibility but not likeness.

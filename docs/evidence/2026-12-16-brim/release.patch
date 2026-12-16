@@ -1,0 +1,9 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -728,0 +729,6 @@
++            if root is not None:
++                # The lock widens only after clearing the sweatband.
++                # At emergence, the two shared edges determine its width.
++                release = min(1.,t*4)
++                half = math.dist(root[0],root[-1])/2
++                width = half+(width-half)*release*release*(3-2*release)
