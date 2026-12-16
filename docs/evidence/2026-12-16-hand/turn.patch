@@ -1,0 +1,11 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -835 +835 @@
+-    wx,wy = hip[0]-1.45*r, hip[1]+.42*r
++    wx,wy = hip[0]-.24*r, hip[1]+.42*r
+@@ -849 +849 @@
+-    knuckles = row(wx+1.44*r,wy+2.16*r,.173,1.02*r,-.48)
++    knuckles = row(wx+.78*r,wy+2.16*r,.173,1.02*r,-.48)
+@@ -860 +860 @@
+-            dx = r*length*t*(.47+.045*i-.17*t)
++            dx = r*length*t*(.24+.038*i-.66*t)

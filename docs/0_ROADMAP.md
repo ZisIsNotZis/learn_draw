@@ -478,8 +478,10 @@ overwhelmed. The [gaze study](evidence/2026-12-16-gaze/README.md) restored facia
 cleared the lash line under the fringe. Expression and head-to-body proportions remain unresolved.
 The [side hair study](evidence/2026-12-16-locks/README.md) cleared both sleeves and arms.
 Both readers still saw disconnected limbs, looped or stiff fingers and an unexplained wind arc.
-Use this as a control only. Follow the cuff through wrist to palm and derive finger roots from
-the palm. Check the visible contour across the joints as well as projected overlap.
+The [wrist study](evidence/2026-12-16-hand/README.md) connects the visible outer contour from
+cuff to little finger on the second route. A reader still saw a detached arm, despite matching
+sleeve and cuff endpoints. All four reads called out competing background shapes. Hold this
+figure fixed while testing the field and its stray curves. The shoulder and collar remain open.
 Do not infer expression or a correct seated silhouette from the absence of a complaint. Sealed material remains closed.
 
 ### Historical checkpoint before the seated study

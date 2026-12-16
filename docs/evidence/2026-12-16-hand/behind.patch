@@ -1,0 +1,134 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -332,8 +332 @@
+-    # Her left arm carries the visible hand at viewer-right.  Her right arm leaves the
+-    # viewer-left cuff and disappears behind the skirt, exactly where the reference hides
+-    # the hand; both routes are generated strips from three attachment landmarks.
+-    arm_route=((860.0, 556.0), (876.0, 700.0), (866.0, 790.0)),
+-    far_arm_route=((588.0, 544.0), (568.0, 630.0), (548.0, 724.0)),
+-    palm=((846.0, 786.0), (884.0, 790.0), (888.0, 834.0), (846.0, 842.0)),
+-    finger_origin=(850.0, 832.0), finger_step=(9.5, 2.0), finger_r=(6.8, 24.0),
+-    thumb=((842.0, 800.0), (830.0, 812.0), (836.0, 838.0), (850.0, 828.0)),
++
+@@ -807,45 +800,73 @@
+-def arm_parts():
+-    L = LAYOUT
+-    surface = _strip(L["arm_route"], lambda t: 31.0 - 13.0 * t ** 1.6, lambda t: 0.29)
+-    arm = SheetPart(name="A-arm", intent="her left arm hanging out of the viewer-right cuff, "
+-                                          "tapering into a readable wrist",
+-                    front_fill=SKIN, back_fill=SKIN_SHADE,
+-                    grid=surface.grid(samples=30, cols=3), anchors={},
+-                    authored=tuple((f"arm_{i}", p) for i, p in enumerate(L["arm_route"])))
+-    far_surface = _strip(L["far_arm_route"], lambda t: 24.0 - 9.0 * t,
+-                         lambda t: 0.49 - 0.24 * t)
+-    far_arm = SheetPart(name="A-far-arm", intent="her right arm attached to the viewer-left "
+-                                                   "cuff and passing behind the skirt",
+-                        front_fill=SKIN, back_fill=SKIN_SHADE,
+-                        grid=far_surface.grid(samples=26, cols=3), anchors={},
+-                        authored=tuple((f"far_arm_{i}", p)
+-                                       for i, p in enumerate(L["far_arm_route"])))
+-    palm_shape = catmull(L["palm"])
+-    palm = planar("A-hand", "the visible hand's palm and heel at the wrist", 0.295,
+-                  palm_shape, rows=[("contact", palm_shape, "the palm's own edge")],
+-                  fill=SKIN, authored=(("wrist", L["palm"][0]),
+-                                       ("finger_root", L["palm"][3])))
+-    thumb_shape = catmull(L["thumb"])
+-    thumb = planar("A-thumb", "the thumb separated from the palm's near side", 0.307,
+-                   thumb_shape, rows=[("free_edge", thumb_shape, "the thumb's free edge")],
+-                   fill=SKIN, authored=(("thumb_tip", L["thumb"][1]),))
+-    parts = {"A-arm": arm, "A-far-arm": far_arm, "A-hand": palm, "A-thumb": thumb}
+-    ox, oy = L["finger_origin"]
+-    sx, sy = L["finger_step"]
+-    frx, fry = L["finger_r"]
+-    for i in range(4):
+-        # Four overlapping capsules share the palm root but retain four outlined tips.  Their
+-        # centres and lengths derive from one origin/step/radius relation, not a station table.
+-        name = f"A-finger-{i + 1}"
+-        shape = ellipse(ox + sx * i, oy + sy * i, frx - 0.45 * i,
+-                        fry - 1.8 * i, -7.0 + 2.0 * i)
+-        parts[name] = planar(name, f"visible finger {i + 1}, rooted in the palm", 0.304 + i * 0.0005,
+-                             shape, rows=[("free_edge", shape, "the finger's separable edge")],
+-                             fill=SKIN, authored=(("finger_index", float(i)),))
+-    marks = [("A-arm-edge-front", "A-arm", "contact", surface.edge(0, 1, 1.0, 50), FOLD_INK),
+-             ("A-arm-edge-back", "A-arm", "contact", surface.edge(0, 1, -1.0, 50), FOLD_INK),
+-             ("A-far-arm-edge-front", "A-far-arm", "contact",
+-              far_surface.edge(0, 1, 1.0, 50), FOLD_INK),
+-             ("A-far-arm-edge-back", "A-far-arm", "contact",
+-              far_surface.edge(0, 1, -1.0, 50), FOLD_INK)]
+-    return parts, marks
++def arm_parts(parts):
++    """Follow each cuff out to the elbow, then turn toward the seated hip."""
++    result, marks = {}, []
++    hip = LAYOUT["lap_supports"][-1]
++
++    def cuff(side):
++        sleeve = parts["A-"+side+"-cuff"]
++        world = sleeve.frame.support().local_to_world
++        a,b,c,d = map(world, sleeve.outline)
++        # Follow the bottom edge of the cuff, starting just inside its opening.
++        x,y = ((a[k]+b[k]+3*(c[k]+d[k]))/8 for k in (0,1))
++        return x, HEIGHT-y, math.hypot(c[0]-d[0], c[1]-d[1])*.43
++
++    def row(x,y,z,r,slope):
++        # A transverse station. Four intervals will become the finger bases.
++        half = r/math.hypot(1,slope)
++        return tuple((x+i*half/2, HEIGHT-y-i*half*slope/2, z) for i in range(-2,3))
++
++    def flesh(name, intent, grid, sides=(0,-1), tip=False):
++        result[name] = SheetPart(name=name, intent=intent, grid=tuple(grid),
++                                 front_fill=SKIN, back_fill=SKIN)
++        for col in sides:
++            marks.append((name+"-side"+str(col),name,"contact",
++                          tuple(r[col] for r in grid),FOLD_INK))
++        if tip:
++            marks.append((name+"-tip",name,"free_edge",grid[-1],FOLD_INK))
++
++    x,y,r = cuff("left")
++    # The far forearm recedes behind the train.
++    flesh("A-far-arm", "far arm descending from its sleeve behind the skirt",
++          [row(x-2.5*r*t,y+15*r*t,.291-.105*t,r*(1-.31*t),.16)
++           for t in (i/12 for i in range(13))])
++
++    x,y,r = cuff("right")
++    ex,ey = x+1.35*r, y+2.8*r
++    wx,wy = hip[0]-1.45*r, hip[1]+.42*r
++    wrist = row(wx,wy,.182,.79*r,.1)
++    # Cross sections rotate at the elbow. Recede in open space on the way to the hip.
++    arm = [row(x,y,.3,r,-.24), row(x+.87*r,y+1.75*r,.294,1.04*r,-.29),
++           row(ex,ey,.286,1.14*r,-.04)]
++    for i in range(1,10):
++        t = i/10
++        arc = math.sin(math.pi*t)
++        u,v = lerp2((ex,ey),(wx,wy),t)
++        arm.append(row(u-.34*r*arc,v,.286-.104*(1-(1-t)**3),
++                       r*(1.14-.35*t+.13*arc),.1+.56*arc))
++    flesh("A-arm","near elbow bending back toward the seated hip",arm+[wrist])
++
++    # The hand turns outward from the wrist. Its knuckle line carries four fingers.
++    knuckles = row(wx+1.44*r,wy+2.16*r,.173,1.02*r,-.48)
++    palm = [wrist,row(wx+.41*r,wy+r,.177,1.03*r,-.41),knuckles]
++    flesh("A-hand","palm turning along the hip",palm,sides=(-1,))
++    marks.append(("A-hand-below-thumb","A-hand","contact",
++                  (palm[1][0],knuckles[0]),FOLD_INK))
++    for i, length in enumerate((1.63,1.87,1.66,1.22)):
++        a,b = knuckles[i:i+2]
++        digit = [(a,b)]
++        for t in (.32,.69,.88,.97,1.):
++            # A shared base fans into rounded tips. No ring across a knuckle.
++            width = (1-.2*t)*math.sqrt(1-max(0,(t-.87)/.13)**2*.99)
++            dx = r*length*t*(.47+.045*i-.17*t)
++            dy = r*length*t
++            digit.append(tuple((a[0]+(b[0]-a[0])*s+dx,
++                                a[1]+(b[1]-a[1])*s-dy, a[2]-.008*t)
++                               for s in ((1-width)/2,(1+width)/2)))
++        flesh(f"A-finger-{i+1}", "relaxed finger extending from the knuckle arc",
++              digit, tip=True)
++    # The thumb branches off the inner palm, sharing its first edge.
++    thumb = [(wrist[0],palm[1][0]),
++             row(wx-1.23*r,wy+1.67*r,.17,.32*r,.18)[::4],
++             row(wx-.85*r,wy+2.43*r,.16,.13*r,-.62)[::4]]
++    flesh("A-thumb","thumb folding in behind the hip",thumb,tip=True)
++    return result, marks
+@@ -919 +940 @@
+-    arm, arm_marks = arm_parts()
++    arm, arm_marks = arm_parts(parts)
