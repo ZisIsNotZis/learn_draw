@@ -1,0 +1,18 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -1116,0 +1117,9 @@
++    # Valleys lose skylight. The narrow return catches the cool reflection
++    # used inside the facing, while transverse tension leaves a softer dent.
++    def tint(light, fraction):
++        dye = bytes.fromhex(parts["A-skirt-teal"].front_fill[1:])
++        reflected = bytes.fromhex(light[1:])
++        return "#" + bytes(round(a+(b-a)*fraction) for a,b in zip(dye,reflected)).hex()
++    valley_ink = tint("#000000", .52)
++    return_ink = tint(PALE_BLUE, .24)
++    tension_ink = tint("#000000", .32)
+@@ -1123 +1132 @@
+-                          tuple(thread(origin,end)),FOLD_INK))
++                          tuple(thread(origin,end)),valley_ink if side=="valley" else return_ink))
+@@ -1132 +1141 @@
+-             tension,FOLD_INK)] + [
++             tension,tension_ink)] + [

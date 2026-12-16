@@ -1,0 +1,14 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -482 +482,2 @@
+-    joint = arc[len(arc)*2//5:-1]
++    # The jaw projects beyond the throat. Attach under the cheek, clear of the chin.
++    joint = arc[len(arc)*2//5:len(arc)*3//4]
+@@ -491 +492,2 @@
+-        bend = (start[0],stand[1])
++        # Fan the tendon out before it reaches the collar rim.
++        bend = (start[0],lerp2(start,stand,.58)[1])
+@@ -647,0 +650,3 @@
++            # Short nape hair between the two longer side falls.
++            radius = L["head_radius"]
++            end_y -= .78*radius*math.exp(-((end_x-chin[0])/radius)**2)

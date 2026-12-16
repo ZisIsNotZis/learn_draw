@@ -1,0 +1,9 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/assemble_full.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/assemble_full.py
+@@ -112,0 +113,4 @@
++    # Width follows line class. Sheet marks carry their material ink.
++    sheet_ink = {name: ink for name, _, _, _, ink in scene["sheet_marks"]}
++    if len(sheet_ink) != len(scene["sheet_marks"]):
++        raise ValueError("duplicate sheet mark name")
+@@ -117,0 +122 @@
++        color = sheet_ink.get(name, color)

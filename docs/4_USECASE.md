@@ -91,6 +91,11 @@ must not override the spatial architecture or the milestone gates.
 
 ## What a reviewer is given
 
+Use neutral identifiers for the reviewer task and the bundle directory. Both are
+visible context. A filename naming a body part can prompt a local diagnosis
+even with a neutral question. If that happens, record the cue and repeat with
+fresh readers on [byte-identical images](evidence/2026-12-16-ink/README.md).
+
 - the target (`image.jpg`), or, for a region milestone, the target crop;
 - the draft: the **1:1 draft first**, then the whole-frame side-by-side — a downscaled pane destroys
   exactly the detail being judged;

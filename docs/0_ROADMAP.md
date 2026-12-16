@@ -532,10 +532,14 @@ layer and exposed more far arm. Both readers still saw an upright figure.
 The [fold and light study](evidence/2026-12-16-fan/README.md)
 joined the transverse pull to two knee marks. The hip junction is hidden under
 the apron. Both readers of the three-light variant found the angular foreground
-disruptive. Its belt region was unchanged. Keep fan as the unlit control.
-Shared grey ink makes recessed folds lighter than the dark train. Separate valley
-ink from lit edges by material and check the polarity on both light and dark cloth
-before bringing back foreground colour. The pose still reads ambiguously.
+disruptive. Its belt region was unchanged. The [ink and jaw study](evidence/2026-12-16-ink/README.md)
+restored authored stroke colours in the figure exporter and distinguished
+valleys from lit edges. Moving the throat under the cheek and shortening
+central rear hair exposed the space below the chin. Two readers with neutral
+bundle names still saw a frontal head and a stiff torso. Keep nape as a
+structural control. Stop local ink and throat changes. Next compare the major
+silhouettes together at thumbnail scale. Locate where the tilted hat, swept hair,
+shoulders and lifted lap compete for direction before choosing a new pose study.
 The whole-figure gate remains open.
 Use draw check with --ref image.jpg --pane 1024 outside
 the isolated build for likeness reviews. A draft-only read can test legibility but not likeness.
