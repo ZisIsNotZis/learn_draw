@@ -1,0 +1,182 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -21 +21 @@
+-from . import ribbon
++from . import hat, ribbon
+@@ -129,11 +128,0 @@
+-def dome(cx, cy, rx, ry, rot=0.0, n=64):
+-    """The upper half of an ellipse, closed along its own chord: a crown."""
+-    pts = []
+-    for i in range(n + 1):
+-        th = math.pi + math.pi * i / n
+-        x, y = cx + rx * math.cos(th), cy + ry * math.sin(th)
+-        x, y = _rot(x, y, cx, cy, rot)
+-        pts.append(full(x, y))
+-    return tuple(pts)
+-
+-
+@@ -151,8 +139,0 @@
+-def puffs(cx, cy, r, n=3, spread=0.78):
+-    """A clover of n lobes: the pink bow clusters on the hat brim."""
+-    return tuple(
+-        (cx + r * spread * math.cos(2 * math.pi * i / n - math.pi / 2),
+-         cy + r * spread * math.sin(2 * math.pi * i / n - math.pi / 2))
+-        for i in range(n))
+-
+-
+@@ -196,72 +176,0 @@
+-def fringe_arc(anchors, arc_samples=10):
+-    """The fringe's hairline: the quadratic the generator draws before the teeth."""
+-    left, apex, right, _low = anchors
+-    out = []
+-    for i in range(arc_samples + 1):
+-        f = i / arc_samples
+-        x = (1 - f) ** 2 * left[0] + 2 * (1 - f) * f * apex[0] + f * f * right[0]
+-        y = (1 - f) ** 2 * left[1] + 2 * (1 - f) * f * apex[1] + f * f * right[1]
+-        out.append((x, y))
+-    return out
+-
+-
+-def ellipse_arc(cx, cy, rx, ry, rot=0.0, t0=0.06, t1=0.94, n=64):
+-    """The near half of an ellipse, in image pixels, from t0 to t1 times pi.
+-
+-    t runs 0..1 over the *lower* half (image y grows downward), which is the edge of the
+-    brim that the hair passes behind.
+-    """
+-    out = []
+-    for i in range(n + 1):
+-        th = math.pi * (t0 + (t1 - t0) * i / n)
+-        x = cx + rx * math.cos(th)
+-        y = cy + ry * math.sin(th)
+-        x, y = _rot(x, y, cx, cy, rot)
+-        out.append((x, y))
+-    return out
+-
+-
+-def band(centreline, deepest, shallow=3.0, power=0.55):
+-    """A closed band hanging off a line: the shadow the brim lays where it crosses the hair.
+-
+-    The centreline is the junction itself, so the band cannot float: one edge is the line
+-    the brim's silhouette makes and the other is that line let fall by a generated depth.
+-    """
+-    n = len(centreline)
+-    top, bottom = [], []
+-    for i, (x, y) in enumerate(centreline):
+-        u = i / max(1, n - 1)
+-        d = shallow + (deepest - shallow) * math.sin(math.pi * u) ** power
+-        top.append((x, y))
+-        bottom.append((x, y + d))
+-    return tuple(full(x, y) for x, y in (top + bottom[::-1]))
+-
+-
+-def windowed(points, x0, x1):
+-    return [(x, y) for x, y in points if x0 <= x <= x1]
+-
+-
+-def clover(cx, cy, r, rot=0.0, lobes=3, spread=0.80, n=120):
+-    """The exact boundary of n overlapping circles round a centre, as a polar function.
+-
+-    A union of discs arranged round one point is star-shaped about that point, so its
+-    boundary is one closed curve with no self-intersection: for each direction the
+-    radius is the furthest intersection with any lobe.  No arc stitching, no crossing.
+-    """
+-    d = r * spread
+-    phis = [2 * math.pi * i / lobes - math.pi / 2 + math.radians(rot) for i in range(lobes)]
+-    out = []
+-    for k in range(n):
+-        th = 2 * math.pi * k / n
+-        best = 0.0
+-        for phi in phis:
+-            a = th - phi
+-            b = d * math.cos(a)
+-            c2 = r * r - d * d * math.sin(a) ** 2
+-            if c2 <= 0.0:
+-                continue
+-            best = max(best, b + math.sqrt(c2))
+-        out.append((cx + best * math.cos(th), cy + best * math.sin(th)))
+-    return tuple(full(x, y) for x, y in out)
+-
+-
+@@ -386,5 +295,2 @@
+-    # the hat: a wide brim seen from below-left, its underside teal, its top face navy
+-    brim_centre=(680.0, 146.0), brim_rx=286.0, brim_ry=168.0, brim_rot=23.0,
+-    crown_centre=(806.0, 148.0), crown_rx=152.0, crown_ry=134.0,
+-    puff_top=(658.0, 52.0), puff_top_r=31.0,
+-    puff_right=(906.0, 190.0), puff_right_r=41.0,
++    # The centre, radius, roll and tilt locate the entire hat.
++    hat_center=(751., 244.), hat_radius=365., hat_roll=31., hat_tilt=71.,
+@@ -497,58 +402,0 @@
+-def hat_parts():
+-    L = LAYOUT
+-    bx, by = L["brim_centre"]
+-    underside = planar("A-hat-brim-under", "the brim's teal underside, seen from below-left",
+-                       0.20, ellipse(bx, by, L["brim_rx"], L["brim_ry"], L["brim_rot"]),
+-                       rows=[("silhouette",
+-                              ellipse(bx, by, L["brim_rx"], L["brim_ry"], L["brim_rot"]),
+-                              "the brim's outer edge")],
+-                       fill=BRIM_TEAL, authored=(("brim_centre", L["brim_centre"]),))
+-    brim_top = dome(bx, by, L["brim_rx"], L["brim_ry"], L["brim_rot"])
+-    top = planar("A-hat-brim-top", "the brim's navy top face on the far side of its axis", 0.21,
+-                 brim_top,
+-                 rows=[("free_edge", brim_top, "the top face's exposed far edge")],
+-                 fill=HAT_NAVY, authored=(("brim_top_axis", L["brim_centre"]),))
+-    cx, cy = L["crown_centre"]
+-    crown_shape = dome(cx, cy, L["crown_rx"], L["crown_ry"], L["brim_rot"])
+-    crown = planar("A-hat-crown", "the crown dome standing on the brim's top face", 0.22,
+-                   crown_shape,
+-                   rows=[("hat_edge", crown_shape, "the crown meeting the brim")],
+-                   fill=HAT_CROWN, authored=(("crown_centre", L["crown_centre"]),))
+-    px, py = L["puff_top"]
+-    puff_top = planar("A-hat-puff-top", "the pink cluster at the crown's back", 0.24,
+-                      clover(px, py, L["puff_top_r"], rot=14.0),
+-                      rows=[("free_edge", clover(px, py, L["puff_top_r"], rot=14.0),
+-                             "the puff's edge")],
+-                      fill=PUFF_PINK, authored=(("puff_top", L["puff_top"]),))
+-    qx, qy = L["puff_right"]
+-    puff_right = planar("A-hat-puff-right", "the pink cluster at the brim's right edge", 0.24,
+-                        clover(qx, qy, L["puff_right_r"], rot=-16.0),
+-                        rows=[("free_edge", clover(qx, qy, L["puff_right_r"], rot=-16.0),
+-                               "the puff's edge")],
+-                        fill=PUFF_PINK, authored=(("puff_right", L["puff_right"]),))
+-    return {"A-hat-brim-under": underside, "A-hat-brim-top": top, "A-hat-crown": crown,
+-            "A-hat-puff-top": puff_top, "A-hat-puff-right": puff_right}
+-
+-
+-def shadow_parts():
+-    """T4's missing relation: where the brim crosses the hair, the hair carries its shadow.
+-
+-    The reference answers this narrowly.  Sampling it along the junction — (600,215),
+-    (720,205), (800,250), (840,280), (860,310) — gives the *same* lit blue everywhere,
+-    with one very dark line (0,50,91) exactly at the junction.  So the brim's shadow here
+-    is a contact line on the hair, not a soft band across it: the hair goes into the
+-    brim's shadow at the line and comes out of it as a line's width of dark, which is what
+-    the reference draws.  A broad band was tried first and deleted: the brim's near edge
+-    is at eye height on the falls, where the hair is in front of the brim and cannot be
+-    shaded by it.
+-    """
+-    L = LAYOUT
+-    line = fringe_arc(L["bangs_anchors"])
+-    return {
+-        "A-shadow-fringe": planar(
+-            "A-shadow-fringe", "the brim's shadow on the fringe: a contact line along their "
+-                               "junction, as the reference draws it", 0.51,
+-            band(line, deepest=7.0, shallow=2.0, power=0.4), fill=SHADOW_BLUE),
+-    }
+-
+-
+@@ -1075,2 +923,4 @@
+-    parts.update(hat_parts())
+-    parts.update(shadow_parts())
++    headwear, rim_marks = hat.build(
++        LAYOUT["hat_center"], LAYOUT["hat_radius"], LAYOUT["hat_roll"], LAYOUT["hat_tilt"],
++        HEIGHT, (BRIM_TEAL, HAT_NAVY, HAT_CROWN, PUFF_PINK, HAT_UNDER))
++    parts.update(headwear)
+@@ -1085 +935 @@
+-    marks = (list(inherited_marks) + list(hair_marks) + list(arm_marks)
++    marks = (rim_marks + list(inherited_marks) + list(hair_marks) + list(arm_marks)
+@@ -1092 +942 @@
+-    "hat-brim": (["A-hat-brim-under", "A-hat-brim-top"],
++    "hat-brim": (["A-hat-brim-under", "A-hat-brim-top", "A-hat-binding", "A-hat-band"],
+@@ -1095,2 +944,0 @@
+-    "hat-shadow": (["A-shadow-fringe"],
+-                   "the brim's shadow on the fringe, along the junction between them"),

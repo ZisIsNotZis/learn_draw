@@ -472,8 +472,10 @@ These are pose variants only. B5 rules out visible lower limbs in the imitation.
 was rebuilt from v2. The return variant restored the dark lower mass. Readers still questioned
 the folds and the waist. The seated read is unresolved and local lap trials stop here. Keep
 the return as an experimental integration control only. The [depth-folded ribbon](evidence/2026-12-16-ribbon/README.md) is one sheet meeting both
-collar leaves. The two fresh reads did not establish visual attachment. Keep it as the control
-while investigating the common hat axis and the relation of brim, hair and face. Sealed material remains closed.
+collar leaves. The two fresh reads did not establish visual attachment. The [coaxial hat](evidence/2026-12-16-hat/README.md) now clears the top edge.
+The back hair shares the inner ring. Readers still found the ornaments fragmentary and the face
+overwhelmed. Use the revised attachment as the control. Revisit facial projection, eye placement
+and the forehead opening before deciding whether the headwear itself needs resizing. Sealed material remains closed.
 
 ### Historical checkpoint before the seated study
 

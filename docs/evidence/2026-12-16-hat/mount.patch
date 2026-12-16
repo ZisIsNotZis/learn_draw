@@ -1,0 +1,27 @@
+--- a/hat.py
++++ b/hat.py
+@@ -52,2 +52,2 @@
+-    def rosette(name, index, size):
+-        # Gather the base at one vertex on the crown seam. Scallops spread
++    def rosette(name, index, level, size):
++        # Gather the base at one vertex on the crown. Scallops spread
+@@ -56 +56,4 @@
+-        root = seat[index]
++        root = cap[level][index]
++        elevation = pi*level/20
++        base_height = thickness + .465*radius*sin(elevation)
++        base_radius = opening*cos(elevation)
+@@ -66 +69 @@
+-                radial = opening + size*t*(.19+.16*s*s)
++                radial = base_radius + size*t*(.6+.16*s*s)
+@@ -68 +71 @@
+-                                   radial*sin(phase)+lateral*cos(phase), thickness+h))
++                                   radial*sin(phase)+lateral*cos(phase), base_height+h))
+@@ -70 +73 @@
+-        panel(name, "gathered rose cloth pinned at the crown seam", tuple(rows), rose)
++        panel(name, "gathered rose cloth pinned to the crown", tuple(rows), rose)
+@@ -72,2 +75,2 @@
+-    rosette("A-hat-puff-top", 49, .225*radius)
+-    rosette("A-hat-puff-right", 72, .24*radius)
++    rosette("A-hat-puff-top", 44, 2, .18*radius)
++    rosette("A-hat-puff-right", 68, 2, .19*radius)

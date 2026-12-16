@@ -1,0 +1,49 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -322 +321,0 @@
+-    hair_back_route=((500.0, 1052.0), (548.0, 300.0), (700.0, 214.0), (930.0, 1052.0)),
+@@ -573 +572 @@
+-def hair_parts():
++def hair_parts(opening):
+@@ -576,3 +575,19 @@
+-    back = _strip(L["hair_back_route"],
+-                  lambda t: 10.0 + 96.0 * math.sin(math.pi * min(1.0, max(0.0, t))) ** 0.5,
+-                  lambda t: 0.12)
++    # Behind the visible locks, hair emerges at the inside of the sweatband.
++    # The loose edge falls farther on the near side and blows away from the neck.
++    roots = opening[len(opening)//2 + 1: -6]
++    chin = L["face_ring"][0]
++    left = L["face_ring"][1]
++    reach = L["fall_right_poly"][3]
++    rows = []
++    for i in range(13):
++        t = i/12
++        row = []
++        for j, (x, y, z) in enumerate(roots):
++            v = j/(len(roots)-1)
++            u, w = lerp2(left, reach, v)
++            end_x = u - (chin[0]-left[0])*(1-v)
++            end_y = chin[1] + (reach[1]-chin[1])*v**3
++            sweep = -math.sin(math.pi*t)*(chin[0]-left[0])*(.72-v)
++            row.append((x + t*(end_x-x) + sweep, y + t*(HEIGHT-end_y-y),
++                        z + (.12-z)*t))
++        rows.append(tuple(row))
+@@ -580,4 +595,2 @@
+-        name="A-hair-back", intent="the hair mass behind the head and above the shoulders",
+-        front_fill=HAIR_LIT, back_fill=HAIR_SHADE,
+-        grid=back.grid(samples=56, cols=3), anchors={},
+-        authored=tuple((f"hair_back_{i}", p) for i, p in enumerate(L["hair_back_route"])))
++        name="A-hair-back", intent="hair emerging beneath the inner hat band behind the cheeks",
++        front_fill=HAIR_LIT, back_fill=HAIR_SHADE, grid=tuple(rows))
+@@ -655,4 +668,4 @@
+-    marks.append(("A-hair-back-edge-front", "A-hair-back", "hair_edge",
+-                  back.edge(0, 1, 1.0, 100), HAIR_INK))
+-    marks.append(("A-hair-back-edge-back", "A-hair-back", "hair_edge",
+-                  back.edge(0, 1, -1.0, 100), HAIR_INK))
++    # Ink only the two outside contours of the sweep.
++    for col, label in ((0, "far"), (-1, "near")):
++        marks.append((f"A-hair-back-{label}", "A-hair-back", "hair_edge",
++                      tuple(row[col] for row in rows), HAIR_INK))
+@@ -931 +944 @@
+-    hair, hair_marks = hair_parts()
++    hair, hair_marks = hair_parts(headwear["A-hat-brim-under"].grid[0])
