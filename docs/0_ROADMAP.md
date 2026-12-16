@@ -474,8 +474,11 @@ the folds and the waist. The seated read is unresolved and local lap trials stop
 the return as an experimental integration control only. The [depth-folded ribbon](evidence/2026-12-16-ribbon/README.md) is one sheet meeting both
 collar leaves. The two fresh reads did not establish visual attachment. The [coaxial hat](evidence/2026-12-16-hat/README.md) now clears the top edge.
 The back hair shares the inner ring. Readers still found the ornaments fragmentary and the face
-overwhelmed. Use the revised attachment as the control. Revisit facial projection, eye placement
-and the forehead opening before deciding whether the headwear itself needs resizing. Sealed material remains closed.
+overwhelmed. The [gaze study](evidence/2026-12-16-gaze/README.md) restored facial containment and
+cleared the lash line under the fringe. Expression and head-to-body proportions remain unresolved.
+Use this control to examine the long side locks: derive their roots from the scalp, taper into the
+wind and keep the front of the shoulders distinct. Verify the joint to the neck and the exposed arm.
+Do not infer expression or a correct seated silhouette from the absence of a complaint. Sealed material remains closed.
 
 ### Historical checkpoint before the seated study
 

@@ -1,0 +1,195 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -155 +155,3 @@
+-    lower = []
++    # The longest point falls into the opening between the eyes. The ends
++    # sweep toward the viewer's right with the same breeze as the side locks.
++    from ..parts import families as fam
+@@ -157,18 +159,15 @@
+-    # Soft scallops, not a saw.  The reference's fringe hangs in rounded waves of unequal
+-    # depth: the depth is a raised cosine per tooth, and each tooth's amplitude and centre
+-    # come from a fixed irrational pattern, so the comb never repeats and the build is still
+-    # identical every time.  A first attempt put sharp V teeth on the brow line and read as
+-    # a broken hairline; a second put a single deep tooth between the eyes; this is neither.
+-    samples_per_tooth = 6
+-    n = teeth * samples_per_tooth
+-    for i in range(n + 1):
+-        f = i / n
+-        tooth = f * teeth
+-        phase = tooth % 1.0
+-        amplitude = (1.00, 0.66, 0.88, 0.74, 0.92, 0.60)[int(tooth) % 6]
+-        wave = (0.5 - 0.5 * math.cos(2 * math.pi * phase)) ** 1.15
+-        lean = 7.0 * math.sin(int(tooth) * 2.399963)
+-        x = right[0] + (left[0] - right[0]) * f + lean * math.sin(math.pi * phase)
+-        taper = 1.0 - (abs(f - 0.5) * 2.0) ** 2 * 0.28
+-        lower.append((x, shallow + (deepest - shallow) * wave * amplitude * taper))
+-    return tuple(full(x, y) for x, y in (top + lower))
++    lower = [right]
++    for i in range(teeth):
++        t = (i+.5)/teeth
++        x = lerp2(right, left, t)[0]
++        length = math.exp(-((x-low[0]) / ((right[0]-left[0])/teeth))**2)
++        y = shallow + (deepest-shallow)*length
++        dx = (right[0]-left[0])/teeth
++        tip = (x+.24*dx, y)
++        valley = (x-.5*dx, shallow-.16*dx) if i < teeth-1 else left
++        start = lower[-1]
++        lower.extend(fam._bezier(start, (start[0], y-.2*dx),
++                                 (tip[0]-.12*dx, y-.26*dx), tip, 8)[1:])
++        lower.extend(fam._bezier(tip, (x-.1*dx, y-.04*dx),
++                                 (valley[0]+.14*dx, valley[1]+.36*dx), valley, 10)[1:])
++    return tuple(full(x, y) for x, y in (top + lower[1:]))
+@@ -307,2 +306,2 @@
+-    eye_left=(640.0, 286.0), eye_right=(728.0, 282.0),
+-    eye_left_r=(16.0, 22.0), eye_right_r=(23.5, 24.0),
++    eye_left=(642.0, 275.0), eye_right=(734.0, 274.0),
++    eye_left_r=(16.0, 23.0), eye_right_r=(26.0, 25.0),
+@@ -310 +309 @@
+-    bang_teeth=4, bang_depth=(246.0, 286.0),
++    bang_teeth=5, bang_depth=(234.0, 259.0),
+@@ -438 +437,16 @@
+-    ring = catmull((chin, far_temple, skull_top, near_cheek))
++    # Hold the far cheek out through the orbital line and soften the turn
++    # beneath it. The asymmetrical jaw meets the same chin on both sides.
++    from ..parts import families as fam
++    def jaw(cheek):
++        height = chin[1] - cheek[1]
++        shoulder = (cheek[0], cheek[1] + .69*height)
++        tangent = lerp2(chin, (cheek[0], chin[1]), .42)
++        return fam._bezier(cheek, shoulder, tangent, chin, 18)
++    def forehead(cheek):
++        # A vertical tangent keeps the orbit supported above the cheekbone.
++        temple = lerp2(cheek, (cheek[0], skull_top[1]), .68)
++        apex = lerp2(skull_top, (cheek[0], skull_top[1]), .55)
++        return fam._bezier(cheek, temple, apex, skull_top, 18)
++    vault = tuple(full(*pt) for pt in forehead(far_temple) + forehead(near_cheek)[-2::-1])
++    jawline = jaw(near_cheek)[1:] + jaw(far_temple)[-2::-1]
++    ring = vault + tuple(full(*pt) for pt in jawline)
+@@ -443 +457 @@
+-    neck = planar("A-neck", "the neck between the chin and the collar's opening", 0.315,
++    neck = planar("A-neck", "the neck between the chin and the collar's opening", 0.298,
+@@ -457 +471 @@
+-    bang = planar("A-hair-bangs", "the fringe: hair falling over the forehead in points", 0.34,
++    bang = planar("A-hair-bangs", "the fringe: hair falling over the forehead in points", 0.396,
+@@ -467,2 +481,2 @@
+-    return ("A-nose", "A-face", "fold_edge",
+-            flat_mark(catmull(((674.0, 316.0), (678.0, 323.0), (675.0, 328.0)),
++    return ("A-nose", "A-face", "contact",
++            flat_mark(catmull(((663.0, 313.0), (659.0, 319.0), (661.0, 322.0)),
+@@ -473,57 +487,57 @@
+-    L = LAYOUT
+-    radii = {"left": L["eye_left_r"], "right": L["eye_right_r"]}
+-    out = {}
+-    for side, (ex, ey) in (("left", L["eye_left"]), ("right", L["eye_right"])):
+-        rx, ry = radii[side]
+-        # An eye is a sclera, an iris that does not fill it, a pupil and a catchlight, with
+-        # the lash as a separate heavy line above.  A dark disc behind a pink disc reads as
+-        # a goggle: that is what it was, and that is what this replaces.
+-        # The downcast eye is a shallow almond, not the inherited full-height disc.  Its
+-        # iris sits low and off-centre, so the upper lid covers its top by reading rather
+-        # than by an authored visibility cut; every layer remains its own owned shape.
+-        sclera_ry = ry * 0.43
+-        gaze_x, gaze_y = ex - rx * 0.20, ey + ry * 0.18
+-        out[f"A-eye-{side}"] = planar(f"A-eye-{side}", f"the {side} eye's shallow sclera", 0.36,
+-                                      ellipse(ex, ey, rx * 1.02, sclera_ry, -6),
+-                                      fill=EYE_WHITE, authored=((f"eye_{side}", (ex, ey)),))
+-        out[f"A-iris-{side}"] = planar(f"A-iris-{side}", f"the {side} iris, down and toward "
+-                                                          f"her own right under the lid",
+-                                       0.365,
+-                                       ellipse(gaze_x, gaze_y, rx * 0.52, sclera_ry * 0.82, -6),
+-                                       fill=IRIS)
+-        out[f"A-iris-deep-{side}"] = planar(f"A-iris-deep-{side}",
+-                                            f"the lower shade of the {side} iris", 0.37,
+-                                            ellipse(gaze_x, gaze_y + sclera_ry * 0.28,
+-                                                    rx * 0.38, sclera_ry * 0.36, -6),
+-                                            fill=IRIS_DEEP)
+-        out[f"A-pupil-{side}"] = planar(f"A-pupil-{side}", f"the {side} pupil", 0.372,
+-                                        ellipse(gaze_x, gaze_y, rx * 0.16, sclera_ry * 0.28, -6),
+-                                        fill=PUPIL_GREEN)
+-        out[f"A-glint-{side}"] = planar(f"A-glint-{side}", f"the {side} eye's catchlight", 0.375,
+-                                        ellipse(gaze_x - rx * 0.20, gaze_y - sclera_ry * 0.18,
+-                                                rx * 0.11, sclera_ry * 0.15, -6),
+-                                        fill=HIGHLIGHT)
+-    lash_marks = []
+-    for side, (ex, ey) in (("left", L["eye_left"]), ("right", L["eye_right"])):
+-        rx, ry = radii[side]
+-        # Three anchors describe each generated curve.  The heavy upper lash slopes down
+-        # toward the nose; the lighter crease echoes it above, making the shy lowered lid
+-        # legible at 1:1 without turning the whole eye into a black outline.
+-        lash = ((ex - rx, ey - 1.0), (ex, ey - ry * 0.48), (ex + rx, ey + 1.5))
+-        lid = ((ex - rx * 0.82, ey - ry * 0.42),
+-               (ex, ey - ry * 0.68), (ex + rx * 0.78, ey - ry * 0.34))
+-        lash_marks.append((f"A-lash-{side}", f"A-eye-{side}", "lash",
+-                           flat_mark(catmull(lash, steps=10, closed=False), 0.38), EYE_DARK))
+-        lash_marks.append((f"A-lid-{side}", f"A-eye-{side}", "fold_edge",
+-                           flat_mark(catmull(lid, steps=10, closed=False), 0.38), EYE_DARK))
+-    out["_lash_marks"] = lash_marks
+-    out["A-brow-left"] = planar("A-brow-left", "the far eyebrow, softly lowered", 0.335,
+-                                catmull(((610.0, 247.0), (634.0, 242.0), (658.0, 247.0)),
+-                                        steps=8, closed=False), fill=HAIR_INK)
+-    out["A-brow-right"] = planar("A-brow-right", "the near eyebrow, softly lowered", 0.335,
+-                                 catmull(((710.0, 245.0), (736.0, 240.0), (760.0, 247.0)),
+-                                         steps=8, closed=False), fill=HAIR_INK)
+-
+-    out["A-mouth"] = planar("A-mouth", "the small downturned mouth", 0.35,
+-                            ellipse(690.0, 348.0, 5.5, 1.7, -8), fill="#c98a84")
+-    return out
++    """Map both eyes from one lid-relative disk, narrowing the far eye in projection."""
++    parts, lines = {}, []
++    for side in ("left", "right"):
++        cx, cy = LAYOUT["eye_"+side]
++        rx, ry = LAYOUT["eye_"+side+"_r"]
++        outward = -1 if side == "left" else 1
++
++        def eye(u, v):
++            # Tilt the outer canthus up. The lower lid is rounder than the upper.
++            return full(cx + rx*u, cy + ry*(v*(.92+.08*v) - .14*u*outward))
++
++        def oval(x, y, w, h):
++            return tuple(eye(x + w*math.cos(i*math.tau/72),
++                             y + h*math.sin(i*math.tau/72)) for i in range(72))
++
++        def layer(key, intent, depth, loop, fill):
++            name = "A-"+key+"-"+side
++            parts[name] = planar(name, side+" "+intent, depth, loop, fill=fill)
++
++        # Averted gaze. Iris and glint share an eye-relative displacement.
++        gx, gy = -.135, .055
++        layer("eye", "sclera enclosed by the lids", .36, oval(0,0,1,1), EYE_WHITE)
++        layer("iris", "deep upper iris in the lash shadow", .365, oval(gx,gy,.75,.90), HAIR_DEEP)
++        layer("iris-deep", "rose light returning through the lower iris", .37,
++              oval(gx,gy+.34,.61,.49), IRIS)
++        layer("pupil", "pupil following the shared gaze", .372, oval(gx,gy-.04,.18,.34), PUPIL_GREEN)
++        layer("glint", "reflected light on the cornea", .375,
++              oval(gx-.34,gy-.2,.127,.159), HIGHLIGHT)
++
++        # Arc parameter runs from inside to outside on both eyes. Upper ink
++        # swells towards the outer corner, ending in one swept tapered flick.
++        lid, ridge, crease = [], [], []
++        for i in range(25):
++            t = i/24
++            a = math.pi*(.08+.84*t)
++            u, v = -outward*math.cos(a), -math.sin(a)
++            lid.append(eye(u, v))
++            width = .05 + .28*math.sin(math.pi*.79*t)
++            ridge.append(eye(u*(1+width*.42), v-width))
++            crease.append(eye(u*.86, v-.49))
++        tip = eye(1.23*outward, -.59)
++        layer("lash", "weighted upper lid and outer lash", .38,
++              tuple(lid + [tip] + ridge[::-1]), EYE_DARK)
++        # Deepen the roots along the middle of the lash fan.
++        lines.append(("A-lash-root-"+side, "A-lash-"+side, "lash",
++                      flat_mark(lid[4:-4], .38), EYE_DARK))
++        lines.append(("A-lid-"+side, "A-eye-"+side, "fold_edge",
++                      flat_mark(crease[3:-3], .38), EYE_DARK))
++        brow = tuple(eye(outward*u, -1.53+.21*u*u) for u in (-.86,-.5,0,.5,.86))
++        layer("brow", "softly lifted eyebrow", .335, brow, HAIR_INK)
++
++    parts["_lash_marks"] = lines
++    chin = LAYOUT["face_ring"][0]
++    mouth = (chin[0]-3, chin[1]-24)
++    parts["A-mouth"] = planar("A-mouth", "small resting mouth below the turned nose",
++                              .35, ellipse(*mouth, 6.8, 1.45, 8), fill="#674247")
++    return parts
+@@ -979,0 +994 @@
++    "lashes": (["A-lash-left", "A-lash-right"], "the weighted upper lashes"),
