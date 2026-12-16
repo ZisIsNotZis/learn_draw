@@ -1,0 +1,5 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -1168 +1168 @@
+-    return dict(parts=parts, sheet_marks=tuple(marks), field=tuple(field()), lights=(glint(),), meta=meta)
++    return dict(parts=parts, sheet_marks=tuple(marks), field=tuple(field()), lights=(), meta=meta)

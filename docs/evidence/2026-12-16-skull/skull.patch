@@ -1,0 +1,73 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -172 +172 @@
+-    reach = radius*(.59+.49*math.sin(yaw))
++    reach = math.dist(bridge,orbit(1))
+@@ -318,5 +318,3 @@
+-    chin=(684.0, 384.0),
+-    # Chin, far temple, vault and near cheek bracket the turned head.
+-    face_ring=((681.,379.),(617.,277.),(704.,170.),(775.,290.)),
+-    head_turn=32.,  # yaw toward the far temple
+-    eye_roll=-7.,   # the far eye sits lower than the near one
++    skull=(697.,275.), head_radius=79.,
++    head_turn=32.,  # the nose turns toward the far eye
++    eye_roll=1.,    # the near eye is slightly lower in the portrait
+@@ -431,0 +430,22 @@
++def skull_point(side,down,forward):
++    """Orthographic yaw and roll of a landmark in head-radius units."""
++    yaw,roll = (math.radians(LAYOUT[k]) for k in ("head_turn","eye_roll"))
++    x,y = LAYOUT["skull"]
++    r = LAYOUT["head_radius"]
++    run = side*math.cos(yaw)-forward*math.sin(yaw)
++    return (x+r*(run*math.cos(roll)-down*math.sin(roll)),
++            y+r*(run*math.sin(roll)+down*math.cos(roll)))
++
++
++def head_ring():
++    # The cheeks are silhouette tangencies on a round cross-section.
++    yaw = math.radians(LAYOUT["head_turn"])
++    def tangent(sign):
++        return skull_point(sign*math.cos(yaw),.09, -sign*math.sin(yaw))
++    return skull_point(0,1.32,.21),tangent(-1),skull_point(0,-1.34,0),tangent(1)
++
++
++def orbit(sign):
++    return skull_point(sign*.69,0,.30)
++
++
+@@ -434 +454 @@
+-    chin, far_temple, skull_top, near_cheek = L["face_ring"]
++    chin, far_temple, skull_top, near_cheek = head_ring()
+@@ -458 +478 @@
+-                  fill=SKIN, authored=tuple((f"face_{i}", p) for i, p in enumerate(L["face_ring"])))
++                  fill=SKIN, authored=tuple((f"face_{i}", p) for i, p in enumerate(head_ring())))
+@@ -493,7 +513,2 @@
+-    chin,far,top,near = LAYOUT["face_ring"]
+-    yaw = math.radians(LAYOUT["head_turn"])
+-    radius = (near[0]-far[0])/2
+-    centre = lerp2(top,chin,.51)
+-    bridge = (centre[0]-.66*radius*math.sin(yaw),centre[1])
+-    tip = lerp2(bridge,chin,.44)
+-    return bridge,(tip[0]-.27*radius*math.sin(yaw),tip[1]),chin,radius,yaw
++    return (skull_point(0,0,.76),skull_point(0,.55,.88),head_ring()[0],
++            LAYOUT["head_radius"],math.radians(LAYOUT["head_turn"]))
+@@ -518,3 +533 @@
+-        step = r*(.59+outward*.49*span)
+-        cx = bridge[0]+outward*step*math.cos(roll)
+-        cy = bridge[1]+outward*step*math.sin(roll)
++        cx,cy = orbit(outward)
+@@ -624,2 +637 @@
+-    chin = L["face_ring"][0]
+-    left = L["face_ring"][1]
++    chin,left,_,_ = head_ring()
+@@ -728,0 +741,2 @@
++    # Locks fall from the temples and turn in under the jaw. The near
++    # lock comes forward at cheek height, then curls back to the neck.
+@@ -730 +744,2 @@
+-         (temple, (629,268), (580,331), (631,372)), 14, .409)
++         tuple(skull_point(*p) for p in ((-1.31,-.78,.31),(-.94,-.06,.31),
++               (-1.38,.76,.42),(-.69,1.22,.49))), 14, .409)
+@@ -732 +747,2 @@
+-         (ear, (781,279), (790,352), (732,387)), 20, .409)
++         tuple(skull_point(*p) for p in ((1.34,-.78,.15),(1.47,.13,.25),
++               (1.03,.87,.52),(.83,1.38,.56))), 16, .409)
