@@ -31,6 +31,8 @@ case ${2:-fold} in
     axis) ;;
     rest) route+=("$axis/rest.patch") ;;
     flank) route+=("$flank/flank.patch") ;;
+    swept) route+=("$flank/flank.patch" "$here/../2026-12-16-fringe/swept.patch") ;;
+    brow) route+=("$flank/flank.patch" "$here/../2026-12-16-fringe/swept.patch" "$here/../2026-12-16-fringe/brow.patch") ;;
     *) exit 2 ;;
 esac
 for edit in "${route[@]}"; do

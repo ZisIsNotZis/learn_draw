@@ -1,0 +1,41 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -168,12 +168,26 @@
+-    middle = (low[0]-.09*span, part[1]+.18*(shallow-part[1]))
+-    sweep = (low[0]+.14*span, part[1]-.07*(shallow-part[1]))
+-    temple = (right[0]-.27*span,part[1]+.38*(shallow-part[1]))
+-    roots = (part,middle,sweep,temple,right)
+-    for i,(start,end) in enumerate(zip(roots,roots[1:])):
+-        width = end[0]-start[0]
+-        tip = (end[0]+(.53 if i==0 else .23)*width,
+-               shallow+(deepest-shallow)*(.43 if i==0 else (.42 if i==2 else .29)))
+-        if end==right:
+-            tip = lerp2(temple,right,.62)
+-            tip = (tip[0],shallow)
+-        lower.extend(blade(start,tip,end,.04*width)[1:])
++    bridge,_,_,radius,yaw = facial_axis()
++    roll = math.radians(LAYOUT["eye_roll"])
++    # Project the brow shelf with the orbits. Long strands end just below
++    # the brow and clefts get shallower toward the near temple.
++    reach = radius*(.59+.49*math.sin(yaw))
++    def brow(t, rise):
++        run = t*reach
++        return (bridge[0]+run*math.cos(roll),bridge[1]+run*math.sin(roll)-rise*radius)
++    tips = (brow(.18,.42),brow(1.04,.36),brow(1.38,.42),
++            (lerp2(apex,right,.79)[0],shallow))
++    # Build the partings in comb coordinates. A common shear curves
++    # both banks of a cleft together without exchanging their order.
++    def drift(y):
++        return .46*radius*((y-part[1])/radius)**2
++    def comb(p):
++        return (p[0]-drift(p[1]),p[1])
++    roots = [part]
++    for i,(a,b) in enumerate(zip(tips,tips[1:])):
++        x,y = lerp2(comb(a),comb(b),.28)
++        roots.append((x,lerp2(part,(x,y),(.42,.78,.83)[i])[1]))
++    roots.append(comb(right))
++    for i,tip in enumerate(tips):
++        for start,end in ((roots[i],comb(tip)),(comb(tip),roots[i+1])):
++            for k in range(1,15):
++                x,y = lerp2(start,end,k/14)
++                lower.append((x+drift(y),y))

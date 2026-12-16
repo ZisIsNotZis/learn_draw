@@ -507,9 +507,12 @@ entirely behind the skirt or entirely in front at identical projected positions.
 The [flank experiment](evidence/2026-12-16-flank/README.md)
 separated the lateral cloth turn from the back of the pelvis. Partial hand visibility and
 continuous wrist ink survived three support positions. Both readers still saw a frontal
-head and a flat skirt. They disagreed on the reference turn direction. Check the relative
-eye corners, lashes, jaw and framing locks before changing yaw. Keep the flank support as
-a structural control only.
+head and a flat skirt. They disagreed on the reference turn direction. The [fringe comparison](evidence/2026-12-16-fringe/README.md)
+found an already compressed far eye and a nose displaced toward it. Moving the fringe
+with the brow kept lashes clear at nine local angles. Readers still found a frontal
+face or confusing eye and hair placement. The jaw and cheek locks do not turn with
+the orbits. Test a common head frame for those features before further local styling.
+Keep the flank support and moving fringe as structural controls only.
 Use draw check with --ref image.jpg --pane 1024 outside
 the isolated build for likeness reviews. A draft-only read can test legibility but not likeness.
 Do not infer expression or a correct seated silhouette from the absence of a complaint. Sealed material remains closed.
