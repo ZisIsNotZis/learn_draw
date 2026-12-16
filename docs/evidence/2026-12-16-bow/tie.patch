@@ -1,0 +1,31 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -1060,3 +1060,2 @@
+-    # The bow is a principal shape in the reference and it alone may grow: scaling the whole
+-    # torso group was rejected because it moved the bow against the collar, so the scale is
+-    # applied to the bow about its own centre and to nothing else.
++    # Carry the entire tie from the meeting of the collar leaves. The knot
++    # stays pinned when the ribbon is enlarged or a leaf changes position.
+@@ -1065,4 +1064,3 @@
+-        grid = bow_part.grid
+-        k = BOW_SCALE
+-        cx = sum(p[0] for row in grid for p in row) / sum(len(row) for row in grid)
+-        cy = sum(p[1] for row in grid for p in row) / sum(len(row) for row in grid)
++        origin, tangent = bow_part.anchors["knot"]
++        left, right = scale_about_xy((LAYOUT["collar_left"][-1], LAYOUT["collar_right"][-1]))
++        tx, ty = mix(left, right, .5)
+@@ -1070,2 +1068 @@
+-        def grow(point):
+-            # A fold and the ribbon carrying it move together in the picture plane.
++        def pin(point):
+@@ -1073 +1070,2 @@
+-            return cx + (x - cx) * k, cy + (y - cy) * k, z
++            return (tx + (x - origin[0]) * BOW_SCALE,
++                    HEIGHT - ty + (y - origin[1]) * BOW_SCALE, z)
+@@ -1076 +1074,2 @@
+-            bow_part, grid=tuple(tuple(map(grow, row)) for row in grid))
++            bow_part, grid=tuple(tuple(map(pin, row)) for row in bow_part.grid),
++            anchors={**bow_part.anchors, "knot": (pin(origin), tangent)})
+@@ -1078 +1077 @@
+-            (name, owner, cls, tuple(map(grow, points)) if owner == bow_part.name else points, ink)
++            (name, owner, cls, tuple(map(pin, points)) if owner == bow_part.name else points, ink)

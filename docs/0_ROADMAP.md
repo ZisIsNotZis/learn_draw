@@ -464,7 +464,10 @@ PNG under CPython 3.14. A new reader still questioned the pose. The [wrist study
 did not establish a visual improvement. The [bow study](evidence/2026-12-16-bow/README.md)
 restored registration of ribbon and marks, then opened the two return bends. Both readers
 named a bow, but the tie still looks unattached to one. Neither study replaces a baseline or clears R1.
-Derive the tie station from the collar leaves, keeping the ribbon, marks and anchor together. Sealed material remains closed.
+The collar-relative tie and shoulder-scaled version both followed the collar in perturbation tests.
+Readers still found the tie floating or tangled. Suspend size adjustments. Re-enter on the seated
+figure: trace which portions of each flexed leg actually survive the skirt and stone occlusions
+before changing the pose. Keep the 3966 control for direct comparisons. Sealed material remains closed.
 
 ### Historical checkpoint before the seated study
 

@@ -4,8 +4,8 @@ set -euo pipefail
 here=$(cd "$(dirname "$0")" && pwd)
 cd "$here/../../.."
 case ${1-} in
-  bow|turn|wrist) variant=$1 ;;
-  *) echo 'usage: bash replay.sh bow|turn|wrist NEW_DIRECTORY' >&2; exit 2 ;;
+  bow|turn|tie|fit|wrist) variant=$1 ;;
+  *) echo 'usage: bash replay.sh bow|turn|tie|fit|wrist NEW_DIRECTORY' >&2; exit 2 ;;
 esac
 mkdir -- "$2"
 out=$(cd "$2" && pwd)
@@ -20,11 +20,25 @@ apply_study() {
 case "$variant" in
   wrist) apply_study "$here/../2026-12-16-wrist/wrist.patch" ;;
   bow) apply_study "$here/bow.patch" ;;
-  turn) apply_study "$here/bow.patch"; apply_study "$here/turn.patch" ;;
+  turn|tie|fit)
+    apply_study "$here/bow.patch"
+    apply_study "$here/turn.patch"
+    if [[ "$variant" != turn ]]; then
+        apply_study "$here/tie.patch"
+    fi
+    if [[ "$variant" == fit ]]; then
+        apply_study "$here/fit.patch"
+    fi
+    ;;
 esac
 cd "$out"
 export PYTHONDONTWRITEBYTECODE=1
-if [[ "$variant" == turn ]]; then
+if [[ "$variant" == fit ]]; then
+    PYTHONPATH="$out:$out/$p" "$py" "$here/test_tie.py" --fit
+elif [[ "$variant" == tie ]]; then
+    PYTHONPATH="$out:$out/$p" "$py" "$here/test_tie.py"
+fi
+if [[ "$variant" != bow && "$variant" != wrist ]]; then
     PYTHONPATH="$out:$out/$p" "$py" "$here/test_turn.py"
 fi
 if [[ "$variant" != wrist ]]; then

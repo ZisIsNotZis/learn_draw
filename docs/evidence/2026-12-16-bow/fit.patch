@@ -1,0 +1,20 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -315 +314,0 @@
+-BOW_SCALE = 1.16
+@@ -1067,0 +1067,10 @@
++        # Fit the spread wings between the two upper shoulder stations.
++        # Leave the free ends out of the measurement so a longer tail cannot shrink the tie.
++        shoulder_l, shoulder_r = scale_about_xy((LAYOUT["collar_left"][1], LAYOUT["collar_right"][1]))
++        ribbon = meta["bow"]
++        start, end = ribbon["spans"][2][0], ribbon["spans"][8][1]
++        wing_x = [x for i, row in enumerate(bow_part.grid)
++                  if start <= i * ribbon["count"] / (len(bow_part.grid) - 1) <= end
++                  for x, _, _ in row]
++        spread = abs(shoulder_r[0] - shoulder_l[0]) / (max(wing_x) - min(wing_x))
++
+@@ -1070,2 +1079,2 @@
+-            return (tx + (x - origin[0]) * BOW_SCALE,
+-                    HEIGHT - ty + (y - origin[1]) * BOW_SCALE, z)
++            return (tx + (x - origin[0]) * spread,
++                    HEIGHT - ty + (y - origin[1]) * spread, z)
