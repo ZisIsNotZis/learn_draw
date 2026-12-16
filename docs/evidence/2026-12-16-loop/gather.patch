@@ -1,0 +1,20 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/ribbon.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/ribbon.py
+@@ -97 +97 @@
+-def build(left, right, height, front, back, ink):
++def build(left, right, height, front, back, ink, crease_ink=None):
+@@ -122,0 +123,9 @@
++    # Two gathering creases run out of the cinch along each returning
++    # half of the strip. The upper pleat releases before the lower one.
++    for wing in ("left", "right"):
++        throat = stations[wing]+STEPS
++        for sign, edge in ((1, "high"), (-1, "low")):
++            length = round(STEPS*(.58 if sign > 0 else .75))
++            rail = tuple(row[HALF_COLS+sign] for row in grid[throat-length:throat+1])
++            marks.append((f"A-bow-gather-{wing}-{edge}", OWNER, "fold_edge",
++                          rail, crease_ink or ink))
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -1394 +1394 @@
+-        HEIGHT, BOW_MAGENTA, BOW_DARK, BOW_DARK)
++        HEIGHT, BOW_MAGENTA, BOW_DARK, BOW_DARK, CONTOUR_INK)

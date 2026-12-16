@@ -1,0 +1,15 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/ribbon.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/ribbon.py
+@@ -80,0 +81,12 @@
++    # Gather each wing at its throat and let the outer fold stand up
++    # over the pin. The free rim cups inward midway across its width.
++    for turn, hand in (("left", -1), ("right", 1)):
++        distance = abs(along-names.index(turn))
++        if distance < 1:
++            spread = math.cos(math.pi*distance/2)**2
++            y -= PINCH*spread*(2.25-.38*hand)
++            dy *= 1+.18*spread+.55*math.sin(math.pi*distance)**2
++            x += hand*PINCH*spread*(side**2-.35)
++            # The inner layer climbs ahead of the return, exposing a lip.
++            if along < names.index(turn):
++                y -= 1.45*PINCH*math.sin(math.pi*distance)**2

@@ -20,9 +20,16 @@ def check(left, right):
             for p, q in zip(row, row[1:]):
                 assert sum(v*(y-x) for v,x,y in zip(axis,p,q)) > 0
     assert cloth.anchors["knot"][0] == rows[cuts["knot"]][r.HALF_COLS]
-    for _, owner, _, line, _ in lines:
+    for name, owner, _, line, _ in lines:
         assert owner == cloth.name
-        assert line in rows or line in tuple(zip(*rows))
+        if name.startswith("A-bow-gather-"):
+            wing, edge = name.split("-")[-2:]
+            end = cuts[wing]+r.STEPS
+            col = r.HALF_COLS+(1 if edge=="high" else -1)
+            assert 2 <= len(line) <= r.STEPS
+            assert line == tuple(row[col] for row in rows[end+1-len(line):end+1])
+        else:
+            assert line in rows or line in tuple(zip(*rows))
     return rows
 
 

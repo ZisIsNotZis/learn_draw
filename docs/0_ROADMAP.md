@@ -571,9 +571,15 @@ fingers are more explicit than the reference. At frame scale the gesture
 remains uncertain and no valid pair of scores was obtained. The [placket study](evidence/2026-12-16-placket/README.md)
 found one continuous visible opening between ribbon and belt. Both round caps
 crossed onto foreground cloth. Keep facing for the depth-derived fabric clip.
-The whole-frame reader still finds the bow flat and the folds sparse. Hold the
-tails and body scale fixed and check whether the returning loops show their
-inside faces and pass behind the knot.
+The whole-frame reader still finds the bow flat and the folds sparse. The
+[loop study](evidence/2026-12-16-loop/README.md) confirmed both roots already
+pass behind the knot. Raising the folds exposed more inner cloth only on the
+left. Four short creases and a rose reverse still leave angular wings.
+Keep facing and rose for comparison. All three new whole-frame readers see
+an enlarged upper body and a weak seated silhouette. Before scaling, compare
+head, shoulder, waist and knee spans and the negative spaces between them
+against the same reference landmarks. Test whether foreshortening of the lap
+can explain the perceived size discrepancy.
 No exposed leg belongs here (B5).
 The whole-figure gate remains open.
 Use draw check with --ref image.jpg --pane 1024 outside

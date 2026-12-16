@@ -1,0 +1,8 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -60,0 +61,2 @@
++# Dye reaches the reverse of the ribbon. Reserve the dark tone for seams.
++BOW_REVERSE = "#c44872"
+@@ -1394 +1396 @@
+-        HEIGHT, BOW_MAGENTA, BOW_DARK, BOW_DARK, CONTOUR_INK)
++        HEIGHT, BOW_MAGENTA, BOW_REVERSE, BOW_DARK, CONTOUR_INK)
