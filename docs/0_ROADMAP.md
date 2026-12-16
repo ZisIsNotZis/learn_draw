@@ -553,8 +553,14 @@ and chin positions give little support for moving the whole head. The
 reflection changes from lid movement. The lowered lids now cover part of both
 irises. No clear downcast read. Keep regard for a structural comparison.
 At the far parting, x=630 from y=175 to 215, the face ends short of the gap.
-Reconstruct the forehead from the orbital shelf to the hairline and check hat
-clearance before restyling the side locks. Keep the jaw and neck joint fixed.
+The [forehead and temple study](evidence/2026-12-16-vault/README.md)
+restored visible skin at that part without changing the eyes or neck. The
+forehead clears the brim plane across 81 sampled configurations. The near lock
+now sweeps from the hat to the shoulder without exposing a second strip of
+felt at x=800. Keep flow as the structural control. Readers still see a stiff
+figure, heavy locks and a blunt left curl. Both tips narrow below the width of
+a single hair stroke. Separate tapering the ink from reducing the bulk of the
+lower curl, then reassess the pose at full scale.
 No exposed leg belongs here (B5).
 The whole-figure gate remains open.
 Use draw check with --ref image.jpg --pane 1024 outside

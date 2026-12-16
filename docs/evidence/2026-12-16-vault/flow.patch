@@ -1,0 +1,15 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -181 +181,2 @@
+-    roots.append(comb(right))
++    # The final parting opens directly onto the hanging temple lock.
++    # Its inner bank ends at the last brow tip, not at a second cleft.
+@@ -183 +184,4 @@
+-        for start,end in ((roots[i],comb(tip)),(comb(tip),roots[i+1])):
++        banks = [(roots[i],comb(tip))]
++        if i+1 < len(roots):
++            banks.append((comb(tip),roots[i+1]))
++        for start,end in banks:
+@@ -211 +215 @@
+-                        (right[0]-.18*radius,cheek[1]), right, 18)
++                        (cheek[0],cheek[1]), tips[-1], 18)

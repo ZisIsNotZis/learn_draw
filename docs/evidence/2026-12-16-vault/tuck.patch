@@ -1,0 +1,34 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -143,7 +142,0 @@
+-    top = []
+-    for i in range(arc_samples + 1):
+-        f = i / arc_samples
+-        # interpolate the crown height halfway between the temples
+-        x = (1 - f) ** 2 * left[0] + 2 * (1 - f) * f * apex[0] + f * f * right[0]
+-        y = (1 - f) ** 2 * left[1] + 2 * (1 - f) * f * (2*apex[1]-(left[1]+right[1])/2) + f * f * right[1]
+-        top.append((x, y))
+@@ -196 +189,14 @@
+-    start = top[arc_samples//2]
++    # The mass compressed by the hat follows the tangent to its front.
++    # Express the crest in the hat frame. The free end follows the shoulder.
++    angle = math.radians(LAYOUT["hat_roll"])
++    r = LAYOUT["hat_radius"]
++    x,y = LAYOUT["hat_center"]
++    def bank(run, fall):
++        u = r*run
++        v = r*(fall-math.cos(math.radians(LAYOUT["hat_tilt"])))
++        return (x+u*math.cos(angle)-v*math.sin(angle),
++                y+u*math.sin(angle)+v*math.cos(angle))
++    peak = bank(-.32,.07)
++    start = bank(0,.025)
++    top = fam._bezier(left, (left[0]+.09*span,peak[1]),bank(-.43,.07),peak,arc_samples)
++    crown = fam._bezier(peak,bank(-.21,.07),bank(-.10,.025),start,arc_samples)
+@@ -202,2 +208,2 @@
+-    outer = fam._bezier(start, (right[0],start[1]+radius*math.sin(yaw)),
+-                        (end[0]+1.55*radius,end[1]-2.6*radius), end, 28)
++    outer = fam._bezier(start, bank(.26,.025),
++                        (end[0]+radius,end[1]-1.55*radius), end, 28)
+@@ -206 +212 @@
+-    crest = top[:arc_samples//2]+list(outer)+list(inner[1:])
++    crest = list(top[:-1])+list(crown[:-1])+list(outer)+list(inner[1:])

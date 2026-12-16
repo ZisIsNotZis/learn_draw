@@ -1,0 +1,18 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -194 +194,14 @@
+-    return tuple(full(x,y) for x,y in top+lower[-2:0:-1])
++    # Continue the crown over the near temple. A broad bank bends
++    # down to the shoulder, then its inside edge curls up past the ear.
++    start = top[arc_samples//2]
++    cheek = head_ring()[-1]
++    centre, width, turn = chest()
++    shoulder = (centre[0]+width*math.cos(turn), centre[1]-.22*width*math.sin(turn))
++    end = lerp2(cheek, shoulder, .90)
++    radius = LAYOUT["head_radius"]
++    outer = fam._bezier(start, (right[0],start[1]+radius*math.sin(yaw)),
++                        (end[0]+1.55*radius,end[1]-2.6*radius), end, 28)
++    inner = fam._bezier(end, (end[0]-.46*radius,end[1]-.36*radius),
++                        (right[0]-.18*radius,cheek[1]), right, 18)
++    crest = top[:arc_samples//2]+list(outer)+list(inner[1:])
++    return tuple(full(x,y) for x,y in crest+lower[-2:0:-1])

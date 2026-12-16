@@ -1,0 +1,16 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -499 +499 @@
+-    return skull_point(0,1.32,.21),tangent(-1),skull_point(0,-1.34,0),tangent(1)
++    return skull_point(0,1.32,.21),tangent(-1),skull_point(0,-1.57,.90),tangent(1)
+@@ -523,3 +523,7 @@
+-        # A vertical tangent keeps the orbit supported above the cheekbone.
+-        temple = lerp2(cheek, (cheek[0], skull_top[1]), .68)
+-        apex = lerp2(skull_top, (cheek[0], skull_top[1]), .55)
++        # The brow rises nearly vertically above the far orbit.
++        # On the near side it turns back toward the ear. Both curves
++        # share the inclined tangent at the frontal eminence.
++        far = cheek == far_temple
++        temple = lerp2(cheek, (cheek[0], skull_top[1]), .81 if far else .48)
++        dx = (cheek[0]-skull_top[0])*.58
++        apex = (skull_top[0]+dx, skull_top[1]+dx*math.sin(math.radians(L["head_turn"])))

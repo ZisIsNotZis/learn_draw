@@ -1,0 +1,10 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -499 +499 @@
+-    return skull_point(0,1.32,.21),tangent(-1),skull_point(0,-1.34,0),tangent(1)
++    return skull_point(0,1.32,.21),tangent(-1),skull_point(0,-1.65,.40),tangent(1)
+@@ -524,2 +524,2 @@
+-        temple = lerp2(cheek, (cheek[0], skull_top[1]), .68)
+-        apex = lerp2(skull_top, (cheek[0], skull_top[1]), .55)
++        temple = lerp2(cheek, (cheek[0], skull_top[1]), .85)
++        apex = lerp2(skull_top, (cheek[0], skull_top[1]), .72)
