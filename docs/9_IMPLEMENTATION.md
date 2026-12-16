@@ -125,6 +125,9 @@ scripts/draw freeze <spec.yaml> --ref image.jpg [--outdir DIR]
   `.venv` as of the R1c advance**, so the command exits with `ModuleNotFoundError`; until they are
   installed the alarm is recorded as unavailable with that reason, never as a pass and never as a
   number (`P38`).
+  The scene smoke suite reports the two unavailable alarms separately and still runs the wave,
+  strand and ring tests. Missing optional modules do not count toward its pass total. An installed
+  model that fails to load or fails a check still produces an error.
 - `spatial_sketch.py` — writes the two projected views of the scaffold.
 
 ### Before a commit that touches code or a drawing

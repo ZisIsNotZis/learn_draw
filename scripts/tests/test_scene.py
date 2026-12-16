@@ -575,23 +575,19 @@ check("z: arm groups split sleeve/cuff/limb", set(_af.groups) == {"sleeve", "cuf
 
 # (k) contextual similarity (scripts/similarity.py): the CLIP alarm must separate the project's
 # own history (a real drawing > flat blobs > noise) — it is an ALARM, never a gate (rubric Part III).
-def _cos(a, b):
-    import scripts_similarity as S
-    return S.cosine(a, b)
-
-import importlib.util as _ilu, os as _os, sys as _sys
-_spec = _ilu.spec_from_file_location("scripts_similarity",
-                                     _os.path.join(_os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))), "similarity.py"))
-_S = _ilu.module_from_spec(_spec); _spec.loader.exec_module(_S)
-_m, _pre = _S._load_model()
-_ref = _S.embed(_m, _pre, _S.D_read("image.jpg"))
-_m1 = _S.embed(_m, _pre, _S.D_read(os.path.join(".scratch/13-assembly/evidence/m1-final.png")))
-_rng = np.random.default_rng(0)
-_noise = _S.embed(_m, _pre, _rng.integers(0, 255, (1024, 1024, 3), np.uint8))
-check("k: similarity separates a drawing from noise", _S.cosine(_ref, _m1) > _S.cosine(_ref, _noise))
-check("k: similarity is bounded and sane", -1.0 <= _S.cosine(_ref, _m1) <= 1.0)
-
-print(f"\n{PASS}/{TOTAL} smoke tests passed")
+import importlib.util
+missing = [name for name in ("open_clip", "torch") if importlib.util.find_spec(name) is None]
+if missing:
+    print("UNAVAILABLE k: 2 optional CLIP alarms, missing " + ", ".join(missing))
+else:
+    import similarity as _S
+    _m, _pre = _S._load_model()
+    _ref = _S.embed(_m, _pre, _S.D_read("image.jpg"))
+    _m1 = _S.embed(_m, _pre, _S.D_read(os.path.join(".scratch/13-assembly/evidence/m1-final.png")))
+    _rng = np.random.default_rng(0)
+    _noise = _S.embed(_m, _pre, _rng.integers(0, 255, (1024, 1024, 3), np.uint8))
+    check("k: similarity separates a drawing from noise", _S.cosine(_ref, _m1) > _S.cosine(_ref, _noise))
+    check("k: similarity is bounded and sane", -1.0 <= _S.cosine(_ref, _m1) <= 1.0)
 
 # --- wave + strands generator tests ---
 import hashlib, subprocess as sp
@@ -599,18 +595,16 @@ scene = '''- {rect: bg, at: [0,0], w: 1024, h: 1024, fill: "#ffffff"}
 - {wave: r, spine: [[100,300],[500,280],[900,320]], w: 60, amp: 25, len: 300, sag: 0.2, taper: end, fill: "#4ba7b1"}
 - {strands: h, region: [100,600,400,800], n: 10, dir: 100, spread: 15, w: 3, len: 80, ink: ["#3d73a7","#3974ab"], seed: 42}
 '''
-open('/tmp/tg.yaml','w').write(scene)
-sp.run([sys.executable, 'scripts/scene_render.py', '/tmp/tg.yaml', '-o', '/tmp/tg.png'], check=True, capture_output=True)
-img = cv2.imread('/tmp/tg.png')
+source, first, second = (os.path.join(OUT, name) for name in ('tg.yaml', 'tg.png', 'tg2.png'))
+pathlib.Path(source).write_text(scene)
+sp.run([sys.executable, 'scripts/scene_render.py', source, '-o', first], check=True, capture_output=True)
+img = cv2.imread(first)
 mid = img[300, 500]  # teal ribbon body (BGR: 177,167,75)
-assert abs(int(mid[0])-177) < 30 and int(mid[1]) > 120, f"wave ribbon not at spine: {mid}"
+check("wave: ribbon body at spine with sag", abs(int(mid[0])-177) < 30 and int(mid[1]) > 120)
 blue = ((np.abs(img[560:840, 60:440].astype(int) - np.array([167,115,103])).sum(axis=2) < 60).sum())
-assert blue > 300, f"strands not rendered: {blue} blue px"
-sp.run([sys.executable, 'scripts/scene_render.py', '/tmp/tg.yaml', '-o', '/tmp/tg2.png'], check=True, capture_output=True)
-assert hashlib.md5(open('/tmp/tg.png','rb').read()).hexdigest() == hashlib.md5(open('/tmp/tg2.png','rb').read()).hexdigest(), "wave/strands nondeterministic"
-print("PASS wave: ribbon body at spine with sag")
-print("PASS strands: n strands rendered in region")
-print("PASS wave/strands: deterministic")
+check("strands: n strands rendered in region", blue > 300)
+sp.run([sys.executable, 'scripts/scene_render.py', source, '-o', second], check=True, capture_output=True)
+check("wave/strands: deterministic", pathlib.Path(first).read_bytes() == pathlib.Path(second).read_bytes())
 
 # (h) regression: strands with op: must not emit duplicate opacity attribute (invalid XML)
 svg_h = sr.compile_scene([{"strands": "s", "region": [0,0,100,100], "n": 3, "op": 0.5, "seed": 1}], SIZE)
@@ -640,3 +634,5 @@ try:
 except ET.ParseError as e:
     check("i: ring -> valid XML + hue walk + deterministic", False)
     print("   parse error:", e)
+
+print(f"\n{PASS}/{TOTAL} smoke tests passed")
