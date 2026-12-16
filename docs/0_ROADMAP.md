@@ -485,8 +485,12 @@ kept the figure byte-identical. Both backgrounds still elicited collar and arm c
 The [throat study](evidence/2026-12-16-throat/README.md) removed the inherited jaw line and
 filler, sharing eleven jaw vertices with the new neck. Both reads still questioned the collar,
 bow and shoulders. The [knot comparison](evidence/2026-12-16-knot/README.md) separated two
-creases from a physical return. Neither established attachment. Use the return as a control.
-Resolve the transverse crossings between the sleeve caps and the flat blouse extensions.
+creases from a physical return. Neither established attachment. The [single blouse](evidence/2026-12-16-shoulder/README.md)
+removed the two side panels piercing the sleeves. The new shoulder centres coincide in depth,
+but the arms still read poorly. Only the centre of each cap is seated, not a full armhole seam.
+Keep this as a control. Revisit the dominant head silhouette as a whole. Establish which lines
+on the brim and rear hair create the ambiguous overlap. Test the left curl as a continuation
+of the windblown hair, keeping the figure below the collar fixed.
 Do not infer expression or a correct seated silhouette from the absence of a complaint. Sealed material remains closed.
 
 ### Historical checkpoint before the seated study

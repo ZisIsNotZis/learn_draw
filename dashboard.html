@@ -11,7 +11,7 @@
 <p>手提起壶，书页托住镜框。换个角度，谁在承重、谁挡住谁，还能一眼看清吗？</p>
 <p>我们从一幅动漫肖像学起，把画法写成可复用的 SVG 与 CSS。最终要合上参考，凭陌生题意独立作画，直至能组织星夜般复杂的光、节奏与空间。</p></div>
 <article><strong>人物关卡仍开放</strong><h2>隔着长裙，能看出坐姿吗？</h2>
-<p>参考图下缘是深色长裙和飘带。露腿的坐姿变式帮助检查遮挡，却改变了原画的服饰。长裙试稿已恢复深色裙身，腰部和裙褶仍难读。胸结与领片已经接上，读者仍觉得尾带脱节。腕掌外缘已接通，仍有读者觉得手臂脱袖。</p><a href="#knot">查看胸结对照 ↓</a></article></section>
+<p>参考图下缘是深色长裙和飘带。露腿的坐姿变式帮助检查遮挡，却改变了原画的服饰。长裙试稿已恢复深色裙身，腰部和裙褶仍难读。胸结与领片已经接上，读者仍觉得尾带脱节。腕掌外缘已接通，仍有读者觉得手臂脱袖。</p><a href="#shoulder">查看肩袖实验 ↓</a></article></section>
 <section id="gallery"><small>01　/　已获小展认可</small><h2>三种支承</h2>
 <p>点图放大。三幅的主题都被读出，桶提梁具体如何扣住挂点仍不清楚。</p>
 <div class="gallery">
@@ -20,11 +20,20 @@
 <figure><a href='docs/evidence/2026-11-30-suspended/artwork.png'><img src='docs/evidence/2026-11-30-suspended/artwork.png' alt='挂钉承受空桶的重量'></a><figcaption><b>雨停以后</b>　挂钉承受空桶的重量</figcaption></figure>
 </div>
 <details><summary>如何复核这三幅画？</summary>隔离构建中，《暮前浇水》和《雨停以后》用 Python 3.11 通过复验。《借光》在 3.11 下 SVG 字节不同，按约定换用 3.14 后，两次独立构建的 SVG 与构造清单均逐字节吻合。<a href="docs/evidence/2026-11-30-r4-gallery/README.md">小展记录与复建入口</a></details></section>
-<section class="spread" id="knot"><div><small>最新研究　/　胸结</small>
+<section class="spread" id="shoulder"><div><small>最新研究　/　肩袖</small>
+<h2>为什么画在一起的肩和袖会分开？</h2>
+<p>旧衣身的肩点与袖山在纸面重合，实际却一前一后。两块补宽衣身的布还穿过了袖子。现在一片布从两个袖山延伸到腰带，穿插消失了。</p>
+<p>两位读者仍看不清手臂与躯干的关系。袖山中心已经接上，整圈袖窿尚未验证。接下来检查最显眼的帽檐和头发怎样影响人物轮廓。</p>
+<a href="docs/evidence/2026-12-16-shoulder/README.md">查看三维接点和盲读结果</a></div>
+<article><h3>右袖山露出了多少线？</h3>
+<p>旧衣身　45.4</p><div style="background:#dfddd4;height:14px"><div style="width:52.5%;background:#216864;height:100%"></div></div>
+<p>新衣身　86.4</p><div style="background:#dfddd4;height:14px"><div style="width:100%;background:#216864;height:100%"></div></div>
+<p>按画面坐标计算可见线长。袖子的形状没有改，遮住它的衣身变了。</p></article></section>
+<section class="spread" id="knot"><div><small>前序研究　/　胸结</small>
 <h2>两道折痕能让人认出结心吗？</h2>
 <p>只加线的版本保留了原有 161 条路径。第二版让缎带在结下回折，露出背面，再从窄口垂下。两组读者仍觉得胸结与衣领衔接生硬。</p>
 <a href="docs/evidence/2026-12-16-knot/README.md">查看折线与回折的对照</a></div>
-<article><h3>沿肩线追查</h3><p>袖山与上衣在画面上对齐，深度却不同。两块补宽衣身的侧片还穿过了泡袖。接下来从两个袖山和腰带构造同一片衣身。</p></article></section>
+<article><h3>沿肩线追查</h3><p>袖山与上衣在画面上对齐，深度却不同。两块补宽衣身的侧片还穿过了泡袖。这促成了下一轮衣身重建。</p></article></section>
 <section class="spread" id="throat"><div><small>前序研究　/　颈部与胸结</small>
 <h2>衣领下藏了几条下巴线？</h2>
 <p>旧稿叠了三片皮肤，还留着上一版的下巴线。现在只保留一片颈部，沿下颌共用 11 个顶点。领口内抽查的 80 个位置都有皮肤承接。</p>
@@ -109,5 +118,5 @@
 <p>单位为画面坐标的平方。条长只反映露出多少，不能衡量美感。</p></div></section>
 <section id="road"><small>03　/　路线与投入</small><h2>从临摹到独立创作</h2>
 <div class="gallery"><div><strong>当前 · 画清人物</strong><p>先看姿态、肩腕连接、服饰和表情能否读懂。保留旧稿，未过评审的试稿不展示。</p></div><div><b>下一步 · 改变姿势</b><p>换动作和视角后，接触点要跟着动，不能穿插，也要认得出同一个人。</p></div><div><b>终点 · 面对新题</b><p>凭意图完成原创插画。小品提供局部证据，封存题仍隔离，完整作品由本人评判。</p></div></div>
-<p>本轮使用本地 CPU 与独立盲读。保留稿及十六个有效试稿各运行 11 项测试，每组约 57–76 秒，不含构建。当前无需协助，封存题须另行释放。</p></section>
+<p>最近的两版胸结和一版衣身使用本地 CPU 构建，共收到六份独立盲读。每版运行 11 项测试，用时约 43–46 秒，不含构建。当前无需协助，封存题须另行释放。</p></section>
 </main><footer><a href="docs/project-status.md">证据索引</a><a href="docs/what-a-stranger-can-do.md">亲手改一次姿态</a><a href="#">返回顶部 ↑</a></footer></html>
