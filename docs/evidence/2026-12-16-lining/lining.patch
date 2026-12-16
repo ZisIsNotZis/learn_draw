@@ -1,0 +1,25 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -973,2 +973,2 @@
+-def lap_sheet(name, intent, sample, fill, rows=10, cols=24):
+-    return cloth_sheet(name, intent, lambda u,v: settle(sample(u,v)), fill, rows, cols)
++def lap_sheet(name, intent, sample, fill, rows=10, cols=24, drape=settle):
++    return cloth_sheet(name, intent, lambda u,v: drape(sample(u,v)), fill, rows, cols)
+@@ -1018,0 +1019,11 @@
++def spread_over_knees(point):
++    """The loose apron fans toward the far knee while the waist stays pinned."""
++    x,y,z = settle(point)
++    far,near,_ = LAYOUT["lap_supports"]
++    pin = belt(0,.58)[0]
++    t = min(1.,max(0.,(pin-x)/(pin-near[0])))
++    # Free cloth drifts a third of the inter-knee span. Ease the bias
++    # across the thigh so both sides of the sewn fold stay together.
++    return x-(near[0]-far[0])/3*t*t*(3-2*t),y,z
++
++
+@@ -1053 +1064 @@
+-    rows = tuple(tuple(settle(point(i,j)) for j in range(65)) for i in range(2*steps-1))
++    rows = tuple(tuple(spread_over_knees(point(i,j)) for j in range(65)) for i in range(2*steps-1))
+@@ -1117 +1128 @@
+-                                   apron_point, MINT, 56, 64),
++                                   apron_point, MINT, 56, 64, drape=spread_over_knees),

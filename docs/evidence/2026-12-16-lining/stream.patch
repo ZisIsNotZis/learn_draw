@@ -1,0 +1,63 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -336,21 +336,36 @@
+-def glint():
+-    """A prismatic shaft crossing the picture plane, independent of cloth depth."""
+-    # In its own frame the shaft advances steadily, while a folded edge
+-    # sends alternating corners out to either side. No skirt landmarks.
+-    start = (.29*WIDTH,.625*HEIGHT)
+-    end = (.54*WIDTH,1.09*HEIGHT)
+-    dx,dy = end[0]-start[0],end[1]-start[1]
+-    length = math.hypot(dx,dy)
+-    left,right = [],[]
+-    for i in range(13):
+-        t = i/12
+-        x,y = lerp2(start,end,t)
+-        turn = .13*length*math.sin(math.pi*t)
+-        bend = turn*(.58+math.sin(5*math.pi*t))
+-        width = length*(.07+.07*math.sin(math.pi*(t+.1)))
+-        for rail,sign in ((left,-1),(right,1)):
+-            edge = bend + sign*width*(1+.19*math.sin(7*math.pi*t+sign))
+-            rail.append((x-dy/length*edge, y+dx/length*edge))
+-    return dict(name="A-rose-amber-light",intent="a single rose shaft turning to amber across the folds",
+-                axis=(start,end),rim=left+right[::-1],
+-                stops=((0,"#e56155"),(.54,"#dc5048"),(.81,"#e2ad4b"),(1,"#eba940")))
++def stream_lights():
++    """Two translucent currents turn in opposite directions in front of the lap."""
++    def band(name,intent,curve,width,folds,palette):
++        banks = ([],[])
++        a,b,c,d = ((x*WIDTH,y*HEIGHT) for x,y in curve)
++        for i in range(2*folds+1):
++            t = i/(2*folds)
++            ab,bc,cd = (lerp2(p,q,t) for p,q in ((a,b),(b,c),(c,d)))
++            p,q = lerp2(ab,bc,t),lerp2(bc,cd,t)
++            x,y = lerp2(p,q,t)
++            ux,uy = ((q[k]-p[k])/math.dist(p,q) for k in (0,1))
++            # A broad facet catches light and then narrows into the
++            # return. One bank folds more deeply on the inside of the bend.
++            for side,bank in zip((-1,1),banks):
++                phase = 1 if i%2==0 else -1
++                spread = width*(.87+phase*(.29-.1*side))
++                drift = -width*phase*(.21-.12*side)*math.sin(math.pi*t)
++                bank.append((x+drift*ux-side*spread*uy,y+drift*uy+side*spread*ux))
++        # Round each projected corner with a quadratic tangent to both edges.
++        rim = banks[0]+banks[1][::-1]
++        smooth = []
++        for prev,point,nxt in zip(rim[-1:]+rim[:-1],rim,rim[1:]+rim[:1]):
++            left,right = (lerp2(point,p,.14) for p in (prev,nxt))
++            for k in range(6):
++                u = k/5
++                smooth.append(lerp2(lerp2(left,point,u),lerp2(point,right,u),u))
++        return dict(name=name,intent=intent,rim=smooth,axis=(a,d),stops=palette)
++
++    rose = band("A-rose-stream","rose reflection curling left before turning amber",
++                ((.37,.65),(.17,.79),(.23,.91),(.54,1.07)),.062*WIDTH,5,
++                ((0,"#da8075"),(.46,"#d94c4c"),(.66,"#d65b51"),
++                 (.87,"#e6af56"),(1,"#efad4c")))
++    mint = band("A-mint-stream","the cooler return curling in from the other side",
++                ((.86,.75),(.98,.84),(.96,.96),(.68,1.06)),.047*WIDTH,4,
++                ((0,"#4586ac"),(.4,"#49cbbe"),(.76,"#51e098"),(1,"#92cd4b")))
++    return rose,mint
+@@ -1347 +1362 @@
+-    return dict(parts=parts, sheet_marks=tuple(marks), field=tuple(field()), washes=washes(), lights=(), meta=meta)
++    return dict(parts=parts, sheet_marks=tuple(marks), field=tuple(field()), washes=washes(), lights=stream_lights(), meta=meta)

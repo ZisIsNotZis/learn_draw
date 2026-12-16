@@ -540,10 +540,13 @@ bundle names still saw a frontal head and a stiff torso. The [composition study]
 coupled the mint crest to the sweep of the left lock and restored sky by the right
 shoulder. The two branches now share the pink-to-blue reflection. The waist to
 shoulder axis already leans 13.4° from vertical. Readers still see a broad flat
-lower mass. Keep wash as the composition control. Separate the exposed lining
-from the missing foreground streamer by checking where the light cloth turns
-under the lifted knee and what continues through the translucent colour. No
-exposed leg belongs in this imitation (B5).
+lower mass. The [lining and streamer study](evidence/2026-12-16-lining/README.md)
+spread the facing toward the far knee. The entire binding survives occlusion.
+Two curved transparent streamers leave four tested marks distinguishable, yet
+the skirt still reads flat. Keep lining and stream as paired controls. Stop local
+hem and light changes. The upper-right crop contains mostly brim underside and
+very little hair. Check the projection of the crown, hair roots and loose locks
+together before changing the hat size. No exposed leg belongs here (B5).
 The whole-figure gate remains open.
 Use draw check with --ref image.jpg --pane 1024 outside
 the isolated build for likeness reviews. A draft-only read can test legibility but not likeness.
