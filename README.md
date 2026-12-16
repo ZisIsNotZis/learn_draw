@@ -4,6 +4,8 @@
 
 # learn_draw
 
+[Open the offline project dashboard (中文)](dashboard.html)
+
 **Project status: not complete — the project is unfinished and not accepted.** See [project status](docs/project-status.md) for what a reader can verify today and what remains evidence-bounded.
 
 **[Open a drawing and run the examples](docs/what-a-stranger-can-do.md)**: setup and verified limits.

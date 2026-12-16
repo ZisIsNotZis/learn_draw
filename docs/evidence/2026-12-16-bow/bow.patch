@@ -1,0 +1,24 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -1066,9 +1066,18 @@
+         k = BOW_SCALE
+         cx = sum(p[0] for row in grid for p in row) / sum(len(row) for row in grid)
+         cy = sum(p[1] for row in grid for p in row) / sum(len(row) for row in grid)
+-        inherited_parts["A-bow-ribbon"] = dataclasses.replace(
+-            bow_part, grid=tuple(tuple((cx + (p[0] - cx) * k, cy + (p[1] - cy) * k, p[2])
+-                                       for p in row) for row in grid))
++
++        def grow(point):
++            # A fold and the ribbon carrying it move together in the picture plane.
++            x, y, z = point
++            return cx + (x - cx) * k, cy + (y - cy) * k, z
++
++        inherited_parts[bow_part.name] = dataclasses.replace(
++            bow_part, grid=tuple(tuple(map(grow, row)) for row in grid))
++        inherited_marks = [
++            (name, owner, cls, tuple(map(grow, points)) if owner == bow_part.name else points, ink)
++            for name, owner, cls, points, ink in inherited_marks
++        ]
+     for dropped in ("A-head-face", "A-hair-sheet", "A-collar-left", "A-collar-right"):
+         inherited_parts.pop(dropped, None)
+     # Preserve blouse continuity above the band, not the old crop's cream slab below it.

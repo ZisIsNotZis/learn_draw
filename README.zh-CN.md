@@ -4,6 +4,8 @@
 
 # learn_draw
 
+[打开离线项目看板](dashboard.html)
+
 **项目状态：未完成、未验收。** 当前哪些结论读者可核、哪些仍只有证据边界，见[项目状态页](docs/project-status.md)。
 
 **[立体小草图](docs/evidence/2026-11-30-author-loop/GUIDE.md)** · 用 YAML 搭部件、改姿态，从 Git 取回一版。

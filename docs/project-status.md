@@ -31,8 +31,8 @@ closure is not project acceptance. Start with [what a stranger can try](what-a-s
 | The byte-rebuild records of the published packs. | Produced in clean `git archive` exports, not in this working tree, which carries unrelated uncommitted edits. |
 | The publication channel itself. | Direct `git push` over HTTPS/SSH reached a TLS breakpoint here; one successful branch push via the API-credential path is a single verification, not a guarantee that the channel is stable. |
 
-## What comes next
+## Current work · 16 December 2026
 
-Not yet authorized: a renderer rewrite, new drawing slices after the current published
-commit, and a re-check of the crate-top joint's PNG. If the project continues, these are the
-candidates in that order of value to a reader — each needs the owner's decision first.
+The owner delegated continued work within the existing scope. See the [offline dashboard](../dashboard.html)
+and [current roadmap](0_ROADMAP.md#current-state). The figure remains open. The gallery has its own
+exhibition acceptance. The sealed task remains closed to the creator until released.

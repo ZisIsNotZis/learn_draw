@@ -458,6 +458,16 @@ drawing iterations are not repaired.
 
 ## Current state
 
+16 December 2026 · Continue internal figure studies under the owner's delegation. The
+[seated study](../.scratch/3966-figure/README.md) reproduced from code alone, including SVG and
+PNG under CPython 3.14. A new reader still questioned the pose. The [wrist study](evidence/2026-12-16-wrist/README.md)
+did not establish a visual improvement. The [bow study](evidence/2026-12-16-bow/README.md)
+restored registration of ribbon and marks, but the bow still reads ambiguously. Neither study replaces
+a baseline or clears R1. Investigate why the lobe returns and hanging ends compete with the tie at
+the collar, preserving the corrected attachment of lines to cloth. Sealed material remains closed.
+
+### Historical checkpoint before the seated study
+
 **The current advance is R1c**, the whole figure drawn. `A-full-figure-v1` is structurally whole: 31
 objects, 57 parts, every one declared, 4,739 faces, every visible cut computed by the depth engine, the
 build byte-identical on rebuild, no image read. Its own accept line T1–T3/T5/T7 passes; T4 is partial.
@@ -491,7 +501,7 @@ the person's judgement at a real gate. The sealed brief
 (`.scratch/35-r1-articulated-study/work/holdout-brief.sealed.md`) stays unread until he releases it and
 authorizes the creator role.
 
-**Next entry:** his reading of `90ff009`. R1c's rubric targets are **not** met, so this is a
+**Previous proposed entry:** his reading of `90ff009`. R1c's rubric targets are **not** met, so this is a
 checkpoint, not the milestone close: the picture is whole and reviewed, and which defect matters is his
 perceptual call, not another blind rubric chase. If he names a defect, the next advance is that
 defect's repair on the current package, on the 1:1 image, with the part library still copied

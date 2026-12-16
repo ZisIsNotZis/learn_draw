@@ -1,0 +1,34 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -995,6 +995,14 @@
+                                        for i, p in enumerate(L["far_arm_route"])))
+-    palm_shape = ellipse(px, py, 17, 22, -22)
+-    palm = planar("A-hand", "the braced palm resting across the stone lip", 0.295,
+-                  palm_shape, rows=[("contact", palm_shape, "the palm's own edge")],
+-                  fill=SKIN, authored=(("wrist", wrist), ("brace", (px, py))))
++    # Fan the actual wrist section to the four finger roots without a cross seam.
++    ox, oy = px - 6, py + 19
++    sx, sy = 9.0, -2.7
++    frx, fry = 5.8, 13.0
++    heel = arm.grid[-1]
++    knuckles = tuple((ox + i * sx, HEIGHT - (oy + i * sy), .295)
++                     for i in (-.5, 1.5, 3.5))
++    palm_grid = tuple(tuple(mix(a, b, t / 8) for a, b in zip(heel, knuckles))
++                      for t in range(9))
++    palm = SheetPart(name="A-hand", intent="the heel spreads onto the stone toward the knuckles",
++                     front_fill=SKIN, back_fill=SKIN_SHADE, grid=palm_grid,
++                     anchors={}, authored=(("brace", (px, py)),))
+     thumb_shape = ellipse(px - 20, py + 12, 15, 5.5, -24)
+@@ -1004,5 +1012,2 @@
+     parts = {"A-arm": arm, "A-far-arm": far_arm, "A-hand": palm, "A-thumb": thumb}
+-    ox, oy = px - 6, py + 19
+-    sx, sy = 9.0, -2.7
+-    frx, fry = 5.8, 13.0
+     for i in range(4):
+@@ -1022,2 +1027,6 @@
+               far_surface.edge(0, 1, -1.0, 50), FOLD_INK)]
++    # Both free edges continue the forearm outline to the finger bases.
++    for side, column in (("radial", 0), ("ulnar", -1)):
++        marks.append((f"A-hand-{side}", "A-hand", "contact",
++                      tuple(row[column] for row in palm_grid), FOLD_INK))
+     return parts, marks
