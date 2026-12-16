@@ -1,0 +1,31 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -938 +938,3 @@
+-    return 1.11 + .33*loop - .14*knee
++    # The trailing end rises onto the hip rather than hanging free.
++    hitch = math.exp(-((1-s)/.22)**2)
++    return 1.11 + .33*loop - .14*knee - .39*hitch
+@@ -949,2 +951,2 @@
+-        return math.exp(-((x-centre)/(.24*width))**2
+-                        -((HEIGHT-y-level)/(.11*width))**2)
++        return math.exp(-((x-centre)/(.31*width))**2
++                        -((HEIGHT-y-level)/(.14*width))**2)
+@@ -952,2 +954,2 @@
+-    side_turn = pleat(hip[0]-.12*width,hip[1]+.095*width)
+-    return x+width*(.155*knee_turn-.18*side_turn),y,z
++    side_turn = pleat(hip[0]-.12*width,hip[1])
++    return x+width*(.15*knee_turn-.25*side_turn),y,z
+@@ -962,0 +965,8 @@
++    # On the lifted side the facing spreads out toward the hip,
++    # across the pull of the curved binding rather than along it.
++    x,y,z = apron_point(1,s)
++    _,knee,hip = LAYOUT["lap_supports"]
++    span = hip[0]-knee[0]
++    outward = math.tanh(10*(s-APRON_LOOP))*math.tanh(10*(s-APRON_KNEE))
++    width = span*(.038+.095*math.cos(math.pi*s)**4)
++    edge = (x+2*width*t*outward, y-width*t, z-.006*t)
+@@ -964 +974,3 @@
+-    return fluted_point(u,s,.022-.006*t)
++    loose = fluted_point(u,s,.022-.006*t)
++    mix = min(1.,max(0.,(s-APRON_KNEE)/(APRON_LOOP-APRON_KNEE)))
++    return tuple(a+(b-a)*mix for a,b in zip(loose,edge))

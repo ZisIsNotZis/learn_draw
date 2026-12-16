@@ -18,30 +18,31 @@ cp "$tie/ribbon.py" "$hat/hat.py" "$out/$p/source/full/"
 for edit in "$here/../2026-12-16-knot/crease.patch" "$here/../2026-12-16-knot/cinch.patch" "$here/../2026-12-16-shoulder/shoulder.patch" "$here/../2026-12-16-wind/gust.patch" "$here/../2026-12-16-wind/sweep.patch" "$here/../2026-12-16-wind/dome.patch" "$here/../2026-12-16-gesture/gesture.patch" "$here/../2026-12-16-gesture/placket.patch" "$here/../2026-12-16-gesture/profile.patch" "$here/fold.patch"; do
     patch --batch --fuzz=0 -d "$out" -p1 < "$edit"
 done
-# A named route ends at one experiment. The two arm studies branch at axis.
-knee=$here/../2026-12-16-knee
-axis=$here/../2026-12-16-axis
-flank=$here/../2026-12-16-flank
-route=( "$here/light.patch" "$knee/knee.patch" "$knee/bound.patch" "$axis/axis.patch" )
-case ${2:-fold} in
-    fold) route=() ;;
-    light) route=("${route[@]:0:1}") ;;
-    shin) route=("${route[@]:0:2}") ;;
-    bound) route=("${route[@]:0:3}") ;;
-    axis) ;;
-    rest) route+=("$axis/rest.patch") ;;
-    flank) route+=("$flank/flank.patch") ;;
-    swept) route+=("$flank/flank.patch" "$here/../2026-12-16-fringe/swept.patch") ;;
-    brow) route+=("$flank/flank.patch" "$here/../2026-12-16-fringe/swept.patch" "$here/../2026-12-16-fringe/brow.patch") ;;
-    skull|day|train|shade) route+=("$flank/flank.patch" "$here/../2026-12-16-fringe/swept.patch" "$here/../2026-12-16-fringe/brow.patch" "$here/../2026-12-16-skull/skull.patch") ;;
-    *) exit 2 ;;
+# The main sequence follows the cloth and face studies. The depth and
+# tone controls stop after a single change to their respective parent.
+target=${2:-fold}
+case "$target" in
+    rest) stop=axis ;;
+    shade) stop=train ;;
+    *) stop=$target ;;
 esac
-if [[ ${2:-fold} == day || ${2:-fold} == train || ${2:-fold} == shade ]]; then route+=("$here/../2026-12-16-skull/day.patch"); fi
-if [[ ${2:-fold} == train || ${2:-fold} == shade ]]; then route+=("$here/../2026-12-16-train/train.patch"); fi
-if [[ ${2:-fold} == shade ]]; then route+=("$here/../2026-12-16-train/shade.patch"); fi
-for edit in "${route[@]}"; do
-    patch --batch --fuzz=0 -d "$out" -p1 < "$edit"
+steps=(return/light knee/knee knee/bound axis/axis flank/flank fringe/swept
+       fringe/brow skull/skull skull/day train/train curl/curl curl/hitch)
+last=fold
+apply_study() {
+    patch --batch --fuzz=0 -d "$out" -p1 < "$here/../2026-12-16-$1.patch"
+}
+for step in "${steps[@]}"; do
+    if [[ $last == "$stop" ]]; then break; fi
+    apply_study "$step"
+    last=${step#*/}
+    if [[ $last == knee ]]; then last=shin; fi
 done
+if [[ $last != "$stop" ]]; then echo "Unknown study $target" >&2; exit 2; fi
+case "$target" in
+    rest) apply_study axis/rest ;;
+    shade) apply_study train/shade ;;
+esac
 cd "$out"
 export PYTHONDONTWRITEBYTECODE=1
 for check in "$here/../2026-12-16-shoulder/contacts.py" "$here/../2026-12-16-gaze/containment.py" "$here/../2026-12-16-wind/proof.py" "$here/../2026-12-16-gesture/proof.py" "$here/proof.py" "$here/../2026-12-16-hand/proof.py" "$here/../2026-12-16-field/proof.py" "$here/../2026-12-16-throat/proof.py" "$hat/proof.py" "$tie/proof.py" "$skirt/proof.py"; do

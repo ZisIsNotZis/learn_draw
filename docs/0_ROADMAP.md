@@ -516,9 +516,12 @@ figure, but the head still read frontal. Removing only the foreground light left
 128-square windows filled by the deep skirt. One reader thought the body was cropped.
 The [train study](evidence/2026-12-16-train/README.md) added two
 recessed folds and isolated the colour of their short slopes. The dark panels still read flat.
-The outer binding advances horizontally at all 32 intervals. Test a free edge that turns
-back over its reverse at the knee. Keep the bound edge attached, check for transverse
-crossings and retain independent depth review before carrying over any shading.
+The [binding comparison](evidence/2026-12-16-curl/README.md) joined the facing
+along 65 vertices. Lifting the hip end produced a clear reversal in projected x but exposed
+more of the dark train. Both panels still form a single projection without overlap.
+Test a real turn through depth with an exposed back, retaining the seam. Check intended
+winding on each side of the fold, no transverse intersections and depth-resolved visibility.
+Neither binding study cleared the whole-figure gate.
 Use draw check with --ref image.jpg --pane 1024 outside
 the isolated build for likeness reviews. A draft-only read can test legibility but not likeness.
 Do not infer expression or a correct seated silhouette from the absence of a complaint. Sealed material remains closed.

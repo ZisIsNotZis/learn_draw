@@ -1,0 +1,44 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -941,8 +941,24 @@
+-def apron_point(t, s):
+-    return on_lap(t * apron_drop(s), apron_span(s), .022)
+-
+-
+-def turned_edge(t, s):
+-    # Blue reverse curls out from underneath at the two ends of the scallop.
+-    return on_lap(apron_drop(s) - .07 + t * (.08 + .13*math.cos(math.pi*s)**4),
+-                  apron_span(s), .017)
++def fluted_point(u,s,lift):
++    """Pull the two shoulders of the hanging loop toward one another."""
++    far,knee,hip = LAYOUT["lap_supports"]
++    x,y,z = on_lap(u,apron_span(s),lift)
++    width = hip[0]-knee[0]
++    # The side that passes over the knee curls early. The opposite
++    # side returns at hip height, then opens into the hanging loop.
++    def pleat(centre,level):
++        return math.exp(-((x-centre)/(.24*width))**2
++                        -((HEIGHT-y-level)/(.11*width))**2)
++    knee_turn = pleat(knee[0],knee[1]+.105*width)
++    side_turn = pleat(hip[0]-.12*width,hip[1]+.095*width)
++    return x+width*(.155*knee_turn-.18*side_turn),y,z
++
++
++def apron_point(t,s):
++    u = t*apron_drop(s)
++    return fluted_point(u,s,.022)
++
++
++def turned_edge(t,s):
++    # The facing is sewn to the binding and recedes below it.
++    u = apron_drop(s)+t*(.024+.13*math.cos(math.pi*s)**4)
++    return fluted_point(u,s,.022-.006*t)
+@@ -1010 +1026 @@
+-                                   apron_point, MINT, 14, 32),
++                                   apron_point, MINT, 56, 64),
+@@ -1018 +1034 @@
+-                                  turned_edge, PALE_BLUE, 3, 32),
++                                  turned_edge, PALE_BLUE, 8, 64),
+@@ -1055 +1071 @@
+-         tuple(row[j] for row in apron[2:stop]), FOLD_INK)
++         tuple(row[2*j] for row in apron[8:4*stop]), FOLD_INK)
