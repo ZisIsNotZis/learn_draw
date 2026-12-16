@@ -20,9 +20,15 @@ for edit in "$here/../2026-12-16-knot/crease.patch" "$here/../2026-12-16-knot/ci
 done
 case ${2:-fold} in
     fold) ;;
-    light) patch --batch --fuzz=0 -d "$out" -p1 < "$here/light.patch" ;;
+    light|shin|bound) patch --batch --fuzz=0 -d "$out" -p1 < "$here/light.patch" ;;
     *) exit 2 ;;
 esac
+if [[ ${2:-fold} != fold && ${2:-fold} != light ]]; then
+    patch --batch --fuzz=0 -d "$out" -p1 < "$here/../2026-12-16-knee/knee.patch"
+fi
+if [[ ${2:-fold} == bound ]]; then
+    patch --batch --fuzz=0 -d "$out" -p1 < "$here/../2026-12-16-knee/bound.patch"
+fi
 cd "$out"
 export PYTHONDONTWRITEBYTECODE=1
 for check in "$here/../2026-12-16-shoulder/contacts.py" "$here/../2026-12-16-gaze/containment.py" "$here/../2026-12-16-wind/proof.py" "$here/../2026-12-16-gesture/proof.py" "$here/proof.py" "$here/../2026-12-16-hand/proof.py" "$here/../2026-12-16-field/proof.py" "$here/../2026-12-16-throat/proof.py" "$hat/proof.py" "$tie/proof.py" "$skirt/proof.py"; do

@@ -1,0 +1,9 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -854 +854,5 @@
+-        px = x + drop * spread * (.18*v - .08) - far[0] * 1.55 * (1-v)**3 * math.sin(drop * math.pi * .7)
++        # Gravity takes the cloth down the shin before the wind fans the hem.
++        # Preserve the displacement at the foot and the near-side binding.
++        flare = drop*drop*(3-2*drop)
++        phase = drop + (flare-drop)*(1-v)**3
++        px = x + drop * spread * (.18*v - .08) - far[0] * 1.55 * (1-v)**3 * math.sin(phase * math.pi * .7)

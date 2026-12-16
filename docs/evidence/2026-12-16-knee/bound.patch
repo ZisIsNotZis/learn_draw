@@ -1,0 +1,5 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -925 +925 @@
+-                                 lambda t,s: lap_point(2*t,s), "#29546a", 12, 32),
++                                 lambda t,s: lap_point(2*t,s), "#29546a", 44, 32),
