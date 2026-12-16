@@ -471,8 +471,9 @@ questioned the pose. One reported crossed legs where the visible polygons are se
 These are pose variants only. B5 rules out visible lower limbs in the imitation. The [covered skirt](evidence/2026-12-16-long-skirt/README.md)
 was rebuilt from v2. The return variant restored the dark lower mass. Readers still questioned
 the folds and the waist. The seated read is unresolved and local lap trials stop here. Keep
-the return as an experimental integration control only. Next, reconstruct the chest tie as one
-continuous ribbon with its turns in depth and its lines following the actual cloth. Sealed material remains closed.
+the return as an experimental integration control only. The [depth-folded ribbon](evidence/2026-12-16-ribbon/README.md) is one sheet meeting both
+collar leaves. The two fresh reads did not establish visual attachment. Keep it as the control
+while investigating the common hat axis and the relation of brim, hair and face. Sealed material remains closed.
 
 ### Historical checkpoint before the seated study
 

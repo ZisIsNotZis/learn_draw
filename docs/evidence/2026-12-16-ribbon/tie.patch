@@ -1,0 +1,92 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -20,0 +21 @@
++from . import ribbon
+@@ -22 +23 @@
+-from ..parts import bodice, bow, collar, hair, head, skin, sleeve
++from ..parts import bodice, collar, hair, head, skin, sleeve
+@@ -315 +315,0 @@
+-BOW_SCALE = 1.16
+@@ -368 +367,0 @@
+-    bow_parts, bow_marks, bow_meta = bow.build()
+@@ -372 +371 @@
+-    for group in (head_parts, collar_parts, bodice_parts, skin_parts, sleeve_parts, bow_parts,
++    for group in (head_parts, collar_parts, bodice_parts, skin_parts, sleeve_parts,
+@@ -376 +375 @@
+-    for name_, owner, cls, points, ink in list(bow_marks) + list(hair_marks):
++    for name_, owner, cls, points, ink in hair_marks:
+@@ -378 +377 @@
+-    return parts, marks, dict(opening=opening, bow=bow_meta, hair=hair_meta)
++    return parts, marks, dict(opening=opening, hair=hair_meta)
+@@ -558 +557,30 @@
+-def head_parts():
++def collar_leaves(pin):
++    L = LAYOUT
++    # The collar terminates on the upper selvedge of the first return.
++    # The two leaves share the throat seam and slope back onto the shoulders.
++    from ..parts import families as fam
++    collar_out = {}
++    x, y, z = pin
++    seam = (x, HEIGHT-y)
++    throat = (x, sum(scale_about_xy((L[key][-1],))[0][1] for key in ("collar_left", "collar_right"))/2)
++    for side, poly in (("left", scale_about_xy(L["collar_left"])),
++                       ("right", scale_about_xy(L["collar_right"]))):
++        name = f"A-collar-{side}"
++        neck, shoulder = poly[:2]
++        tip = lerp2(shoulder, poly[2], .29)
++        # A curved V from the neck meets the top of the placket.
++        inside = fam._bezier(throat, lerp2(throat, shoulder, .36),
++                             lerp2(neck, shoulder, .64), neck)
++        roll = fam._bezier(neck, lerp2(neck, shoulder, .56), shoulder, tip)
++        hem = fam._bezier(tip, (tip[0], seam[1]), lerp2(tip, seam, .72), seam)
++        edge = tuple(full(*pt) for pt in inside + roll[1:] + hem[1:])
++        slope = -.0012
++        collar_out[name] = planar(
++            name, f"the {side} leaf falling to the bow pin", z - slope*y,
++            edge, rows=[("free_edge", edge, "curved collar edge from throat to tie")],
++            fill=COLLAR_BLUE, grad=(0., slope),
++            authored=(("neck", neck), ("shoulder", shoulder), ("front", seam)))
++    return collar_out
++
++
++def head_parts(pin):
+@@ -581,10 +609 @@
+-    collar_out = {}
+-    for side, poly in (("left", scale_about_xy(L["collar_left"])),
+-                       ("right", scale_about_xy(L["collar_right"]))):
+-        name = f"A-collar-{side}"
+-        collar_out[name] = planar(
+-            name, f"the {side} leaf of the sailor collar, from the neck opening over the "
+-                  f"shoulder", 0.47, catmull(poly),
+-            rows=[("free_edge", catmull(poly), "the leaf's own edge")],
+-            fill=COLLAR_BLUE, authored=(("neck", poly[0]), ("shoulder", poly[1]),
+-                                        ("front", poly[3])))
++    collar_out = collar_leaves(pin)
+@@ -1024 +1043 @@
+-             "A-left-sleeve", "A-left-cuff", "A-right-sleeve", "A-right-cuff", "A-bow-ribbon")
++             "A-left-sleeve", "A-left-cuff", "A-right-sleeve", "A-right-cuff")
+@@ -1034,12 +1053,6 @@
+-    # The bow is a principal shape in the reference and it alone may grow: scaling the whole
+-    # torso group was rejected because it moved the bow against the collar, so the scale is
+-    # applied to the bow about its own centre and to nothing else.
+-    if "A-bow-ribbon" in inherited_parts:
+-        bow_part = inherited_parts["A-bow-ribbon"]
+-        grid = bow_part.grid
+-        k = BOW_SCALE
+-        cx = sum(p[0] for row in grid for p in row) / sum(len(row) for row in grid)
+-        cy = sum(p[1] for row in grid for p in row) / sum(len(row) for row in grid)
+-        inherited_parts["A-bow-ribbon"] = dataclasses.replace(
+-            bow_part, grid=tuple(tuple((cx + (p[0] - cx) * k, cy + (p[1] - cy) * k, p[2])
+-                                       for p in row) for row in grid))
++    # Construct the tie on this collar after it is placed in the full figure.
++    tie, tie_marks, meta["bow"] = ribbon.build(
++        scale_about_xy(LAYOUT["collar_left"]), scale_about_xy(LAYOUT["collar_right"]),
++        HEIGHT, BOW_MAGENTA, BOW_DARK, BOW_DARK)
++    inherited_parts[tie.name] = tie
++    inherited_marks.extend(tie_marks)
+@@ -1064 +1077 @@
+-    parts.update(head_parts())
++    parts.update(head_parts(tie.anchors["pin"][0]))
+@@ -1117 +1130 @@
+-    "chest-bow": (["A-bow-ribbon"], "the magenta bow on the collar's V, inherited"),
++    "chest-bow": (["A-bow-ribbon"], "a folded bow attached between the collar leaves"),
