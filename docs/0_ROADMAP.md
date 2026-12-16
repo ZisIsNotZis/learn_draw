@@ -476,8 +476,10 @@ collar leaves. The two fresh reads did not establish visual attachment. The [coa
 The back hair shares the inner ring. Readers still found the ornaments fragmentary and the face
 overwhelmed. The [gaze study](evidence/2026-12-16-gaze/README.md) restored facial containment and
 cleared the lash line under the fringe. Expression and head-to-body proportions remain unresolved.
-Use this control to examine the long side locks: derive their roots from the scalp, taper into the
-wind and keep the front of the shoulders distinct. Verify the joint to the neck and the exposed arm.
+The [side hair study](evidence/2026-12-16-locks/README.md) cleared both sleeves and arms.
+Both readers still saw disconnected limbs, looped or stiff fingers and an unexplained wind arc.
+Use this as a control only. Follow the cuff through wrist to palm and derive finger roots from
+the palm. Check the visible contour across the joints as well as projected overlap.
 Do not infer expression or a correct seated silhouette from the absence of a complaint. Sealed material remains closed.
 
 ### Historical checkpoint before the seated study

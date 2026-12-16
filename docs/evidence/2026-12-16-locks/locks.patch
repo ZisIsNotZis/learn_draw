@@ -1,0 +1,147 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -320,16 +320 @@
+-    # hair: a mass behind the head, and two falls that hang in front of the shoulders
+-    # The falls flare at the shoulders and gather at the hem.  Straight-sided curtains were
+-    # the first shape and they read as a wig: the reference's hair is a lens — wide where it
+-    # passes the shoulders, gathered where it ends.
+-    # The two falls are not the same length: in the reference the hair on her right ends in
+-    # a curl at the waist while the fall on her left runs to the frame's bottom.  Two equal
+-    # curtains read as a wig; the asymmetry is what makes it hair.
+-    fall_left_poly=((598.0, 194.0), (534.0, 300.0), (452.0, 486.0), (470.0, 646.0),
+-                    (566.0, 688.0), (596.0, 640.0), (540.0, 470.0), (566.0, 372.0)),
+-    fall_right_poly=((762.0, 192.0), (824.0, 296.0), (890.0, 470.0), (952.0, 704.0),
+-                     (968.0, 1044.0), (910.0, 1032.0), (876.0, 700.0), (806.0, 400.0)),
+-    lock_left=((574.0, 250.0), (528.0, 486.0), (516.0, 736.0)),
+-    curl_left=((572.0, 664.0), (524.0, 700.0), (500.0, 674.0), (516.0, 640.0)),
+-    streamer=((556.0, 300.0), (446.0, 402.0), (278.0, 516.0), (300.0, 580.0)),
+-    lock_right=((760.0, 258.0), (786.0, 492.0), (800.0, 740.0)),
+-    fall_wave=(9.0, 1.6, 0.4),
++    back_reach=(952.,704.),
+@@ -594 +579 @@
+-    reach = L["fall_right_poly"][3]
++    reach = L["back_reach"]
+@@ -611,71 +596,45 @@
+-    # The falls are closed curtains, not strips.  A strip's two edges are one generator's
+-    # offset, so its inner edge is a straight line however the width is tuned; a fall of
+-    # hair needs its outer edge on the figure's silhouette and its inner edge clear of the
+-    # bodice.  That is two shapes, so it is two polygons.
+-    for name, poly, fill, shade in (
+-            ("A-hair-fall-left", L["fall_left_poly"], HAIR_LIT, HAIR_SHADE),
+-            ("A-hair-fall-right", L["fall_right_poly"], HAIR_SHADE, HAIR_DEEP)):
+-        outer = (poly[0], poly[1], poly[2], poly[3])
+-        inner = (poly[0], poly[7], poly[6], poly[5])
+-        out[name] = planar(name, "one long fall of hair hanging in front of the shoulder "
+-                                 f"({name.split('-')[-1]})", 0.50, catmull(poly),
+-                           rows=[("hair_edge", catmull(poly), "the fall's own edge")],
+-                           fill=fill, authored=(("fall_top", poly[0]), ("fall_outer", poly[3]),
+-                                                ("fall_hem", poly[4])))
+-        # The fall's rounded read: a shaded band along its inner edge, inset from that edge
+-        # by a fraction of the way to the outer edge, so the curtain is lit on the outside
+-        # and dark where it turns away.  Two tones on one mass, not a flat fill.
+-        turn = 0.42
+-        shade_poly = (inner[0], inner[1], inner[2], inner[3],
+-                      lerp2(inner[3], outer[3], turn), lerp2(inner[2], outer[2], turn),
+-                      lerp2(inner[1], outer[1], turn))
+-        out[name + "-shade"] = planar(
+-            name + "-shade", "the shaded turn of the same fall, along its inner edge", 0.501,
+-            catmull(shade_poly), fill=shade,
+-            authored=(("turn", 0.0),))
+-        # Strands run inside the curtain: each one is a fraction of the way from the
+-        # outer edge to the inner edge, at three heights, from the parting down.  Offsetting
+-        # the landmarks instead put them outside the curtain and across the hat brim.
+-        for k, share in enumerate((0.30, 0.55, 0.78)):
+-            marks.append((f"{name}-strand-{k}", name, "fold_edge",
+-                          flat_mark(catmull((lerp2(outer[0], inner[0], share),
+-                                             lerp2(outer[1], inner[1], share),
+-                                             lerp2(outer[2], inner[2], share),
+-                                             lerp2(outer[3], inner[3], share)),
+-                                            steps=10, closed=False), 0.505),
+-                          HAIR_INK))
+-    streamer = _strip(L["streamer"],
+-                      lambda t: 0.7 + 20.3 * (1.0 - t) ** 1.25, lambda t: 0.53)
+-    out["A-hair-streamer"] = SheetPart(
+-        name="A-hair-streamer",
+-        intent="the thin lock that sweeps out to her left and hooks at the end",
+-        front_fill=HAIR_LIT, back_fill=HAIR_SHADE,
+-        grid=streamer.grid(samples=44, cols=3), anchors={},
+-        authored=tuple((f"streamer_{i}", p) for i, p in enumerate(L["streamer"])))
+-    marks.append(("A-hair-streamer-edge-front", "A-hair-streamer", "hair_edge",
+-                  streamer.edge(0, 1, 1.0, 80), HAIR_INK))
+-    marks.append(("A-hair-streamer-edge-back", "A-hair-streamer", "hair_edge",
+-                  streamer.edge(0, 1, -1.0, 80), HAIR_INK))
+-    curl = _strip(L["curl_left"], lambda t: 17.0 - 9.0 * t, lambda t: 0.545)
+-    out["A-hair-curl-left"] = SheetPart(
+-        name="A-hair-curl-left",
+-        intent="the curl the fall on her right ends in, instead of a cut hem",
+-        front_fill=HAIR_LIT, back_fill=HAIR_SHADE,
+-        grid=curl.grid(samples=26, cols=3), anchors={},
+-        authored=tuple((f"curl_{i}", p) for i, p in enumerate(L["curl_left"])))
+-    marks.append(("A-hair-curl-left-edge-front", "A-hair-curl-left", "hair_edge",
+-                  curl.edge(0, 1, 1.0, 50), HAIR_INK))
+-    marks.append(("A-hair-curl-left-edge-back", "A-hair-curl-left", "hair_edge",
+-                  curl.edge(0, 1, -1.0, 50), HAIR_INK))
+-    for name, route, w in (("A-hair-lock-left", L["lock_left"], 13.0),
+-                           ("A-hair-lock-right", L["lock_right"], 14.0)):
+-        surface = _strip(route, lambda t, w=w: w * (1.15 - 0.9 * t), lambda t: 0.52,
+-                         wave=(4.0, 1.1, 0.9))
+-        out[name] = SheetPart(name=name, intent="one thin lock of hair in front of the shoulder",
+-                              front_fill=HAIR_LIT, back_fill=HAIR_DEEP,
+-                              grid=surface.grid(samples=28, cols=3), anchors={},
+-                              authored=tuple((f"{name}_{i}", p) for i, p in enumerate(route)))
+-        marks.append((f"{name}-edge-front", name, "hair_edge", surface.edge(0, 1, 1.0, 60),
+-                      HAIR_INK))
+-        marks.append((f"{name}-edge-back", name, "hair_edge", surface.edge(0, 1, -1.0, 60),
+-                      HAIR_INK))
++    # Split each swept section at its turning line. Both tones own the same seam.
++    def lock(label, intent, route, radius, depth, shaded=False, count=24):
++        name = "A-hair-" + label
++        a, b, c, d = route
++        sections = []
++        for i in range(count+1):
++            t = i/count
++            ab, bc, cd = (lerp2(p, q, t) for p,q in ((a,b),(b,c),(c,d)))
++            p, q = lerp2(ab, bc, t), lerp2(bc, cd, t)
++            x, y = lerp2(p, q, t)
++            dx, dy = q[0]-p[0], q[1]-p[1]
++            width = radius*(.02 + (1-t)**.85*(.55 + 1.25*math.sin(math.pi*t)))
++            unit = width / math.hypot(dx, dy)
++            sections.append(tuple((x-dy*unit*k, HEIGHT-y-dx*unit*k, depth(t) if callable(depth) else depth)
++                                  for k in ((-1,.38,1) if shaded else (-1,1))))
++        for j, tone in enumerate((HAIR_LIT, HAIR_SHADE) if shaded else (HAIR_LIT,)):
++            owner = name + ("-shade" if j else "")
++            out[owner] = SheetPart(name=owner, intent=intent + (" in shadow" if j else ""),
++                                   front_fill=tone, back_fill=tone,
++                                   grid=tuple(row[j:j+2] for row in sections))
++        # Ink follows the two free boundaries, leaving the turn unlined.
++        for col, side in ((0,"outer"),(-1,"inner")):
++            owner = name + ("-shade" if shaded and col else "")
++            marks.append((name+"-"+side, owner, "hair_edge",
++                          tuple(row[col] for row in sections), HAIR_INK))
++        return sections
++
++    far, _, near, _ = L["bangs_anchors"]
++    temple = lerp2(far, near, .12)
++    ear = lerp2(near, far, .12)
++    fan = lock("fall-left", "far temple fanning out under the brim",
++               (temple, (534,286), (600,318), (529,375)), 32, .362, True)
++    # Pick up the near sweep on the rear hair below the sweatband.
++    rx, ry, _ = rows[len(rows)//4][2*len(roots)//3]
++    lock("fall-right", "the near mass blowing out behind the arm",
++         ((rx, HEIGHT-ry), (874,368), (927,564), (1150,690)), 63, .255, True)
++    x, y, z = fan[len(fan)//2][1]
++    lock("streamer", "one fine strand lifted from the far fan by the wind",
++         ((x, HEIGHT-y), (490,574), (17,401), (132,195)), 6, lambda t: z + .02*t, count=56)
++    lock("curl-left", "the shorter tip turning back towards the jaw",
++         (temple, (555,299), (620,355), (555,351)), 12, .404)
++    lock("lock-left", "a fine wisp brushing the far cheek",
++         (temple, (629,268), (580,331), (631,372)), 14, .409)
++    lock("lock-right", "the near forelock turning below the cheek",
++         (ear, (781,279), (790,352), (732,387)), 20, .409)
+@@ -978,2 +937 @@
+-                   "the outer falls: closed curtains, each lit on the outside and shaded "
+-                   "along its inner turn"),
++                   "the lit and shaded sides of the temple fans"),
+@@ -981 +939 @@
+-                   "the thin locks in front of each shoulder"),
++                   "the fine locks along the cheeks"),
