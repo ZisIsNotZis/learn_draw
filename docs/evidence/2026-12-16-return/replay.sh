@@ -27,7 +27,7 @@ case "$target" in
     *) stop=$target ;;
 esac
 steps=(return/light knee/knee knee/bound axis/axis flank/flank fringe/swept
-       fringe/brow skull/skull skull/day train/train curl/curl curl/hitch turnback/turnback turnback/mirror)
+       fringe/brow skull/skull skull/day train/train curl/curl curl/hitch turnback/turnback turnback/mirror boundary/outline)
 last=fold
 apply_study() {
     patch --batch --fuzz=0 -d "$out" -p1 < "$here/../2026-12-16-$1.patch"
@@ -36,6 +36,7 @@ for step in "${steps[@]}"; do
     if [[ $last == "$stop" ]]; then break; fi
     apply_study "$step"
     last=${step#*/}
+    if [[ $last == outline ]]; then cp "$here/../2026-12-16-boundary/boundary.py" "$out/$p/source/full/"; fi
     if [[ $last == knee ]]; then last=shin; fi
 done
 if [[ $last != "$stop" ]]; then echo "Unknown study $target" >&2; exit 2; fi
@@ -44,7 +45,7 @@ case "$target" in
     shade) apply_study train/shade ;;
 esac
 skirt_check=$skirt/proof.py
-if [[ $target == turnback || $target == mirror ]]; then skirt_check=$here/../2026-12-16-turnback/proof.py; fi
+if [[ $target == turnback || $target == mirror || $target == outline ]]; then skirt_check=$here/../2026-12-16-turnback/proof.py; fi
 cd "$out"
 export PYTHONDONTWRITEBYTECODE=1
 for check in "$here/../2026-12-16-shoulder/contacts.py" "$here/../2026-12-16-gaze/containment.py" "$here/../2026-12-16-wind/proof.py" "$here/../2026-12-16-gesture/proof.py" "$here/proof.py" "$here/../2026-12-16-hand/proof.py" "$here/../2026-12-16-field/proof.py" "$here/../2026-12-16-throat/proof.py" "$hat/proof.py" "$tie/proof.py" "$skirt_check"; do

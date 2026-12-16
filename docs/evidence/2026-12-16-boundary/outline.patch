@@ -1,0 +1,12 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/assemble_full.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/assemble_full.py
+@@ -16,0 +17 @@
++from .boundary import outline
+@@ -71 +72 @@
+-        out.append(f"{x:.4f},{figure.HEIGHT - y:.4f}")
++        out.append(f"{x:.12g},{figure.HEIGHT - y:.12g}")
+@@ -73 +74,3 @@
+-    return " ".join(out)
++    return " ".join(f"{float(a):.4f},{float(b):.4f}" if "," in q else q
++                    for q in outline(" ".join(out)).split()
++                    for a,b in [q.split(",") if "," in q else ("","")])

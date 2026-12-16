@@ -522,9 +522,13 @@ more of the dark train. Both panels still form a single projection without overl
 The [turnback study](evidence/2026-12-16-turnback/README.md)
 made the facing double back with reversed winding. Paired sampling eliminated the residual
 back sliver in the normal order. Reordering nearly coincident faces still changes a narrow
-strip. Readers still found a frontal pose. One reported mesh seams. Probe same-colour
-interior boundaries at fixed visibility before changing the drawing. Keep mirror as a
-structural control, with the whole-figure gate open.
+strip. Readers still found a frontal pose. One reported mesh seams. The [boundary comparison](evidence/2026-12-16-boundary/README.md)
+found exact edge cancellation insufficient. Splitting long edges at existing clipping
+vertices before rounding cleared the sampled brim and skirt interiors. Keep outline
+as a study control only. Both readers still perceived an enlarged figure. Check
+head, shoulder, waist and knee landmarks against the reference before changing
+scale. Distinguish a true crop difference from loss of pose and foreground overlap.
+The whole-figure gate remains open.
 Use draw check with --ref image.jpg --pane 1024 outside
 the isolated build for likeness reviews. A draft-only read can test legibility but not likeness.
 Do not infer expression or a correct seated silhouette from the absence of a complaint. Sealed material remains closed.
