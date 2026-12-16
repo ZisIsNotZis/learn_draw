@@ -27,7 +27,7 @@ case "$target" in
     *) stop=$target ;;
 esac
 steps=(return/light knee/knee knee/bound axis/axis flank/flank fringe/swept
-       fringe/brow skull/skull skull/day train/train curl/curl curl/hitch)
+       fringe/brow skull/skull skull/day train/train curl/curl curl/hitch turnback/turnback turnback/mirror)
 last=fold
 apply_study() {
     patch --batch --fuzz=0 -d "$out" -p1 < "$here/../2026-12-16-$1.patch"
@@ -43,9 +43,11 @@ case "$target" in
     rest) apply_study axis/rest ;;
     shade) apply_study train/shade ;;
 esac
+skirt_check=$skirt/proof.py
+if [[ $target == turnback || $target == mirror ]]; then skirt_check=$here/../2026-12-16-turnback/proof.py; fi
 cd "$out"
 export PYTHONDONTWRITEBYTECODE=1
-for check in "$here/../2026-12-16-shoulder/contacts.py" "$here/../2026-12-16-gaze/containment.py" "$here/../2026-12-16-wind/proof.py" "$here/../2026-12-16-gesture/proof.py" "$here/proof.py" "$here/../2026-12-16-hand/proof.py" "$here/../2026-12-16-field/proof.py" "$here/../2026-12-16-throat/proof.py" "$hat/proof.py" "$tie/proof.py" "$skirt/proof.py"; do
+for check in "$here/../2026-12-16-shoulder/contacts.py" "$here/../2026-12-16-gaze/containment.py" "$here/../2026-12-16-wind/proof.py" "$here/../2026-12-16-gesture/proof.py" "$here/proof.py" "$here/../2026-12-16-hand/proof.py" "$here/../2026-12-16-field/proof.py" "$here/../2026-12-16-throat/proof.py" "$hat/proof.py" "$tie/proof.py" "$skirt_check"; do
     PYTHONPATH="$out:$out/$p" "$py" "$check"
 done
 "$py" "$p/source/build_full.py" --out "$p/artwork.svg" --report "$p/build-report.json" > build.log

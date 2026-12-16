@@ -1,0 +1,31 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -963 +963 @@
+-def turned_edge(t,s):
++def binding_support(t,s):
+@@ -978,0 +979,18 @@
++def turned_band(direction=1):
++    """One folded facing. Winding exposes the reverse on the rising lip."""
++    steps = 8
++    def point(i,j):
++        s = j/64
++        if i<=steps:
++            return binding_support(i/steps,s)
++        # The loose ends flip furthest. The centre hangs under the weight
++        # of the gathered apron. Both branches meet at a single crease.
++        t = (i-steps)/steps
++        reach = .27+.61*math.cos(math.pi*s)**2
++        x,y,z = binding_support(1-reach*t,s)
++        return x,y,z+direction*.012*t
++    rows = tuple(tuple(point(i,j) for j in range(65)) for i in range(2*steps+1))
++    return SheetPart(name="A-underskirt",intent="facing lifting back over its hanging side",
++                     grid=rows,front_fill=MINT,back_fill=PALE_BLUE)
++
++
+@@ -1045,2 +1063 @@
+-        "A-underskirt": cloth_sheet("A-underskirt", "cool reverse peeking out at the binding",
+-                                  turned_edge, PALE_BLUE, 8, 64),
++        "A-underskirt": turned_band(),
+@@ -1075 +1092 @@
+-    return [("A-skirt-hem-trim", "A-skirt-front", "hem", apron[-1], CUFF_NAVY),
++    return [("A-skirt-hem-trim", "A-underskirt", "hem", parts["A-underskirt"].grid[-1], CUFF_NAVY),

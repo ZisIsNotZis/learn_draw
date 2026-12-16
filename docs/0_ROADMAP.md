@@ -519,9 +519,12 @@ recessed folds and isolated the colour of their short slopes. The dark panels st
 The [binding comparison](evidence/2026-12-16-curl/README.md) joined the facing
 along 65 vertices. Lifting the hip end produced a clear reversal in projected x but exposed
 more of the dark train. Both panels still form a single projection without overlap.
-Test a real turn through depth with an exposed back, retaining the seam. Check intended
-winding on each side of the fold, no transverse intersections and depth-resolved visibility.
-Neither binding study cleared the whole-figure gate.
+The [turnback study](evidence/2026-12-16-turnback/README.md)
+made the facing double back with reversed winding. Paired sampling eliminated the residual
+back sliver in the normal order. Reordering nearly coincident faces still changes a narrow
+strip. Readers still found a frontal pose. One reported mesh seams. Probe same-colour
+interior boundaries at fixed visibility before changing the drawing. Keep mirror as a
+structural control, with the whole-figure gate open.
 Use draw check with --ref image.jpg --pane 1024 outside
 the isolated build for likeness reviews. A draft-only read can test legibility but not likeness.
 Do not infer expression or a correct seated silhouette from the absence of a complaint. Sealed material remains closed.

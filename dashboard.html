@@ -5,14 +5,14 @@
 *{box-sizing:border-box}body{margin:auto;padding:0 5vw 5em;max-width:1250px;background:#faf7ef;color:#183b3b;font:16px/1.8 system-ui,sans-serif}header,footer{display:flex;gap:1em;justify-content:space-between;flex-wrap:wrap;padding:1em 0;border-bottom:1px solid #9daaa1}a{color:inherit;text-underline-offset:5px}strong,small{color:#983d24}h1,h2{font-family:serif;line-height:1.24;margin:.45em 0}h1{font-size:clamp(36px,5vw,68px)}h2{font-size:30px}h3,p{margin:.5em 0}section{padding:2em 0;border-bottom:1px solid #9daaa1}.spread,.gallery{display:grid;gap:2em;grid-template-columns:1.2fr 1fr;align-items:center}.gallery{grid-template-columns:repeat(3,1fr);gap:1em;align-items:start}article{padding:1.4em;background:#e3ebe3;border-left:4px solid #42766a}figure{margin:0}img{display:block;width:100%;aspect-ratio:4/3;object-fit:contain;background:#eae5d9}figcaption{padding:.5em 0}summary{cursor:pointer;font-weight:bold}details{padding:.7em 0}nav{display:flex;gap:1em}small{letter-spacing:.1em}ol{padding-left:1.4em}li{padding:.25em 0}@media(max-width:740px){.spread,.gallery{grid-template-columns:1fr;gap:1em}section{padding:1.6em 0}}
 #archive{padding:1.6em 0}#archive>details{border-bottom:1px solid #9daaa1}#archive>details>summary{padding:.35em 0}#archive section:last-child{border:0}summary:hover,summary:focus-visible{color:#983d24}
 </style>
-<header><b>learn_draw　/　绘画研究室</b><nav><a href="#gallery">小展</a><a href="#curl">实验</a><a href="#archive">记录</a><a href="#road">路线</a></nav></header>
+<header><b>learn_draw　/　绘画研究室</b><nav><a href="#gallery">小展</a><a href="#turnback">实验</a><a href="#archive">记录</a><a href="#road">路线</a></nav></header>
 <main>
 <section class="spread"><div><small>研究手记　·　2026 年 12 月 16 日</small>
 <h1>画出重量落在哪里</h1>
 <p>手提起壶，书页托住镜框。换个角度，谁在承重、谁挡住谁，还能一眼看清吗？</p>
 <p>我们从一幅动漫肖像学起，把画法写成可复用的 SVG 与 CSS。最终要合上参考，凭陌生题意独立作画，直至能组织星夜般复杂的光、节奏与空间。</p></div>
 <article><strong>人物关卡仍开放</strong><h2>隔着长裙，能看出坐姿吗？</h2>
-<p>髋旁的滚边已经能向内折回，但读者仍觉得裙子像一块平摊的三角布。沿接缝检查，发现两片布在画面里只是相接，彼此没有遮挡。下一步要让布真正翻到背面。</p><a href="#curl">查看滚边实验 ↓</a></article></section>
+<p>贴边已能翻出背面，读者仍觉得人物偏正面、裙摆层次不足。一位读者还在帽檐和布上看到了细缝。下一步会固定画稿，核实这些线怎样出现在浏览器里。</p><a href="#turnback">查看翻卷对照 ↓</a></article></section>
 <section id="gallery"><small>01　/　已获小展认可</small><h2>三种支承</h2>
 <p>点图放大。三幅的主题都被读出，桶提梁具体如何扣住挂点仍不清楚。</p>
 <div class="gallery">
@@ -21,22 +21,22 @@
 <figure><a href='docs/evidence/2026-11-30-suspended/artwork.png'><img src='docs/evidence/2026-11-30-suspended/artwork.png' alt='挂钉承受空桶的重量'></a><figcaption><b>雨停以后</b>　挂钉承受空桶的重量</figcaption></figure>
 </div>
 <details><summary>如何复核这三幅画？</summary>隔离构建中，《暮前浇水》和《雨停以后》用 Python 3.11 通过复验。《借光》在 3.11 下 SVG 字节不同，按约定换用 3.14 后，两次独立构建的 SVG 与构造清单均逐字节吻合。<a href="docs/evidence/2026-11-30-r4-gallery/README.md">小展记录与复建入口</a></details></section>
-<section class="spread" id="curl"><div><small>02　/　外裙与贴边</small>
-<h2>滚边弯了，布就翻过来了吗？</h2>
-<p>先把浅布与蓝色内贴边缝在同一排点上，再把外裙一端提到髋侧。髋旁的横向回折从约 3 增至 40 个单位，膝旁的回折反而几乎消失。</p>
-<p>九组支点测试中，接缝全部吻合。可浅布露得更少，深裙占的地方更大。还要检验布的正反面怎样在空间里交叠。</p>
-<a href="docs/evidence/2026-12-16-curl/README.md">查看接缝检验、面积与三次读图</a></div>
-<article><h3>同一条接缝，两种空间关系</h3>
-<svg viewBox="0 0 320 140" role="img" aria-label="截面示意，现有两片布在接缝处分开，下一步检验布边向后翻折、两面投影重叠。">
-<!-- Side sections, looking from above. The red dot identifies the seam. -->
-<g fill="none" stroke-width="9" stroke-linecap="round">
-<path id="flat-front" d="M18 44 Q52 39 82 58" stroke="#7fae9b"/>
-<path id="flat-facing" d="M82 58 Q112 78 143 84" stroke="#5582a0"/>
-<path id="rolled-facing" d="M285 54 Q278 88 221 86" stroke="#5582a0"/>
-<path id="rolled-front" d="M181 44 Q258 26 285 54" stroke="#7fae9b"/>
-</g><g fill="#a04b30"><circle cx="82" cy="58" r="5"/><circle cx="285" cy="54" r="5"/></g>
-<g text-anchor="middle" font-size="12" fill="currentColor"><text x="80" y="118">当前 · 相接</text><text x="239" y="118">待验证 · 翻回</text></g></svg>
-<p>从上往下看截面。绿色是外裙，蓝色是内贴边，红点是接缝。右图是待验证的设想。</p></article></section>
+<section class="spread" id="turnback"><div><small>02　/　裙边的正反面</small>
+<h2>同一条裙边，向前翻还是向后翻？</h2>
+<p>把贴边从下沿折回，保持正面看见的轮廓不变。向前翻时，蓝色背面露出来，滚边整条可见。向后翻时，正面挡住了蓝色和滚边。</p>
+<p>两层在折痕处几乎同深，交换绘制顺序还会改变一条很窄的色带。这个局限仍在。</p>
+<a href="docs/evidence/2026-12-16-turnback/README.md">查看深度对照、细缝检查与三次读图</a></div>
+<article><h3>从侧面看折痕</h3>
+<svg viewBox="0 0 320 155" role="img" aria-label="两幅截面中，观者都在右侧。左图蓝色背面向观者翻回，右图翻到绿色正面后方。">
+<!-- Sections share their vertical projection. The viewer is on the right. -->
+<g fill="none" stroke-linecap="round" stroke-width="8">
+<path id="toward-front" d="M44 16 L64 108" stroke="#77a795"/>
+<path id="toward-back" d="M64 108 L94 43" stroke="#477ba1"/>
+<path id="away-front" d="M228 16 L248 108" stroke="#77a795"/>
+<path id="away-back" d="M248 108 L187 43" stroke="#477ba1"/>
+</g><g fill="#263749"><circle cx="94" cy="43" r="6"/><circle cx="187" cy="43" r="6"/></g>
+<g font-size="12" text-anchor="middle" fill="currentColor"><text x="125" y="70">观者</text><text x="290" y="70">观者</text><text x="72" y="139">向前 · 露出背面</text><text x="234" y="139">向后 · 遮住背面</text></g></svg>
+<p>绿色是正面，蓝色是背面，深色圆点代表滚边。两幅示意图都放大了前后距离。</p></article></section>
 <div id="archive"><h2>按问题回看实验</h2>
 <details><summary>肩袖、颈部与胸结</summary>
 <section class="spread" id="shoulder"><div><small>前序研究　/　肩袖</small>
@@ -66,7 +66,23 @@
 <p>一位读者认出蝴蝶结和两条尾带，仍觉得尾带接得不自然。另一位没提到结饰。视觉连接尚未得到确认。</p><a href="docs/evidence/2026-12-16-ribbon/README.md">查看缎带验证记录</a></div>
 <article><h3>从后向前读布带</h3><ol><li>长尾从左侧绕回领口。</li><li>布先向左再向右折出两翼。</li><li>结心绕到前面，短尾顺势垂下。</li></ol><p>检查了 133 排截面的连续性和领片接点。对照 98 项场景记录，只有缎带与两片衣领改变。</p></article></section>
 </details>
-<details><summary>长裙、坐姿与手臂</summary><section class="spread" id="train"><div><small>前序研究　/　膝下的深裙</small>
+<details><summary>长裙、坐姿与手臂</summary><section class="spread" id="curl"><div><small>前序研究　/　外裙与贴边</small>
+<h2>滚边弯了，布就翻过来了吗？</h2>
+<p>先把浅布与蓝色内贴边缝在同一排点上，再把外裙一端提到髋侧。髋旁的横向回折从约 3 增至 40 个单位，膝旁的回折反而几乎消失。</p>
+<p>九组支点测试中，接缝全部吻合。可浅布露得更少，深裙占的地方更大。还要检验布的正反面怎样在空间里交叠。</p>
+<a href="docs/evidence/2026-12-16-curl/README.md">查看接缝检验、面积与三次读图</a></div>
+<article><h3>同一条接缝，两种空间关系</h3>
+<svg viewBox="0 0 320 140" role="img" aria-label="截面示意，现有两片布在接缝处分开，下一步检验布边向后翻折、两面投影重叠。">
+<!-- Side sections, looking from above. The red dot identifies the seam. -->
+<g fill="none" stroke-width="9" stroke-linecap="round">
+<path id="flat-front" d="M18 44 Q52 39 82 58" stroke="#7fae9b"/>
+<path id="flat-facing" d="M82 58 Q112 78 143 84" stroke="#5582a0"/>
+<path id="rolled-facing" d="M285 54 Q278 88 221 86" stroke="#5582a0"/>
+<path id="rolled-front" d="M181 44 Q258 26 285 54" stroke="#7fae9b"/>
+</g><g fill="#a04b30"><circle cx="82" cy="58" r="5"/><circle cx="285" cy="54" r="5"/></g>
+<g text-anchor="middle" font-size="12" fill="currentColor"><text x="80" y="118">当前 · 相接</text><text x="239" y="118">待验证 · 翻回</text></g></svg>
+<p>从上往下看截面。绿色是外裙，蓝色是内贴边，红点是接缝。右图是待验证的设想。</p></article></section>
+<section class="spread" id="train"><div><small>前序研究　/　膝下的深裙</small>
 <h2>斜线为什么没被看成褶子？</h2>
 <p>从膝下和髋侧各放出一道褶谷。第一版只画谷线，一位读者觉得那像渲染杂线。第二版把较陡的一面压暗，读者仍觉得裙面僵硬。</p>
 <p>两版深裙的 1972 个可见片段逐一吻合。改变明暗没能补上外裙翻卷时应有的遮挡。</p>
@@ -262,5 +278,5 @@
 </div>
 <section id="road"><small>03　/　路线与投入</small><h2>从临摹到独立创作</h2>
 <div class="gallery"><div><strong>当前 · 画清人物</strong><p>先看姿态、肩腕连接、服饰和表情能否读懂。保留旧稿，未过评审的试稿不展示。</p></div><div><b>下一步 · 改变姿势</b><p>换动作和视角后，接触点要跟着动，不能穿插，也要认得出同一个人。</p></div><div><b>终点 · 面对新题</b><p>凭意图完成原创插画。小品提供局部证据，封存题仍隔离，完整作品由本人评判。</p></div></div>
-<p>本轮滚边两版试稿在本地 CPU 上构建，每版 11 项测试用时约 106–123 秒，另测九组布面支点。三次独立读图均对照了原画。通用测试通过 84 项，另有两项可选的图像相似度告警缺少依赖，未运行。当前无需协助，封存题须另行释放。</p></section>
+<p>本轮翻卷两版试稿在本地 CPU 上构建，每版 11 项测试用时约 120–136 秒，另测九组布面支点。三次独立读图均对照了原画。通用测试通过 84 项，另有两项可选的图像相似度告警缺少依赖，未运行。当前无需协助，封存题须另行释放。</p></section>
 </main><footer><a href="docs/project-status.md">证据索引</a><a href="docs/what-a-stranger-can-do.md">亲手改一次姿态</a><a href="#">返回顶部 ↑</a></footer></html>
