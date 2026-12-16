@@ -1,0 +1,10 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -1329,2 +1329,2 @@
+-    knuckles = row(edge_x+1.62*r,ky,edge_z+.013,.96*r,-slope)
+-    palm = [wrist,row(wx+.75*r,wy+1.12*r,wrist_z-.009,1.03*r,-.54),knuckles]
++    knuckles = row(edge_x+1.04*r,ky,edge_z+.009,.86*r,.23)
++    palm = [wrist,row(wx+.65*r,wy+1.03*r,wrist_z-.009,.94*r,-.36),knuckles]
+@@ -1340 +1340 @@
+-            dx = r*length*t*(slope+.05*i-1.04*t)
++            dx = r*length*t*(slope+.05*i-1.43*t)

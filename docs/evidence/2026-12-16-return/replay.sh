@@ -28,12 +28,12 @@ case "$target" in
     shadeonly) stop=release ;;
     regard) stop=lower ;;
     slim) stop=flow ;;
-    flight) stop=quill ;;
+    flight) stop=slim ;;
     *) stop=$target ;;
 esac
 steps=(return/light knee/knee knee/bound axis/axis flank/flank fringe/swept
        fringe/brow skull/skull skull/day train/train curl/curl curl/hitch turnback/turnback turnback/mirror boundary/outline drape/drape fan/fan ink/ink ink/relief ink/nape current/current current/wash lining/lining lining/stream brim/seat brim/branch brim/release
-       look/glance look/lower vault/vault vault/veil vault/tuck vault/flow quill/quill)
+       look/glance look/lower vault/vault vault/veil vault/tuck vault/flow quill/quill quill/slim grasp/grasp grasp/hook grasp/splay)
 last=fold
 skirt_check=$skirt/proof.py
 apply_study() {
@@ -53,7 +53,7 @@ case "$target" in
     shade) apply_study train/shade ;;
     prism) apply_study fan/prism ;;
     shadeonly) apply_study look/lower ;;
-    slim|flight) apply_study quill/slim ;;
+    slim) apply_study quill/slim ;;
 esac
 cd "$out"
 export PYTHONDONTWRITEBYTECODE=1

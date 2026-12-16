@@ -564,9 +564,14 @@ tested each change alone and together. Keep flight for the visible taper and
 narrower lower curl. [Independent readings](../.scratch/35-r1-articulated-study/evidence/reviews-r1c/2026-12-16-flight.md)
 still disagree about scale and expression. All three report no clear hand with
 fingers. Palm visibility is 660/1482 and the three inner digits are hidden.
-Test a hand turning around the skirt edge, with the thumb and palm root nearer
-and the fingers curling behind. Check the spaces between digits, crossings and
-readability together. Avoid translating the whole hand through the cloth.
+The [hand and skirt study](evidence/2026-12-16-grasp/README.md) brings the palm
+in front while the fingertips turn behind the skirt. Keep hook and splay as
+controls. Only splay preserves all three gaps under ink. At triple size the
+fingers are more explicit than the reference. At frame scale the gesture
+remains uncertain and no valid pair of scores was obtained. Hold hand and
+camera fixed. Check where the bow tails, placket and belt lose continuity
+from chest to lap, separating occlusion from lost ink before testing whether
+the seated pose reads more clearly.
 No exposed leg belongs here (B5).
 The whole-figure gate remains open.
 Use draw check with --ref image.jpg --pane 1024 outside

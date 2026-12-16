@@ -1,0 +1,8 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -1340 +1340,4 @@
+-            dx = r*length*t*(slope+.05*i-1.43*t)
++            # The index hooks over the fold first. The others separate
++            # from their neighbour by a fraction of one knuckle span.
++            fan = i*math.dist(a[:2],b[:2])*.40*t*(2-t)
++            dx = r*length*t*(slope-1.43*t)+fan
