@@ -5,14 +5,14 @@
 *{box-sizing:border-box}body{margin:auto;padding:0 5vw 5em;max-width:1250px;background:#faf7ef;color:#183b3b;font:16px/1.8 system-ui,sans-serif}header,footer{display:flex;gap:1em;justify-content:space-between;flex-wrap:wrap;padding:1em 0;border-bottom:1px solid #9daaa1}a{color:inherit;text-underline-offset:5px}strong,small{color:#983d24}h1,h2{font-family:serif;line-height:1.24;margin:.45em 0}h1{font-size:clamp(36px,5vw,68px)}h2{font-size:30px}h3,p{margin:.5em 0}section{padding:2em 0;border-bottom:1px solid #9daaa1}.spread,.gallery{display:grid;gap:2em;grid-template-columns:1.2fr 1fr;align-items:center}.gallery{grid-template-columns:repeat(3,1fr);gap:1em;align-items:start}article{padding:1.4em;background:#e3ebe3;border-left:4px solid #42766a}figure{margin:0}img{display:block;width:100%;aspect-ratio:4/3;object-fit:contain;background:#eae5d9}figcaption{padding:.5em 0}summary{cursor:pointer;font-weight:bold}details{padding:.7em 0}nav{display:flex;gap:1em}small{letter-spacing:.1em}ol{padding-left:1.4em}li{padding:.25em 0}@media(max-width:740px){.spread,.gallery{grid-template-columns:1fr;gap:1em}section{padding:1.6em 0}}
 #archive{padding:1.6em 0}#archive>details{border-bottom:1px solid #9daaa1}#archive>details>summary{padding:.35em 0}#archive section:last-child{border:0}summary:hover,summary:focus-visible{color:#983d24}
 </style>
-<header><b>learn_draw　/　绘画研究室</b><nav><a href="#gallery">小展</a><a href="#ink">实验</a><a href="#archive">记录</a><a href="#road">路线</a></nav></header>
+<header><b>learn_draw　/　绘画研究室</b><nav><a href="#gallery">小展</a><a href="#current">实验</a><a href="#archive">记录</a><a href="#road">路线</a></nav></header>
 <main>
 <section class="spread"><div><small>研究手记　·　2026 年 12 月 16 日</small>
 <h1>画出重量落在哪里</h1>
 <p>手提起壶，书页托住镜框。换个角度，谁在承重、谁挡住谁，还能一眼看清吗？</p>
 <p>我们从一幅动漫肖像学起，把画法写成可复用的 SVG 与 CSS。最终要合上参考，凭陌生题意独立作画，直至能组织星夜般复杂的光、节奏与空间。</p></div>
 <article><strong>人物关卡仍开放</strong><h2>隔着长裙，能看出坐姿吗？</h2>
-<p>墨色已能随布料变化，下巴也和肩膀分开了。读者仍觉得头部偏正、身体直立。下一步会把整幅画缩小，比较帽檐、头发、肩线和裙面的走向。</p><a href="#ink">查看墨色与转头实验 ↓</a></article></section>
+<p>长发和波面已经在低处相接，右肩外也重新露出天空。读者依然觉得下半身像一大片深色。下一步会分清膝前翻出的浅布和跨过裙面的透色飘带。</p><a href="#current">查看构图对照 ↓</a></article></section>
 <section id="gallery"><small>01　/　已获小展认可</small><h2>三种支承</h2>
 <p>点图放大。三幅的主题都被读出，桶提梁具体如何扣住挂点仍不清楚。</p>
 <div class="gallery">
@@ -21,23 +21,20 @@
 <figure><a href='docs/evidence/2026-11-30-suspended/artwork.png'><img src='docs/evidence/2026-11-30-suspended/artwork.png' alt='挂钉承受空桶的重量'></a><figcaption><b>雨停以后</b>　挂钉承受空桶的重量</figcaption></figure>
 </div>
 <details><summary>如何复核这三幅画？</summary>隔离构建中，《暮前浇水》和《雨停以后》用 Python 3.11 通过复验。《借光》在 3.11 下 SVG 字节不同，按约定换用 3.14 后，两次独立构建的 SVG 与构造清单均逐字节吻合。<a href="docs/evidence/2026-11-30-r4-gallery/README.md">小展记录与复建入口</a></details></section>
-<section class="spread" id="ink"><div><small>02　/　线条的明暗</small>
-<h2>同一支笔，遇到深色布怎么办？</h2>
-<p>导出时，程序按线条类别覆盖了画稿指定的颜色。恢复这些墨色后，胸结、眼睑、鼻尖的十五段线发生变化。五条指端线藏在裙后，画面上看不到。</p>
-<p>接着把深裙的凹褶压暗，给旁边翻起的窄边留一点冷光。两种墨色都从布料本色算出。线的位置、粗细和遮挡保持不变。</p>
-<a href="docs/evidence/2026-12-16-ink/README.md">查看明暗样本、颈部连接和评审偏差</a></div>
-<article><h3>同一块深裙上的两种线</h3>
-<svg viewBox="0 0 320 138" role="img" aria-label="以前凹褶和受光边都是灰色。现在左边较暗，右边较亮。线宽放大以便比较。">
-<!-- Matched fabric swatches illustrate authored ink roles at enlarged width. -->
-<rect id="old-train" width="152" height="100" fill="#29546a"/>
-<rect id="new-train" x="168" width="152" height="100" fill="#29546a"/>
-<g stroke-width="6" fill="none" stroke-linecap="round">
-<!-- Two creases diverge from one pull on each sample. -->
-<path id="grey-folds" d="M40 84 L80 15 L103 67" stroke="#5b6a72"/>
-<path id="shaded-groove" d="M208 84 L248 15" stroke="#142833"/>
-<path id="reflected-lip" d="M248 15 L271 67" stroke="#476f83"/></g>
-<g text-anchor="middle" font-size="13" fill="#315466"><text x="76" y="125">原先共用灰墨</text><text x="244" y="125">左暗右亮</text></g></svg>
-<p>放大的示意笔画。实稿在近膝和髋侧都能测到相同的明暗方向。仅凭这些局部线条，读者还看不清人物怎样坐着。</p></article></section>
+<section class="spread" id="current"><div><small>02　/　人物与背景</small>
+<h2>一阵风，怎样带动整幅画？</h2>
+<p>原先，头发垂到最低点时，下面还隔着一条天空。现在让波面随发束一起起伏，在低处相接，再向肩后抬起。人物轮廓和墨线都没有移动。</p>
+<p>卷梢和长发共用一道从粉到蓝的反光。即使分成两股，颜色仍在同一处过渡。肩线中点相对腰带中点已向右倾约 13°，整图看上去仍然偏直。</p>
+<a href="docs/evidence/2026-12-16-current/README.md">查看截线、取色验证与独立读图</a></div>
+<article><h3>发束低点下方的天空</h3>
+<svg viewBox="0 0 320 156" role="img" aria-label="同一纵向截线，旧稿发束和波面之间隔着约60个单位的天空，新稿两者相接。">
+<!-- Matched section diagrams, y runs from 410 to 530 in the drawing. -->
+<g fill="#c6d8dc"><rect id="prior-sky" x="8" y="4" width="145" height="120"/><rect id="shared-sky" x="167" y="4" width="145" height="120"/></g>
+<g fill="#3e73a5"><rect id="prior-lock" x="8" y="32" width="145" height="8"/><rect id="shared-lock" x="167" y="32" width="145" height="8"/></g>
+<rect id="prior-wave" x="8" y="100" width="145" height="24" fill="#96d3c7"/>
+<rect id="shared-wave" x="167" y="40" width="145" height="84" fill="#79cbbf"/>
+<g font-size="13" text-anchor="middle" fill="#18344b"><text x="80" y="75">天空约 60</text><text x="240" y="75">波面接到发束</text><text x="80" y="146">原先</text><text x="240" y="146">现在</text></g></svg>
+<p>把同一列的色块横向放宽，便于比较。其余位置仍有留白，卷梢下方最宽处约 25 个画面单位。</p></article></section>
 <div id="archive"><h2>按问题回看实验</h2>
 <details><summary>肩袖、颈部与胸结</summary>
 <section class="spread" id="shoulder"><div><small>前序研究　/　肩袖</small>
@@ -67,7 +64,24 @@
 <p>一位读者认出蝴蝶结和两条尾带，仍觉得尾带接得不自然。另一位没提到结饰。视觉连接尚未得到确认。</p><a href="docs/evidence/2026-12-16-ribbon/README.md">查看缎带验证记录</a></div>
 <article><h3>从后向前读布带</h3><ol><li>长尾从左侧绕回领口。</li><li>布先向左再向右折出两翼。</li><li>结心绕到前面，短尾顺势垂下。</li></ol><p>检查了 133 排截面的连续性和领片接点。对照 98 项场景记录，只有缎带与两片衣领改变。</p></article></section>
 </details>
-<details><summary>长裙、坐姿与手臂</summary><section class="spread" id="fan"><div><small>前序研究　/　裙褶的方向和明暗</small>
+<details><summary>长裙、坐姿与手臂</summary><section class="spread" id="ink"><div><small>前序研究　/　线条的明暗</small>
+<h2>同一支笔，遇到深色布怎么办？</h2>
+<p>导出时，程序按线条类别覆盖了画稿指定的颜色。恢复这些墨色后，胸结、眼睑、鼻尖的十五段线发生变化。五条指端线藏在裙后，画面上看不到。</p>
+<p>接着把深裙的凹褶压暗，给旁边翻起的窄边留一点冷光。两种墨色都从布料本色算出。线的位置、粗细和遮挡保持不变。</p>
+<a href="docs/evidence/2026-12-16-ink/README.md">查看明暗样本、颈部连接和评审偏差</a></div>
+<article><h3>同一块深裙上的两种线</h3>
+<svg viewBox="0 0 320 138" role="img" aria-label="以前凹褶和受光边都是灰色。现在左边较暗，右边较亮。线宽放大以便比较。">
+<!-- Matched fabric swatches illustrate authored ink roles at enlarged width. -->
+<rect id="old-train" width="152" height="100" fill="#29546a"/>
+<rect id="new-train" x="168" width="152" height="100" fill="#29546a"/>
+<g stroke-width="6" fill="none" stroke-linecap="round">
+<!-- Two creases diverge from one pull on each sample. -->
+<path id="grey-folds" d="M40 84 L80 15 L103 67" stroke="#5b6a72"/>
+<path id="shaded-groove" d="M208 84 L248 15" stroke="#142833"/>
+<path id="reflected-lip" d="M248 15 L271 67" stroke="#476f83"/></g>
+<g text-anchor="middle" font-size="13" fill="#315466"><text x="76" y="125">原先共用灰墨</text><text x="244" y="125">左暗右亮</text></g></svg>
+<p>放大的示意笔画。实稿在近膝和髋侧都能测到相同的明暗方向。仅凭这些局部线条，读者还看不清人物怎样坐着。</p></article></section>
+<section class="spread" id="fan"><div><small>前序研究　/　裙褶的方向和明暗</small>
 <h2>凹下去的褶，怎么变成了亮线？</h2>
 <p>先固定衣片，让牵拉线和两条垂褶在膝下相遇。再固定线稿，叠上三束透色。两位读者都觉得彩色折角打断了裙面。腰带附近的像素完全相同，视觉上的干扰却延伸到了腰部。</p>
 <p>灰墨在浅布上是暗线，落在深裙上就成了亮线。透色又削弱了它和底布的差别。下一步会分开处理凹褶和受光边，先在无光稿上核验。</p>
@@ -338,5 +352,5 @@
 </div>
 <section id="road"><small>03　/　路线与投入</small><h2>从临摹到独立创作</h2>
 <div class="gallery"><div><strong>当前 · 画清人物</strong><p>先看姿态、肩腕连接、服饰和表情能否读懂。保留旧稿，未过评审的试稿不展示。</p></div><div><b>下一步 · 改变姿势</b><p>换动作和视角后，接触点要跟着动，不能穿插，也要认得出同一个人。</p></div><div><b>终点 · 面对新题</b><p>凭意图完成原创插画。小品提供局部证据，封存题仍隔离，完整作品由本人评判。</p></div></div>
-<p>本轮在本地 CPU 上重建三版整图，另测九组头部角度。检查包的目录名可能提示读者关注颈部，已换成中性编号，用相同图片重评。通用测试通过 84 项，两项可选告警缺少依赖。当前无需协助，封存题须另行释放。</p></section>
+<p>本轮用本地 CPU 重建两版整图，各 11 项测试用时约 118 秒。六次独立读图，另复核 331 条截线。通用测试通过 84 项，两项可选告警缺少依赖。当前无需协助，封存题须另行释放。</p></section>
 </main><footer><a href="docs/project-status.md">证据索引</a><a href="docs/what-a-stranger-can-do.md">亲手改一次姿态</a><a href="#">返回顶部 ↑</a></footer></html>

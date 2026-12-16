@@ -1,0 +1,99 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -358,0 +359,6 @@
++# Wind crosses the frame from the temple to the curled tips. The water
++# shares the trough and crest, not the outline or visibility of the hair.
++WIND_LOW = (455.,442.)
++WIND_TIP = (107.,309.)
++
++
+@@ -360 +366,2 @@
+-    """A single long swell leaves sky around the windblown lock."""
++    """The crest turns below the lock, then falls away from the right shoulder."""
++    from ..parts import families as fam
+@@ -362,32 +369,48 @@
+-    # Let the trough trail the crest of the bent knees. Close outside the frame.
+-    level = .63*far[1]
+-    amplitude = (hip[1]-far[1])*.6
+-    def horizon(x):
+-        return level - amplitude*math.cos(math.pi*(x-.5*far[0])/knee[0])
+-    edge = tuple(full(x,horizon(x)) for x in (WIDTH*i/80 for i in range(81)))
+-    sea = edge + (full(WIDTH,HEIGHT),full(0,HEIGHT))
+-    layers = [("A-field-swell",sea,"#96d3c7")]
+-    def ribbon(name, axis, width, tone):
+-        # The two banks follow the same normal, converging at the free tip.
+-        left, right = [], []
+-        for i in range(81):
+-            t = i/80
+-            x,y = axis(t)
+-            a,b = axis(t-.0001)
+-            u,v = axis(t+.0001)
+-            w = width(t)/math.hypot(u-a,v-b)
+-            left.append(full(x-(v-b)*w,y+(u-a)*w))
+-            right.append(full(x+(v-b)*w,y-(u-a)*w))
+-        layers.append((name,tuple(left+right[::-1]),tone))
+-
+-    # Two broad currents pass behind the knees. One rises, one returns below it.
+-    def current(t):
+-        x = WIDTH*(t*1.12-.06)
+-        return x, far[1] - .106*HEIGHT*math.sin(math.pi*(1.7*t+.12))
+-    def return_flow(t):
+-        x,y = current(t)
+-        return x, 2*far[1]-y-.06*HEIGHT
+-    ribbon("A-field-foam",current,lambda t: .049*HEIGHT*(.58+.42*math.cos(4*math.pi*t)),
+-           "#d6e9d9")
+-    ribbon("A-field-return",return_flow,lambda t: .036*HEIGHT*(1+.5*math.sin(3*math.pi*t)),
+-           "#73bebc")
++    low = WIND_LOW
++    span = low[0]-WIND_TIP[0]
++    crest = (WIND_TIP[0]+span*.12,WIND_TIP[1]+span*.12)
++    rise = low[1]-crest[1]
++    left = (-span*.16,crest[1]+rise)
++    top = (low[0]+span*.82,low[1]-rise*1.32)
++    toe = (WIDTH+span*.12,hip[1])
++    bottom = HEIGHT+span*.22
++
++    def arc(a,b,c,d):
++        return fam._bezier(a,b,c,d,36)[:-1]
++    def reach(p,dx,dy):
++        return p[0]+dx*span,p[1]+dy*rise
++    def layer(name,rim,color):
++        return name,tuple(full(x,y) for x,y in rim),color
++
++    # A horizontal tangent at both crest and trough, a rounded shoulder
++    # above the right bank, and a steeper descent into the lower corner.
++    swell = (arc(left,reach(left,.22,-.72),reach(crest,-.26,0),crest)
++             +arc(crest,reach(crest,.32,0),reach(low,-.31,0),low)
++             +arc(low,reach(low,.35,0),reach(top,-.35,0),top)
++             +arc(top,reach(top,.41,0),reach(toe,-.52,-1.88),toe)
++             +(toe,(toe[0],bottom),(left[0],bottom)))
++    layers = [layer("A-field-swell",swell,"#79cbbf")]
++
++    # A pale eddy enters from the left. Its concave bank turns the gaze
++    # from the curl toward the lap instead of carrying a stripe across it.
++    lip = (left[0],low[1]+rise*1.7)
++    hook = (far[0]*1.16,low[1]+rise*.72)
++    foot = (far[0]*.28,far[1]-.94*rise)
++    drift = (knee[0],far[1]+rise*.63)
++    pool = (arc(lip,reach(lip,.27,-.78),reach(hook,-.26,.07),hook)
++            +arc(hook,reach(hook,-.25,.25),reach(foot,-.2,-.48),foot)
++            +arc(foot,reach(foot,.27,.99),reach(drift,-.48,-.81),drift)
++            +(drift,(left[0],bottom)))
++    layers.append(layer("A-field-eddy",pool,"#e1e6dc"))
++
++    # The near current rises from below the knees, bends at the hip
++    # and sinks toward the far edge. Its steep side leaves sky by the arm.
++    start = (left[0],far[1]-.28*rise)
++    throat = (knee[0],far[1]+.66*rise)
++    peak = (hip[0],hip[1]-1.88*rise)
++    end = (toe[0],hip[1]+1.68*rise)
++    bank = (arc(start,reach(start,.86,-.27),reach(throat,-.45,0),throat)
++            +arc(throat,reach(throat,.28,0),reach(peak,-.86,0),peak)
++            +arc(peak,reach(peak,.34,0),reach(end,-.92,-1.87),end)
++            +(end,(end[0],bottom),(start[0],bottom)))
++    layers.append(layer("A-field-bank",bank,"#4ca6ae"))
+@@ -736,2 +759,2 @@
+-    valley = extend(fan[-1], (84,(512,442),(455,442)), 4, 28)
+-    wave = valley + extend(valley[-1],(114,(200,309),(107,309)),16,48,-3)[1:]
++    valley = extend(fan[-1], (84,(512,WIND_LOW[1]),WIND_LOW), 4, 28)
++    wave = valley + extend(valley[-1],(114,(200,WIND_TIP[1]),WIND_TIP),16,48,-3)[1:]

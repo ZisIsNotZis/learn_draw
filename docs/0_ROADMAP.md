@@ -536,10 +536,14 @@ disruptive. Its belt region was unchanged. The [ink and jaw study](evidence/2026
 restored authored stroke colours in the figure exporter and distinguished
 valleys from lit edges. Moving the throat under the cheek and shortening
 central rear hair exposed the space below the chin. Two readers with neutral
-bundle names still saw a frontal head and a stiff torso. Keep nape as a
-structural control. Stop local ink and throat changes. Next compare the major
-silhouettes together at thumbnail scale. Locate where the tilted hat, swept hair,
-shoulders and lifted lap compete for direction before choosing a new pose study.
+bundle names still saw a frontal head and a stiff torso. The [composition study](evidence/2026-12-16-current/README.md)
+coupled the mint crest to the sweep of the left lock and restored sky by the right
+shoulder. The two branches now share the pink-to-blue reflection. The waist to
+shoulder axis already leans 13.4° from vertical. Readers still see a broad flat
+lower mass. Keep wash as the composition control. Separate the exposed lining
+from the missing foreground streamer by checking where the light cloth turns
+under the lifted knee and what continues through the translucent colour. No
+exposed leg belongs in this imitation (B5).
 The whole-figure gate remains open.
 Use draw check with --ref image.jpg --pane 1024 outside
 the isolated build for likeness reviews. A draft-only read can test legibility but not likeness.

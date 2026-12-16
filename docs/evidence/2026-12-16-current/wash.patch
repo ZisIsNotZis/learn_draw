@@ -1,0 +1,51 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -364,0 +365,16 @@
++def washes():
++    """Continuous fields in camera coordinates, shared across material seams."""
++    far,_,_ = LAYOUT["lap_supports"]
++    return (
++        ("sky", "cool overhead light warming near the horizon",
++         ("A-local-composition-field",), (0,0), (0,far[1]),
++         ((0,BACKGROUND_SKY),(1,"#f1e4e4"))),
++        ("swell", "mint crest reflecting green below the curl",
++         ("A-field-swell",), WIND_LOW, (WIND_LOW[0],far[1]),
++         ((0,"#79cbbf"),(.48,"#85cfbc"),(1,"#b3dbb5"))),
++        ("strand", "rose reflected along both branches of the swept lock",
++         ("A-hair-wisp","A-hair-loop","A-hair-streamer"),
++         (0,WIND_TIP[1]), (WIND_LOW[0],WIND_TIP[1]),
++         ((0,"#c9859e"),(.22,"#b38ba8"),(.6,HAIR_LIT),(1,HAIR_LIT))))
++
++
+@@ -1320 +1336 @@
+-    return dict(parts=parts, sheet_marks=tuple(marks), field=tuple(field()), lights=(), meta=meta)
++    return dict(parts=parts, sheet_marks=tuple(marks), field=tuple(field()), washes=washes(), lights=(), meta=meta)
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/assemble_full.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/assemble_full.py
+@@ -95,3 +94,0 @@
+-        '<!-- A-local-composition-field: flat contextual background, not a generated image -->',
+-        f'<rect id="A-local-composition-field" x="0" y="0" width="{figure.WIDTH}" '
+-        f'height="{figure.HEIGHT}" fill="{figure.BACKGROUND_SKY}"/>',
+@@ -98,0 +96,16 @@
++    paints = {}
++    for key,intent,owners,(a,b),(c,d),stops in scene.get("washes",()):
++        out.append(f'<!-- wash-{key}: {html.escape(intent)} -->')
++        out.append(f'<defs><linearGradient id="wash-{key}" gradientUnits="userSpaceOnUse" '
++                   f'x1="{a}" y1="{b}" x2="{c}" y2="{d}">')
++        for pos,tone in stops:
++            out.append(f'<stop offset="{pos}" stop-color="{tone}"/>')
++        out.append('</linearGradient></defs>')
++        for owner in owners:
++            if owner in paints:
++                raise ValueError(f"two washes for {owner}")
++            paints[owner] = f"url(#wash-{key})"
++    sky = paints.get("A-local-composition-field",figure.BACKGROUND_SKY)
++    out.append('<!-- A-local-composition-field: sky behind the swell -->')
++    out.append(f'<rect id="A-local-composition-field" x="0" y="0" width="{figure.WIDTH}" '
++               f'height="{figure.HEIGHT}" fill="{sky}"/>')
+@@ -102 +115 @@
+-        out.append(f'<path id="{html.escape(name)}" d="{d}" fill="{color}"/>')
++        out.append(f'<path id="{html.escape(name)}" d="{d}" fill="{paints.get(name,color)}"/>')
+@@ -111 +124 @@
+-                   f'd="{_flip(path)}" fill="{color}" fill-rule="nonzero"/>')
++                   f'd="{_flip(path)}" fill="{paints.get(name,color)}" fill-rule="nonzero"/>')
