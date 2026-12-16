@@ -33,7 +33,7 @@ case "$target" in
 esac
 steps=(return/light knee/knee knee/bound axis/axis flank/flank fringe/swept
        fringe/brow skull/skull skull/day train/train curl/curl curl/hitch turnback/turnback turnback/mirror boundary/outline drape/drape fan/fan ink/ink ink/relief ink/nape current/current current/wash lining/lining lining/stream brim/seat brim/branch brim/release
-       look/glance look/lower vault/vault vault/veil vault/tuck vault/flow quill/quill quill/slim grasp/grasp grasp/hook grasp/splay placket/facing loop/cup loop/gather loop/rose span/ease span/round span/releasearc span/seatarm span/matchrim span/kneerim)
+       look/glance look/lower vault/vault vault/veil vault/tuck vault/flow quill/quill quill/slim grasp/grasp grasp/hook grasp/splay placket/facing loop/cup loop/gather loop/rose span/ease span/round span/releasearc span/seatarm span/matchrim span/kneerim sag/slack sag/shared sag/liningwidth)
 last=fold
 skirt_check=$skirt/proof.py
 apply_study() {

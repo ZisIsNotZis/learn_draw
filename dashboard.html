@@ -5,13 +5,13 @@
 *{box-sizing:border-box}body{margin:auto;padding:0 5vw 5em;max-width:1250px;background:#faf7ef;color:#183b3b;font:16px/1.8 system-ui,sans-serif}header,footer{display:flex;gap:1em;justify-content:space-between;flex-wrap:wrap;padding:1em 0;border-bottom:1px solid #9daaa1}a{color:inherit;text-underline-offset:5px}strong,small{color:#983d24}h1,h2{font-family:serif;line-height:1.24;margin:.45em 0}h1{font-size:clamp(36px,5vw,68px)}h2{font-size:30px}h3,p{margin:.5em 0}section{padding:2em 0;border-bottom:1px solid #9daaa1}.spread,.gallery{display:grid;gap:2em;grid-template-columns:1.2fr 1fr;align-items:center}.gallery{grid-template-columns:repeat(3,1fr);gap:1em;align-items:start}article{padding:1.4em;background:#e3ebe3;border-left:4px solid #42766a}figure{margin:0}img{display:block;width:100%;aspect-ratio:4/3;object-fit:contain;background:#eae5d9}figcaption{padding:.5em 0}summary{cursor:pointer;font-weight:bold}details{padding:.7em 0}nav{display:flex;gap:1em}small{letter-spacing:.1em}ol{padding-left:1.4em}li{padding:.25em 0}@media(max-width:740px){.spread,.gallery{grid-template-columns:1fr;gap:1em}section{padding:1.6em 0}}
 #archive{padding:1.6em 0}#archive>details{border-bottom:1px solid #9daaa1}#archive>details>summary{padding:.35em 0}#archive section:last-child{border:0}summary:hover,summary:focus-visible{color:#983d24}
 </style>
-<header><b>learn_draw　/　绘画研究室</b><nav><a href="#gallery">小展</a><a href="#span">实验</a><a href="#archive">记录</a><a href="#road">路线</a></nav></header>
+<header><b>learn_draw　/　绘画研究室</b><nav><a href="#gallery">小展</a><a href="#sag">实验</a><a href="#archive">记录</a><a href="#road">路线</a></nav></header>
 <main>
 <section class="spread"><div><small>研究手记　·　2026 年 12 月 16 日</small>
 <h1>画出重量落在哪里</h1>
 <p>手提起壶，书页托住镜框。换个角度，谁在承重、谁挡住谁，还能一眼看清吗？</p>
 <p>我们从一幅动漫肖像学起，把画法写成可复用的 SVG 与 CSS。最终要合上参考，凭陌生题意独立作画，直至能组织星夜般复杂的光、节奏与空间。</p></div>
-<article><strong>人物关卡仍开放</strong><h2>人物显大，要缩小多少？</h2><p>下巴、袖外缘和腰带的位置与原画接近。真正拉开距离的是袖下和膝前的空隙。保留人体比例，先让衣服贴回手臂、绕过膝盖。</p><a href="#span">查看留白和支撑实验 ↓</a></article></section>
+<article><strong>人物关卡仍开放</strong><h2>膝间的布垂下了，为什么看不见？</h2><p>从腰口伸到远膝的布边挡在前面。先把围裙展开，再让各层从同一处垂下，轮廓才有了低谷。整图里，裙层仍然难分。</p><a href="#sag">查看两膝之间的截面 ↓</a></article></section>
 <section id="gallery"><small>01　/　已获小展认可</small><h2>三种支承</h2>
 <p>点图放大。三幅的主题都被读出，桶提梁具体如何扣住挂点仍不清楚。</p>
 <div class="gallery">
@@ -20,22 +20,13 @@
 <figure><a href='docs/evidence/2026-11-30-suspended/artwork.png'><img src='docs/evidence/2026-11-30-suspended/artwork.png' alt='挂钉承受空桶的重量'></a><figcaption><b>雨停以后</b>　挂钉承受空桶的重量</figcaption></figure>
 </div>
 <details><summary>如何复核这三幅画？</summary>隔离构建中，《暮前浇水》和《雨停以后》用 Python 3.11 通过复验。《借光》在 3.11 下 SVG 字节不同，按约定换用 3.14 后，两次独立构建的 SVG 与构造清单均逐字节吻合。<a href="docs/evidence/2026-11-30-r4-gallery/README.md">小展记录与复建入口</a></details></section>
-<section class="spread" id="span"><div><small>02　/　轮廓与留白</small><h2>袖布往里收，膝前往外展</h2>
-<p>肩点、袖口和手臂都没动。让袖布在肘内侧蓬起，袖下的三角空隙就收窄了。远膝的布先沿膝盖转弯，再逐渐被风吹开。</p>
-<p>转身还暴露了一个平时看不见的问题。转到 36° 时，远臂穿进衣身。现在远臂随肩膀退后，默认角度下画面不变。</p>
-<p>新加的内褶能看见，整图里的坐姿仍偏直。膝上有一段约 130 个画面单位的布边几乎水平。下一步查两膝之间的垂布为何没有形成低谷。</p><a href="docs/evidence/2026-12-16-span/README.md">查看六版研究、盲读与复现步骤 ↗</a></div>
-<article><strong>同一高度，衣料边缘在哪里？</strong>
-<svg viewBox="0 0 388 222" width="100%" role="img" aria-label="袖下间隙从56.5收至10.4。远膝浅布左边界从174移至101.4，第一稿过早向外展开至19.3。" fill="currentColor">
-<!-- 同一横截面的袖下留白宽度 -->
-<g id="sleeve-gap"><text x="0" y="22">袖下间隙　高度 600</text>
-<text x="0" y="53">原版</text><rect x="62" y="40" width="226" height="14" rx="4" fill="#b29580"/><text x="298" y="53">56.5</text>
-<text x="0" y="78">收袖</text><rect x="62" y="65" width="41.6" height="14" rx="4" fill="#23766e"/><text x="114" y="78">10.4</text></g>
-<!-- 横向位置相对于画框左端，横尺长两百画面单位 -->
-<g id="far-knee-position"><text x="0" y="122">浅布左缘　高度 800</text><line x1="20" y1="162" x2="360" y2="162" stroke="currentColor"/>
-<circle cx="52.8" cy="162" r="6" fill="#b95655"/><circle cx="192.4" cy="162" r="6" fill="#23766e"/><circle cx="315.8" cy="162" r="6" fill="#b29580"/>
-<g text-anchor="middle"><text x="53" y="149">叠加</text><text x="192" y="149">交接</text><text x="316" y="149">原版</text>
-<text x="53" y="189">19.3</text><text x="192" y="189">101.4</text><text x="316" y="189">174</text></g></g></svg>
-<p>上图量两片衣料之间的距离，下图量布边离画框左侧的距离。膝盖和风同时把布往外推时，布边过早出框。</p></article></section>
+<section class="spread" id="sag"><div><small>02　/　膝间的布</small><h2>同一块布，先展开还是先下垂？</h2>
+<p>先下垂，最低处就会跟着围裙向左移动，额外盖住一截布边。先展开，深裙和围裙就能在两膝之间一起落下。</p>
+<p>把衬里放宽后，蓝色反面在近膝一侧露出更多，另一处却变窄了。局部读者连原图都可能认成帽檐。下一轮要把腰、手臂和裙子放在一起看。</p>
+<a href="docs/evidence/2026-12-16-sag/README.md">查看移除衣片的对照和独立盲读 ↗</a></div>
+<article><strong>从远膝到近膝，哪条边露在最上面？</strong>
+<svg viewBox="0 0 380 181" width="100%" role="img" aria-label="原稿中点高度763.9，展开后下垂至780.8，纵向差异放大" fill="currentColor"><!-- 原稿的可见上沿，来自十三条竖直截线 --><polyline id="crest-prior" points="20,64.0 48,62.8 76,61.2 104,60.0 132,58.4 160,57.2 188,55.6 216,54.4 244,53.2 272,51.6 300,50.4 328,48.8 356,28.0" stroke="#a07863" stroke-width="3" fill="none"/><!-- 展开后下垂的可见上沿，来自十三条竖直截线 --><polyline id="crest-after" points="20,64.0 48,67.6 76,78.8 104,94.0 132,109.2 160,120.0 188,123.2 216,117.6 244,104.0 272,85.6 300,67.6 328,53.6 356,28.0" stroke="#15766e" stroke-width="3" fill="none"/><text x="18" y="25" fill="#956448">原稿</text><text x="188" y="146" text-anchor="middle" fill="#15766e">展开后下垂</text><text x="18" y="171">远膝</text><text x="356" y="171" text-anchor="end">近膝</text></svg>
+<p>沿画面向下读。取 13 条竖直截线，纵向变化约放大 3.4 倍。两膝中点的布边下降了约 17 个画面单位。</p></article></section>
 <div id="archive"><h2>按问题回看实验</h2>
 <details><summary>肩袖、颈部与胸结</summary>
 <section class="spread" id="shoulder"><div><small>前序研究　/　肩袖</small>
@@ -65,7 +56,23 @@
 <p>一位读者认出蝴蝶结和两条尾带，仍觉得尾带接得不自然。另一位没提到结饰。视觉连接尚未得到确认。</p><a href="docs/evidence/2026-12-16-ribbon/README.md">查看缎带验证记录</a></div>
 <article><h3>从后向前读布带</h3><ol><li>长尾从左侧绕回领口。</li><li>布先向左再向右折出两翼。</li><li>结心绕到前面，短尾顺势垂下。</li></ol><p>检查了 133 排截面的连续性和领片接点。对照 98 项场景记录，只有缎带与两片衣领改变。</p></article></section>
 </details>
-<details><summary>长裙、坐姿与手臂</summary><section class="spread" id="loop"><div><small>前序研究　/　缎带的内外面</small><h2>外轮廓变大，里面就看得更清吗？</h2><p>暂时拿掉结心，两边都有布面重新露出来。原来的翼根就藏在结心下。把折处抬高后，左翼里面露得更多，右翼反而略少。</p><p>两翼朝外的是缎带的不同面。让背面也染上玫红后，局部读者仍觉得翼面僵硬，整图读者还觉得结带偏大。</p><a href="docs/evidence/2026-12-16-loop/README.md">查看结构、褶线与染色对照 ↗</a></div><article><strong>两翼内层露出的面积</strong><p>同一机位，按画面单位的平方计。浅色为原版，深色为展开后。</p>
+<details><summary>长裙、坐姿与手臂</summary><section class="spread" id="span"><div><small>前序研究　/　轮廓与留白</small><h2>袖布往里收，膝前往外展</h2>
+<p>肩点、袖口和手臂都没动。让袖布在肘内侧蓬起，袖下的三角空隙就收窄了。远膝的布先沿膝盖转弯，再逐渐被风吹开。</p>
+<p>转身还暴露了一个平时看不见的问题。转到 36° 时，远臂穿进衣身。现在远臂随肩膀退后，默认角度下画面不变。</p>
+<p>新加的内褶能看见，整图里的坐姿仍偏直。膝上有一段约 130 个画面单位的布边几乎水平。下一步查两膝之间的垂布为何没有形成低谷。</p><a href="docs/evidence/2026-12-16-span/README.md">查看六版研究、盲读与复现步骤 ↗</a></div>
+<article><strong>同一高度，衣料边缘在哪里？</strong>
+<svg viewBox="0 0 388 222" width="100%" role="img" aria-label="袖下间隙从56.5收至10.4。远膝浅布左边界从174移至101.4，第一稿过早向外展开至19.3。" fill="currentColor">
+<!-- 同一横截面的袖下留白宽度 -->
+<g id="sleeve-gap"><text x="0" y="22">袖下间隙　高度 600</text>
+<text x="0" y="53">原版</text><rect x="62" y="40" width="226" height="14" rx="4" fill="#b29580"/><text x="298" y="53">56.5</text>
+<text x="0" y="78">收袖</text><rect x="62" y="65" width="41.6" height="14" rx="4" fill="#23766e"/><text x="114" y="78">10.4</text></g>
+<!-- 横向位置相对于画框左端，横尺长两百画面单位 -->
+<g id="far-knee-position"><text x="0" y="122">浅布左缘　高度 800</text><line x1="20" y1="162" x2="360" y2="162" stroke="currentColor"/>
+<circle cx="52.8" cy="162" r="6" fill="#b95655"/><circle cx="192.4" cy="162" r="6" fill="#23766e"/><circle cx="315.8" cy="162" r="6" fill="#b29580"/>
+<g text-anchor="middle"><text x="53" y="149">叠加</text><text x="192" y="149">交接</text><text x="316" y="149">原版</text>
+<text x="53" y="189">19.3</text><text x="192" y="189">101.4</text><text x="316" y="189">174</text></g></g></svg>
+<p>上图量两片衣料之间的距离，下图量布边离画框左侧的距离。膝盖和风同时把布往外推时，布边过早出框。</p></article></section>
+<section class="spread" id="loop"><div><small>前序研究　/　缎带的内外面</small><h2>外轮廓变大，里面就看得更清吗？</h2><p>暂时拿掉结心，两边都有布面重新露出来。原来的翼根就藏在结心下。把折处抬高后，左翼里面露得更多，右翼反而略少。</p><p>两翼朝外的是缎带的不同面。让背面也染上玫红后，局部读者仍觉得翼面僵硬，整图读者还觉得结带偏大。</p><a href="docs/evidence/2026-12-16-loop/README.md">查看结构、褶线与染色对照 ↗</a></div><article><strong>两翼内层露出的面积</strong><p>同一机位，按画面单位的平方计。浅色为原版，深色为展开后。</p>
 <svg viewBox="0 0 380 160" width="100%" role="img" aria-label="左翼由404增至1020，右翼由218降至205" fill="currentColor">
 <!-- 左翼内层面积，横向每单位代表四个面积单位 -->
 <g id="left-loop-area"><text x="0" y="40">左翼</text><rect x="52" y="10" width="101" height="20" fill="#e3a8b9"/><text x="160" y="26">404</text><rect x="52" y="36" width="255" height="20" fill="#b53a66"/><text x="314" y="52">1020</text></g>
@@ -476,5 +483,5 @@
 </div>
 <section id="road"><small>03　/　路线与投入</small><h2>从临摹到独立创作</h2>
 <div class="gallery"><div><strong>当前 · 画清人物</strong><p>先看姿态、肩腕连接、服饰和表情能否读懂。保留旧稿，未过评审的试稿不展示。</p></div><div><b>下一步 · 改变姿势</b><p>换动作和视角后，接触点要跟着动，不能穿插，也要认得出同一个人。</p></div><div><b>终点 · 面对新题</b><p>凭意图完成原创插画。小品提供局部证据，封存题仍隔离，完整作品由本人评判。</p></div></div>
-<p>本轮在本地 CPU 上隔离重建六版整图，每版 11 项测试用时约 121–141 秒。五套不同整图盲读、七次局部读图。未做六轴评分。当前无需协助，封存题须另行释放。</p></section>
+<p>本轮在本地 CPU 上隔离重建三版整图，每版 11 项测试用时约 126–130 秒。三次整图盲读、四次局部读图。未做六轴评分。当前无需协助，封存题须另行释放。</p></section>
 </main><footer><a href="docs/project-status.md">证据索引</a><a href="docs/what-a-stranger-can-do.md">亲手改一次姿态</a><a href="#">返回顶部 ↑</a></footer></html>

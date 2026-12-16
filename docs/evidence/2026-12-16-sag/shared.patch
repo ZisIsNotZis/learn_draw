@@ -1,0 +1,16 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -1039,0 +1040,4 @@
++    return suspended(compress(point))
++
++
++def compress(point):
+@@ -1049 +1053 @@
+-    return suspended((x,y-.78*t*t*(3-2*t)*rise,z))
++    return x,y-.78*t*t*(3-2*t)*rise,z
+@@ -1116 +1120 @@
+-    x,y,z = settle(point)
++    x,y,z = compress(point)
+@@ -1122 +1126 @@
+-    return x-(near[0]-far[0])/3*t*t*(3-2*t),y,z
++    return suspended((x-(near[0]-far[0])/3*t*t*(3-2*t),y,z))

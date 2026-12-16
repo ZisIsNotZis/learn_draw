@@ -582,9 +582,14 @@ scale error across eyes, chin, sleeves and belt. Underarm ease closes the
 excess gap. The far arm now follows shoulder depth through a 36° turn.
 Keep matchrim and kneerim as identical cloth with different ink. The new rim
 is distinguishable locally, yet the upper edge runs almost level for 130 units
-before turning over the far knee. Trace which surface hides the sag between
-knees. Test two distinct load points and a suspended span above the knees
-before changing the hanging train again.
+before turning over the far knee. The [suspension study](evidence/2026-12-16-sag/README.md)
+found that the shared waist-to-knee edge hides the sagging row. Applying
+suspension after the apron spreads restores a trough without splitting that
+edge again. Keep shared and liningwidth. The broader return loses width in
+one vertical section. The tight crop even confused readers of the reference.
+Stop deepening the trough. Compare at body scale including waist, arms and
+skirt. At fixed geometry check how much of the facing survives the binding
+stroke and whether the dark folds separate from it under the foreground light.
 No exposed leg belongs here (B5).
 The whole-figure gate remains open.
 Use draw check with --ref image.jpg --pane 1024 outside

@@ -1,0 +1,21 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -1049 +1049,17 @@
+-    return x,y-.78*t*t*(3-2*t)*rise,z
++    return suspended((x,y-.78*t*t*(3-2*t)*rise,z))
++
++
++def suspended(point):
++    """Carry slack between the knees into the upper edge of the train."""
++    x,y,z = point
++    far,near,_ = LAYOUT["lap_supports"]
++    span = near[0]-far[0]
++    u = (x-far[0])/span
++    if not 0 < u < 1:
++        return point
++    # Tension at either knee levels the tangent. Below the crest the
++    # hanging panel gradually resumes its own gravitational fall.
++    gap = math.sin(math.pi*u)**2
++    fall = max(0.,HEIGHT-y-lerp2(far,near,u)[1])
++    weight = math.exp(-(fall/(span*.42))**2)
++    return x,y-span*.06*gap*weight,z

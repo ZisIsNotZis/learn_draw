@@ -1,0 +1,8 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -1144 +1144,4 @@
+-    u = apron_drop(s)+t*(.024+.13*math.cos(math.pi*s)**4)
++    # A broad lining opens where the outer panel rides up over the
++    # knee. The fold narrows again as the long hanging loop takes over.
++    ease = .10*math.exp(-((s-APRON_KNEE)/.16)**2)
++    u = apron_drop(s)+t*(.024+.13*math.cos(math.pi*s)**4+ease)
