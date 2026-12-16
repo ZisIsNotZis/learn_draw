@@ -5,14 +5,14 @@
 *{box-sizing:border-box}body{margin:auto;padding:0 5vw 5em;max-width:1250px;background:#faf7ef;color:#183b3b;font:16px/1.8 system-ui,sans-serif}header,footer{display:flex;gap:1em;justify-content:space-between;flex-wrap:wrap;padding:1em 0;border-bottom:1px solid #9daaa1}a{color:inherit;text-underline-offset:5px}strong,small{color:#983d24}h1,h2{font-family:serif;line-height:1.24;margin:.45em 0}h1{font-size:clamp(36px,5vw,68px)}h2{font-size:30px}h3,p{margin:.5em 0}section{padding:2em 0;border-bottom:1px solid #9daaa1}.spread,.gallery{display:grid;gap:2em;grid-template-columns:1.2fr 1fr;align-items:center}.gallery{grid-template-columns:repeat(3,1fr);gap:1em;align-items:start}article{padding:1.4em;background:#e3ebe3;border-left:4px solid #42766a}figure{margin:0}img{display:block;width:100%;aspect-ratio:4/3;object-fit:contain;background:#eae5d9}figcaption{padding:.5em 0}summary{cursor:pointer;font-weight:bold}details{padding:.7em 0}nav{display:flex;gap:1em}small{letter-spacing:.1em}ol{padding-left:1.4em}li{padding:.25em 0}@media(max-width:740px){.spread,.gallery{grid-template-columns:1fr;gap:1em}section{padding:1.6em 0}}
 #archive{padding:1.6em 0}#archive>details{border-bottom:1px solid #9daaa1}#archive>details>summary{padding:.35em 0}#archive section:last-child{border:0}summary:hover,summary:focus-visible{color:#983d24}
 </style>
-<header><b>learn_draw　/　绘画研究室</b><nav><a href="#gallery">小展</a><a href="#gesture">实验</a><a href="#archive">记录</a><a href="#road">路线</a></nav></header>
+<header><b>learn_draw　/　绘画研究室</b><nav><a href="#gallery">小展</a><a href="#return">实验</a><a href="#archive">记录</a><a href="#road">路线</a></nav></header>
 <main>
 <section class="spread"><div><small>研究手记　·　2026 年 12 月 16 日</small>
 <h1>画出重量落在哪里</h1>
 <p>手提起壶，书页托住镜框。换个角度，谁在承重、谁挡住谁，还能一眼看清吗？</p>
 <p>我们从一幅动漫肖像学起，把画法写成可复用的 SVG 与 CSS。最终要合上参考，凭陌生题意独立作画，直至能组织星夜般复杂的光、节奏与空间。</p></div>
 <article><strong>人物关卡仍开放</strong><h2>隔着长裙，能看出坐姿吗？</h2>
-<p>原画中的人物侧身而坐。试稿抬起了近肩，收窄了腰身，读者仍觉得人物正面直立。原画下方能看见浅色翻布和暖色形状，试稿的三处对照区域却只剩同一片深色裙身。下一步要辨清哪些布面越过了膝盖。</p><a href="#gesture">查看姿态实验 ↓</a></article></section>
+<p>长裙左下角已经能分出浅布、冷色背面和深裙。加上暖光后，布褶也能透出来。读者仍没明确看出侧坐。接下来要检查膝盖弯曲的方向，在外轮廓、线条和色块里各能看出多少。</p><a href="#return">查看裙摆实验 ↓</a></article></section>
 <section id="gallery"><small>01　/　已获小展认可</small><h2>三种支承</h2>
 <p>点图放大。三幅的主题都被读出，桶提梁具体如何扣住挂点仍不清楚。</p>
 <div class="gallery">
@@ -21,19 +21,13 @@
 <figure><a href='docs/evidence/2026-11-30-suspended/artwork.png'><img src='docs/evidence/2026-11-30-suspended/artwork.png' alt='挂钉承受空桶的重量'></a><figcaption><b>雨停以后</b>　挂钉承受空桶的重量</figcaption></figure>
 </div>
 <details><summary>如何复核这三幅画？</summary>隔离构建中，《暮前浇水》和《雨停以后》用 Python 3.11 通过复验。《借光》在 3.11 下 SVG 字节不同，按约定换用 3.14 后，两次独立构建的 SVG 与构造清单均逐字节吻合。<a href="docs/evidence/2026-11-30-r4-gallery/README.md">小展记录与复建入口</a></details></section>
-<section class="spread" id="gesture"><div><small>02　/　侧坐姿态</small>
-<h2>肩线斜了，为什么还是像站着？</h2>
-<p>原来近肩比远肩低约 18 个单位，现在高约 25 个单位。衣摆从 222 收到 142。再固定全部填色，只补门襟和短褶，读者仍觉得躯干僵直。</p>
-<p>第三版把眼、鼻和嘴放到同一条倾斜的面部中线上。九组角度通过眼部几何检查，两位读者对照原画后仍觉得人物偏正面。</p>
-<a href="docs/evidence/2026-12-16-gesture/README.md">查看三轮对照与六份读图结论</a></div>
-<article><h3>肩点与衣摆怎样移动？</h3>
-<svg viewBox="535 415 350 305" role="img" aria-label="虚线为旧稿，实线为新稿。右肩抬高，腰部向左收窄。" style="width:100%;max-height:260px">
-<!-- Compare the four support points only. The lines are construction axes. -->
-<g id="old-stations" fill="none" stroke="#8b735f" stroke-width="3" stroke-dasharray="7 5"><path id="old-axes" d="M603 464 L830 482 L811 685 L589 682 Z"/></g>
-<!-- The projected yoke and waist after the chest turns. -->
-<g id="turned-stations" fill="#216864" fill-opacity=".09" stroke="#216864" stroke-width="3"><path id="turned-axes" d="M643 470 L833 445 L751 691 L609 682 Z"/></g>
-</svg>
-<p>虚线为旧稿，实线为新稿。连线只表示四个支点的位置。近腕仍在同一处，手臂从新的袖口折向髋侧。</p></article></section>
+<section class="spread" id="return"><div><small>02　/　裙摆与光</small>
+<h2>这条暖色带缝在裙子上吗？</h2>
+<p>原画里的暖色从背景穿过浅布，延伸到深裙，里面还看得见褶线。我们先让浅布绕过远膝向下翻，再单独加一束透色的光。</p>
+<p>移动膝盖时，布跟着走，光留在原处。这种画法能解释跨过几层的颜色，原画是否采用同样方法仍未知。</p>
+<a href="docs/evidence/2026-12-16-return/README.md">查看两版对照、四份读图结论与复核方法</a></div>
+<article><h3>同一束光经过三种底色</h3><p>左边是原底色，右边是加光后的取样。</p>
+<p>背景　<span style="display:inline-block;width:68%;height:2.5em;vertical-align:middle;background:linear-gradient(90deg,#96d3c7 50%,#f3e3d9 50%)"></span></p><p>浅布　<span style="display:inline-block;width:68%;height:2.5em;vertical-align:middle;background:linear-gradient(90deg,#cbdfd3 50%,#f9eae1 50%)"></span></p><p>深裙　<span style="display:inline-block;width:68%;height:2.5em;vertical-align:middle;background:linear-gradient(90deg,#29546a 50%,#e38c95 50%)"></span></p><p>深裙映出珊瑚色，浅布接近粉白。两版的衣料和墨线完全相同。</p></article></section>
 <div id="archive"><h2>按问题回看实验</h2>
 <details><summary>肩袖、颈部与胸结</summary>
 <section class="spread" id="shoulder"><div><small>前序研究　/　肩袖</small>
@@ -63,7 +57,20 @@
 <p>一位读者认出蝴蝶结和两条尾带，仍觉得尾带接得不自然。另一位没提到结饰。视觉连接尚未得到确认。</p><a href="docs/evidence/2026-12-16-ribbon/README.md">查看缎带验证记录</a></div>
 <article><h3>从后向前读布带</h3><ol><li>长尾从左侧绕回领口。</li><li>布先向左再向右折出两翼。</li><li>结心绕到前面，短尾顺势垂下。</li></ol><p>检查了 133 排截面的连续性和领片接点。对照 98 项场景记录，只有缎带与两片衣领改变。</p></article></section>
 </details>
-<details><summary>长裙、坐姿与手臂</summary>
+<details><summary>长裙、坐姿与手臂</summary><section class="spread" id="gesture"><div><small>前序研究　/　侧坐姿态</small>
+<h2>肩线斜了，为什么还是像站着？</h2>
+<p>原来近肩比远肩低约 18 个单位，现在高约 25 个单位。衣摆从 222 收到 142。再固定全部填色，只补门襟和短褶，读者仍觉得躯干僵直。</p>
+<p>第三版把眼、鼻和嘴放到同一条倾斜的面部中线上。九组角度通过眼部几何检查，两位读者对照原画后仍觉得人物偏正面。</p>
+<a href="docs/evidence/2026-12-16-gesture/README.md">查看三轮对照与六份读图结论</a></div>
+<article><h3>肩点与衣摆怎样移动？</h3>
+<svg viewBox="535 415 350 305" role="img" aria-label="虚线为旧稿，实线为新稿。右肩抬高，腰部向左收窄。" style="width:100%;max-height:260px">
+<!-- Compare the four support points only. The lines are construction axes. -->
+<g id="old-stations" fill="none" stroke="#8b735f" stroke-width="3" stroke-dasharray="7 5"><path id="old-axes" d="M603 464 L830 482 L811 685 L589 682 Z"/></g>
+<!-- The projected yoke and waist after the chest turns. -->
+<g id="turned-stations" fill="#216864" fill-opacity=".09" stroke="#216864" stroke-width="3"><path id="turned-axes" d="M643 470 L833 445 L751 691 L609 682 Z"/></g>
+</svg>
+<p>虚线为旧稿，实线为新稿。连线只表示四个支点的位置。近腕仍在同一处，手臂从新的袖口折向髋侧。</p></article></section>
+
 <section class="spread" id="covered"><div><small>临摹　/　长裙与承重</small><h2>深裙重新露出来了</h2>
 <p>上衣原先一直延伸到腰带下方，挡住裙面。将衣片收进腰带，用远膝、近膝和髋部撑起同一张布，再让浅色外裙在膝头抬起，翻出冷色背面。</p>
 <p>翻边稿中深裙占据主位。两位读者仍觉得腰线或衣褶混乱。坐姿问题暂时保留，试稿没有替换基线。</p>
@@ -153,5 +160,5 @@
 </div>
 <section id="road"><small>03　/　路线与投入</small><h2>从临摹到独立创作</h2>
 <div class="gallery"><div><strong>当前 · 画清人物</strong><p>先看姿态、肩腕连接、服饰和表情能否读懂。保留旧稿，未过评审的试稿不展示。</p></div><div><b>下一步 · 改变姿势</b><p>换动作和视角后，接触点要跟着动，不能穿插，也要认得出同一个人。</p></div><div><b>终点 · 面对新题</b><p>凭意图完成原创插画。小品提供局部证据，封存题仍隔离，完整作品由本人评判。</p></div></div>
-<p>本轮三版姿态试稿在本地 CPU 上构建。每版运行 11 项测试，耗时约 44–52 秒，不含构建。六次独立读图均对照了原画。当前无需协助，封存题须另行释放。</p></section>
+<p>本轮两版裙摆试稿在本地 CPU 上构建。每版运行 11 项测试，耗时约 52–59 秒，不含构建。四次独立读图均对照了原画。当前无需协助，封存题须另行释放。</p></section>
 </main><footer><a href="docs/project-status.md">证据索引</a><a href="docs/what-a-stranger-can-do.md">亲手改一次姿态</a><a href="#">返回顶部 ↑</a></footer></html>

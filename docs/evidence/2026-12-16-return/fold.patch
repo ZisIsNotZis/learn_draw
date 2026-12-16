@@ -1,0 +1,82 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -865,10 +865,12 @@
+-def lower_parts():
+-    # All cloth panels are parameterised on the same seated support. Ribbons
+-    # cross on the hanging portion and disappear under the overskirt by depth.
+-    def lining(t, s, warm):
+-        # The gold tail enters below the rose, each tapering towards its tip.
+-        wave = math.sin(2*math.pi*t)
+-        drop = .44 if warm else 0.
+-        width = .105*(1 - .7*t)
+-        v = .09 + .38*t + .064*wave + .055*warm + width*s
+-        return on_lap(1 + drop + t*(1-drop), v, .012 if warm else .008)
++def far_turn(u):
++    """The far facing curls around the projecting knee and flares below it."""
++    far,near,_ = LAYOUT["lap_supports"]
++    span = near[0]-far[0]
++    drop = (u-1)*(HEIGHT+90-far[1])/span
++    # Narrow at the ridge where the inner skirt pushes past the outer cloth.
++    bend = min(1.,abs(drop-.45)/.45)
++    return .066 + (.264 if drop<.45 else .22)*bend**.76
++
++
++def far_facing(u,s):
++    return on_lap(u, s*far_turn(u), .015)
+@@ -876,2 +878,11 @@
+-    def facing(t, s):
+-        return on_lap(t * (1.03 + .07*math.cos(math.pi*s)), .34*s, .015)
++
++def lower_parts():
++    # Both faces of the folded hem rest on the same underlying train.
++    def facing(t,s):
++        return far_facing(t*2,s)
++
++    def reverse(t,s):
++        # The outer corner turns back under the facing at the end of the drop.
++        u = 1.36+.64*t
++        width = far_turn(u)*(.04+.77*math.sin(math.pi*t)**2)
++        return on_lap(u,s*width,.021)
+@@ -891 +902 @@
+-                                  facing, CREAM, 12, 20),
++                                  facing, MINT, 44, 12),
+@@ -898,4 +909,2 @@
+-        "A-lining-pink": cloth_sheet("A-lining-pink", "rose streamer draped down the train",
+-                                   lambda t,s: lining(t,s,False), LINING_PINK, 22, 3),
+-        "A-lining-orange": cloth_sheet("A-lining-orange", "gold streamer beside the rose",
+-                                     lambda t,s: lining(t,s,True), LINING_ORANGE, 22, 3),
++        "A-far-reverse": cloth_sheet("A-far-reverse","cool underside of the outer hem",
++                                      reverse,PALE_BLUE,24,8),
+@@ -908 +917,15 @@
+-    # Binding turns with the free edge. A pair of creases springs from the gathers.
++    # Fold tension runs from the lifted edge toward the near knee.
++    roll = parts["A-far-reverse"].grid
++    train = parts["A-skirt-teal"].grid
++    start = min(range(len(far)),key=lambda i:far_turn(2*i/(len(far)-1)))
++    turn = 2*start/(len(far)-1)
++    def tension(t):
++        # Sample within the same triangle pair as the underlying dark cloth.
++        u = (turn+(1-turn)*.66*t)*(len(train)-1)/2
++        v = (far_turn(turn)*(1-t)+.48*t)*(len(train[0])-1)
++        i,j = int(u),int(v)
++        h,w = u-i,v-j
++        a,b = train[i][j:j+2]
++        c,d = train[i+1][j:j+2]
++        return tuple((1-max(h,w))*p+max(w-h,0)*q+max(h-w,0)*r+min(h,w)*s
++                     for p,q,r,s in zip(a,b,c,d))
+@@ -910 +933,6 @@
+-            ("A-skirt-far-edge", "A-fold-cream", "free_edge", far[-1], CONTOUR_INK)] + [
++            ("A-skirt-far-edge","A-fold-cream","free_edge",
++             tuple(r[-1] for r in far),CONTOUR_INK),
++            ("A-skirt-far-return","A-far-reverse","contact",
++             tuple(r[-1] for r in roll),FOLD_INK),
++            ("A-skirt-ridge","A-skirt-teal","fold_edge",
++             tuple(tension(i/48) for i in range(49)),FOLD_INK)] + [
+@@ -1103 +1131 @@
+-                    "the cream and mint wedges crossing the skirt, and its shaded turn"),
++                    "the pale far facing and two shaded tucks"),
+@@ -1105,2 +1133,2 @@
+-    "underskirt": (["A-underskirt"], "the deep-teal under-layer"),
+-    "lining": (["A-lining-pink", "A-lining-orange"], "the lining bands between the folds"),
++    "underskirt": (["A-underskirt"], "the cool reverse under the bound edge"),
++    "far-return": (["A-far-reverse"],"the outer hem rolling back below the far knee"),

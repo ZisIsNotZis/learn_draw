@@ -1,0 +1,46 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -312,0 +313,23 @@
++def glint():
++    """A prismatic shaft crossing the picture plane, independent of cloth depth."""
++    # In its own frame the shaft advances steadily, while a folded edge
++    # sends alternating corners out to either side. No skirt landmarks.
++    start = (.29*WIDTH,.625*HEIGHT)
++    end = (.54*WIDTH,1.09*HEIGHT)
++    dx,dy = end[0]-start[0],end[1]-start[1]
++    length = math.hypot(dx,dy)
++    left,right = [],[]
++    for i in range(13):
++        t = i/12
++        x,y = lerp2(start,end,t)
++        turn = .13*length*math.sin(math.pi*t)
++        bend = turn*(.58+math.sin(5*math.pi*t))
++        width = length*(.07+.07*math.sin(math.pi*(t+.1)))
++        for rail,sign in ((left,-1),(right,1)):
++            edge = bend + sign*width*(1+.19*math.sin(7*math.pi*t+sign))
++            rail.append((x-dy/length*edge, y+dx/length*edge))
++    return dict(name="A-rose-amber-light",intent="a single rose shaft turning to amber across the folds",
++                axis=(start,end),rim=left+right[::-1],
++                stops=((0,"#e56155"),(.54,"#dc5048"),(.81,"#e2ad4b"),(1,"#eba940")))
++
++
+@@ -1087 +1110 @@
+-    return dict(parts=parts, sheet_marks=tuple(marks), field=tuple(field()), meta=meta)
++    return dict(parts=parts, sheet_marks=tuple(marks), field=tuple(field()), lights=(glint(),), meta=meta)
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/assemble_full.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/assemble_full.py
+@@ -127,0 +128,14 @@
++    # A camera-plane light field brightens both ink and dye. It neither
++    # occludes surfaces nor takes part in the opaque depth competition.
++    for light in scene.get("lights",()):
++        key = light["name"]
++        (a,b),(c,d) = light["axis"]
++        out.append(f'<!-- {key}: {html.escape(light["intent"])} -->')
++        out.append(f'<defs><linearGradient id="{key}-spectrum" gradientUnits="userSpaceOnUse" '
++                   f'x1="{a}" y1="{b}" x2="{c}" y2="{d}">')
++        for t,colour in light["stops"]:
++            out.append(f'<stop offset="{t}" stop-color="{colour}"/>')
++        out.append('</linearGradient></defs>')
++        ray = "M "+" L ".join(f"{x:.4f},{y:.4f}" for x,y in light["rim"])+" Z"
++        out.append(f'<path id="{key}" d="{ray}" fill="url(#{key}-spectrum)" '
++                   'style="mix-blend-mode:screen"/>')

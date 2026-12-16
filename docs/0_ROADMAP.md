@@ -494,9 +494,12 @@ forward-facing, upright figure. The blouse spans nearly the same width at should
 The [gesture comparison](evidence/2026-12-16-gesture/README.md)
 lifted the near shoulder, gathered the blouse onto a narrower belt, tested the placket at fixed
 fills and turned the face. The profile control still reads frontal. Across all three reads the
-lower garment remains a wedge. Reconsider the layer identities over both knees and the return
-at the far hem. Check whether the coloured forms actually share the skirt support before
-redrawing them. Keep the legs covered. Use draw check with --ref image.jpg --pane 1024 outside
+lower garment remains a wedge. The [hem and light comparison](evidence/2026-12-16-return/README.md)
+restored the far return and tested a transparent foreground independent of the dress.
+The light preserves underlying creases but neither study establishes the seated read.
+Keep legs covered. Check which direction changes at the knees survive in the silhouette,
+ink and fills separately before choosing between support and line changes.
+Use draw check with --ref image.jpg --pane 1024 outside
 the isolated build for likeness reviews. A draft-only read can test legibility but not likeness.
 Do not infer expression or a correct seated silhouette from the absence of a complaint. Sealed material remains closed.
 
