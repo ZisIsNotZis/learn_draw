@@ -1,0 +1,6 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -899,0 +900,3 @@
++        # Loose cloth falls early from the far waist, settling across the knees.
++        fall = 1 - (1-u)**(1 + 3*(1-v)**3)
++        py = gather[1] + (ridge[1]-gather[1])*fall

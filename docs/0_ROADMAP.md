@@ -525,9 +525,13 @@ back sliver in the normal order. Reordering nearly coincident faces still change
 strip. Readers still found a frontal pose. One reported mesh seams. The [boundary comparison](evidence/2026-12-16-boundary/README.md)
 found exact edge cancellation insufficient. Splitting long edges at existing clipping
 vertices before rounding cleared the sampled brim and skirt interiors. Keep outline
-as a study control only. Both readers still perceived an enlarged figure. Check
-head, shoulder, waist and knee landmarks against the reference before changing
-scale. Distinguish a true crop difference from loss of pose and foreground overlap.
+as a study control only. Both readers still perceived an enlarged figure. The [lap profile](evidence/2026-12-16-drape/README.md)
+found no support for uniform shrinking in chin-to-belt length or waist width.
+Settling the cloth across the knees flattened the visible slope, narrowed the pale
+layer and exposed more far arm. Both readers still saw an upright figure.
+The third crop contains both a tension mark and a knee valley. Check whether the
+line directions describe the same load. Separate the ink experiment from changes
+to the foreground light or figure geometry.
 The whole-figure gate remains open.
 Use draw check with --ref image.jpg --pane 1024 outside
 the isolated build for likeness reviews. A draft-only read can test legibility but not likeness.

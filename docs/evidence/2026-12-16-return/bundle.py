@@ -43,5 +43,7 @@ for left,top,n in windows:
             for axis,start in enumerate((left,top)):
                 poly = clip(clip(poly,axis,start,1),axis,start+n,-1)
             if poly:
-                sums[name] += abs(sum(a[0]*b[1]-a[1]*b[0] for a,b in zip(poly,poly[1:]+poly[:1])))/2
+                # SVG y points down. Joined loops can contain oppositely wound holes.
+                area = sum(a[0]*b[1]-a[1]*b[0] for a,b in zip(poly,poly[1:]+poly[:1]))/2
+                sums[name] += -area if "--joined" in sys.argv[3:] else abs(area)
     print((left,top),{k:round(v) for k,v in sums.items() if v>.5})

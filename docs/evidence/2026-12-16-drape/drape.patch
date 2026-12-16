@@ -1,0 +1,41 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -915,0 +916,17 @@
++def settle(point):
++    """Compress the rise above the knee line, preserving the hanging cloth."""
++    x,y,z = point
++    far,near,_ = LAYOUT["lap_supports"]
++    waist = belt(0,.58)
++    # At the near knee the fabric is nearly level. The gathered side
++    # climbs back to the belt, outside the span between the knees.
++    t = min(1.,max(0.,(waist[0]-x)/(waist[0]-near[0])))
++    line = far[1]+(near[1]-far[1])*(x-far[0])/(near[0]-far[0])
++    rise = max(0.,line-(HEIGHT-y))
++    return x,y-.78*t*t*(3-2*t)*rise,z
++
++
++def lap_sheet(name, intent, sample, fill, rows=10, cols=24):
++    return cloth_sheet(name, intent, lambda u,v: settle(sample(u,v)), fill, rows, cols)
++
++
+@@ -992 +1009 @@
+-    rows = tuple(tuple(point(i,j) for j in range(65)) for i in range(2*steps-1))
++    rows = tuple(tuple(settle(point(i,j)) for j in range(65)) for i in range(2*steps-1))
+@@ -1053 +1070 @@
+-        "A-skirt-teal": cloth_sheet("A-skirt-teal", "deep skirt carried over both knees",
++        "A-skirt-teal": lap_sheet("A-skirt-teal", "deep skirt carried over both knees",
+@@ -1055 +1072 @@
+-        "A-skirt-front": cloth_sheet("A-skirt-front", "light apron rolling over the near knee",
++        "A-skirt-front": lap_sheet("A-skirt-front", "light apron rolling over the near knee",
+@@ -1057 +1074 @@
+-        "A-fold-cream": cloth_sheet("A-fold-cream", "return of pale fabric over the far knee",
++        "A-fold-cream": lap_sheet("A-fold-cream", "return of pale fabric over the far knee",
+@@ -1059 +1076 @@
+-        "A-fold-mint": cloth_sheet("A-fold-mint", "sky reflected inside the gathered fold",
++        "A-fold-mint": lap_sheet("A-fold-mint", "sky reflected inside the gathered fold",
+@@ -1061 +1078 @@
+-        "A-fold-shadow": cloth_sheet("A-fold-shadow", "second tapered tuck at the belt",
++        "A-fold-shadow": lap_sheet("A-fold-shadow", "second tapered tuck at the belt",
+@@ -1064 +1081 @@
+-        "A-far-reverse": cloth_sheet("A-far-reverse","cool underside of the outer hem",
++        "A-far-reverse": lap_sheet("A-far-reverse","cool underside of the outer hem",
