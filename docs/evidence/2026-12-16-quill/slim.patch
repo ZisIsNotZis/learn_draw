@@ -1,0 +1,7 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -843,2 +843,2 @@
+-    low = extend(wave[-1][:2], (144,(-48,529),(67,553)),6,48,10)
+-    low += extend(low[-1], (53,(185,512),(126,473)),.38,32,5)[1:]
++    low = extend(wave[-1][:2], (144,(-48,529),(67,553)),6,48,2)
++    low += extend(low[-1], (53,(185,512),(126,473)),.38,32,2)[1:]

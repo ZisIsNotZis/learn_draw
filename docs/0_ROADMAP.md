@@ -559,8 +559,14 @@ forehead clears the brim plane across 81 sampled configurations. The near lock
 now sweeps from the hat to the shoulder without exposing a second strip of
 felt at x=800. Keep flow as the structural control. Readers still see a stiff
 figure, heavy locks and a blunt left curl. Both tips narrow below the width of
-a single hair stroke. Separate tapering the ink from reducing the bulk of the
-lower curl, then reassess the pose at full scale.
+a single hair stroke. The [curl and pen study](evidence/2026-12-16-quill/README.md)
+tested each change alone and together. Keep flight for the visible taper and
+narrower lower curl. [Independent readings](../.scratch/35-r1-articulated-study/evidence/reviews-r1c/2026-12-16-flight.md)
+still disagree about scale and expression. All three report no clear hand with
+fingers. Palm visibility is 660/1482 and the three inner digits are hidden.
+Test a hand turning around the skirt edge, with the thumb and palm root nearer
+and the fingers curling behind. Check the spaces between digits, crossings and
+readability together. Avoid translating the whole hand through the cloth.
 No exposed leg belongs here (B5).
 The whole-figure gate remains open.
 Use draw check with --ref image.jpg --pane 1024 outside

@@ -1,0 +1,52 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -1410 +1410,12 @@
+-    return dict(parts=parts, sheet_marks=tuple(marks), field=tuple(field()), washes=washes(), lights=stream_lights(), meta=meta)
++    # Let the two tips shed ink as they narrow. Each bank may take
++    # at most a quarter of the projected span, centred on its own edge.
++    pressure = {}
++    for key in ("A-hair-wisp", "A-hair-loop"):
++        offsets = []
++        for left, right in hair[key].grid:
++            span = math.dist(left[:2], right[:2])
++            half = min(LINE_POLICY["hair_edge"][1], span/4)/2
++            offsets.append(tuple((b-a)*half/span for a,b in zip(left[:2],right[:2])))
++        for bank in ("outer","inner"):
++            pressure[key+"-"+bank] = tuple(offsets)
++    return dict(parts=parts, sheet_marks=tuple(marks), pressure=pressure, field=tuple(field()), washes=washes(), lights=stream_lights(), meta=meta)
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/assemble_full.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/assemble_full.py
+@@ -83,0 +84,21 @@
++def pressure_samples(points, offsets):
++    """Carry half-width vectors on the same samples used for depth clipping."""
++    if len(points) != len(offsets):
++        raise ValueError("one pen offset per mark station required")
++    result = []
++    for i, (a,b) in enumerate(zip(points,points[1:])):
++        steps = len(_dense((a,b)))-1
++        for j in range(steps):
++            result.append(tuple(x+(y-x)*j/steps for x,y in zip(offsets[i],offsets[i+1])))
++    return result+[offsets[-1]]
++
++
++def pen_path(segment, offsets):
++    """Join the two edges of the pen only across this visible interval."""
++    banks = []
++    for sign in (1,-1):
++        banks.append([f"{x+sign*u:.4f},{figure.HEIGHT-y-sign*v:.4f}"
++                      for (x,y,_),(u,v) in zip(segment,offsets)])
++    return "M "+" L ".join(banks[0]+banks[1][::-1])+" Z"
++
++
+@@ -138,0 +160,4 @@
++        offsets = scene.get("pressure",{}).get(name)
++        if offsets is not None:
++            offsets = pressure_samples(points, offsets)
++            out.append("<!-- Tapered line follows the narrowing sheet section. -->")
+@@ -141,0 +167,6 @@
++                continue
++            if offsets is not None:
++                d = pen_path(segment, offsets[lo:hi+1])
++                out.append(f'<path id="{html.escape(name)}-{run_index}" data-class="{line_class}" '
++                           f'd="{d}" fill="{color}" stroke="none"/>')
++                drawn += 1
