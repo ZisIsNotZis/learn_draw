@@ -480,8 +480,10 @@ The [side hair study](evidence/2026-12-16-locks/README.md) cleared both sleeves 
 Both readers still saw disconnected limbs, looped or stiff fingers and an unexplained wind arc.
 The [wrist study](evidence/2026-12-16-hand/README.md) connects the visible outer contour from
 cuff to little finger on the second route. A reader still saw a detached arm, despite matching
-sleeve and cuff endpoints. All four reads called out competing background shapes. Hold this
-figure fixed while testing the field and its stray curves. The shoulder and collar remain open.
+sleeve and cuff endpoints. The [field comparison](evidence/2026-12-16-field/README.md)
+kept the figure byte-identical. Both backgrounds still elicited collar and arm complaints.
+Keep the curl as a control. The inherited neck still inks a jaw contact below the new chin.
+Derive one neck from the jaw and collar, then recheck both shoulder attachments.
 Do not infer expression or a correct seated silhouette from the absence of a complaint. Sealed material remains closed.
 
 ### Historical checkpoint before the seated study

@@ -1,0 +1,60 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -36,2 +35,0 @@
+-BACKGROUND_TEAL = "#56adb8"
+-BACKGROUND_GREEN = "#add5b1"
+@@ -336,17 +333,0 @@
+-def field_ribbon(route, half_width):
+-    """A thin generated background ribbon from at most four centreline landmarks."""
+-    centre = catmull(route, steps=12, closed=False)
+-    left, right = [], []
+-    for i, p in enumerate(centre):
+-        a = centre[max(0, i - 1)]
+-        b = centre[min(len(centre) - 1, i + 1)]
+-        dx, dy = b.u - a.u, b.v - a.v
+-        n = math.hypot(dx, dy) or 1.0
+-        nx, ny = -dy / n, dx / n
+-        taper = math.sin(math.pi * i / max(1, len(centre) - 1)) ** 0.35
+-        w = half_width * taper
+-        left.append(Point(p.u + nx * w, p.v + ny * w))
+-        right.append(Point(p.u - nx * w, p.v - ny * w))
+-    return tuple(left + right[::-1])
+-
+-
+@@ -354,21 +335,11 @@
+-    """Curved sky/ground masses and floating ribbons, all behind the figure."""
+-    # The teal horizon and mint bank are generated curves, not angular horizontal bands.
+-    ground_edge = catmull(((0.0, 354.0), (310.0, 314.0), (650.0, 398.0), (1024.0, 310.0)),
+-                          steps=14, closed=False)
+-    ground = tuple(ground_edge) + (full(1024, 1024), full(0, 1024))
+-    mint_edge = catmull(((0.0, 518.0), (176.0, 592.0), (420.0, 506.0), (574.0, 430.0)),
+-                        steps=14, closed=False)
+-    bank = (full(0, 1024), full(0, 518)) + tuple(mint_edge) + (full(418, 1024),)
+-    return [
+-        ("A-field-ground", ground, BACKGROUND_TEAL),
+-        ("A-field-bank", bank, BACKGROUND_GREEN),
+-        ("A-field-ribbon-high", field_ribbon(((8.0, 430.0), (116.0, 398.0),
+-                                               (244.0, 444.0), (332.0, 410.0)), 5.0),
+-         LINING_PINK),
+-        ("A-field-ribbon-low", field_ribbon(((-8.0, 690.0), (98.0, 650.0),
+-                                              (210.0, 706.0), (304.0, 668.0)), 4.0),
+-         CREAM),
+-        ("A-field-ribbon-curl", field_ribbon(((46.0, 774.0), (126.0, 730.0),
+-                                               (206.0, 782.0), (252.0, 748.0)), 3.2),
+-         LINING_ORANGE),
+-    ]
++    """A single long swell leaves sky around the windblown lock."""
++    far, knee, hip = LAYOUT["lap_supports"]
++    # Let the trough trail the crest of the bent knees. Close outside the frame.
++    level = .63*far[1]
++    amplitude = (hip[1]-far[1])*.6
++    def horizon(x):
++        return level - amplitude*math.cos(math.pi*(x-.5*far[0])/knee[0])
++    edge = tuple(full(x,horizon(x)) for x in (WIDTH*i/80 for i in range(81)))
++    sea = edge + (full(WIDTH,HEIGHT),full(0,HEIGHT))
++    layers = [("A-field-swell",sea,"#96d3c7")]
++    return layers
+@@ -999,2 +970 @@
+-FIELD = ("the frame's flat field: the teal ground and the near green bank, painted behind "
+-         "every part because a full-frame quad put through the depth engine decides nothing")
++FIELD = "One swell opening a quiet interval under the lifted hair."

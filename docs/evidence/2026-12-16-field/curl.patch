@@ -1,0 +1,40 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -344,0 +345,34 @@
++    # A tightening turn enters from offstage and rolls back into the wave.
++    radius = .66*far[0]
++    def curl(t):
++        angle = math.pi*(1.22-1.58*t)
++        r = radius*(1-.64*t)
++        return (.33*far[0]+r*math.cos(angle),level+r*math.sin(angle))
++
++    def ribbon(name, axis, width, tone):
++        # The two banks follow the same normal, converging at the free tip.
++        left, right = [], []
++        for i in range(81):
++            t = i/80
++            x,y = axis(t)
++            a,b = axis(t-.0001)
++            u,v = axis(t+.0001)
++            w = width(t)/math.hypot(u-a,v-b)
++            left.append(full(x-(v-b)*w,y+(u-a)*w))
++            right.append(full(x+(v-b)*w,y-(u-a)*w))
++        layers.append((name,tuple(left+right[::-1]),tone))
++
++    ribbon("A-field-rose-turn",curl,
++           lambda t: radius*(.136+.041*math.cos(3*math.pi*t))*(1-t**7)+.04,
++           "#c497b0")
++    # Two broad currents pass behind the knees. One rises, one returns below it.
++    def current(t):
++        x = WIDTH*(t*1.12-.06)
++        return x, far[1] - .106*HEIGHT*math.sin(math.pi*(1.7*t+.12))
++    def return_flow(t):
++        x,y = current(t)
++        return x, 2*far[1]-y-.06*HEIGHT
++    ribbon("A-field-foam",current,lambda t: .049*HEIGHT*(.58+.42*math.cos(4*math.pi*t)),
++           "#d6e9d9")
++    ribbon("A-field-return",return_flow,lambda t: .036*HEIGHT*(1+.5*math.sin(3*math.pi*t)),
++           "#73bebc")
+@@ -970 +1004 @@
+-FIELD = "One swell opening a quiet interval under the lifted hair."
++FIELD = "A rose curl over the swell and two currents behind the seated knees."
