@@ -1,0 +1,27 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -1013,2 +1013,6 @@
+-    wrist = row(wx,wy,.182,.79*r,.1)
+-    # Cross sections rotate at the elbow. Recede in open space on the way to the hip.
++    # Rest the near hand over the lap. The forearm approaches the viewer
++    # from the elbow and the fingers fall back from the raised wrist.
++    elbow_z = .286
++    wrist_z = elbow_z+.024
++    wrist = row(wx,wy,wrist_z,.79*r,.1)
++    # Cross sections rotate at the elbow. The forearm turns over the lap.
+@@ -1016 +1020 @@
+-           row(ex,ey,.286,1.14*r,-.04)]
++           row(ex,ey,elbow_z,1.14*r,-.04)]
+@@ -1021 +1025 @@
+-        arm.append(row(u-.34*r*arc,v,.286-.104*(1-(1-t)**3),
++        arm.append(row(u-.34*r*arc,v,elbow_z+(wrist_z-elbow_z)*(1-(1-t)**3),
+@@ -1026,2 +1030,2 @@
+-    knuckles = row(wx+.78*r,wy+2.16*r,.173,1.02*r,-.48)
+-    palm = [wrist,row(wx+.41*r,wy+r,.177,1.03*r,-.41),knuckles]
++    knuckles = row(wx+.78*r,wy+2.16*r,wrist_z-.009,1.02*r,-.48)
++    palm = [wrist,row(wx+.41*r,wy+r,wrist_z-.005,1.03*r,-.41),knuckles]
+@@ -1046,2 +1050,2 @@
+-             row(wx-1.23*r,wy+1.67*r,.17,.32*r,.18)[::4],
+-             row(wx-.85*r,wy+2.43*r,.16,.13*r,-.62)[::4]]
++             row(wx-1.23*r,wy+1.67*r,wrist_z-.012,.32*r,.18)[::4],
++             row(wx-.85*r,wy+2.43*r,wrist_z-.022,.13*r,-.62)[::4]]

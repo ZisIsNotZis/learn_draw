@@ -1,0 +1,14 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -742,0 +743,3 @@
++        if sign>0:
++            # Broad sailor binding below the puff, loose around the elbow.
++            spec.update(cuff_radius=.30*r,band_depth=.41*r)
+@@ -983 +986,3 @@
+-        return x, HEIGHT-y, math.hypot(c[0]-d[0], c[1]-d[1])*.43
++        # The arm follows the body scale, not the ease of the near sleeve.
++        radius = chest()[1]/6 if side=="right" else math.dist(c[:2],d[:2])*.43
++        return x, HEIGHT-y, radius
+@@ -1007 +1012 @@
+-    wx,wy = hip[0]-.24*r, hip[1]+.42*r
++    wx,wy = hip[0]-1.55*r, hip[1]+.74*r

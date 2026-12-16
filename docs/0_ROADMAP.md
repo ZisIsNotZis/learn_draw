@@ -500,8 +500,12 @@ The light preserves underlying creases but neither study establishes the seated 
 Keep legs covered. The [knee study](evidence/2026-12-16-knee/README.md)
 found a sampling gap along the shared cloth edge. Matching knots restored the pale
 silhouette and made the turn steeper, yet both readers still saw a large upright figure.
-Keep shared seam knots. Compare projected head, shoulder, waist and hip landmarks
-against the reference before attributing apparent size to scale or trunk inclination.
+Keep shared seam knots. The [arm depth study](evidence/2026-12-16-axis/README.md)
+found no common enlargement in the eye spacing, chin-to-belt height and belt width.
+Two readers disagreed on overall scale. The wider cuff and bent forearm put the hand
+entirely behind the skirt or entirely in front at identical projected positions.
+Check the negative space inside the elbow and the support of the skirt at the loaded hip.
+A hand turning around the cloth edge needs a free path in depth.
 Use draw check with --ref image.jpg --pane 1024 outside
 the isolated build for likeness reviews. A draft-only read can test legibility but not likeness.
 Do not infer expression or a correct seated silhouette from the absence of a complaint. Sealed material remains closed.
