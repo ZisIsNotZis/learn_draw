@@ -1,0 +1,7 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -1579,2 +1579,2 @@
+-    # All four metacarpals clear the fold before the fingers curl.
+-    knuckles = row(edge_x+1.04*r,ky,edge_z-.035,.86*r,.23)
++    # The fold runs beneath the knuckle arch one third of the way across.
++    knuckles = row(edge_x+.86*r/3,ky,edge_z-.035,.86*r,.23)

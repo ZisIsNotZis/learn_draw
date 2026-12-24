@@ -1,0 +1,8 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -1535,0 +1536,2 @@
++        # Curled digits turn out of the light at the knuckle arch.
++        tone = "#d6aec2" if name.startswith("A-finger-") else SKIN
+@@ -1537 +1539 @@
+-                                 front_fill=SKIN, back_fill=SKIN)
++                                 front_fill=tone, back_fill=tone)

@@ -1,0 +1,11 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -1555 +1555 @@
+-    # The wrist rests in front of the hanging cloth. Locate the
++    # The wrist slips behind the hanging cloth. Locate the
+@@ -1563 +1563 @@
+-    wrist_z = edge_at(wy)[1]+.035
++    wrist_z = edge_at(wy)[1]-.035
+@@ -1580 +1580 @@
+-    knuckles = row(edge_x+1.04*r,ky,edge_z+.009,.86*r,.23)
++    knuckles = row(edge_x+1.04*r,ky,edge_z-.035,.86*r,.23)

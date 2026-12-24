@@ -644,10 +644,17 @@ Removing that strand restores the line in nine hip poses. Wrist, palm
 and little finger stay connected. Readers repeatedly called the lower
 turn an elbow even though it is the wrist. Shortening the projected
 upper arm and adding cuff shadow did not establish a clear read. Keep
-notch, sweepcuff, elbow and cuffshade as controls. Next trace the
-outline from wrist to knuckles against the skirt edge. Test whether
-exposing the whole palm makes it look like another limb segment. Keep
-wrist contact and distinguish a covered hand from a missing hand.
+notch, sweepcuff, elbow and cuffshade as controls.
+The [palm study](evidence/2026-12-24-palm/README.md) put the wrist behind
+the train without moving its projection, then drew the knuckles inward.
+Both local readers leaned toward drapehand. Finger shading was inconclusive.
+The two cuff readers preferred the visible rear rim on cufflip. Keep those
+controls. A separate unprompted pose read still confused the arm with a
+leg and saw an upright or rightward torso. The reference reader saw a
+leftward turn above a seated base. Next compare the direction of the
+shoulder, chest opening and belt against the knee span at whole-frame
+scale. Distinguish a torso facing the wrong way from a skirt that hides
+the support. Hold hand and face design fixed during the comparison.
 No exposed leg belongs here (B5).
 The whole-figure gate remains open.
 Use draw check with --ref image.jpg --pane 1024 outside

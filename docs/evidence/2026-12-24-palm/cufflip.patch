@@ -1,0 +1,25 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -1553,0 +1554,19 @@
++    # Continue the binding round the back of the upper arm. Both narrow
++    # ends meet the front panel, and the far rim dips below the near rim.
++    band = parts["A-right-cuff"]
++    a,b,c,d = map(band.frame.support().local_to_world,band.outline)
++    def lining(u,v):
++        left = tuple(x+u*(y-x) for x,y in zip(a,d))
++        right = tuple(x+u*(y-x) for x,y in zip(b,c))
++        if v==0 or v==1:
++            return left if v==0 else right
++        t = math.pi*v
++        cross = (1-math.cos(t))/2
++        x,y,z = (p+cross*(q-p) for p,q in zip(left,right))
++        bow = math.sin(t)
++        return (x+.26*(d[0]-a[0])*bow,y+.26*(d[1]-a[1])*bow,z-.14*bow)
++    inner = cloth_sheet("A-cuff-lining","shadow inside the near cuff",
++                        lining,"#1c263e",1,28)
++    result[inner.name] = inner
++    marks.append(("A-cuff-far-rim",inner.name,"free_edge",inner.grid[-1],CONTOUR_INK))
++
+@@ -1726 +1745 @@
+-    "right-sleeve": (["A-right-sleeve", "A-right-cuff"], "the other puff sleeve and cuff"),
++    "right-sleeve": (["A-right-sleeve", "A-right-cuff", "A-cuff-lining"], "the other puff sleeve and cuff"),
