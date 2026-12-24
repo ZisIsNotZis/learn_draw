@@ -692,11 +692,16 @@ without identifying a shoe at the fingertips. Keep gripskin as the working
 control and gripfront to isolate finger colour. This does not settle pose
 or likeness. No exposed leg belongs below the hem (B5).
 
-Next inspect why five forehead locks still read as a solid cap. The fringe
-and the entire near temple fall share one plane and one perimeter. Test a
-separate, overlapping temple lock tied to the hat and cheek. Hold eyes,
-cuff and shoulder pose fixed. Verify separation from lashes, brim and
-sleeve through motion before judging identity. Neither earlier rubric
+The [temple study](evidence/2026-12-24-temple/README.md)
+split the near fall from the brow without changing the silhouette at 99
+poses. Three readers could not rank the head plates. Lifting a returning
+lock in front of the collar exposed garment between its banks on 58 of
+66 sampled sections, up from 11. Neither local reader distinguished those
+depths. Keep earlift for the curl and templelight for the simpler head.
+Next test the clefts between the brow locks. Identify what actually shows
+through them, especially skin versus rear hair above the near lashes.
+Keep the gaze and shoulder fixed before changing either.
+Neither earlier rubric
 panel passed all sight checks. The largest connected mint field in
 cuffguide ends at x=717, y=383–385.
 The whole-figure gate remains open.

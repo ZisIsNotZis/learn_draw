@@ -1,0 +1,20 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -830,0 +831,3 @@
++            if label == "shoulder-loop":
++                # Full near the ear, fine at the upward flick.
++                width = radius*(.04+1.22*(1-t)**1.5)
+@@ -959,0 +963,10 @@
++    # A second lock slips out below the temple beside the ear.
++    # Its free tip rolls upward along the near shoulder.
++    centre, width, turn = chest()
++    shoulder = (centre[0]+width*math.cos(turn), centre[1]-.22*width*math.sin(turn))
++    def beside(base, u, v):
++        return base[0]+u*radius, base[1]+v*radius
++    lock("shoulder-loop", "outer ear lock curling over the shoulder",
++         (beside(cheek,.48,-.22), beside(cheek,-.42,1.52),
++          beside(shoulder,-.56,.79), beside(shoulder,-.40,-.58)),
++         .11*radius, .388, count=56)
+@@ -1756 +1769 @@
+-    "hair-locks": (["A-hair-lock-left", "A-hair-lock-right","A-hair-underlock"],
++    "hair-locks": (["A-hair-lock-left", "A-hair-lock-right","A-hair-shoulder-loop","A-hair-underlock"],

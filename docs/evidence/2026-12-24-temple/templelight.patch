@@ -1,0 +1,29 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -221,2 +221,12 @@
+-    crest = list(top[:-1])+list(crown[:-1])+list(outer)+list(inner[1:])
+-    return tuple(full(x,y) for x,y in crest+lower[-2:0:-1])
++    # The temple fall begins at the brim, beneath the last brow lock.
++    # Its root spans the chord between the hat and the brow tip.
++    temple = list(outer)+list(inner[1:])
++    # The last lock follows the outer arc halfway to the shoulder,
++    # then folds back toward the cheek, tapering at the turn.
++    split = len(outer)//2
++    release = len(inner)//2
++    fold = fam._bezier(outer[split], lerp2(start,cheek,.26),
++                       lerp2(start,cheek,.70), inner[release], 28)
++    crest = list(top[:-1])+list(crown[:-1])+list(outer[:split])
++    front = crest+list(fold)+list(inner[release+1:])+lower[-2:0:-1]
++    return tuple(tuple(full(x,y) for x,y in arc) for arc in (front,temple))
+@@ -621 +631 @@
+-    edge = fringe(anchors, teeth=L["bang_teeth"], depth=L["bang_depth"])
++    edge, fall = fringe(anchors, teeth=L["bang_teeth"], depth=L["bang_depth"])
+@@ -626 +636,4 @@
+-    return {"A-face": face, "A-neck": neck,
++    under = planar("A-hair-temple", "near temple fall under the swept brow lock",
++                   .390, fall, rows=[("hair_edge", fall, "the hanging temple banks")],
++                   fill=HAIR_LIT)
++    return {"A-hair-temple": under, "A-face": face, "A-neck": neck,
+@@ -1739 +1752 @@
+-    "hair-bangs": (["A-hair-bangs"], "the fringe over the forehead"),
++    "hair-bangs": (["A-hair-bangs","A-hair-temple"], "forehead locks over the temple fall"),
