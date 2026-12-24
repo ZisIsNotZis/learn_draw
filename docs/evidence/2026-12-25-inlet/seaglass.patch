@@ -1,0 +1,8 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -2198,3 +2198,4 @@
+         # Keep light continuous across the palm and knuckles.
+-        tone = SKIN
++        # The exposed arm and hand share cool light reflected from the swell.
++        tone = SKIN if name == "A-far-arm" else "#d9dfcd"
+         result[name] = surface(name=name, intent=intent, grid=tuple(grid),

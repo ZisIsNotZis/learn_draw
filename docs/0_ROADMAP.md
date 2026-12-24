@@ -987,9 +987,15 @@ restores the left-to-right cooling without moving a path. Keep ebb for
 light and overpool separately for the green return in front of the
 pale eddy. Its tip closes early. Both whole reads of the return tie.
 Keep shortloop as whole control. Independent teacher and fore reads
-both suggest a resting hand. The cool opening appears wider under
-the elbow in fore but nearly equal lower down. Check ownership at
-the sleeve and the rise of the blue bank before moving the arm.
+both suggest a resting hand. [Separating the two cool colours](evidence/2026-12-25-inlet/README.md)
+shows the higher bank reaches too far up and cannot restore the
+missing dark cuff. Keep the lower bank and seaglass for the cool
+forearm. The pink arc below the hand already has its own light.
+Both draft-only readers saw sitting but neither could identify contact.
+Seaglass A–F 4 / 4.5 / 4.5 / 3.5 / 4 / 3.5. Neither sighted reader
+recognized the hand or panels crossing the skirt edge. Keep shortloop
+as control. Separate finger grouping from the neighbouring light,
+holding the wrist seam fixed, before changing overall framing.
 The whole-figure gate remains open.
 Use draw check with --ref image.jpg --pane 1024 outside
 the isolated build for likeness reviews. A draft-only read can test legibility but not likeness.

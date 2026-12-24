@@ -1,0 +1,6 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -586 +586,2 @@
+-    peak = (hip[0],hip[1]-1.88*rise)
++    # The blue bank crests two full curl rises above its hip support.
++    peak = (hip[0],hip[1]-2*rise)

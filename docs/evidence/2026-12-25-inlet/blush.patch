@@ -1,0 +1,20 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -2199 +2199,2 @@
+-        tone = SKIN
++        # The exposed arm and hand share cool light reflected from the swell.
++        tone = SKIN if name == "A-far-arm" else "#d9dfcd"
+@@ -2371 +2372,12 @@
+-    return dict(parts=parts, sheet_marks=tuple(marks), pressure=pressure, field=tuple(field()), washes=washes(), lights=stream_lights(), meta=meta)
++    # Warm reflection from the train passes across the whole hand.
++    # Begin below the wrist seam and deepen across the knuckles.
++    palm = parts["A-hand"].grid
++    start = max(HEIGHT-p[1] for p in palm[0])
++    knuckle = HEIGHT-palm[-1][2][1]
++    fingers = tuple(f"A-finger-{i}" for i in range(1,5))
++    end = max(HEIGHT-p[1] for name in fingers for p in parts[name].grid[-1])
++    turn = (knuckle-start)/(end-start)
++    blush = ("palm","cool wrist turning to rose at the fingertips",
++             ("A-hand","A-thumb")+fingers,(0,start),(0,end),
++             ((0,parts["A-hand"].front_fill),(turn,"#c3a9bb"),(1,"#b77f9c")))
++    return dict(parts=parts, sheet_marks=tuple(marks), pressure=pressure, field=tuple(field()), washes=washes()+(blush,), lights=stream_lights(), meta=meta)
