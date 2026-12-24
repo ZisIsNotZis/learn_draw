@@ -11,7 +11,7 @@ from source.full import figure as f, assemble_full
 from source.lines import Occluders, densify, visible_runs_of_mark
 from source.parts.frames import face_normal_z
 
-def measure(turn):
+def measure(turn, *, allow_split=False):
     with patch.dict(f.LAYOUT,turn=turn):
         scene=f.build()
         shirt=scene["parts"]["A-bodice-upper"]
@@ -35,10 +35,10 @@ def measure(turn):
         mark=next(points for name,_,_,points,_ in scene["sheet_marks"]
                   if name=="A-blouse-placket")
         runs=visible_runs_of_mark(mark,Occluders(faces))
-        assert len(runs)==1,(turn,runs)
+        assert runs and (allow_split or len(runs)==1),(turn,runs)
         samples=densify(mark)
         endpoints=[(round(samples[i][0],2),round(f.HEIGHT-samples[i][1],2))
-                   for i in runs[0]]
+                   for run in runs for i in run]
         grid=shirt.grid
         mid=grid[8]
         relief=mid[12][2]-(mid[0][2]+mid[-1][2])/2
@@ -46,17 +46,18 @@ def measure(turn):
         return dict(hits=hits,rims=[grid[0],grid[-1],*[(row[0],row[-1]) for row in grid]],
                     middle=mid[12],relief=relief,opening=endpoints)
 
-result={str(t):measure(t) for t in range(26,37)}
-if "--negative" in sys.argv:
-    assert result["36"]["hits"].get("A-left-sleeve",0)>0
-else:
-    assert not any(r["hits"] for r in result.values())
-if len(sys.argv)>1:
-    control=json.loads(Path(sys.argv[1]).read_text())
-    for t,now in result.items():
-        old=control[t]
-        for a,b in zip(old["rims"],now["rims"],strict=True):
-            assert all(dist(p,q)<1e-10 for p,q in zip(a,b,strict=True))
-        assert old["relief"]<0<now["relief"]
-        assert now["opening"]!=old["opening"]
-print(json.dumps(result))
+if __name__=="__main__":
+    result={str(t):measure(t) for t in range(26,37)}
+    if "--negative" in sys.argv:
+        assert result["36"]["hits"].get("A-left-sleeve",0)>0
+    else:
+        assert not any(r["hits"] for r in result.values())
+    if len(sys.argv)>1:
+        control=json.loads(Path(sys.argv[1]).read_text())
+        for t,now in result.items():
+            old=control[t]
+            for a,b in zip(old["rims"],now["rims"],strict=True):
+                assert all(dist(p,q)<1e-10 for p,q in zip(a,b,strict=True))
+            assert old["relief"]<0<now["relief"]
+            assert now["opening"]!=old["opening"]
+    print(json.dumps(result))

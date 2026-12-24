@@ -602,9 +602,13 @@ the blouse middle still recedes behind its side chord halfway down the chest.
 The [rib cage study](evidence/2026-12-24-rib/README.md) separated the hollow
 collar from the convex chest. Keep sternum for its sleeve clearance over the
 eleven tested turns. The opening became more vertical and both readers still
-saw a frontal torso. Test the shoulder-to-pelvis offset next. Keep the lap
-supports fixed, carry the sleeves and neck with the shoulder line, and verify
-wrist contact and head attachment before comparing the whole gesture.
+saw a frontal torso. The [shoulder study](evidence/2026-12-24-lean/README.md)
+increased the torso lean from 14° to 20°. Only swing kept the far sleeve
+clear over the tested turns. Neither paired reader could rank it above sternum.
+Keep both. Trace the bounded teal form between the waist and near forearm
+in the reference. Check its edge endings against the opposite side and the
+skirt before deciding what supports it. A gap between projected arm and
+skirt does not establish that background shows through.
 No exposed leg belongs here (B5).
 The whole-figure gate remains open.
 Use draw check with --ref image.jpg --pane 1024 outside

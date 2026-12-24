@@ -1,0 +1,15 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -364 +364,2 @@
+-    return {**layout, **{key:tuple((x+dx,y) for x,y in layout[key])
++    return {**layout, "shoulder_shift":layout.get("shoulder_shift",0.)+dx,
++            **{key:tuple((x+dx,y) for x,y in layout[key])
+@@ -897 +898,7 @@
+-        cuff = (x+sign*length*.29,y+length)
++        # Let the arm swing with the added lean about the fixed belt.
++        # Preserve shoulder-to-cuff length as the elbow comes toward the lap.
++        shift = LAYOUT["shoulder_shift"]
++        # The reach belongs to the torso, independent of skirt and hip edits.
++        angle = math.atan2(shift,2.25*r)
++        c,s = math.cos(angle),math.sin(angle)
++        cuff = (x+length*(sign*.29*c-s),y+length*(c+sign*.29*s))

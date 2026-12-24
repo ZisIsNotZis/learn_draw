@@ -1,0 +1,13 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -358,0 +359,10 @@
++# Let the shoulders lean back by half the neck width. The head keeps its
++# gaze and the neck spans the new interval from jaw to collar stands.
++def lean(layout, share):
++    left,right = (layout["collar_"+side][0] for side in ("left","right"))
++    dx = share*(right[0]-left[0])
++    return {**layout, **{key:tuple((x+dx,y) for x,y in layout[key])
++                        for key in ("collar_left","collar_right")}}
++
++
++LAYOUT = lean(LAYOUT,.5)
