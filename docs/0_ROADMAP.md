@@ -679,8 +679,15 @@ retreat cleared both tests and restored one continuous outer arm stroke
 in eleven turns. One single-image reader recognized the forearm and hand,
 another remained uncertain. Keep longarc as an arm control and threadseat
 as the foreground strand control. The reference retains hair across the
-cuff. Test whether a swept strand can keep the overlap at the puff while
-clearing the elbow. Check the attachment, coplanar area and full pose.
+cuff. The [sleeve study](evidence/2026-12-24-sleevewind/README.md) kept the
+strand over the cuff while clearing the arm at eleven chest angles.
+Use cuffguide as the structural control. Readers still disagreed on the
+hand. Removing the arm and hand exposed no more cloth, whereas removing
+the skirt uncovered 450 square units of palm. The slip depth from the palm
+study conflicts with E4 and E6. Restore the wrist in front and curl the
+fingers behind the free edge, checking for transverse crossings as the
+hip moves. Keep the new strand fixed. Neither rubric panel passed all
+sight checks. The largest connected mint field ends at x=717, y=383–385.
 No exposed leg belongs here (B5).
 The whole-figure gate remains open.
 Use draw check with --ref image.jpg --pane 1024 outside

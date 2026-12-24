@@ -1,0 +1,8 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -869,2 +869,3 @@
+-    lock("underlock", "a loose strand passing over the puff and cuff",
+-         (base,sweep(.46,2.25),sweep(.93,4.86),sweep(3.18,5.93)),
++    # The crosswind bows the loose length out by a head radius at its handle.
++    lock("underlock", "a windblown strand passing across the outer sleeve",
++         (base,sweep(.46,2.25),sweep(1.93,4.86),sweep(3.18,5.93)),
