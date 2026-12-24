@@ -587,9 +587,14 @@ found that the shared waist-to-knee edge hides the sagging row. Applying
 suspension after the apron spreads restores a trough without splitting that
 edge again. Keep shared and liningwidth. The broader return loses width in
 one vertical section. The tight crop even confused readers of the reference.
-Stop deepening the trough. Compare at body scale including waist, arms and
-skirt. At fixed geometry check how much of the facing survives the binding
-stroke and whether the dark folds separate from it under the foreground light.
+Stop deepening the trough. The [edging comparison](evidence/2026-12-24-edging/README.md)
+preserved the whole waist and both arm regions. All four readers identified
+the seated reference, yet the draft still looks upright. Narrow trim exposes
+more blue facing and deeper valley strokes survive the warm light. Neither
+change establishes the pose. Keep liningwidth and balance as line controls.
+Trace the waist-to-lap transition next. Locate the roots of the gathers and
+the loaded hip relative to the lower belt rim. Test how the cloth turns there
+before changing its tension marks.
 No exposed leg belongs here (B5).
 The whole-figure gate remains open.
 Use draw check with --ref image.jpg --pane 1024 outside

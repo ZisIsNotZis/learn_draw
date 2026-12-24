@@ -1,0 +1,6 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -1295 +1295,2 @@
+-    return [("A-skirt-hem-trim", "A-underskirt", "hem", parts["A-underskirt"].grid[-1], CUFF_NAVY),
++    # Reserve the broad navy stripe for the placket. Give the folded lining a narrow trim.
++    return [("A-skirt-hem-trim", "A-underskirt", "trim", parts["A-underskirt"].grid[-1], CUFF_NAVY),

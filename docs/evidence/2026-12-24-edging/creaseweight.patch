@@ -1,0 +1,7 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -1291 +1291,3 @@
+-            falls.append((f"A-skirt-{side}-{label}","A-skirt-teal","fold_edge",
++            # The recessed fold takes the weight of a contact line. Its lip stays fine.
++            weight = "contact" if side == "valley" else "fold_edge"
++            falls.append((f"A-skirt-{side}-{label}","A-skirt-teal",weight,

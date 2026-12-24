@@ -29,6 +29,7 @@ case "$target" in
     regard) stop=lower ;;
     slim) stop=flow ;;
     flight) stop=slim ;;
+    binding|creaseweight|balance) stop=liningwidth ;;
     *) stop=$target ;;
 esac
 steps=(return/light knee/knee knee/bound axis/axis flank/flank fringe/swept
@@ -54,6 +55,14 @@ case "$target" in
     prism) apply_study fan/prism ;;
     shadeonly) apply_study look/lower ;;
     slim) apply_study quill/slim ;;
+esac
+# Cross the two line policies independently on the same supported cloth.
+edging=$here/../2026-12-24-edging
+case "$target" in
+    binding|balance) patch --batch --fuzz=0 -d "$out" -p1 < "$edging/binding.patch" ;;
+esac
+case "$target" in
+    creaseweight|balance) patch --batch --fuzz=0 -d "$out" -p1 < "$edging/creaseweight.patch" ;;
 esac
 cd "$out"
 export PYTHONDONTWRITEBYTECODE=1
