@@ -1,0 +1,9 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -1615,3 +1615,5 @@
+         fullness = math.sin(math.pi*run)**2 if 0 < run < 1 else 0.
+-        slack = span*.28*fullness*min(1.,i/steps)
++        # Gather the slack beneath the knee. The hanging side closes
++        # before the longer sweep of the apron reaches its lowest point.
++        slack = span*.28*fullness**3*min(1.,i/steps)
+         x -= slack

@@ -880,9 +880,16 @@ hides its own valley at all 15 knee positions. Keep lappleat for
 the overlap. Drop the extra lip line. Openloop won both local
 comparisons but covers about 8% of the visible dark train and lost
 both whole comparisons to lappleat. Rolling the entire free edge
-back exposed too much blue. Next let the facing taper to a short
-turn under the knee before it reaches the hanging loop. Check how
-much dark cloth stays exposed and whether the whole gesture holds.
+back exposed too much blue.
+
+[Shortening the turn](evidence/2026-12-25-petal/README.md) recovered
+about a third of that lost train. Both whole comparisons preferred the
+new pair to lappleat. Carry shortloop for pose and petalloop as a
+stable reverse control. Shortloop A–F 3.5 / 4.5 / 4 / 4 / 4.5 / 3
+(C by checklist). Readers disagree on lap size. Dark values are sparse
+high on the left and heavy below, with opposite shifts in adjacent
+quarters. Freeze the facing. Check which surfaces own these bands and
+separate upper lap overlap from floor spread before changing supports.
 The whole-figure gate remains open.
 Use draw check with --ref image.jpg --pane 1024 outside
 the isolated build for likeness reviews. A draft-only read can test legibility but not likeness.

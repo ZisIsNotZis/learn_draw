@@ -6,13 +6,13 @@
 #archive{padding:1.6em 0}#archive>details{border-bottom:1px solid #9daaa1}#archive>details>summary{padding:.35em 0}#archive section:last-child{border:0}summary:hover,summary:focus-visible{color:#983d24}
 #returnlight meter{appearance:none;background:#29354d;border:0;margin:.3rem 0 1rem}#returnlight meter::-webkit-meter-bar{background:#29354d;border:0;border-radius:0}#returnlight meter::-webkit-meter-optimum-value{background:#a8c4d4}#returnlight meter::-moz-meter-bar{background:#a8c4d4}
 </style>
-<header><b>learn_draw　/　绘画研究室</b><nav><a href="#gallery">小展</a><a href="#pleat">实验</a><a href="#archive">记录</a><a href="#road">路线</a></nav></header>
+<header><b>learn_draw　/　绘画研究室</b><nav><a href="#gallery">小展</a><a href="#petal">实验</a><a href="#archive">记录</a><a href="#road">路线</a></nav></header>
 <main>
 <section class="spread"><div><small>研究手记　·　2026 年 12 月 25 日</small>
 <h1>画出重量落在哪里</h1>
 <p>手提起壶，书页托住镜框。换个角度，谁在承重、谁挡住谁，还能一眼看清吗？</p>
 <p>我们从一幅动漫肖像学起，把画法写成可复用的 SVG 与 CSS。最终要合上参考，凭陌生题意独立作画，直至能组织星夜般复杂的光、节奏与空间。</p></div>
-<article><strong>人物关卡仍开放</strong><h2>一条裙边，为什么近看好、远看窄？</h2><p>展开翻边后，两位局部评审都更喜欢它。换到整幅，两位评审都觉得裙摆收窄了。展开的布盖住了原先约 8% 的深色裙面。</p><a href="#pleat">看布料怎样折回 ↓</a></article></section>
+<article><strong>人物关卡仍开放</strong><h2>同一条裙子，为什么有人嫌大，有人嫌小？</h2><p>三位评审都觉得坐姿缺少层次。把画面分层看，左边上段的深色偏少，到了底边反而偏多。整条裙子一起缩放，可能顾此失彼。</p><a href="#petal">查看分区证据 ↓</a></article></section>
 <section id="gallery"><small>01　/　已获小展认可</small><h2>三种支承</h2>
 <p>点图放大。三幅的主题都被读出，桶提梁具体如何扣住挂点仍不清楚。</p>
 <div class="gallery">
@@ -21,10 +21,19 @@
 <figure><a href='docs/evidence/2026-11-30-suspended/artwork.png'><img src='docs/evidence/2026-11-30-suspended/artwork.png' alt='挂钉承受空桶的重量'></a><figcaption><b>雨停以后</b>　挂钉承受空桶的重量</figcaption></figure>
 </div>
 <details><summary>如何复核这三幅画？</summary>隔离构建中，《暮前浇水》和《雨停以后》用 Python 3.11 通过复验。《借光》在 3.11 下 SVG 字节不同，按约定换用 3.14 后，两次独立构建的 SVG 与构造清单均逐字节吻合。<a href="docs/evidence/2026-11-30-r4-gallery/README.md">小展记录与复建入口</a></details></section>
-<section class="spread" id="pleat"><div><small>02　/　膝下的三层布</small>
+<section class="spread" id="petal"><div><small>02　/　整幅复核</small>
+<h2>先分清膝上的布和落地的布</h2>
+<p>收短翻边，露出了先前被盖住的约三分之一深色裙面。两组整幅对照都偏爱新稿。在单图里，收短版的两位读者都提到可能坐着，进一步卷回的版本无人确认坐姿。</p>
+<p>收短版仍未过关。人物身份 3.5、风格与构图 3，均低于 4 分。先保留翻边，查清上段哪些布被遮住、底边哪些深色来自裙摆，再决定怎么改坐姿。</p>
+<a href="docs/evidence/2026-12-25-petal/README.md">查看三份评分与分区测量 ↗</a></div>
+<article><strong>画面左半边 · 深色占比</strong>
+<svg viewBox="0 0 340 171" role="img" aria-label="左侧两个分区分别显示试稿比原画多或少的深色面积百分比。中段最左侧多十五个百分点，相邻区域少十二个百分点。">
+<g fill="currentColor" font-size="12" text-anchor="middle"><text x="137" y="18">最左四分之一</text><text x="269" y="18">左中四分之一</text><text x="33" y="56">上段</text><rect x="76" y="30" width="122" height="40" rx="5" fill="#b5e6d9"/><text x="137" y="55" fill="#183e42">-6</text><rect x="208" y="30" width="122" height="40" rx="5" fill="#b5e6d9"/><text x="269" y="55" fill="#183e42">-9</text><text x="33" y="103">中段</text><rect x="76" y="77" width="122" height="40" rx="5" fill="#29465d"/><text x="137" y="102" fill="white">+15</text><rect x="208" y="77" width="122" height="40" rx="5" fill="#b5e6d9"/><text x="269" y="102" fill="#183e42">-12</text><text x="33" y="150">底边</text><rect x="76" y="124" width="122" height="40" rx="5" fill="#29465d"/><text x="137" y="149" fill="white">+4</text><rect x="208" y="124" width="122" height="40" rx="5" fill="#29465d"/><text x="269" y="149" fill="white">+6</text></g></svg>
+<p>试稿减原画，单位为百分点。取底部 240 像素，每行高 80 像素。深色按亮度低于 100 统计，包含头发和彩光的影响，不能直接当作裙子面积。</p></article></section>
+<section class="spread" id="pleat"><div><small>前序研究　/　膝下的三层布</small>
 <h2>先让布挡住自己的褶线</h2>
 <p>把深色裙布折回，原来一笔到底的褶线就会在布后消失，再从下方露出来。移动膝盖，检查了 15 种姿势。每种姿势抽查的 20 处都能沿视线找到三层布。</p>
-<p>旁边的浅色翻边还有另一个问题。把它展开，深色裙面就变窄。再把自由边卷回，浅蓝反面又铺得太宽。下一步让它在膝下逐渐收尖，给深色裙面留出空间。</p>
+<p>旁边的浅色翻边还有另一个问题。把它展开，深色裙面就变窄。再把自由边卷回，浅蓝反面又铺得太宽。这促成了膝下收尖的试验。</p>
 <a href="docs/evidence/2026-12-25-pleat/README.md">查看折叠构造、穿插反例和盲评 ↗</a></div>
 <article><strong>同一行上，浅蓝反面露在哪里？</strong>
 <svg viewBox="0 0 346 196" role="img" aria-label="原画浅蓝段宽52，原翻边宽5，展开后宽6，卷回后宽109。"><g font-size="12" fill="currentColor">
@@ -1057,5 +1066,5 @@
 </div>
 <section id="road"><small>03　/　路线与投入</small><h2>从临摹到独立创作</h2>
 <div class="gallery"><div><strong>当前 · 画清人物</strong><p>先看姿态、肩腕连接、服饰和表情能否读懂。保留旧稿，未过评审的试稿不展示。</p></div><div><b>下一步 · 改变姿势</b><p>换动作和视角后，接触点要跟着动，不能穿插，也要认得出同一个人。</p></div><div><b>终点 · 面对新题</b><p>凭意图完成原创插画。小品提供局部证据，封存题仍隔离，完整作品由本人评判。</p></div></div>
-<p>裙褶研究有一份穿插反例、四份试稿。每份试稿通过 11 项测试，耗时约 169 至 191 秒。完成八次单图观察、四次整图检查和六次对照评审。</p><p>前景研究复用了同一套人物构造，四版各渲染两次，完成十次单图观察、六次整图评审。共同的 11 项测试分两次通过，用时约 121 秒和 53 秒。</p><p>重心研究检验了四份构造，两份因远袖穿插淘汰。两份新稿各通过 11 项测试，约 171 和 170 秒。完成四次整图检查、两次排序、两次试稿组观察和两次原画单图观察。</p><p>袖口两稿各通过 11 项测试，分别用时约 183 和 184 秒。核对 11 个转角的衣袖接缝、发丝和手腕，完成两次整图盲评及四次局部比较。</p><p>手臂两稿各通过 11 项测试，耗时约 186 和 184 秒。三种构造各查 19 种姿势，完成两次整图盲评与四次局部对照，其中一次可能混看了放大图。</p><p>腰侧两份试稿各通过 11 项测试，分别耗时约 178 和 181 秒。检查了 11 个转角，完成两次整图盲评和四次局部对照。</p><p>衣身研究新增两份试稿，各通过 11 项测试，耗时约 184 至 186 秒。完成两次整图盲评和四次局部对照。</p><p>眼睑研究的四份新稿各通过 11 项测试，每次约 168 至 206 秒。共完成四份整图检查、六次局部对照和六次独立单图观察。两份眼角漏色的构造在渲染前淘汰。</p><p>头部研究复建了十份构造，五份在结构检查时淘汰。四份新稿各通过 11 项测试，每次约 174 至 203 秒。完成五次整图观察和八次局部对照。</p><p>膝部研究的五份新稿各通过 11 项测试，每次约 176 至 195 秒。完成五次整图盲评、六次局部对照和两次独立单图观察。随后复用三份模型，按两种间距检查 15 种姿势。另有四次分组单图观察。整图评分首组核验未通过，换两位读者重新评画。当前无需协助，封存题须另行释放。</p></section>
+<p>翻边收尖研究新增两稿，各通过 11 项测试，约 190 和 192 秒。检查 15 种膝位，完成十次观察与对照、三次整幅评分。</p><p>裙褶研究有一份穿插反例、四份试稿。每份试稿通过 11 项测试，耗时约 169 至 191 秒。完成八次单图观察、四次整图检查和六次对照评审。</p><p>前景研究复用了同一套人物构造，四版各渲染两次，完成十次单图观察、六次整图评审。共同的 11 项测试分两次通过，用时约 121 秒和 53 秒。</p><p>重心研究检验了四份构造，两份因远袖穿插淘汰。两份新稿各通过 11 项测试，约 171 和 170 秒。完成四次整图检查、两次排序、两次试稿组观察和两次原画单图观察。</p><p>袖口两稿各通过 11 项测试，分别用时约 183 和 184 秒。核对 11 个转角的衣袖接缝、发丝和手腕，完成两次整图盲评及四次局部比较。</p><p>手臂两稿各通过 11 项测试，耗时约 186 和 184 秒。三种构造各查 19 种姿势，完成两次整图盲评与四次局部对照，其中一次可能混看了放大图。</p><p>腰侧两份试稿各通过 11 项测试，分别耗时约 178 和 181 秒。检查了 11 个转角，完成两次整图盲评和四次局部对照。</p><p>衣身研究新增两份试稿，各通过 11 项测试，耗时约 184 至 186 秒。完成两次整图盲评和四次局部对照。</p><p>眼睑研究的四份新稿各通过 11 项测试，每次约 168 至 206 秒。共完成四份整图检查、六次局部对照和六次独立单图观察。两份眼角漏色的构造在渲染前淘汰。</p><p>头部研究复建了十份构造，五份在结构检查时淘汰。四份新稿各通过 11 项测试，每次约 174 至 203 秒。完成五次整图观察和八次局部对照。</p><p>膝部研究的五份新稿各通过 11 项测试，每次约 176 至 195 秒。完成五次整图盲评、六次局部对照和两次独立单图观察。随后复用三份模型，按两种间距检查 15 种姿势。另有四次分组单图观察。整图评分首组核验未通过，换两位读者重新评画。当前无需协助，封存题须另行释放。</p></section>
 </main><footer><a href="docs/project-status.md">证据索引</a><a href="docs/what-a-stranger-can-do.md">亲手改一次姿态</a><a href="#">返回顶部 ↑</a></footer></html>

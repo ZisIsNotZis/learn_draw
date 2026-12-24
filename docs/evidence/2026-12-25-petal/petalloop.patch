@@ -1,0 +1,8 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -1618,2 +1618,5 @@
+         slack = span*.28*fullness**3*min(1.,i/steps)
++        # Turn the loose leaf back under the knee, relaxing its pull
++        # towards the low point. The outside fold stays in place.
++        slack *= 1-rise*max(0.,1-run)
+         x -= slack

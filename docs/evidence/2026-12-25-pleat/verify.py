@@ -7,7 +7,8 @@ root = Path(sys.argv[1])
 p = Path('.scratch/35-r1-articulated-study/evidence/A-full-figure-v2')
 ref = Image.open("image.jpg").convert("RGB")
 images,paths={},{}
-for v in ("bankfront","lappleat","lapink","openloop","rollloop"):
+variants=sys.argv[2:] or ("bankfront","lappleat","lapink","openloop","rollloop")
+for v in variants:
     x = root/(v+"24")
     frame = Image.open(x/"check1/draft-fullres.png").convert("RGB")
     images[v] = frame
@@ -21,7 +22,9 @@ for v in ("bankfront","lappleat","lapink","openloop","rollloop"):
             assert block.tobytes()==pair.crop((offset,28,offset+w,28+h)).tobytes(), (v,name,offset)
     paths[v] = {node.attrib["id"]:node.attrib for node in ET.parse(x/p/'artwork.svg').iter()
                 if node.tag.endswith(('path','rect'))}
-for a,b in (("bankfront","lappleat"),("lappleat","lapink"),("lappleat","openloop"),("openloop","rollloop")):
+pairs=zip(variants,variants[1:]) if sys.argv[2:] else (
+    ("bankfront","lappleat"),("lappleat","lapink"),("lappleat","openloop"),("openloop","rollloop"))
+for a,b in pairs:
     changes={k for k in paths[a].keys()|paths[b].keys() if paths[a].get(k)!=paths[b].get(k)}
     print(a,b,ImageChops.difference(images[a],images[b]).getbbox(),sorted(changes))
     if a=="bankfront":
