@@ -1,0 +1,16 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -1373,2 +1373,3 @@
+-    # Retain half the rise over the thigh before the shared sag is applied.
+-    return x,y-.5*t*t*(3-2*t)*rise,z
++    # Let the bolt settle over the near knee. Leave a quarter of
++    # the lift for the thickness of the gathered cloth.
++    return x,y-.75*t*t*(3-2*t)*rise,z
+@@ -1464 +1465,6 @@
+-    return fluted_point(u,s,.022)
++    # Spread the upper apron over the far facing. Ease the pull
++    # to zero at both sewn edges and across the first gathered pleat.
++    x,y,z = fluted_point(u,s,.022)
++    far,near,_ = LAYOUT["lap_supports"]
++    sweep = (near[0]-far[0])*.18*(1-s)**3*(4*t*(1-t))**2
++    return x-sweep,y,z

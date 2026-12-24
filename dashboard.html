@@ -12,7 +12,7 @@
 <h1>画出重量落在哪里</h1>
 <p>手提起壶，书页托住镜框。换个角度，谁在承重、谁挡住谁，还能一眼看清吗？</p>
 <p>我们从一幅动漫肖像学起，把画法写成可复用的 SVG 与 CSS。最终要合上参考，凭陌生题意独立作画，直至能组织星夜般复杂的光、节奏与空间。</p></div>
-<article><strong>人物关卡仍开放</strong><h2>裙边向哪边走？</h2><p>沿着两股光之间的浅弧往下看，原画里的深色边界向右下落，试稿的浅色裙边却向右上扬。这条差异会影响我们怎么看膝盖和裙布的关系。</p><a href="#eddy-study">对照三处边界 ↓</a></article></section>
+<article><strong>人物关卡仍开放</strong><h2>一条裙边，两条线</h2><p>上轮把裙面里的折线当成了外轮廓。沿膝盖往右追，真正的裙边先下沉，再向腰带抬起。试稿里这处起伏仍不清楚。</p><a href="#thigh-study">看两条线在哪里分开 ↓</a></article></section>
 <section id="gallery"><small>01　/　已获小展认可</small><h2>三种支承</h2>
 <p>点图放大。三幅的主题都被读出，桶提梁具体如何扣住挂点仍不清楚。</p>
 <div class="gallery">
@@ -21,17 +21,21 @@
 <figure><a href='docs/evidence/2026-11-30-suspended/artwork.png'><img src='docs/evidence/2026-11-30-suspended/artwork.png' alt='挂钉承受空桶的重量'></a><figcaption><b>雨停以后</b>　挂钉承受空桶的重量</figcaption></figure>
 </div>
 <details><summary>如何复核这三幅画？</summary>隔离构建中，《暮前浇水》和《雨停以后》用 Python 3.11 通过复验。《借光》在 3.11 下 SVG 字节不同，按约定换用 3.14 后，两次独立构建的 SVG 与构造清单均逐字节吻合。<a href="docs/evidence/2026-11-30-r4-gallery/README.md">小展记录与复建入口</a></details></section>
-<section class="spread" id="eddy-study"><div><small>02　/　裙布与背景</small><h2>浅弧的根部藏在哪里？</h2>
+<section class="spread" id="thigh-study"><div><small>02　/　膝面与裙褶</small><h2>让布料落在展开后的位置</h2>
+<p>我让围裙上半部向另一侧膝盖铺开，固定腰带和滚边，再按布料实际落点计算高度。33 种膝位与髋位组合中，围裙都保持正面朝外，横褶和下垂褶也始终连在一起。</p>
+<p>两个局部对照都没能分出优劣。只看整幅画时，一位读者看出坐姿，另一位仍觉得可能悬空。下一步要找出膝上深蓝滚边如何托起浅色裙布。</p>
+<a href="docs/evidence/2026-12-24-thigh/README.md">查看六版对照和翻面检查 ↗</a></div>
+<article><strong>原画局部　·　两条线逐渐分开</strong>
+<svg viewBox="0 0 310 160" role="img" aria-label="原画横坐标从500到540，外缘从772行升至758行，内褶在784到785行。" style="width:100%;fill:currentColor;font-size:12px">
+<path d="M22 18V130 M122 18V130 M222 18V130" stroke="currentColor" opacity=".18"/>
+<g fill="#20766d"><path d="M22 66 L122 48 L222 24" stroke="#20766d" stroke-width="3" fill="none"/><circle cx="22" cy="66" r="4"/><circle cx="122" cy="48" r="4"/><circle cx="222" cy="24" r="4"/><text x="237" y="29">裙边</text></g>
+<g fill="#a14d37"><path d="M22 102 L122 105 L222 105" stroke="#a14d37" stroke-width="3" fill="none"/><circle cx="22" cy="102" r="4"/><circle cx="122" cy="105" r="4"/><circle cx="222" cy="105" r="4"/><text x="237" y="110">内褶</text></g>
+<text x="11" y="148">500</text><text x="111" y="148">520</text><text x="211" y="148">540</text></svg>
+<p>横轴是画面位置，纵向放大。中间一列的裙边在第 766 行附近，内褶在第 785 行，相距约 19 个画面单位。</p></article></section>
+<section class="spread" id="eddy-study"><div><small>前序研究　/　裙布与背景</small><h2>浅弧的根部藏在哪里？</h2>
 <p>我让两条浅色水流从裙后探出。第一版的根部会露出直边，延长到膝下后，九种膝位都能把它藏住。两位读者仍觉得浅色尖端打断了水流，暂时只保留抬高青色水流的版本。</p>
-<p>接下来要辨认右图两条边各属于哪块布。两位单独看试稿的读者都觉得人物可能坐着，也可能悬空。</p>
-<a href="docs/evidence/2026-12-24-eddy/README.md">查看六版对照和遮挡检查 ↗</a></div>
-<article><strong>同一段画面，两种走势</strong>
-<svg viewBox="0 0 310 176" role="img" aria-label="横坐标从430到520，原画边界从纵坐标771下落到785，试稿裙边从753上升到732。纵向放大。" style="width:100%;fill:currentColor;font-size:12px">
-<path d="M22 22V145 M139 22V145 M233 22V145" stroke="currentColor" opacity=".18" />
-<g fill="#20766d"><path d="M22 65 L139 47 L233 23" stroke="#20766d" stroke-width="3" fill="none"/><circle cx="22" cy="65" r="4"/><circle cx="139" cy="47" r="4"/><circle cx="233" cy="23" r="4"/><text x="247" y="28">试稿</text></g>
-<g fill="#a14d37"><path d="M22 101 L139 121 L233 129" stroke="#a14d37" stroke-width="3" fill="none"/><circle cx="22" cy="101" r="4"/><circle cx="139" cy="121" r="4"/><circle cx="233" cy="129" r="4"/><text x="247" y="134">原画</text></g>
-<text x="11" y="164">430</text><text x="128" y="164">480</text><text x="222" y="164">520</text></svg>
-<p>横轴是画面中的位置。三点连线只表示走势，原画的深色边界可能跨过不同衣片。</p></article></section>
+<a href="docs/evidence/2026-12-24-eddy/README.md">查看水流对照和遮挡检查 ↗</a></div>
+<article><strong>读图更正</strong><p>原来的三点连线跨过了裙边和内褶，不能用来判断整条裙边的走势。上图分别追踪两条线。</p></article></section>
 <section class="spread" id="forklight"><div><small>前序研究　/　前景光带</small><h2>暖色在哪里转弯？</h2>
 <p>我固定人物、线稿和裙布，分别试了两件事。加一块淡蓝光，让它和暖光交叠。再把暖光的五次起伏改成三次大转弯，看看裙面的层次是否更清楚。</p>
 <p>四图对照中，读者各漏看了一块蓝光。放大上方交叠处单独比较，两人都选了有蓝光的版本。大转弯却让深裙提前露出，暂时保留原来的暖光走势。</p>
@@ -919,5 +923,5 @@
 </div>
 <section id="road"><small>03　/　路线与投入</small><h2>从临摹到独立创作</h2>
 <div class="gallery"><div><strong>当前 · 画清人物</strong><p>先看姿态、肩腕连接、服饰和表情能否读懂。保留旧稿，未过评审的试稿不展示。</p></div><div><b>下一步 · 改变姿势</b><p>换动作和视角后，接触点要跟着动，不能穿插，也要认得出同一个人。</p></div><div><b>终点 · 面对新题</b><p>凭意图完成原创插画。小品提供局部证据，封存题仍隔离，完整作品由本人评判。</p></div></div>
-<p>本轮五份新稿和两次图层顺序修正各通过 11 项测试，每次约 215 至 285 秒。完成七次整图盲评、两次局部对照和四次独立单图观察。当前无需协助，封存题须另行释放。</p></section>
+<p>本轮五份新稿各通过 11 项测试，每次约 206 至 235 秒。完成五次整图盲评、两次局部对照和两次独立单图观察。当前无需协助，封存题须另行释放。</p></section>
 </main><footer><a href="docs/project-status.md">证据索引</a><a href="docs/what-a-stranger-can-do.md">亲手改一次姿态</a><a href="#">返回顶部 ↑</a></footer></html>

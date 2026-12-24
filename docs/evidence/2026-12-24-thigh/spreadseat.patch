@@ -1,0 +1,15 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -1446 +1446 @@
+-    x,y,z = compress(point)
++    x,y,z = point
+@@ -1451,2 +1451,2 @@
+-    corner = compress(apron_point(1,0))[0]
+-    lift = compress(apron_point(1,APRON_KNEE))[0]
++    corner = apron_point(1,0)[0]
++    lift = apron_point(1,APRON_KNEE)[0]
+@@ -1460 +1460,3 @@
+-    return suspended((x+drift,y,z))
++    # Seat each station over its final support after spreading.
++    # Both the binding and apron use the same landed position.
++    return settle((x+drift,y,z))

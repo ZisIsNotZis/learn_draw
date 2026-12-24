@@ -1,0 +1,8 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -1373,2 +1373,3 @@
+-    # Retain half the rise over the thigh before the shared sag is applied.
+-    return x,y-.5*t*t*(3-2*t)*rise,z
++    # Let the bolt settle over the near knee. Leave a quarter of
++    # the lift for the thickness of the gathered cloth.
++    return x,y-.75*t*t*(3-2*t)*rise,z

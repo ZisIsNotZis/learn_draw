@@ -1,0 +1,10 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -1464 +1464,6 @@
+-    return fluted_point(u,s,.022)
++    # Spread the upper apron over the far facing. Ease the pull
++    # to zero at both sewn edges and across the first gathered pleat.
++    x,y,z = fluted_point(u,s,.022)
++    far,near,_ = LAYOUT["lap_supports"]
++    sweep = (near[0]-far[0])*.18*(1-s)**3*(4*t*(1-t))**2
++    return x-sweep,y,z
