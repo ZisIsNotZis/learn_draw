@@ -12,7 +12,7 @@
 <h1>画出重量落在哪里</h1>
 <p>手提起壶，书页托住镜框。换个角度，谁在承重、谁挡住谁，还能一眼看清吗？</p>
 <p>我们从一幅动漫肖像学起，把画法写成可复用的 SVG 与 CSS。最终要合上参考，凭陌生题意独立作画，直至能组织星夜般复杂的光、节奏与空间。</p></div>
-<article><strong>人物关卡仍开放</strong><h2>膝盖向右，裙褶怎么向左？</h2><p>旧稿把褶根缝在了会飘走的布上。现在它跟着膝盖移动，衬里也不再盖住两条褶线的交点。</p><a href="#kneeroot">看移动膝盖的实验 ↓</a></article></section>
+<article><strong>人物关卡仍开放</strong><h2>人物真的画大了吗？</h2><p>有人觉得头大，也有人觉得脸小。把帽檐、眼睛、下巴和腰带放回同一把尺子上，最明显的偏移出现在蝴蝶结。</p><a href="#proportions">看衣领如何牵动结带 ↓</a></article></section>
 <section id="gallery"><small>01　/　已获小展认可</small><h2>三种支承</h2>
 <p>点图放大。三幅的主题都被读出，桶提梁具体如何扣住挂点仍不清楚。</p>
 <div class="gallery">
@@ -21,7 +21,17 @@
 <figure><a href='docs/evidence/2026-11-30-suspended/artwork.png'><img src='docs/evidence/2026-11-30-suspended/artwork.png' alt='挂钉承受空桶的重量'></a><figcaption><b>雨停以后</b>　挂钉承受空桶的重量</figcaption></figure>
 </div>
 <details><summary>如何复核这三幅画？</summary>隔离构建中，《暮前浇水》和《雨停以后》用 Python 3.11 通过复验。《借光》在 3.11 下 SVG 字节不同，按约定换用 3.14 后，两次独立构建的 SVG 与构造清单均逐字节吻合。<a href="docs/evidence/2026-11-30-r4-gallery/README.md">小展记录与复建入口</a></details></section>
-<section class="spread" id="kneeroot"><div><small>02　/　裙子怎样托在膝上</small><h2>两条线要能一起动</h2>
+<section class="spread" id="proportions"><div><small>02　/　人物比例</small><h2>先找出哪一处偏了</h2>
+<p>帽檐左端在同一列，眼睛间距相近，下巴和腰带的位置也相近。若直接缩小人物，这几处反而会错开。</p>
+<p>我让领片从喉口向下垂，带着结带落到胸前，又让发束在肩头展开，经过袖口时收窄。11 个转身角度中，两片领子都扣在同一个别针上，发丝没有切穿手臂。</p>
+<a href="docs/evidence/2026-12-24-proportions/README.md">查看定位依据和四版对照 ↗</a></div>
+<article><h3>蝴蝶结上沿离下巴有多远？</h3>
+<p>从下巴最下方的暖色到胸前第一排粉色，按原图像素计。条形越长，结带挂得越低。</p>
+<svg viewBox="0 0 320 117" role="img" aria-label="下巴到蝴蝶结的竖直距离，参考79，旧稿47，调整后74">
+<g fill="currentColor" font-size="13"><text x="0" y="23">参考</text><text x="0" y="60">旧稿</text><text x="0" y="97">调整后</text><text x="270" y="23">79</text><text x="190" y="60">47</text><text x="258" y="97">74</text></g>
+<rect x="64" y="10" width="197.5" height="16" fill="#275963"/><rect x="64" y="47" width="117.5" height="16" fill="#b44e73"/><rect x="64" y="84" width="185" height="16" fill="#287767"/></svg>
+<p>两位读者都无法可靠地选出最像原图的一版。另一位读者看整个人物时，仍不确定她是坐着还是悬着。下一步追查结心、两翼和带尾为什么显得分离。</p></article></section>
+<section class="spread" id="kneeroot"><div><small>前序研究　/　裙子怎样托在膝上</small><h2>两条线要能一起动</h2>
 <p>横向拉紧的布和向下垂的布在近膝交会。把交点固定到膝下，收回三分之一的松衬后，33 组姿势都能看到两条线相接。</p>
 <p>远膝也有一个转折。旧算法每次挑最窄的一行，膝盖只动一步，转折就可能跳到另一行。现在同一行布始终包着弯，周围的布随膝距伸展。</p>
 <a href="docs/evidence/2026-12-24-kneeroot/README.md">查看两膝的运动和盲评记录 ↗</a></div>
@@ -814,5 +824,5 @@
 </div>
 <section id="road"><small>03　/　路线与投入</small><h2>从临摹到独立创作</h2>
 <div class="gallery"><div><strong>当前 · 画清人物</strong><p>先看姿态、肩腕连接、服饰和表情能否读懂。保留旧稿，未过评审的试稿不展示。</p></div><div><b>下一步 · 改变姿势</b><p>换动作和视角后，接触点要跟着动，不能穿插，也要认得出同一个人。</p></div><div><b>终点 · 面对新题</b><p>凭意图完成原创插画。小品提供局部证据，封存题仍隔离，完整作品由本人评判。</p></div></div>
-<p>本轮十份新稿各通过 11 项常规测试，每稿测试耗时约 199 至 235 秒。完成十次整图盲评、四次局部对照和三次单图姿态观察。当前无需协助，封存题须另行释放。</p></section>
+<p>本轮三份新稿各通过 11 项常规测试，每稿测试耗时约 207 至 218 秒。完成三次整图盲评、两次局部对照和一次单图姿态观察。当前无需协助，封存题须另行释放。</p></section>
 </main><footer><a href="docs/project-status.md">证据索引</a><a href="docs/what-a-stranger-can-do.md">亲手改一次姿态</a><a href="#">返回顶部 ↑</a></footer></html>

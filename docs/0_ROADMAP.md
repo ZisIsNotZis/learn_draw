@@ -733,12 +733,20 @@ continuous attachment and the far arch preferred by both local readers.
 Fanfacing controls the near fold without the new arch. Stop hem edits.
 The single-image read still cannot settle sitting versus standing.
 
-Next check whole-figure scale and direction. Readers report shifts and
-opposite size errors even when the upper figure has not changed. Check
-the hat, cheek, eye line, chin, collar, shoulder ends, belt and wrist
-against the original at the same scale. Separate a displaced body axis
-from changed proportions and from hair masking the shoulder. Test the
-dominant explanation at figure scale before refining locks or washes.
+[Registered landmarks](evidence/2026-12-24-proportions/README.md) rule
+against uniform rescaling. Hat edge, eye spacing, chin, belt and wrist
+are close. The tie sat high and a second strip of sleeve showed through
+the hair. Keep dressed for the lower collar and shoulder overlap,
+droppedcollar as its narrow-lock control. Neither reverse-order reader
+could rank them. The gesture still permits suspension.
+
+Next test the inside of the bow at the new pin. Check the visible path
+from the knot through each loop and into both tails against the teacher.
+Separate actual gaps, a hidden turn and the impression of detached ends.
+Earlier notch and reverse-colour edits did not establish the turn.
+Inspect the convergence of folds at the knot and test the whole figure
+with the collar contacts fixed. Keep the two windblown banks distinct
+when revisiting hair. Do not widen the single front lock again.
 Neither earlier rubric
 panel passed all sight checks. The largest connected mint field in
 cuffguide ends at x=717, y=383–385.

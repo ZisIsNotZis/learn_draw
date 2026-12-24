@@ -1,0 +1,29 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -373 +373 @@
+-# Let the shoulders lean back by half the neck width. The head keeps its
++# Let the shoulders lean back by one quarter of the neck width. The head keeps its
+@@ -386 +386,10 @@
+-LAYOUT = lean(LAYOUT,.5)
++def drape_collar(layout):
++    # The collar stays at the throat but hangs lower on the chest.
++    # Its shoulder fold takes half the drop of the points and knot.
++    drop = math.dist(*(layout["collar_"+s][0] for s in ("left","right")))/2
++    return {**layout, **{key:tuple((x,y+drop*t) for (x,y),t in
++                             zip(layout[key],(0,.5,1,1)))
++                        for key in ("collar_left","collar_right")}}
++
++
++LAYOUT = drape_collar(lean(LAYOUT,.25))
+@@ -863,0 +873,5 @@
++            # The outer bank opens over the shoulder before the sheet
++            # twists edge-on at the cuff. Root and lower arc stay paired.
++            banks = (-1,.38,1) if shaded else (-1,1)
++            if label == "underlock" and t < .5:
++                banks = (-1-4*math.sin(2*math.pi*t)**2,1)
+@@ -865 +879 @@
+-                                  for k in ((-1,.38,1) if shaded else (-1,1))))
++                                  for k in banks))
+@@ -929 +943 @@
+-    first,tip = sweep(.46,2.25),sweep(3.18,5.93)
++    first,tip = sweep(1.05,2.25),sweep(3.18,5.93)
