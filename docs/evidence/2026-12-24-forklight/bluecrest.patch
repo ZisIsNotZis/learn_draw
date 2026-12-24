@@ -1,0 +1,22 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -477,0 +478 @@
++    warm_head = rose["axis"][0]
+@@ -485 +486,16 @@
+-    return rose,mint,lime,halo
++    # A cool facet opens beside the warm crest. Its inside point
++    # crosses the rose bank, so the two lights screen together.
++    start = warm_head
++    span = .095*WIDTH
++    top = (start[0]+span,start[1]-.34*span)
++    bottom = (top[0]+.03*span,top[1]+1.54*span)
++    def flank(side):
++        corner = (top[0]+side*.80*span,top[1]+.76*span)
++        return fam._bezier(top,(top[0]+side*.11*span,top[1]),
++                           lerp2(top,corner,.74),corner,16)+fam._bezier(
++                           corner,lerp2(corner,bottom,.27),
++                           (bottom[0]+side*.12*span,bottom[1]),bottom,16)[1:]
++    crest = dict(name="A-ice-crest",intent="cool crossing beside the rose crest",
++                 rim=flank(-1)+flank(1)[-2:0:-1],axis=(top,bottom),
++                 stops=((0,"#7388bd"),(.6,"#85a0cc"),(1,"#a597c9")))
++    return rose,crest,mint,lime,halo

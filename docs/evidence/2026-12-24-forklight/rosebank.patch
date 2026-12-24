@@ -1,0 +1,7 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -438 +438,3 @@
+-                ((.37,.65),(.17,.79),(.31,.91),(.62,1.07)),.062*WIDTH,5,
++                # Three broad changes of direction cross the lap before
++                # the amber end exits, leaving space between the turns.
++                ((.37,.65),(.14,.80),(.29,.94),(.57,1.08)),.067*WIDTH,3,

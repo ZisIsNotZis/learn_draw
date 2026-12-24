@@ -12,7 +12,7 @@
 <h1>画出重量落在哪里</h1>
 <p>手提起壶，书页托住镜框。换个角度，谁在承重、谁挡住谁，还能一眼看清吗？</p>
 <p>我们从一幅动漫肖像学起，把画法写成可复用的 SVG 与 CSS。最终要合上参考，凭陌生题意独立作画，直至能组织星夜般复杂的光、节奏与空间。</p></div>
-<article><strong>人物关卡仍开放</strong><h2>为什么看起来坐得很直？</h2><p>从两肩中点连到腰部，衣身其实已经偏离竖直约 17°。我固定身体，只改变远袖和领口。两位读者都看出了轻微倾斜，也都无法给四种姿态排出先后。</p><a href="#shirt-turn">看远袖怎样避开衣身 ↓</a></article></section>
+<article><strong>人物关卡仍开放</strong><h2>裙面上方少了一道冷光</h2><p>原画左下，粉色折带旁还有一块淡蓝色。补上它后，两位读者都觉得放大的交叠处更像原画。看完整幅画时，手、裙摆与身体的关系仍然不够清楚。</p><a href="#forklight">看四版对照的结果 ↓</a></article></section>
 <section id="gallery"><small>01　/　已获小展认可</small><h2>三种支承</h2>
 <p>点图放大。三幅的主题都被读出，桶提梁具体如何扣住挂点仍不清楚。</p>
 <div class="gallery">
@@ -21,7 +21,16 @@
 <figure><a href='docs/evidence/2026-11-30-suspended/artwork.png'><img src='docs/evidence/2026-11-30-suspended/artwork.png' alt='挂钉承受空桶的重量'></a><figcaption><b>雨停以后</b>　挂钉承受空桶的重量</figcaption></figure>
 </div>
 <details><summary>如何复核这三幅画？</summary>隔离构建中，《暮前浇水》和《雨停以后》用 Python 3.11 通过复验。《借光》在 3.11 下 SVG 字节不同，按约定换用 3.14 后，两次独立构建的 SVG 与构造清单均逐字节吻合。<a href="docs/evidence/2026-11-30-r4-gallery/README.md">小展记录与复建入口</a></details></section>
-<section class="spread" id="shirt-turn"><div><small>02　/　上身姿态</small><h2>远袖鼓起来，哪条边该动？</h2>
+<section class="spread" id="forklight"><div><small>02　/　前景光带</small><h2>暖色在哪里转弯？</h2>
+<p>我固定人物、线稿和裙布，分别试了两件事。加一块淡蓝光，让它和暖光交叠。再把暖光的五次起伏改成三次大转弯，看看裙面的层次是否更清楚。</p>
+<p>四图对照中，读者各漏看了一块蓝光。放大上方交叠处单独比较，两人都选了有蓝光的版本。大转弯却让深裙提前露出，暂时保留原来的暖光走势。</p>
+<a href="docs/evidence/2026-12-24-forklight/README.md">查看四版证据与复验方法 ↗</a></div>
+<article><strong>同一行，暖光何时离开深裙？</strong>
+<svg viewBox="0 0 310 145" role="img" aria-label="在画面第985行从横坐标400到560每20单位取样。原画最后一个暖色点在540，保留版在520，大转弯版在460。" style="width:100%;fill:currentColor;font-size:12px">
+<text x="0" y="30">原画</text><circle cx="85" cy="26" r="8" fill="#cb744c"/><circle cx="110" cy="26" r="8" fill="#cb744c"/><circle cx="135" cy="26" r="8" fill="#cb744c"/><circle cx="160" cy="26" r="8" fill="#cb744c"/><circle cx="185" cy="26" r="8" fill="#cb744c"/><circle cx="210" cy="26" r="8" fill="#cb744c"/><circle cx="235" cy="26" r="8" fill="#cb744c"/><circle cx="260" cy="26" r="8" fill="#cb744c"/><circle cx="285" cy="26" r="8" fill="#295770"/><text x="0" y="69">保留版</text><circle cx="85" cy="65" r="8" fill="#cb744c"/><circle cx="110" cy="65" r="8" fill="#cb744c"/><circle cx="135" cy="65" r="8" fill="#cb744c"/><circle cx="160" cy="65" r="8" fill="#cb744c"/><circle cx="185" cy="65" r="8" fill="#cb744c"/><circle cx="210" cy="65" r="8" fill="#cb744c"/><circle cx="235" cy="65" r="8" fill="#cb744c"/><circle cx="260" cy="65" r="8" fill="#295770"/><circle cx="285" cy="65" r="8" fill="#295770"/><text x="0" y="108">大转弯</text><circle cx="85" cy="104" r="8" fill="#cb744c"/><circle cx="110" cy="104" r="8" fill="#cb744c"/><circle cx="135" cy="104" r="8" fill="#cb744c"/><circle cx="160" cy="104" r="8" fill="#cb744c"/><circle cx="185" cy="104" r="8" fill="#295770"/><circle cx="210" cy="104" r="8" fill="#295770"/><circle cx="235" cy="104" r="8" fill="#295770"/><circle cx="260" cy="104" r="8" fill="#295770"/><circle cx="285" cy="104" r="8" fill="#295770"/>
+<text x="74" y="134">400</text><text x="174" y="134">480</text><text x="274" y="134">560</text></svg>
+<p>在画面第 985 行每隔 20 个单位取样。橙点表示暖光，蓝点表示露出的深裙。下一步追查两股光之间那条细长的浅色弧线。</p></article></section>
+<section class="spread" id="shirt-turn"><div><small>前序研究　/　上身姿态</small><h2>远袖鼓起来，哪条边该动？</h2>
 <p>我先加宽袖筒，再把它往外挪。两处变化沿袖长展开的速度不同，转身到 36° 时，内侧布料穿过了衣身。改成只让外侧鼓起，整段测试都保住了内缘。</p>
 <p>新袖子仍然在靠近肩头的地方鼓得太早。暂时只保留领口随胸廓向前转的版本。它把蝴蝶结带到了更合适的位置，也让门襟提前露了出来。</p>
 <a href="docs/evidence/2026-12-24-axis/README.md">查看六版对照与穿插复验 ↗</a></div>
@@ -899,5 +908,5 @@
 </div>
 <section id="road"><small>03　/　路线与投入</small><h2>从临摹到独立创作</h2>
 <div class="gallery"><div><strong>当前 · 画清人物</strong><p>先看姿态、肩腕连接、服饰和表情能否读懂。保留旧稿，未过评审的试稿不展示。</p></div><div><b>下一步 · 改变姿势</b><p>换动作和视角后，接触点要跟着动，不能穿插，也要认得出同一个人。</p></div><div><b>终点 · 面对新题</b><p>凭意图完成原创插画。小品提供局部证据，封存题仍隔离，完整作品由本人评判。</p></div></div>
-<p>本轮五份新稿各通过 11 项常规测试，每份测试耗时约 200 至 220 秒。六版共检查 66 种版本与姿态组合，完成五次整图盲评和两次局部对照。当前无需协助，封存题须另行释放。</p></section>
+<p>本轮三份新稿各通过 11 项常规测试，每份测试耗时约 199 至 202 秒。完成三次整图盲评和四次局部对照。当前无需协助，封存题须另行释放。</p></section>
 </main><footer><a href="docs/project-status.md">证据索引</a><a href="docs/what-a-stranger-can-do.md">亲手改一次姿态</a><a href="#">返回顶部 ↑</a></footer></html>

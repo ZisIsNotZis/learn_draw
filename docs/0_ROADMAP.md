@@ -795,10 +795,16 @@ Two sighted independent pinroll reads give A3.5 B4.5 C3.5 D4 E4 F2.5.
 No contested axis. Identity, silhouette and composition miss the gate.
 Both readers found the crossing of garment and hand over skirt unclear.
 
-Next separate the teacher's pale blue and rose crests above the left
-lap. Test the fork against the single warm band and distinguish the
-turns in its banks from the underlying train. Hold the supported skirt
-and arm fixed. Check whole-picture depth and reading of the lap.
+[The fork over the lap](evidence/2026-12-24-forklight/README.md)
+keeps bluecrest and the prior pinroll control. Both readers of the
+enlarged crossing preferred the cool point. Four-way reads disagreed.
+The broader warm turns exposed dark train too soon. The new lower
+window contains no boot or leg. No garment or hand geometry changed.
+
+Next trace the thin pale sweep crossing the two crests. Determine
+whether its borders continue behind the lap or across it. Compare
+field, facing and light explanations before adding a new shape.
+The seated read and the hand crossing remain open.
 The whole-figure gate remains open.
 Use draw check with --ref image.jpg --pane 1024 outside
 the isolated build for likeness reviews. A draft-only read can test legibility but not likeness.
