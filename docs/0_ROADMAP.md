@@ -857,9 +857,16 @@ Keep bankfront. Drop the inked crease.
 [Following the cuff to the wrist](evidence/2026-12-25-elbow/README.md)
 separates the outlined teal rise from the arm. The field already
 turns beneath the inner stroke at y670. The two arm trials preserved
-wrist contact but did not resolve the impression of length. Compare
-the cuff return and sleeve placement separately with bankfront and
-the normal departure in plumbarm. Preserve the wrist support.
+wrist contact but did not resolve the impression of length.
+
+[The cuff return](evidence/2026-12-25-binding/README.md) nearly
+doubles the dark lining without covering any more skin. Lowering
+the whole sleeve shortens the forearm but earns no native preference.
+Keep deepreturn as an option and bankfront as the wider control.
+Stop cuff edits. Test the line of support from head through the
+turned chest to the loaded knee in the whole composition. Compare
+a change in the relationship of those masses with the existing
+local shoulder swing before adding more garment detail.
 The whole-figure gate remains open.
 Use draw check with --ref image.jpg --pane 1024 outside
 the isolated build for likeness reviews. A draft-only read can test legibility but not likeness.

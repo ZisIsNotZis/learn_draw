@@ -1,0 +1,10 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -1952,3 +1952,6 @@
+         bow = math.sin(t)
+-        return (x+.26*(d[0]-a[0])*bow,y+.26*(d[1]-a[1])*bow,z-.14*bow)
++        # Open the rear half of the binding toward the viewer.
++        # The far lip drops by half a band, with both joins held shut.
++        sag = .5*bow
++        return (x+(d[0]-a[0])*sag,y+(d[1]-a[1])*sag,z-.14*bow)
+     inner = cloth_sheet("A-cuff-lining","shadow inside the near cuff",

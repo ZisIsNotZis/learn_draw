@@ -1,0 +1,9 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -1201,3 +1201,5 @@
+         if sign > 0:
+-            length *= math.cos(yaw)
++            # A hanging arm shares only half the chest turn.
++            # Less foreshortening carries the puff farther down the arm.
++            length *= math.cos(.5*yaw)
+         # Let the arm swing with the added lean about the fixed belt.
