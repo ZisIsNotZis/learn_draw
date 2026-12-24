@@ -11,7 +11,7 @@ mkdir -p "$1"
 x=$(realpath "$1")/$2
 bash "$d/replay.sh" "$x" softcoil --prepare-only >"$x.log"
 case $2 in
-  rim|shade|reach|bank|both|azure|azurewide|recede|saddle|tuck|flare|insert|crest|bias|spill|confluence|wedge|lipband|trainband|twobands|seatband|pairedge) patch -p1 -d "$x" <"$j/ear.patch" ;;
+  rim|shade|reach|bank|both|azure|azurewide|recede|saddle|tuck|flare|insert|crest|bias|spill|confluence|wedge|lipband|trainband|twobands|seatband|pairedge|rewind|fall|stitch) patch -p1 -d "$x" <"$j/ear.patch" ;;
   softcoil) ;;
   *) exit 1 ;;
 esac
@@ -21,21 +21,25 @@ if [[ $2 != rim && $2 != softcoil ]]; then
   ! grep -q 'ear rim against' "$x/$p/source/full/figure.py"
 fi
 c=docs/evidence/2026-12-25-canthus
-case $2 in azure|azurewide|recede|saddle|tuck|flare|insert|crest|bias|spill|confluence|wedge|lipband|trainband|twobands|seatband|pairedge) patch -p1 -d "$x" <docs/evidence/2026-12-25-azure/azure.patch ;; esac
-case $2 in reach|both|azurewide|recede|saddle|tuck|flare|insert|crest|bias|spill|confluence|wedge|lipband|trainband|twobands|seatband|pairedge) patch -p1 -d "$x" <"$c/reach.patch" ;; esac
+case $2 in azure|azurewide|recede|saddle|tuck|flare|insert|crest|bias|spill|confluence|wedge|lipband|trainband|twobands|seatband|pairedge|rewind|fall|stitch) patch -p1 -d "$x" <docs/evidence/2026-12-25-azure/azure.patch ;; esac
+case $2 in reach|both|azurewide|recede|saddle|tuck|flare|insert|crest|bias|spill|confluence|wedge|lipband|trainband|twobands|seatband|pairedge|rewind|fall|stitch) patch -p1 -d "$x" <"$c/reach.patch" ;; esac
 case $2 in bank|both) patch -p1 -d "$x" <"$c/bank.patch" ;; esac
-case $2 in recede|saddle|tuck|flare|insert|crest|bias|spill|confluence|wedge|lipband|trainband|twobands|seatband|pairedge) patch -p1 -d "$x" <docs/evidence/2026-12-25-azure/recede.patch ;; esac
+case $2 in recede|saddle|tuck|flare|insert|crest|bias|spill|confluence|wedge|lipband|trainband|twobands|seatband|pairedge|rewind|fall|stitch) patch -p1 -d "$x" <docs/evidence/2026-12-25-azure/recede.patch ;; esac
 case $2 in saddle|tuck|flare) patch -p1 -d "$x" <"docs/evidence/2026-12-25-hitch/$2.patch" ;; esac
-case $2 in insert|crest|bias|spill|confluence|wedge|lipband|trainband|twobands|seatband|pairedge) patch -p1 -d "$x" <docs/evidence/2026-12-25-rail/insert.patch ;; esac
-case $2 in crest|bias|spill|confluence|wedge|lipband|trainband|twobands|seatband|pairedge) patch -p1 -d "$x" <docs/evidence/2026-12-25-rail/crest.patch ;; esac
+case $2 in insert|crest|bias|spill|confluence|wedge|lipband|trainband|twobands|seatband|pairedge|rewind|fall|stitch) patch -p1 -d "$x" <docs/evidence/2026-12-25-rail/insert.patch ;; esac
+case $2 in crest|bias|spill|confluence|wedge|lipband|trainband|twobands|seatband|pairedge|rewind|fall|stitch) patch -p1 -d "$x" <docs/evidence/2026-12-25-rail/crest.patch ;; esac
 case $2 in bias|confluence) patch -p1 -d "$x" <docs/evidence/2026-12-25-bias/bias.patch ;; esac
 case $2 in spill|confluence) patch -p1 -d "$x" <docs/evidence/2026-12-25-bias/spill.patch ;; esac
 if [[ $2 == wedge ]]; then patch -p1 -d "$x" <docs/evidence/2026-12-25-bias/wedge.patch; fi
 b=docs/evidence/2026-12-25-border
-case $2 in lipband|trainband|twobands|seatband|pairedge) patch -p1 -d "$x" <"$b/base.patch" ;; esac
+case $2 in lipband|trainband|twobands|seatband|pairedge|rewind|fall|stitch) patch -p1 -d "$x" <"$b/base.patch" ;; esac
 case $2 in lipband|twobands) patch -p1 -d "$x" <"$b/lip.patch" ;; esac
-case $2 in seatband|pairedge) patch -p1 -d "$x" <"$b/seat.patch" ;; esac
-case $2 in trainband|twobands|pairedge) patch -p1 -d "$x" <"$b/train.patch" ;; esac
+case $2 in seatband|pairedge|rewind|fall|stitch) patch -p1 -d "$x" <"$b/seat.patch" ;; esac
+case $2 in trainband|twobands|pairedge|rewind|fall) patch -p1 -d "$x" <"$b/train.patch" ;; esac
+u=docs/evidence/2026-12-25-unroll
+case $2 in rewind|fall|stitch) patch -p1 -d "$x" <"$u/rewind.patch" ;; esac
+case $2 in fall|stitch) patch -p1 -d "$x" <"$u/fall.patch" ;; esac
+if [[ $2 == stitch ]]; then patch -p1 -d "$x" <"$u/stitch.patch"; fi
 (
  cd "$x"
  test ! -e image.jpg

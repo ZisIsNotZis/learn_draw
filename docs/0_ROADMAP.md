@@ -948,10 +948,15 @@ through fifteen knee positions but exposes mint front where the teacher
 has cool blue. The free-leaf stripe instead consumes the side inset.
 Keep pairedge for sections only. Whole comparisons remain inconclusive.
 In separate single-image reads both readers each of the teacher, crest
-and pairedge described sitting. Test whether a single turned border can
-close at the knee and reopen around a true reverse on the hanging side.
-Keep the earlier opening near x450. Avoid inferring trunk angle from the
-paired pose complaints alone.
+and pairedge described sitting. [One connected border](evidence/2026-12-25-unroll/README.md)
+now surrounds a true reverse at x540 in stitch. Three material samples
+remain in view across the knee and hip sweeps. The x450 opening survives.
+At x490 only the train covers y822–894, so extending the dye on the
+facing cannot close the knee. Local preferences split and both whole
+reads tie. Keep stitch for the turn, shortloop for the whole. Pause hem
+work. Separate the projected width of the rear hair from the depth of
+the cuff-guided lock in the hair, sleeve and arm junction before moving
+the arm.
 The whole-figure gate remains open.
 Use draw check with --ref image.jpg --pane 1024 outside
 the isolated build for likeness reviews. A draft-only read can test legibility but not likeness.

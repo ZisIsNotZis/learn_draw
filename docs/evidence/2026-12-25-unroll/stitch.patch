@@ -1,0 +1,16 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -1684 +1684,12 @@
+-        return [(tri,BORDER_BLUE if start<=k<stop else fill,name)
++        # Carry the border around the bent knee and down the turned edge.
++        # A bridge one stripe wide joins the two banks before the hollow.
++        cols = stride//2
++        knee = round(APRON_KNEE*cols)
++        low = round(APRON_LOOP*cols)
++        bridge = knee+(low-knee)//3
++        def woven(k):
++            i,j = divmod(k//2,cols)
++            if bridge<=j<bridge+3:
++                return 2<=i<10
++            return start<=k<stop or (bridge<=j<low and 7<=i<10)
++        return [(tri,BORDER_BLUE if woven(k) else fill,name)

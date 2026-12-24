@@ -1,0 +1,7 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -1768,0 +1769,4 @@
++        # Wind the free leaf back to the end of the sewn stripe.
++        # Its material station returns from row eight to row five.
++        exposed = 3/steps
++        slack *= 1-exposed*rise

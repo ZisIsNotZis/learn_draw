@@ -11,6 +11,7 @@ case "$shifted" in
   wedge) pairs=(crest:1053 bias:1057 wedge:1061) ;;
   border) pairs=(crest:1053 lipband:1064 trainband:1065 twobands:1066) ;;
   seat) pairs=(crest:1053 trainband:1065 seatband:1069 pairedge:1070) ;;
+  unroll) pairs=(pairedge:1070 rewind:1076 fall:1077 stitch:1078) ;;
   *) exit 1 ;;
 esac
 for pair in "${pairs[@]}"; do

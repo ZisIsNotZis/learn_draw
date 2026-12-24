@@ -1,0 +1,7 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -1772,0 +1773,4 @@
++        # The hanging turn carries extra length vertically. Its weight
++        # falls toward the apron loop after clearing the raised knee.
++        weight = fullness**2*run*2
++        y -= span*.12*weight*max(0.,1-abs(i-steps)/3) if i<=steps else span*.12*weight*(1-rise)

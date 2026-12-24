@@ -30,16 +30,17 @@ def sample(faces,source=None):
 def garment():
     return [face for part in f.lower_parts().values() for face in part.faces()]
 
-far,(x,y),hip=f.LAYOUT['lap_supports']
-base=garment()
-anchors=sample(base)
-print([(base[i][2],base[i][1]) for i,_ in anchors])
-for dx,dy in product((-12,-6,0,6,12),(-8,0,8)):
-    with patch.dict(f.LAYOUT,lap_supports=(far,(x+dx,y+dy),hip)):
-        moved=garment()
-        assert len(moved)==len(base)
-        result=sample(moved,anchors)
-        assert all(hit for x1,y1,hit,c in result)
-        assert [c for x1,y1,hit,c in result]==[f.BORDER_BLUE,f.MINT,f.BORDER_BLUE]
-        assert result[0][1]<result[1][1]<result[2][1]
-        print(dx,dy,result)
+if __name__=="__main__":
+    far,(x,y),hip=f.LAYOUT['lap_supports']
+    base=garment()
+    anchors=sample(base)
+    print([(base[i][2],base[i][1]) for i,_ in anchors])
+    for dx,dy in product((-12,-6,0,6,12),(-8,0,8)):
+        with patch.dict(f.LAYOUT,lap_supports=(far,(x+dx,y+dy),hip)):
+            moved=garment()
+            assert len(moved)==len(base)
+            result=sample(moved,anchors)
+            assert all(hit for x1,y1,hit,c in result)
+            assert [c for x1,y1,hit,c in result]==[f.BORDER_BLUE,f.MINT,f.BORDER_BLUE]
+            assert result[0][1]<result[1][1]<result[2][1]
+            print(dx,dy,result)

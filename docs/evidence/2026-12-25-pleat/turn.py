@@ -10,9 +10,13 @@ from crossings import depth_plane,intersect
 from source.full import figure as f
 from source.parts.frames import face_normal_z
 
-far,(x,y),hip=f.LAYOUT["lap_supports"]
-for dx,dy in product((-12,-6,0,6,12),(-8,0,8)):
-    with patch.dict(f.LAYOUT,lap_supports=(far,(x+dx,y+dy),hip)):
+far,knee,hip=f.LAYOUT["lap_supports"]
+hips="--hip" in sys.argv
+x,y=hip if hips else knee
+for dx,dy in product((-8,0,8) if hips else (-12,-6,0,6,12),(-8,0,8)):
+    moved=(x+dx,y+dy)
+    with patch.dict(f.LAYOUT,lap_supports=(far,knee,moved) if hips else (far,moved,hip),
+                    seat_depth=f.LAYOUT['seat_depth']-(dx if hips else 0)):
         parts=f.lower_parts()
         band=parts.pop("A-underskirt")
         seam=parts["A-skirt-front"].grid[-1]

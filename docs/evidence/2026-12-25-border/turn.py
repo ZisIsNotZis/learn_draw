@@ -16,9 +16,9 @@ def runs(im,x,green):
     return [(k,q[0],q[-1]) for k,it in groupby(range(770,960),kind)
             if k and len(q:=list(it))>=5]
 
-for file in (Path('image.jpg'),Path(sys.argv[1])/'pairedge/check1/draft-fullres.png'):
+for file in [Path('image.jpg')]+[Path(sys.argv[1])/v/'check1/draft-fullres.png' for v in sys.argv[2:] or ['pairedge']]:
     im=Image.open(file).convert('RGB')
     print(file)
-    for x in range(440,561,10):
+    for x in range(440,581,10):
         a,b=(runs(im,x,g) for g in (78,82))
         print(x,a,b if b!=a else '')
