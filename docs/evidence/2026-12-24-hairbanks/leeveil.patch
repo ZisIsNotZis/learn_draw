@@ -1,0 +1,15 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -871,0 +872,9 @@
++            z = depth(t) if callable(depth) else depth
++            # The rear fall hangs in the lee of the shoulder before
++            # catching the wind. Preserve the fork and the flying tip.
++            if label == "fall-right" and t > .25:
++                drag = radius*math.sin(math.pi*(t-.25)/.75)**2
++                x -= .62*drag
++                y += .36*drag
++                # The hanging length passes behind the lining of the cuff.
++                z -= .085*min(1.,(t-.25)*3)**2
+@@ -878 +887 @@
+-            sections.append(tuple((x-dy*unit*k, HEIGHT-y-dx*unit*k, depth(t) if callable(depth) else depth)
++            sections.append(tuple((x-dy*unit*k, HEIGHT-y-dx*unit*k, z)

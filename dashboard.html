@@ -12,7 +12,7 @@
 <h1>画出重量落在哪里</h1>
 <p>手提起壶，书页托住镜框。换个角度，谁在承重、谁挡住谁，还能一眼看清吗？</p>
 <p>我们从一幅动漫肖像学起，把画法写成可复用的 SVG 与 CSS。最终要合上参考，凭陌生题意独立作画，直至能组织星夜般复杂的光、节奏与空间。</p></div>
-<article><strong>人物关卡仍开放</strong><h2>线收紧了，布呢？</h2><p>左翼的两条褶线靠近了约三分之二。两位读者看到的仍是从结心向外放射的长线。原画里，几道短褶挤向一侧。</p><a href="#bowink">看结心挡住了多少线 ↓</a></article></section>
+<article><strong>人物关卡仍开放</strong><h2>两束头发之间，能看到什么？</h2><p>同样宽的发缝，一版能看到背景，另一版被前面的发束挡住了。沿着发缝往下看，就能分清是哪一层遮住了肩头。</p><a href="#hairbanks">看发缝如何收尖 ↓</a></article></section>
 <section id="gallery"><small>01　/　已获小展认可</small><h2>三种支承</h2>
 <p>点图放大。三幅的主题都被读出，桶提梁具体如何扣住挂点仍不清楚。</p>
 <div class="gallery">
@@ -21,9 +21,18 @@
 <figure><a href='docs/evidence/2026-11-30-suspended/artwork.png'><img src='docs/evidence/2026-11-30-suspended/artwork.png' alt='挂钉承受空桶的重量'></a><figcaption><b>雨停以后</b>　挂钉承受空桶的重量</figcaption></figure>
 </div>
 <details><summary>如何复核这三幅画？</summary>隔离构建中，《暮前浇水》和《雨停以后》用 Python 3.11 通过复验。《借光》在 3.11 下 SVG 字节不同，按约定换用 3.14 后，两次独立构建的 SVG 与构造清单均逐字节吻合。<a href="docs/evidence/2026-11-30-r4-gallery/README.md">小展记录与复建入口</a></details></section>
-<section class="spread" id="bowink"><div><small>02　/　结心褶线</small><h2>两条线在布下面相遇</h2>
+<section class="spread" id="hairbanks"><div><small>02　/　肩头的发束</small><h2>把外侧细发分出来</h2>
+<p>我让后发的亮面分成两束，沿着肩头逐渐分开，又在袖口附近合拢。让整片后发同时向肩头弯时，前发和袖子遮住了上半段空隙，下半段反而露得更多。两位读者都更喜欢只分束的版本。</p>
+<p>转身的 11 个角度里，细发始终经过袖口，手臂外缘也保持连贯。不过单看整幅画，读者仍说不准人物坐着还是悬在空中。下一步检查画面左侧大卷发的回转和留白。</p>
+<a href="docs/evidence/2026-12-24-hairbanks/README.md">查看四版对照与遮挡证据 ↗</a></div>
+<article><h3>从发缝里看到多少背景？</h3><p>绿色为只分束，紫色为同时回弯。沿三条水平线，数一数两束之间能看到背景的画面单位。</p>
+<svg viewBox="0 0 320 158" role="img" aria-label="纵坐标465、505、535处，只分束露出32、32、15，同时回弯露出9、12、18">
+<g fill="#287767"><rect x="68" y="6" width="208" height="14"/><rect x="68" y="59" width="208" height="14"/><rect x="68" y="112" width="97.5" height="14"/></g>
+<g fill="#806099"><rect x="68" y="24" width="58.5" height="14"/><rect x="68" y="77" width="78" height="14"/><rect x="68" y="130" width="117" height="14"/></g>
+<g fill="currentColor" font-size="13"><text x="0" y="25">y 465</text><text x="0" y="78">y 505</text><text x="0" y="131">y 535</text><text x="282" y="18">32</text><text x="282" y="71">32</text><text x="172" y="124">15</text><text x="134" y="36">9</text><text x="152" y="89">12</text><text x="191" y="142">18</text></g></svg></article></section>
+<section class="spread" id="bowink"><div><small>前序研究　/　结心褶线</small><h2>两条线在布下面相遇</h2>
 <p>我让左右两翼各有两条褶线汇到同一个束点。布带从上面绕过来，挡住交点，留下两道小缝。另一组试验只给带尾的叉口描边，方便分清两种改动各自的作用。</p>
-<p>四版对照中，没有一版让两位读者觉得布束得更紧。先保留原来的线。接下来沿着肩头两束头发往下追，看它们在哪一段合成了整块蓝色，怎样露出袖口与手臂。</p>
+<p>四版对照中，没有一版让两位读者觉得布束得更紧。先保留原来的线。</p>
 <a href="docs/evidence/2026-12-24-bowpath/README.md#do-the-lines-explain-the-knot">查看线条、遮挡与盲评记录 ↗</a></div>
 <article><h3>结心两旁的可见间距</h3><p>端点间直线距离，按画面单位取整。灰色为原稿，绿色为收拢后。</p>
 <svg viewBox="0 0 320 128" role="img" aria-label="左翼间距从21缩至8，右翼从26缩至10">
@@ -841,5 +850,5 @@
 </div>
 <section id="road"><small>03　/　路线与投入</small><h2>从临摹到独立创作</h2>
 <div class="gallery"><div><strong>当前 · 画清人物</strong><p>先看姿态、肩腕连接、服饰和表情能否读懂。保留旧稿，未过评审的试稿不展示。</p></div><div><b>下一步 · 改变姿势</b><p>换动作和视角后，接触点要跟着动，不能穿插，也要认得出同一个人。</p></div><div><b>终点 · 面对新题</b><p>凭意图完成原创插画。小品提供局部证据，封存题仍隔离，完整作品由本人评判。</p></div></div>
-<p>本轮三份新稿各通过 11 项常规测试，每稿测试耗时约 190 至 195 秒。完成三次整图盲评和两次顺序相反的局部对照。当前无需协助，封存题须另行释放。</p></section>
+<p>本轮三份新稿各通过 11 项常规测试，每稿测试耗时约 195 至 202 秒。完成三次整图盲评、两次顺序相反的局部对照和一次单图姿态观察。当前无需协助，封存题须另行释放。</p></section>
 </main><footer><a href="docs/project-status.md">证据索引</a><a href="docs/what-a-stranger-can-do.md">亲手改一次姿态</a><a href="#">返回顶部 ↑</a></footer></html>

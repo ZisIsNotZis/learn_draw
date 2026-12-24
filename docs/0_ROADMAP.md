@@ -751,12 +751,19 @@ reduced the visible gaps at the cinch without a clear preference.
 Two readers still saw regular rays instead of compression. Ink on the
 two fork cuts did not settle the turn. Keep tailwind. Stop bow edits.
 
-Next follow the two windblown banks from their common root behind
-the temple to the cuff and out of frame. Identify where the rear
-fan, its shadow and the lifted strand read as one mass. Test the
-rear silhouette separately from strand separation. Preserve the
-continuous visible arm edge across turns and the cuff overlap.
-Do not widen the single front lock again.
+[The rear hair split](evidence/2026-12-24-hairbanks/README.md)
+exposes the field without changing the front strand or cuff. Keep
+windeye with tailwind as control. Both readers put the combined
+inward bend and split behind the split alone. The arm stays clear at
+eleven turns. The lower opening drifts outward and closes late.
+Do not widen the front lock or move the whole rear fan inward.
+
+Next inspect the large left wave. Whole readers repeatedly describe
+a closed loop and sharp hook. Verify the actual spaces between the
+two tips and the shaft, the return tangent and the stroke taper
+against the teacher before changing curvature. Preserve the temple
+attachment and the independent tips. Check the figure without a prompt
+about hair. The seated pose and downcast expression remain unresolved.
 Neither earlier rubric
 panel passed all sight checks. The largest connected mint field in
 cuffguide ends at x=717, y=383–385.
