@@ -1,0 +1,18 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -2357,0 +2358,15 @@
++    # Below the index bend the curled fingers draw the loose selvedge
++    # outward. Distribute the pull over the neighbouring warp threads.
++    train = parts["A-skirt-teal"]
++    knuckles = parts["A-hand"].grid[-1]
++    radius = math.dist(knuckles[0][:2],knuckles[-1][:2])/2
++    bend = parts["A-finger-1"].grid[1][0]
++    def tug(row):
++        drop = (bend[1]-row[-1][1])/radius
++        if not 0 < drop < 4:
++            return row
++        # A broad turn starts tangent to the hanging edge and eases back.
++        load = (drop*(4-drop)/4)**2
++        return tuple((x+.85*radius*load*max(0,1-(len(row)-1-j)/3)**2,y,z)
++                     for j,(x,y,z) in enumerate(row))
++    parts[train.name] = dataclasses.replace(train,grid=tuple(map(tug,train.grid)))

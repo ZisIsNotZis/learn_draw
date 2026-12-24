@@ -9,6 +9,8 @@ py=$PWD/.venv/bin/python
 export CHROME_HEADLESS_SHELL=$(echo ~/.cache/ms-playwright/chromium-*/chrome-linux*/chrome)
 mkdir -p "$1"
 x=$(realpath "$1")/$2
+grasp=
+case $2 in pair|noarc|pairplain|drawcloth|broadturn) grasp=$2; set -- "$1" seaglass ;; esac
 inlet=
 case $2 in inlet|highbank|highinlet|seaglass|blush) inlet=$2; set -- "$1" fore ;; esac
 current=$2
@@ -64,6 +66,10 @@ esac
 if [[ -n $rim ]]; then bash docs/evidence/2026-12-25-rim/apply.sh "$x" "$rim"; fi
 case $current in drift|lagoon|ebb|underpool|overpool) patch -p1 -d "$x" <"docs/evidence/2026-12-25-current/$current.patch" ;; esac
 if [[ -n $inlet ]]; then bash docs/evidence/2026-12-25-inlet/apply.sh "$x" "$inlet"; fi
+graspdir=docs/evidence/2026-12-25-grasp
+case $grasp in drawcloth|broadturn) patch -p1 -d "$x" <"$graspdir/$grasp.patch" ;; esac
+case $grasp in pair|pairplain) patch -p1 -d "$x" <"$graspdir/pair.patch" ;; esac
+case $grasp in noarc|pairplain) patch -p1 -d "$x" <"$graspdir/noarc.patch" ;; esac
 w=docs/evidence/2026-12-25-fork
 case $variant in fork|flaretip|whisper) patch -p1 -d "$x" <"$w/fork.patch" ;; esac
 case $variant in flaretip|whisper) patch -p1 -d "$x" <"$w/$variant.patch" ;; esac

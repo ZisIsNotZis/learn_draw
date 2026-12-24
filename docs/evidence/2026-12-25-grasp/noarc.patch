@@ -1,0 +1,6 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -514 +514,2 @@
+-    return rose,crest,mint,lime,halo
++    # Isolate the lower arc from the light already crossing the train.
++    return rose,crest,mint,lime

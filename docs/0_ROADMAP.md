@@ -994,8 +994,13 @@ forearm. The pink arc below the hand already has its own light.
 Both draft-only readers saw sitting but neither could identify contact.
 Seaglass A–F 4 / 4.5 / 4.5 / 3.5 / 4 / 3.5. Neither sighted reader
 recognized the hand or panels crossing the skirt edge. Keep shortloop
-as control. Separate finger grouping from the neighbouring light,
-holding the wrist seam fixed, before changing overall framing.
+as control. [Grouping fingers, removing the arc and pulling the cloth](evidence/2026-12-25-grasp/README.md)
+do not give a whole-frame preference. Keep seaglass for the hand.
+Both teacher-only readers followed the shoulder down toward the far
+waist. Both draft-only readers followed the left curl instead. At
+the far waist blue ribbon gives way to a sustained teal interval
+in the teacher. The interval is absent in the draft. Separate the
+ribbon width from the missing teal return before moving the torso.
 The whole-figure gate remains open.
 Use draw check with --ref image.jpg --pane 1024 outside
 the isolated build for likeness reviews. A draft-only read can test legibility but not likeness.

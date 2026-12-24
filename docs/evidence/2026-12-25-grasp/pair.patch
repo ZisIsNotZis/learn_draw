@@ -1,0 +1,8 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -2278 +2278,4 @@
+-            fan = i*math.dist(a[:2],b[:2])*.40*t*(2-t)
++            # Keep the two middle fingers together as they curl.
++            # Leave a separate index hook and a free little finger.
++            spread = (0., .40, .50, .90)[i]
++            fan = spread*math.dist(a[:2],b[:2])*t*(2-t)
