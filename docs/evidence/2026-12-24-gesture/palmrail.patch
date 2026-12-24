@@ -1,0 +1,22 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -1676 +1676,3 @@
+-    span = .86*r
++    # The palm turns edge-on along the selvedge. The thumb lies
++    # beside the index instead of spreading away from the palm.
++    span = .57*r
+@@ -1678 +1680 @@
+-    palm = [wrist,row(wx+.65*r,wy+1.03*r,wrist_z-.009,.94*r,-.36),knuckles]
++    palm = [wrist,row(wx+.76*r,wy+1.03*r,wrist_z-.009,.68*r,-.36),knuckles]
+@@ -1699,3 +1701,8 @@
+-    thumb = [(wrist[0],palm[1][0]),
+-             row(wx-.75*r,wy+1.64*r,wrist_z-.012,.32*r,.1)[::4],
+-             row(wx-.20*r,wy+2.34*r,wrist_z-.018,.14*r,-.85)[::4]]
++    # Follow the inner palm tangent. Leave the entire thumb on
++    # the outside of its shared root, even as the palm narrows.
++    base,joint = wrist[0],palm[1][0]
++    def along_thumb(reach,width,z):
++        x,y = lerp2(base,joint,1+reach)
++        return row(x-.36*r,HEIGHT-y,z,width*r,-.64)[::4]
++    thumb = [(base,joint),along_thumb(.40,.21,wrist_z-.012),
++             along_thumb(.85,.11,wrist_z-.018)]

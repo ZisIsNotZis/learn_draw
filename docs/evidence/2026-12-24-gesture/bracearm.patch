@@ -1,0 +1,9 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -1649 +1649,2 @@
+-    ex,ey = x+1.35*r, y+2.8*r
++    # Drop the upper arm closer to vertical above the loaded wrist.
++    ex,ey = x+.75*r, y+3.45*r
+@@ -1662 +1663 @@
+-    arm = [row(x,y,.3,r,-.24), row(x+.87*r,y+1.75*r,.294,1.04*r,-.29),
++    arm = [row(x,y,.3,r,-.24), row(*lerp2((x,y),(ex,ey),.55),.294,1.04*r,-.29),

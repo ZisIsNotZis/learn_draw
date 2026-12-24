@@ -714,11 +714,15 @@ most root strokes showed through. Keep lashdepth for the corrected depth
 order and pairroll for comparison. The two final head readers could not
 rank the variants and the eyes still read too open. Stop local eye edits.
 
-Next test the whole gesture. Before changing the clothes again, distinguish
-the posture suggested by the head, shoulders and belt from the one read
-with the extended arm and lap. Use matched framing on the reference and
-study, verify the projected shoulder, cuff, elbow, wrist and knee landmarks,
-and use independent pose reads to decide which attachment to revisit.
+[Matched gesture reads](evidence/2026-12-24-gesture/README.md) place the
+difference below the belt. The reference suggests a bracing arm. The
+study can suggest a floating tail. Bringing the elbow under the sleeve
+and narrowing the hand, separately and together, did not make the
+support legible. Keep lashdepth. Next trace the two visible runs of
+facing across the hip at x=680 back to their material stations. Separate
+a doubled projection of the hanging loop from a turned lining or an ink
+edge. Preserve the blue return near x=450 and x=750. Test the lap as a
+whole before deciding whether the hand needs a different support.
 Neither earlier rubric
 panel passed all sight checks. The largest connected mint field in
 cuffguide ends at x=717, y=383–385.
