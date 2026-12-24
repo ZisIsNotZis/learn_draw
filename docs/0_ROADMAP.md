@@ -758,12 +758,19 @@ inward bend and split behind the split alone. The arm stays clear at
 eleven turns. The lower opening drifts outward and closes late.
 Do not widen the front lock or move the whole rear fan inward.
 
-Next inspect the large left wave. Whole readers repeatedly describe
-a closed loop and sharp hook. Verify the actual spaces between the
-two tips and the shaft, the return tangent and the stroke taper
-against the teacher before changing curvature. Preserve the temple
-attachment and the independent tips. Check the figure without a prompt
-about hair. The seated pose and downcast expression remain unresolved.
+[The left curl](evidence/2026-12-24-wave/README.md) has two open
+tips. The lower arc left the frame entirely near its outside turn.
+Keep quillarc for continuity and a finer upper crest, with windeye as
+control. Neither reader could rank the final pair. Stop curl edits.
+
+Next trace the foreground across the lap and hand. At y=990 the
+warm light falls short of the teacher's amber patch. The mint light
+misses a green rise at x642–713. Another green interval begins at
+x800. Inspect the pink arc near the fingers and the colour changes
+where the lights intersect. Test the paths and their overlap separately,
+holding the figure fixed. Earlier returnlight variants held axes fixed.
+Check the full seated gesture independently. The seated pose and
+downcast expression remain unresolved.
 Neither earlier rubric
 panel passed all sight checks. The largest connected mint field in
 cuffguide ends at x=717, y=383–385.

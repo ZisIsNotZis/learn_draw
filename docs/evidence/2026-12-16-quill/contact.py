@@ -34,4 +34,8 @@ for name,owner,cls,points,_ in scene["sheet_marks"]:
             assert abs(dist(a,b)-2*dist(offsets[lo+i],(0,0)))<.0002
             assert dist(((a[0]+b[0])/2,figure.HEIGHT-(a[1]+b[1])/2),dense[lo+i][:2])<.0001
     print(name,"visible after crossing",visible)
-assert len(scene["pressure"])==4
+# The later fringe adds a second pair of tapered locks.
+locks = ["A-hair-wisp", "A-hair-loop"]
+if "A-hair-brow-fan" in scene["parts"]:
+    locks.extend(("A-hair-brow-fan", "A-hair-brow-fine"))
+assert set(scene["pressure"]) == {key+"-"+bank for key in locks for bank in ("outer","inner")}

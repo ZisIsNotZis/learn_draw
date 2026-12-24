@@ -1,0 +1,23 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -994,0 +995,11 @@
++    def flare(rows, peak, lift):
++        # The loose bank opens under load and rolls edge-on again.
++        # Keep the handoff and tip sections, including their depth.
++        for i in range(1,len(rows)-1):
++            t = i/(len(rows)-1)
++            u = t/peak if t<peak else (1-t)/(1-peak)
++            a,b = rows[i]
++            k = lift*math.sin(math.pi*u/2)**2/math.dist(a,b)
++            rows[i] = tuple(tuple(p+k*(p-q) for p,q in zip(left,right))
++                            for left,right in ((a,b),(b,a)))
++
+@@ -1005,0 +1017,2 @@
++    # The upper bank blooms early, below the fine crest.
++    flare(high,.28,4)
+@@ -1008,0 +1022,5 @@
++    # The long outside arc carries more volume than the returning tip.
++    arc,tip = low[:49],low[48:]
++    flare(arc,.38,8)
++    flare(tip,.68,8)
++    low = arc+tip[1:]

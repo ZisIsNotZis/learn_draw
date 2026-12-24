@@ -12,7 +12,7 @@
 <h1>画出重量落在哪里</h1>
 <p>手提起壶，书页托住镜框。换个角度，谁在承重、谁挡住谁，还能一眼看清吗？</p>
 <p>我们从一幅动漫肖像学起，把画法写成可复用的 SVG 与 CSS。最终要合上参考，凭陌生题意独立作画，直至能组织星夜般复杂的光、节奏与空间。</p></div>
-<article><strong>人物关卡仍开放</strong><h2>两束头发之间，能看到什么？</h2><p>同样宽的发缝，一版能看到背景，另一版被前面的发束挡住了。沿着发缝往下看，就能分清是哪一层遮住了肩头。</p><a href="#hairbanks">看发缝如何收尖 ↓</a></article></section>
+<article><strong>人物关卡仍开放</strong><h2>卷发真的绕成了圈吗？</h2><p>读者看到了一个大环。沿着发梢量到主发束，上下两处开口都很大。真正断开的地方在画框左边。</p><a href="#wave">看下卷怎样回到画面 ↓</a></article></section>
 <section id="gallery"><small>01　/　已获小展认可</small><h2>三种支承</h2>
 <p>点图放大。三幅的主题都被读出，桶提梁具体如何扣住挂点仍不清楚。</p>
 <div class="gallery">
@@ -21,9 +21,18 @@
 <figure><a href='docs/evidence/2026-11-30-suspended/artwork.png'><img src='docs/evidence/2026-11-30-suspended/artwork.png' alt='挂钉承受空桶的重量'></a><figcaption><b>雨停以后</b>　挂钉承受空桶的重量</figcaption></figure>
 </div>
 <details><summary>如何复核这三幅画？</summary>隔离构建中，《暮前浇水》和《雨停以后》用 Python 3.11 通过复验。《借光》在 3.11 下 SVG 字节不同，按约定换用 3.14 后，两次独立构建的 SVG 与构造清单均逐字节吻合。<a href="docs/evidence/2026-11-30-r4-gallery/README.md">小展记录与复建入口</a></details></section>
-<section class="spread" id="hairbanks"><div><small>02　/　肩头的发束</small><h2>把外侧细发分出来</h2>
+<section class="spread" id="wave"><div><small>02　/　左侧卷发</small><h2>留住画框边的一线粉色</h2>
+<p>在画面高度 440 处，原画从左边起还能看到三列粉色。旧稿的发束连描边都出了画框。我把下卷往里带了一点，让上卷在回转后更早收细。两位读者在原尺寸下分不出新旧哪版更好。</p>
+<p>整图里，坐姿仍不明确。沿裙摆下缘检查时，发现原画有两处相隔的绿色亮斑，现稿的冷色光带只经过右侧。下一步先查前景光带和手边粉色弧线的交叠。</p>
+<a href="docs/evidence/2026-12-24-wave/README.md">查看五版卷发和裙摆截面 ↗</a></div>
+<article><h3>下卷从哪里入画？</h3><p>横线表示发束截面，虚线为画框左缘。只计填色，不含描边。</p>
+<svg viewBox="0 0 320 142" role="img" aria-label="旧稿发束右缘在框外2.2，新稿在框内2.2，叠加增厚后在框内9个单位">
+<rect x="200" width="118" height="138" fill="#287767" opacity=".09"/>
+<g fill="currentColor" font-size="12"><text x="4" y="20">框外</text><text x="264" y="20">框内</text><text x="4" y="49">旧稿</text><text x="4" y="85">新稿</text><text x="4" y="121">再增厚</text><text x="208" y="49">−2.2</text><text x="222" y="85">2.2</text><text x="262" y="121">9.0</text></g>
+<rect x="80.6" y="37" width="106.2" height="14" fill="#97738c"/><rect x="107.6" y="73" width="105.6" height="14" fill="#287767"/><rect x="66.8" y="109" width="187.2" height="14" fill="#97738c"/><line x1="200" y1="4" x2="200" y2="137" stroke="currentColor" stroke-dasharray="3 4"/></svg></article></section>
+<section class="spread" id="hairbanks"><div><small>前序研究　/　肩头的发束</small><h2>把外侧细发分出来</h2>
 <p>我让后发的亮面分成两束，沿着肩头逐渐分开，又在袖口附近合拢。让整片后发同时向肩头弯时，前发和袖子遮住了上半段空隙，下半段反而露得更多。两位读者都更喜欢只分束的版本。</p>
-<p>转身的 11 个角度里，细发始终经过袖口，手臂外缘也保持连贯。不过单看整幅画，读者仍说不准人物坐着还是悬在空中。下一步检查画面左侧大卷发的回转和留白。</p>
+<p>转身的 11 个角度里，细发始终经过袖口，手臂外缘也保持连贯。不过单看整幅画，读者仍说不准人物坐着还是悬在空中。</p>
 <a href="docs/evidence/2026-12-24-hairbanks/README.md">查看四版对照与遮挡证据 ↗</a></div>
 <article><h3>从发缝里看到多少背景？</h3><p>绿色为只分束，紫色为同时回弯。沿三条水平线，数一数两束之间能看到背景的画面单位。</p>
 <svg viewBox="0 0 320 158" role="img" aria-label="纵坐标465、505、535处，只分束露出32、32、15，同时回弯露出9、12、18">
@@ -850,5 +859,5 @@
 </div>
 <section id="road"><small>03　/　路线与投入</small><h2>从临摹到独立创作</h2>
 <div class="gallery"><div><strong>当前 · 画清人物</strong><p>先看姿态、肩腕连接、服饰和表情能否读懂。保留旧稿，未过评审的试稿不展示。</p></div><div><b>下一步 · 改变姿势</b><p>换动作和视角后，接触点要跟着动，不能穿插，也要认得出同一个人。</p></div><div><b>终点 · 面对新题</b><p>凭意图完成原创插画。小品提供局部证据，封存题仍隔离，完整作品由本人评判。</p></div></div>
-<p>本轮三份新稿各通过 11 项常规测试，每稿测试耗时约 195 至 202 秒。完成三次整图盲评、两次顺序相反的局部对照和一次单图姿态观察。当前无需协助，封存题须另行释放。</p></section>
+<p>本轮四份新稿各通过 11 项常规测试，每稿耗时约 169 至 198 秒。完成四次整图盲评和四次局部对照。当前无需协助，封存题须另行释放。</p></section>
 </main><footer><a href="docs/project-status.md">证据索引</a><a href="docs/what-a-stranger-can-do.md">亲手改一次姿态</a><a href="#">返回顶部 ↑</a></footer></html>

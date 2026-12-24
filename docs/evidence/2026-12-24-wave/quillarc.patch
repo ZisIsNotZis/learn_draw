@@ -1,0 +1,17 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -1005,0 +1006,11 @@
++    # The upper curl turns edge-on as it rises out of the bend.
++    # Keep the shaft, the centreline and the last cross section.
++    turn = min(range(len(high)), key=lambda i: sum(p[0] for p in high[i]))
++    for i in range(turn+1,len(high)-1):
++        a,b = high[i]
++        t = (i-turn)/(len(high)-1-turn)
++        span = math.dist(a,b)
++        tip = math.dist(*high[-1])
++        pinch = .5*(1-tip/span)*math.sin(t*math.pi/2)**2
++        high[i] = tuple(tuple(p+pinch*(q-p) for p,q in zip(left,right))
++                        for left,right in ((a,b),(b,a)))
+@@ -1007 +1018 @@
+-    low = extend(wave[-1][:2], (144,(-48,529),(67,553)),6,48,2)
++    low = extend(wave[-1][:2], (144,(-37,529),(67,553)),6,48,2)
