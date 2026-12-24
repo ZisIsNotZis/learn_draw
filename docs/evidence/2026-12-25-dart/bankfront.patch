@@ -1,0 +1,38 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -1331 +1331 @@
+-        def loose(t,w):
++        def hanging(t,w):
+@@ -1345,2 +1345,30 @@
+-        flap = cloth_sheet("A-blouse-fall-"+side,"loose "+side+" front over belt",
+-                           loose,CREAM,8,len(cols)-1)
++        # At the opening, excess fabric banks above a slanting valley.
++        # From the placket the valley descends and dies into the side.
++        # The seam and the turn halfway down retain their material knots.
++        def gathered(t,w):
++            col = cols[round(w*(len(cols)-1))]
++            u = (col-start)/(end-start)
++            away = u if side=="near" else 1-u
++            slope = .28+.18*away
++            if t<.5:
++                s = t*4*slope if t<=.25 else slope+(t-.25)*4*(.5-slope)
++            else:
++                s = t
++            x,y,z = hanging(s,w)
++            # Two unequal banks flank the crease. The upper one spills
++            # into the opening. The lower one rolls over the belt.
++            bank = math.sin(4*math.pi*t)**2
++            load = (1-away)**2
++            hem = max(0.,2*t-1)
++            if t<.5:
++                width = math.dist(on_shirt(.75,start/24),on_shirt(.75,end/24))
++                toward = -1 if side=="near" else 1
++                x += toward*width*load*(.14*bank-.06*math.sin(2*math.pi*t)**4)
++                z += .012*bank*(1-away)
++            # Part of the drop is taken up in the two rolls.
++            _,low = belt(.02+.96*col/24,.1+sag*math.sin(math.pi*u))
++            _,high = belt(.02+.96*col/24,.1)
++            return x,y+hem*(low-high)*.5,z
++
++        flap = cloth_sheet("A-blouse-fall-"+side,"gathered front hanging over belt",
++                           gathered,CREAM,16,len(cols)-1)

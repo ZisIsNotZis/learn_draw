@@ -1,0 +1,18 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -1375,0 +1376,15 @@
++        # Ink only the compressed end of the valley. Interpolate on
++        # the row edges so a change of column count cannot move the tip.
++        order = range(len(cols)) if side=="near" else reversed(range(len(cols)))
++        valley = []
++        previous = 0.
++        for j in order:
++            along = (cols[j]-start)/(end-start)
++            away = along if side=="near" else 1-along
++            point = flap.grid[4][j]
++            if away >= .62:
++                valley.append(tuple(a+(b-a)*(.62-previous)/(away-previous) for a,b in zip(valley[-1],point)))
++                break
++            valley.append(point)
++            previous = away
++        lines.append((flap.name+"-gather",flap.name,"fold_edge",tuple(valley),FOLD_INK))

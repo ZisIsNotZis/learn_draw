@@ -847,12 +847,16 @@ Keep glintseat for the attached reflection, socketvault as control.
 Both readers saw a hint of downcast gaze in the teacher. Only one
 of two allowed it in glintseat. No firm preference. Stop eye edits.
 
-Next test the two hanging blouse fronts. The six compression marks
-are on the fitted shirt. Removing the bow from the depth test changes
-none of their visible lengths. Removing the fronts exposes more of
-all six. Locate the actual gather and free edges on the loose cloth,
-checking the shirt, sleeve, belt and lit negative spaces before
-deciding which folds deserve ink. Preserve the buried lining.
+[Gathering the loose fronts](evidence/2026-12-25-dart/README.md)
+keeps bankfront for its raised hems and continuous placket. Both
+native torso readers tied all three. Both enlarged reads confused
+the cloth with fingers. Do not retain the added pair of strokes.
+Next test the near side of the shirt. The gap below the sleeve
+tracks a sloping contour in both images until y650, then the
+teacher's edge turns nearly vertical above the belt. Check the
+return fold and sleeve pull against the lit opening, existing hip
+support and shoulder turns. Leave the global lean and waist centre
+alone while isolating this bend.
 The whole-figure gate remains open.
 Use draw check with --ref image.jpg --pane 1024 outside
 the isolated build for likeness reviews. A draft-only read can test legibility but not likeness.
