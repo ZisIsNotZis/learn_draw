@@ -1,0 +1,8 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -656 +656,4 @@
+-    return skull_point(sign*.69,0,.30)
++    # Seat the orbital band above the ear line along the
++    # sagittal arc, keeping its reach from the ear axis.
++    arc = math.radians(20)
++    return skull_point(sign*.69,-.30*math.sin(arc),.30*math.cos(arc))

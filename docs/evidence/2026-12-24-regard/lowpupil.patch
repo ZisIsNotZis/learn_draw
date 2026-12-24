@@ -1,0 +1,12 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -801,0 +802,5 @@
++        # Look down along the globe. Follow the far eye's inward
++        # lean, sharing its displacement in the projected frame.
++        if outward < 0:
++            lowered = eye(focus,v+.24)
++            look = lowered.u-px.u,lowered.v-px.v
+@@ -803 +808,2 @@
+-              oval(focus,v,.14,.23), PUPIL_GREEN)
++              tuple(Point(pt.u+look[0],pt.v+look[1])
++                    for pt in oval(focus,v,.14,.23)), PUPIL_GREEN)

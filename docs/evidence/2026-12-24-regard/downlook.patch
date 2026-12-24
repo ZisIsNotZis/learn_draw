@@ -1,0 +1,13 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -656 +656,3 @@
+-    return skull_point(sign*.69,0,.30)
++    # Seat the orbital band above the ear line. Both eyes follow
++    # the same latitude through head tilt, yaw and pitch.
++    return skull_point(sign*.69,-.10,.30)
+@@ -803 +805,4 @@
+-              oval(focus,v,.14,.23), PUPIL_GREEN)
++              # Lower the pupil within the iris, leaving the corneal
++              # highlight with the overhead light.
++              tuple(Point(pt.u+r*.08*math.sin(roll),pt.v-r*.08*math.cos(roll))
++                    for pt in oval(focus,v,.14,.23)), PUPIL_GREEN)

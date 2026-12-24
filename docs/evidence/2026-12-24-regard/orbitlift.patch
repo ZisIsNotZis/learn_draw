@@ -1,0 +1,7 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -656 +656,3 @@
+-    return skull_point(sign*.69,0,.30)
++    # Seat the orbital band above the ear line. Both eyes follow
++    # the same latitude through head tilt, yaw and pitch.
++    return skull_point(sign*.69,-.10,.30)

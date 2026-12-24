@@ -1,0 +1,28 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -636,0 +637,3 @@
++ORBIT_ARC = math.radians(20)  # latitude about the ear line
++
++
+@@ -646 +649,4 @@
+-        return skull_point(sign*math.cos(yaw),.09*c-z*s,z*c+.09*s)
++        # Move the widest part of the cheek with its orbital band.
++        # Keep the projected cheek tangent below the outer canthus.
++        level = .09 - .30*math.sin(ORBIT_ARC)
++        return skull_point(sign*math.cos(yaw),level*c-z*s,z*c+level*s)
+@@ -656 +662,4 @@
+-    return skull_point(sign*.69,0,.30)
++    # Seat the orbital band above the ear line along the
++    # sagittal arc, keeping its reach from the ear axis.
++    arc = ORBIT_ARC
++    return skull_point(sign*.69,-.30*math.sin(arc),.30*math.cos(arc))
+@@ -801,0 +811,5 @@
++        # Look down along the globe. Follow the far eye's inward
++        # lean, sharing its displacement in the projected frame.
++        if outward < 0:
++            lowered = eye(focus,v+.24)
++            look = lowered.u-px.u,lowered.v-px.v
+@@ -803 +817,2 @@
+-              oval(focus,v,.14,.23), PUPIL_GREEN)
++              tuple(Point(pt.u+look[0],pt.v+look[1])
++                    for pt in oval(focus,v,.14,.23)), PUPIL_GREEN)

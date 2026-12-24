@@ -1,0 +1,10 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -647 +647,6 @@
+-    return skull_point(0,1.32,.21),tangent(-1),skull_point(0,-1.57,.90),tangent(1)
++    # Carry the chin forward below the orbits. Keep the ear-to-chin
++    # distance fixed as the lower jaw swings out from under the skull.
++    reach = math.hypot(1.32,.21)
++    jaw = math.radians(20)
++    chin = skull_point(0,reach*math.cos(jaw),reach*math.sin(jaw))
++    return chin,tangent(-1),skull_point(0,-1.57,.90),tangent(1)

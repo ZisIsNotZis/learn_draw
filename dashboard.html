@@ -6,13 +6,13 @@
 #archive{padding:1.6em 0}#archive>details{border-bottom:1px solid #9daaa1}#archive>details>summary{padding:.35em 0}#archive section:last-child{border:0}summary:hover,summary:focus-visible{color:#983d24}
 #returnlight meter{appearance:none;background:#29354d;border:0;margin:.3rem 0 1rem}#returnlight meter::-webkit-meter-bar{background:#29354d;border:0;border-radius:0}#returnlight meter::-webkit-meter-optimum-value{background:#a8c4d4}#returnlight meter::-moz-meter-bar{background:#a8c4d4}
 </style>
-<header><b>learn_draw　/　绘画研究室</b><nav><a href="#gallery">小展</a><a href="#sleevewind">实验</a><a href="#archive">记录</a><a href="#road">路线</a></nav></header>
+<header><b>learn_draw　/　绘画研究室</b><nav><a href="#gallery">小展</a><a href="#regard">实验</a><a href="#archive">记录</a><a href="#road">路线</a></nav></header>
 <main>
-<section class="spread"><div><small>研究手记　·　2026 年 12 月 24 日</small>
+<section class="spread"><div><small>研究手记　·　2026 年 12 月 25 日</small>
 <h1>画出重量落在哪里</h1>
 <p>手提起壶，书页托住镜框。换个角度，谁在承重、谁挡住谁，还能一眼看清吗？</p>
 <p>我们从一幅动漫肖像学起，把画法写成可复用的 SVG 与 CSS。最终要合上参考，凭陌生题意独立作画，直至能组织星夜般复杂的光、节奏与空间。</p></div>
-<article><strong>人物关卡仍开放</strong><h2>坐姿能看出来吗？</h2><p>分开看原画和试稿，四位读者都把重心放在臀部附近。原画里的手臂可能撑住身体，试稿里的手臂看起来只是垂下。</p><a href="#saddle-study">沿裙边看承重点 ↓</a></article></section>
+<article><strong>人物关卡仍开放</strong><h2>她在往下看吗？</h2><p>遮住眼睛，两位读者都觉得新下颌稍接近原画。露出眼睛，意见开始分开。把瞳孔往下挪，会让她看起来更低垂吗？</p><a href="#regard">看四种眼神的对照结果 ↓</a></article></section>
 <section id="gallery"><small>01　/　已获小展认可</small><h2>三种支承</h2>
 <p>点图放大。三幅的主题都被读出，桶提梁具体如何扣住挂点仍不清楚。</p>
 <div class="gallery">
@@ -21,13 +21,26 @@
 <figure><a href='docs/evidence/2026-11-30-suspended/artwork.png'><img src='docs/evidence/2026-11-30-suspended/artwork.png' alt='挂钉承受空桶的重量'></a><figcaption><b>雨停以后</b>　挂钉承受空桶的重量</figcaption></figure>
 </div>
 <details><summary>如何复核这三幅画？</summary>隔离构建中，《暮前浇水》和《雨停以后》用 Python 3.11 通过复验。《借光》在 3.11 下 SVG 字节不同，按约定换用 3.14 后，两次独立构建的 SVG 与构造清单均逐字节吻合。<a href="docs/evidence/2026-11-30-r4-gallery/README.md">小展记录与复建入口</a></details></section>
-<section class="spread" id="whole-saddle"><div><small>02　/　整幅复评</small><h2>坐姿读出来了，神情还差在哪里？</h2>
+<section class="spread" id="regard"><div><small>02　/　头部与视线</small><h2>瞳点回到原处，眼神却变了</h2>
+<p>低头时，下巴原有的前伸量几乎被抵消。保持耳朵到下巴的距离，把下颌向前转，颏尖便随转头向左收。代价是嘴也被带向左侧。</p>
+<p>接着试了四种组合。抬高眼眶再下移瞳孔，绿色瞳点回到接近原画的高度，粉色虹膜却高了许多。看整张脸时，两位读者对哪种眼神最接近原画意见不一。</p>
+<p>暂留新下颌。下一轮让瞳孔和虹膜一起转动，检验上眼睑自然遮住虹膜时的神情。</p>
+<a href="docs/evidence/2026-12-24-regard/README.md">复核投影、失败构造与盲评 ↗</a></div>
+<article><strong>近眼中两块颜色的高度</strong>
+<svg viewBox="0 0 360 236" role="img" aria-label="原画中绿色瞳点比粉色区域中心高8.7个单位，抬眼眶并下移瞳点后只高1.5个单位">
+<g font-size="12" fill="currentColor"><circle cx="13" cy="17" r="5" fill="#287656"/><text x="24" y="21">绿色瞳点</text><circle cx="124" cy="17" r="5" fill="#c25778"/><text x="135" y="21">粉色区域中心</text>
+<text x="6" y="57">270</text><text x="6" y="117">280</text><text x="6" y="177">290</text></g>
+<path d="M34 53H350 M34 113H350 M34 173H350" stroke="currentColor" opacity=".18"/>
+<g text-anchor="middle" font-size="12" fill="currentColor">
+<path d="M61 84.2V136.4" stroke="#848780" stroke-width="2"/><circle cx="61" cy="84.2" r="4" fill="#287656"/><circle cx="61" cy="136.4" r="4" fill="#c25778"/><text x="61" y="197">原画</text><text x="61" y="218">8.7</text><path d="M125 92.0V140.6" stroke="#848780" stroke-width="2"/><circle cx="125" cy="92.0" r="4" fill="#287656"/><circle cx="125" cy="140.6" r="4" fill="#c25778"/><text x="125" y="197">新下颌</text><text x="125" y="218">8.1</text><path d="M189 129.2V139.4" stroke="#848780" stroke-width="2"/><circle cx="189" cy="129.2" r="4" fill="#287656"/><circle cx="189" cy="139.4" r="4" fill="#c25778"/><text x="189" y="197">降瞳点</text><text x="189" y="218">1.8</text><path d="M253 42.8V90.8" stroke="#848780" stroke-width="2"/><circle cx="253" cy="42.8" r="4" fill="#287656"/><circle cx="253" cy="90.8" r="4" fill="#c25778"/><text x="253" y="197">抬眼眶</text><text x="253" y="218">8.1</text><path d="M317 80.6V90.2" stroke="#848780" stroke-width="2"/><circle cx="317" cy="80.6" r="4" fill="#287656"/><circle cx="317" cy="90.2" r="4" fill="#c25778"/><text x="317" y="197">两者都改</text><text x="317" y="218">1.5</text></g></svg>
+<p>纵轴从画面上缘向下计。下排数字表示两块颜色中心的高度差，单位为原图像素。它能说明颜色如何相对移动，无法替读者判断神情。</p></article></section>
+<section class="spread" id="whole-saddle"><div><small>前序研究　/　整幅复评</small><h2>坐姿读出来了，神情还差在哪里？</h2>
 <p>两位读者都看出了手压在裙面前方，也都觉得人物没有原画那样低头垂眼。一位建议先看眼神，另一位更在意裙褶、飘带和背景旋尾在画面中段的穿插。</p>
 <p>下一步先看眉骨、眼眶、鼻尖和下巴的朝向，再看瞳孔。局部修改眼睑的旧实验没有稳定传达低垂的视线。</p></div>
 <article><strong>两位独立读者的平均分</strong><p>每项须达到 4 分，满分 5 分。身份、五官与手、风格与构图仍未达标。</p>
 <div style="display:grid;grid-template-columns:1fr 1fr;gap:.8em"><b>身份　3.5</b><span>人体　4.5</span><span>轮廓　5</span><b>五官与手　3.5</b><span>遮挡　5</span><b>风格与构图　3</b></div>
 <p>两次评审的读者和画稿都不同，分数变化不能单独归功于膝部调整。</p><a href="docs/evidence/2026-12-24-saddle/README.md">查看原图核验和逐项评分</a></article></section>
-<section class="spread" id="saddle-study"><div><small>本轮研究　/　近膝与衬里</small><h2>沿着裙边，从膝头走向腰带</h2>
+<section class="spread" id="saddle-study"><div><small>前序研究　/　近膝与衬里</small><h2>沿着裙边，从膝头走向腰带</h2>
 <p>只让布面下沉，裙边几乎变平。只翻起衬里，弧顶又过高。把两者合起来，近膝衬里先露出来，随后远侧裙面接过轮廓。</p>
 <svg viewBox="0 0 360 125" role="img" aria-label="五处实测高度的连线示意。原方案一路上升，新方案在膝头和腰带之间下沉。">
 <path d="M22 66 L132 50 L228 44 L283 36 L338 16" stroke="#958d81" stroke-width="2" stroke-dasharray="4 4" fill="none"/>
@@ -944,5 +957,5 @@
 </div>
 <section id="road"><small>03　/　路线与投入</small><h2>从临摹到独立创作</h2>
 <div class="gallery"><div><strong>当前 · 画清人物</strong><p>先看姿态、肩腕连接、服饰和表情能否读懂。保留旧稿，未过评审的试稿不展示。</p></div><div><b>下一步 · 改变姿势</b><p>换动作和视角后，接触点要跟着动，不能穿插，也要认得出同一个人。</p></div><div><b>终点 · 面对新题</b><p>凭意图完成原创插画。小品提供局部证据，封存题仍隔离，完整作品由本人评判。</p></div></div>
-<p>膝部研究的五份新稿各通过 11 项测试，每次约 176 至 195 秒。完成五次整图盲评、六次局部对照和两次独立单图观察。随后复用三份模型，按两种间距检查 15 种姿势。另有四次分组单图观察。整图评分首组核验未通过，换两位读者重新评画。当前无需协助，封存题须另行释放。</p></section>
+<p>头部研究复建了十份构造，五份在结构检查时淘汰。四份新稿各通过 11 项测试，每次约 174 至 203 秒。完成五次整图观察和八次局部对照。</p><p>膝部研究的五份新稿各通过 11 项测试，每次约 176 至 195 秒。完成五次整图盲评、六次局部对照和两次独立单图观察。随后复用三份模型，按两种间距检查 15 种姿势。另有四次分组单图观察。整图评分首组核验未通过，换两位读者重新评画。当前无需协助，封存题须另行释放。</p></section>
 </main><footer><a href="docs/project-status.md">证据索引</a><a href="docs/what-a-stranger-can-do.md">亲手改一次姿态</a><a href="#">返回顶部 ↑</a></footer></html>

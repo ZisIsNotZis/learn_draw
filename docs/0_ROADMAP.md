@@ -831,11 +831,20 @@ the study, possibly bracing in the teacher.
 
 The [whole saddleroll review](evidence/2026-12-24-saddle/README.md)
 gives A3.5 B4.5 C5 D3.5 E5 F3, no contest. Both saw overlap.
-Next separate the head inclination from eye direction. Compare the
-projected brow, orbital, nose and chin axes with the teacher, including
-the neck and hat as independent landmarks. Check what survives when
-the eye interiors are withheld from the read before changing a lid.
-Keep the simplified middle distance open as a separate composition issue.
+[Jaw and gaze](evidence/2026-12-24-regard/README.md) keeps jawturn
+as a working study. The earlier nod cancelled the chin's forward
+projection. Bringing it forward at fixed reach also moved the mouth
+slightly too far left. Both masked readers preferred the new jaw by
+a little. With eyes visible one chose it and the other tied both.
+Raising the orbital band needs the cheek tangent to follow. Keep
+templerise as control. Moving the pupil alone compresses the green
+to rose separation and did not give a stable expression preference.
+
+Next seat the iris and pupil as a unit behind the lids. Distinguish
+the projected globe from its visible opening before revisiting the
+old containment failures. Test the exposed crescent, iris contact,
+glint and pupil visibility through the head turns. Keep the simplified
+middle distance open as a separate composition issue.
 The whole-figure gate remains open.
 Use draw check with --ref image.jpg --pane 1024 outside
 the isolated build for likeness reviews. A draft-only read can test legibility but not likeness.

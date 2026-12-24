@@ -1,0 +1,8 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -803 +803,4 @@
+-              oval(focus,v,.14,.23), PUPIL_GREEN)
++              # Lower the pupil within the iris, leaving the corneal
++              # highlight with the overhead light.
++              tuple(Point(pt.u+r*.08*math.sin(roll),pt.v-r*.08*math.cos(roll))
++                    for pt in oval(focus,v,.14,.23)), PUPIL_GREEN)
