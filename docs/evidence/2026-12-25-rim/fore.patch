@@ -1,0 +1,7 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -1142,0 +1143 @@
++    # Keep this continuous temple fan in front of the whole eye, including the lid.
+@@ -1145 +1146 @@
+-                from_temple(.02,1.89)), .20*radius, .362, True)
++                from_temple(.02,1.89)), .20*radius, LASH_Z+BROW_STEP, True)

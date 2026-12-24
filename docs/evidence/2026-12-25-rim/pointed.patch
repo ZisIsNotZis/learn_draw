@@ -1,0 +1,23 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -826 +826,19 @@
+-        layer("eye", "sclera enclosed by the lids", .36, tuple(aperture(math.cos(i*math.tau/72),math.sin(i*math.tau/72)) for i in range(72)), EYE_WHITE)
++        # Span the globe between the nasal and temporal ends of the lash.
++        # Run from screen right to left below, then back along the vault.
++        nasal, temporal = (.08 if outward < 0 else .16), (.08 if outward < 0 else 0.)
++        a,b = (temporal,nasal) if outward>0 else (nasal,temporal)
++        def opening_point(i):
++            angle = math.pi*i/36
++            if i>36:
++                t = (i-36)/36
++                theta = math.pi*(1+b+t*(1-a-b))
++                return aperture(math.cos(theta),math.sin(theta))
++            u = math.cos(angle)
++            start,end = math.pi*a, math.pi*b
++            # Bring the lower lid to the corners while leaving the centre low.
++            t = (1-u)/2
++            x = (1-t)*math.cos(start)-t*math.cos(end)
++            baseline = -(1-t)*math.sin(start)-t*math.sin(end)
++            v = baseline+(1-baseline)*math.sin(angle)*1.
++            return aperture(x,v)
++        layer("eye", "white between the lid returns", .36, tuple(opening_point(i) for i in range(72)), EYE_WHITE)

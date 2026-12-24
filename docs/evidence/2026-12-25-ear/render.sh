@@ -9,6 +9,8 @@ py=$PWD/.venv/bin/python
 export CHROME_HEADLESS_SHELL=$(echo ~/.cache/ms-playwright/chromium-*/chrome-linux*/chrome)
 mkdir -p "$1"
 x=$(realpath "$1")/$2
+rim=
+case $2 in pointed|bowed|wrap|limbus|wrapink|fore) rim=$2; set -- "$1" arch ;; esac
 study=$2
 bash "$d/replay.sh" "$x" softcoil --prepare-only >"$x.log"
 # All cuff studies inherit the same seated figure.
@@ -55,6 +57,7 @@ case $study in incline|settle|bothsoft) patch -p1 -d "$x" <"docs/evidence/2026-1
 case $study in arch|tuckline|quietarch)
   for change in settle "$study"; do patch -p1 -d "$x" <"docs/evidence/2026-12-25-lids/$change.patch"; done ;;
 esac
+if [[ -n $rim ]]; then bash docs/evidence/2026-12-25-rim/apply.sh "$x" "$rim"; fi
 w=docs/evidence/2026-12-25-fork
 case $variant in fork|flaretip|whisper) patch -p1 -d "$x" <"$w/fork.patch" ;; esac
 case $variant in flaretip|whisper) patch -p1 -d "$x" <"$w/$variant.patch" ;; esac

@@ -1,0 +1,5 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -842 +842 @@
+-            v = baseline+(1-baseline)*math.sin(angle)*1.
++            v = baseline+(1-baseline)*math.sin(angle)*math.sin(angle)

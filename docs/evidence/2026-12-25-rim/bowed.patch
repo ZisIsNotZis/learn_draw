@@ -1,0 +1,5 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -828 +828 @@
+-        nasal, temporal = (.08 if outward < 0 else .16), (.08 if outward < 0 else 0.)
++        nasal, temporal = 0.,0.

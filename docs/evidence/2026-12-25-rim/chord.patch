@@ -1,0 +1,11 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -843 +843,7 @@
+-            return aperture(x,v)
++            # Carry the lower rim across the projected chord. The eye's
++            # cheek shear would otherwise drag the arc toward the nose.
++            right = aperture(math.cos(start),-math.sin(start))
++            left = aperture(-math.cos(end),-math.sin(end))
++            at = aperture(x,v)
++            shift = (1-t)*right.u+t*left.u-at.u
++            return Point(at.u+shift,at.v-shift*math.tan(roll))

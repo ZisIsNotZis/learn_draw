@@ -1,0 +1,19 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -871,2 +871,9 @@
+
++        # The dark limbal ring belongs to the blue pigment. Its ends
++        # disappear under the lids and behind the returning rose light.
++        owner = "A-iris-"+side
++        border = parts[owner].outline
++        lines.append(("A-limbus-"+side, owner, "free_edge",
++                      flat_mark(border+border[:1], .365), EYE_DARK))
++
+         # Arc parameter runs from inside to outside on both eyes. Upper ink
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/assemble_full.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/assemble_full.py
+@@ -168,2 +168,4 @@
+         bound = name == "A-blouse-placket" or (owner.startswith("A-collar-") and line_class == "hem")
++        # Clip the full pen footprint to the depth-visible blue iris.
++        bound = bound or name.startswith("A-limbus-")
+         if bound:

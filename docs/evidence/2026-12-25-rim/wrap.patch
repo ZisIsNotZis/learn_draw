@@ -1,0 +1,15 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -848,2 +848,3 @@
+-            shift = (1-t)*right.u+t*left.u-at.u
+-            return Point(at.u+shift,at.v-shift*math.tan(roll))
++            c,s = math.cos(roll),math.sin(roll)
++            shift = ((1-t)*right.u+t*left.u-at.u)*c-((1-t)*right.v+t*left.v-at.v)*s
++            return Point(at.u+shift*c,at.v-shift*s)
+@@ -857,0 +859,6 @@
++            if outward<0 and 0<i<36:
++                # Wrap the cheek under the projected arc. Taper the
++                # return into the far corners with the globe.
++                edge = aperture(u,1.37*v)
++                width = ry*(.18-.14*outward*span)*1.37*v
++                return Point(edge.u-width*math.cos(roll),edge.v+width*math.sin(roll))

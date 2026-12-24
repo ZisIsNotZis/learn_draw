@@ -976,9 +976,15 @@ finds no stable gaze difference in neutral reads at eye, head or whole
 scale. More pitch and lower lashes do not settle expression. Closing
 from above moves the fixed pupil higher within the opening. Keep arch
 for the separated brow and settle for comparison. Both whole readers
-still see round eyes. Check whether exposed sclera extends past the lash
-ends and how the lower rim turns into each corner. Preserve the observed
-pale intervals. Composition also remains below the gate.
+still see round eyes. [Joining the corners](evidence/2026-12-25-rim/README.md)
+at the lash ends preserves two pale flanks in pointed and wrap.
+Two enlarged readers prefer the inked wrap in the line comparison.
+The moving lower rim revealed a far temple fan between eye layers.
+Keep fore for the continuous lock above the eye and arch as control.
+Whole comparisons remain inconclusive. Pause eye changes. Composition
+remains below the gate. The mint swell changes across as well as down
+the teacher. Separate wash direction from the mass boundary by keeping
+the figure and field paths fixed in the first comparison.
 The whole-figure gate remains open.
 Use draw check with --ref image.jpg --pane 1024 outside
 the isolated build for likeness reviews. A draft-only read can test legibility but not likeness.
