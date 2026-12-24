@@ -964,8 +964,9 @@ mass and separates two tips over real sleeve cloth across eleven turns.
 Keep fork as a local construction. Enlarged preferences split between
 fork and hidden. Interior ink has no reliable winner. The wider opening
 splits too early despite weak whole support. All three reports flag the
-bow tail. Separate sheet coverage from edge ink across the blouse before
-changing its hang.
+bow tail. Blue accounts for 39.5% of visible ribbon in the report window.
+All bow ink there covers at most 13% of the fill area. Identify which
+tail hides which blouse folds before changing its hang.
 The whole-figure gate remains open.
 Use draw check with --ref image.jpg --pane 1024 outside
 the isolated build for likeness reviews. A draft-only read can test legibility but not likeness.

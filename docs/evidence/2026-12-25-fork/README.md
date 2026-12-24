@@ -90,3 +90,19 @@ for v in fork flaretip whisper; do
 done
 cmp "$r"/{fork,whisper}.seam
 ```
+
+## Follow the diagonal back to its support
+
+Run `"$py" -B "$o/ribbon.py" "$r/fork/$p/artwork.svg"` after the replay.
+Within [544,672) squared, quarter-unit scan integration gives 2220.87 blue,
+3349.06 rose and 54.68 darker rose before ink. Total 5624.61 agrees with
+the region count. Unit steps give 5622.51. The perceived blue diagonal
+accounts for only about 39.5% of this visible bow surface.
+
+For each round stroke, include whole segments whose boxes intersect the
+square expanded by the pen radius. A connected sweep adds at most width
+times length after its initial disk. Even summing overlaps and including
+the left turn gives under 724 square units. Ink can affect apparent weight
+but removing it cannot reveal the layers behind opaque fill. This does
+not establish which folds lie underneath. Separate the two ends of the
+strip and test their depth against the blouse before changing the pose.
