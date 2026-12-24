@@ -1,11 +1,16 @@
 """Locate the apparent extra limb among opaque surfaces, before ink and light."""
 from source.full import figure as f,assemble_full
 from itertools import groupby
+import sys
 faces=assemble_full.scene_faces(f.build())
-for row in (620,675,750,825,850,875,900,975,1023):
+# Diagnostic only. Inspect the next surface without changing the drawing.
+drop = sys.argv.pop(1).split("=",1)[1] if sys.argv[1:2] and sys.argv[1].startswith("--omit=") else None
+rows = tuple(map(int,sys.argv[1:])) or (620,675,750,825,850,875,900,975,1023)
+for row in rows:
     y=f.HEIGHT-row-.5
     front={}
     for tri,_,name in faces:
+        if name==drop: continue
         points=[]
         for a,b in zip(tri,tri[1:]+tri[:1]):
             if min(a[1],b[1])<=y<max(a[1],b[1]):
@@ -19,5 +24,5 @@ for row in (620,675,750,825,850,875,900,975,1023):
                 front[x]=max(front.get(x,(-1e9,'')),(v,name))
     for name,group in groupby(range(0,1024),lambda x:front.get(x,(0,''))[1]):
         xs=list(group)
-        if name and xs[-1]>=760:
+        if name and (len(sys.argv)>1 or xs[-1]>=760):
             print(row,xs[0],xs[-1],name)

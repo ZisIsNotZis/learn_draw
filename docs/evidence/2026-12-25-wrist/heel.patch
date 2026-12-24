@@ -1,0 +1,12 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -2262,6 +2262,9 @@
+     def edge_at(y):
+         t = (y-HEIGHT+a[1])/(a[1]-b[1])
+         return a[0]+t*(b[0]-a[0]),a[2]+t*(b[2]-a[2])
++    # Set the heel of the palm over the selvedge. Let the forearm
++    # follow the wrist while the fingers keep their purchase.
++    wx = edge_at(wy)[0]+.79*r
+     wrist_z = edge_at(wy)[1]+.035
+     wrist = row(wx,wy,wrist_z,.79*r,.1)
+     # Cross sections rotate at the elbow. Recede in open space on the way to the hip.

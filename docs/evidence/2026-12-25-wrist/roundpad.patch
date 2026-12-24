@@ -1,0 +1,19 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -2306,4 +2306,16 @@
+              row(wx-.75*r,wy+1.64*r,wrist_z-.012,.32*r,.1)[::4],
+              row(wx-.20*r,wy+2.34*r,wrist_z-.018,.14*r,-.85)[::4]]
++    # Round the thumb around the cloth. Both banks leave their
++    # shared palm edge and bend together toward the index.
++    root, bend, tip = thumb
++    thumb = []
++    for j in range(13):
++        t = j/12
++        section = []
++        for a,b,c in zip(root,bend,tip):
++            control = tuple(2*y-(x+z)/2 for x,y,z in zip(a,b,c))
++            section.append(tuple((1-t)**2*x+2*t*(1-t)*y+t*t*z
++                                 for x,y,z in zip(a,control,c)))
++        thumb.append(tuple(section))
+     flesh("A-thumb","thumb resting on the near face of the skirt",thumb,tip=True)
+     return result, marks

@@ -11,5 +11,5 @@ for pair in "${@:3}"; do
         cp "$x/$f.png" "$y/"
         cmp "$x/$f.png" "$y/$f.png"
     done
-    scripts/draw compare image.jpg "$x/draft-fullres.png" --region 550,130,310,300 --zoom 2 -o "$y/06.png"
+    scripts/draw compare image.jpg "$x/draft-fullres.png" --region "${DRAW_REGION:-550,130,310,300}" --zoom 2 -o "$y/06.png"
 done

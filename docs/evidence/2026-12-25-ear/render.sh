@@ -9,6 +9,8 @@ py=$PWD/.venv/bin/python
 export CHROME_HEADLESS_SHELL=$(echo ~/.cache/ms-playwright/chromium-*/chrome-linux*/chrome)
 mkdir -p "$1"
 x=$(realpath "$1")/$2
+wriststudy=
+case $2 in heel|roundpad|cupped) wriststudy=$2; set -- "$1" winglap ;; esac
 cheekturn=
 case $2 in bevel|drape|nestcurl) cheekturn=$2; set -- "$1" winglap ;; esac
 headframe=
@@ -85,6 +87,8 @@ if [[ -n $lapedge ]]; then patch -p1 -d "$x" <docs/evidence/2026-12-25-lapedge/f
 if [[ -n $headframe ]]; then patch -p1 -d "$x" <docs/evidence/2026-12-25-headframe/$headframe.patch; fi
 case $cheekturn in bevel|nestcurl) patch -p1 -d "$x" <docs/evidence/2026-12-25-cheekturn/bevel.patch ;; esac
 case $cheekturn in drape|nestcurl) patch -p1 -d "$x" <docs/evidence/2026-12-25-cheekturn/drape.patch ;; esac
+case $wriststudy in heel|cupped) patch -p1 -d "$x" <docs/evidence/2026-12-25-wrist/heel.patch ;; esac
+case $wriststudy in roundpad|cupped) patch -p1 -d "$x" <docs/evidence/2026-12-25-wrist/roundpad.patch ;; esac
 w=docs/evidence/2026-12-25-fork
 case $variant in fork|flaretip|whisper) patch -p1 -d "$x" <"$w/fork.patch" ;; esac
 case $variant in flaretip|whisper) patch -p1 -d "$x" <"$w/$variant.patch" ;; esac

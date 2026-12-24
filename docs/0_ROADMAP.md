@@ -1021,9 +1021,16 @@ between its banks. Both local comparisons include winglap among
 their first choices and both whole reads tie. Keep winglap. Its
 whole review gives A4 B4.5 C4 D3.5 E4.5 F4 after rechecking a
 perceived extra limb against the sleeve and hand. No axis contested.
-One reader finds the hand angular and contact unclear. Check wrist
-turn, thumb opposition and skirt contact with and without the
-forearm before revisiting the earlier finger and cloth controls.
+One reader finds the hand angular and contact unclear. The
+[wrist study](evidence/2026-12-25-wrist/README.md) keeps roundpad
+for the thumb and winglap as control. Both local readers preferred
+the rounded pair. Moving the wrist loses palm coverage and joins
+thumb ink to the skirt. Whole reads tie. Roundpad scores A4 B4 C4
+D3.5 E4.5 F4 with no contested axis. Pause hand changes. Both readers
+prioritise the dark lap. At y780 its missing right span lies behind
+the bound facing, the left behind both facing and cream fold.
+Test exposure of the upper train at fixed hand and lower silhouette
+before moving the whole lap.
 The whole-figure gate remains open.
 Use draw check with --ref image.jpg --pane 1024 outside
 the isolated build for likeness reviews. A draft-only read can test legibility but not likeness.
