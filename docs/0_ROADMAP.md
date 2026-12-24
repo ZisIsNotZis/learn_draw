@@ -958,9 +958,14 @@ work. [Lowering the rear fall](evidence/2026-12-25-taper/README.md)
 overlaps the cuff throughout eleven chest turns. Narrowing the sheet
 instead widens the opening. Both enlarged depth reads prefer hidden
 for the exposed puff but it loses the broad blue shoulder overlap.
-Keep droop for the rear path and hidden for sleeve exposure. Test
-a fork in the front lock above the cuff, preserving the shared root,
-arm outline and unbroken shoulder mass before the tips separate.
+Keep droop for the rear path and hidden for sleeve exposure. The
+[fork study](evidence/2026-12-25-fork/README.md) keeps one shoulder
+mass and separates two tips over real sleeve cloth across eleven turns.
+Keep fork as a local construction. Enlarged preferences split between
+fork and hidden. Interior ink has no reliable winner. The wider opening
+splits too early despite weak whole support. All three reports flag the
+bow tail. Separate sheet coverage from edge ink across the blouse before
+changing its hang.
 The whole-figure gate remains open.
 Use draw check with --ref image.jpg --pane 1024 outside
 the isolated build for likeness reviews. A draft-only read can test legibility but not likeness.

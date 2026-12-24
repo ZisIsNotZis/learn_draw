@@ -1,0 +1,55 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -1061,0 +1062,49 @@
++        if label == "underlock":
++            # The front sweep divides just below the shoulder crown.
++            # The long daughter keeps the guide, the short one lifts off the puff.
++            fork = count//4-1
++            guide = count//2
++            stop = count//3+1
++            left,right = sections[fork]
++            breadth = math.dist(left,right)
++            def across(a,b,t):
++                return tuple(x+t*(y-x) for x,y in zip(a,b))
++            seam = across(left,right,.6)
++            long = sections[:fork]+[(left,seam)]
++            short = [(seam,right)]
++            for i in range(fork+1,guide):
++                a,b = sections[i]
++                u = (i-fork)/(guide-fork)
++                swing = .34*breadth*math.sin(math.pi*u)
++                # Wind bows the longer lock out, away from the shorter tip.
++                def lift(p):
++                    return (p[0]+swing,p[1],p[2])
++                long.append((lift(a),lift(across(a,b,.6+.4*u))))
++                if i<=stop:
++                    v = (i-fork)/(stop-fork)
++                    # Taper in the direction of the inherited cross-section.
++                    inset = .28*breadth*v*v
++                    tip = (b[0]-inset,b[1],b[2])
++                    short.append((across(tip,(a[0]-inset,a[1],a[2]),.4*(1-.97*v)),tip))
++            long.extend(sections[guide:])
++            # Split the two triangles directly above the fork to give
++            # each daughter a complete shared edge on the parent.
++            class BranchedLock(SheetPart):
++                def faces(self):
++                    faces = super().faces()
++                    p,q = self.grid[fork-1]
++                    faces[2*fork-1:2*fork] = [
++                        ((p,seam,right),self.front_fill,self.name),
++                        ((p,right,q),self.front_fill,self.name)]
++                    return faces
++            out[name] = BranchedLock(name,intent,HAIR_LIT,HAIR_LIT,tuple(long))
++            spur = name+"-tip"
++            out[spur] = SheetPart(spur,"short tip over the gathered sleeve",
++                                  HAIR_LIT,HAIR_LIT,tuple(short))
++            # Follow free edges only. Leave both root seams uninked.
++            for owner,side,rows,col in ((name,"outer",long,0),(name,"inner",long[fork:],1),
++                                         (name,"root",sections[:fork+1],1),
++                                         (spur,"outer",short,0),(spur,"inner",short,1)):
++                marks.append((owner+"-"+side,owner,"hair_edge",
++                              tuple(row[col] for row in rows),HAIR_INK))
++            return long
+@@ -2326 +2375 @@
+-    "hair-locks": (["A-hair-lock-left", "A-hair-lock-right","A-hair-underlock"],
++    "hair-locks": (["A-hair-lock-left", "A-hair-lock-right","A-hair-underlock", "A-hair-underlock-tip"],

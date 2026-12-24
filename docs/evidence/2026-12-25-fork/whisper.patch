@@ -1,0 +1,10 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -1104,2 +1104,2 @@
+-            # Follow free edges only. Leave both root seams uninked.
+-            for owner,side,rows,col in ((name,"outer",long,0),(name,"inner",long[fork:],1),
++            # Let the white sleeve separate the tips without a second pair of outlines.
++            for owner,side,rows,col in ((name,"outer",long,0),(name,"inner",long[guide:],1),
+@@ -1107 +1107 @@
+-                                         (spur,"outer",short,0),(spur,"inner",short,1)):
++                                         (spur,"inner",short,1)):

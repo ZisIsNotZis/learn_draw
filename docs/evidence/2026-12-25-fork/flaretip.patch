@@ -1,0 +1,14 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -1065 +1065 @@
+-            fork = count//4-1
++            fork = count//4-3
+@@ -1067 +1067 @@
+-            stop = count//3+1
++            stop = count//3
+@@ -1078 +1078 @@
+-                swing = .34*breadth*math.sin(math.pi*u)
++                swing = .55*breadth*math.sin(math.pi*u)
+@@ -1086 +1086 @@
+-                    inset = .28*breadth*v*v
++                    inset = .18*breadth*v*v

@@ -33,18 +33,18 @@ def measure(yaw):
     scene=f.build()
     faces=assemble_full.scene_faces(scene)
     if yaw==31:
-        print('other surfaces',sha256(repr([t for t in faces if t[2]!=key]).encode()).hexdigest())
+        print('other surfaces',sha256(repr([t for t in faces if t[2] not in (key,key+"-tip")]).encode()).hexdigest())
     lock=scene['parts'][key].grid
     frame=bbox([p for t,_,n in faces if n in targets for p in t])
     nearby=[t for t in faces if overlaps(frame,bbox(t[0]))]
-    plain=areas([t for t in nearby if t[2]!=key])
+    plain=areas([t for t in nearby if t[2] not in (key,key+"-tip")])
     lit=areas(nearby)
     lost=[plain[n]-lit[n] for n in targets]
     oc=Occluders(faces)
     marks={n:(k,p) for n,_,k,_,p in assemble_full.mark_geometry(scene)}
     k,outline=marks['A-arm-side-1']
     runs=visible_runs_of_mark(outline,oc)
-    edges=[marks[key+suffix][1] for suffix in ("-inner","-outer")]
+    edges=[path for name,(_,path) in marks.items() if name.startswith(key+"-")]
     arm=densify(outline)
     # Use the first visible arm station through the wrist, including
     # any interrupted length, to detect a strand crossing through the arm.
