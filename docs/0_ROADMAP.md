@@ -942,9 +942,16 @@ change independently at fixed body landmarks. Both whole readers tie
 the four-way comparison. A broader waist pleat also fails to improve
 the seated turn consistently. Stop interior pleat edits. At x540 two
 dark runs in the teacher fall on different supports in crest. At x620
-and 660 the lower arc starts beyond the facing. Compare a turned border
-of finite material width with a separate border carried by the train,
-preserving the pale return. Check their motion over the raised knee.
+and 660 the lower arc starts beyond the facing. [Splitting the border across two supports](evidence/2026-12-25-border/README.md)
+recovers two dark arcs at x540 and 580. Pairedge retains a light interval
+through fifteen knee positions but exposes mint front where the teacher
+has cool blue. The free-leaf stripe instead consumes the side inset.
+Keep pairedge for sections only. Whole comparisons remain inconclusive.
+In separate single-image reads both readers each of the teacher, crest
+and pairedge described sitting. Test whether a single turned border can
+close at the knee and reopen around a true reverse on the hanging side.
+Keep the earlier opening near x450. Avoid inferring trunk angle from the
+paired pose complaints alone.
 The whole-figure gate remains open.
 Use draw check with --ref image.jpg --pane 1024 outside
 the isolated build for likeness reviews. A draft-only read can test legibility but not likeness.

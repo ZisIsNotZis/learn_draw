@@ -1,0 +1,56 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -1672,0 +1673,53 @@
++# A woven navy stripe travels with the cloth. Neither leaf adds depth.
++BORDER_BLUE = "#334767"
++
++
++class BoundReturn(SheetPart):
++    """Bind the outer half of the upturned leaf, on both sides."""
++    def faces(self):
++        first = (len(self.grid)-1) - (len(self.grid)-1)//4
++        start = first*2*(len(self.grid[0])-1)
++        return [(tri,BORDER_BLUE if k>=start else fill,name)
++                for k,(tri,fill,name) in enumerate(super().faces())]
++
++
++class BoundTrain(SheetPart):
++    """A scalloped border sewn from the knee thread to the hip selvedge."""
++    def dye(self, i, j):
++        # Hang one shallow arch between the tuck root and the side seam.
++        t = (j-KNEE_THREAD)/(TRAIN_COLS-KNEE_THREAD)
++        sag = (FALL/2)*4*t*(1-t)
++        return i-KNEE_ROOT-sag
++
++    def faces(self):
++        # Cut only in material space. Every new point stays on its parent plane.
++        def divide(poly,level):
++            low,high = [],[]
++            for (a,u),(b,v) in zip(poly,poly[1:]+poly[:1]):
++                if u<=level: low.append((a,u))
++                if u>=level: high.append((a,u))
++                if min(u,v)<level<max(u,v):
++                    left,right = (a,b) if u<v else (b,a)
++                    t = (level-min(u,v))/abs(v-u)
++                    knot = tuple(x+(y-x)*t for x,y in zip(left,right))
++                    low.append((knot,level))
++                    high.append((knot,level))
++            return low,high
++
++        out = []
++        for k,(tri,fill,name) in enumerate(super().faces()):
++            i,j = divmod(k//2,TRAIN_COLS)
++            if j<KNEE_THREAD:
++                out.append((tri,fill,name))
++                continue
++            corners = [(i,j),(i+1,j),(i+1,j+1),(i,j+1)]
++            del corners[1 if k%2 else 3]
++            poly = [(p,self.dye(*ij)) for p,ij in zip(tri,corners)]
++            top,rest = divide(poly,-.75)
++            stripe,bottom = divide(rest,.75)
++            for ring,colour in ((top,fill),(stripe,BORDER_BLUE),(bottom,fill)):
++                for a in range(1,len(ring)-1):
++                    out.append(((ring[0][0],ring[a][0],ring[a+1][0]),colour,name))
++        return out
++
++

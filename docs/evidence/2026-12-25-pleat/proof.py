@@ -16,7 +16,8 @@ def measure(dx,dy):
     with patch.dict(f.LAYOUT,lap_supports=(far,(x+dx,y+dy),hip)):
         parts=f.build()["parts"]
         train=parts["A-skirt-teal"]
-        cloth=train.faces()
+        # Grid indexing here follows the parent cells before any pigment splits.
+        cloth=f.SheetPart.faces(train) if "--parents" in sys.argv else train.faces()
         neighbors=f.lower_parts().keys()-{train.name}
         faces=cloth+[face for key in sorted(neighbors) for face in parts[key].faces()]
         vertices=np.array([tri for tri,_,_ in faces])

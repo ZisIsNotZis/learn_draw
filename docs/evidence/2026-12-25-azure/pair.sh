@@ -9,6 +9,8 @@ case "$shifted" in
   rail) pairs=(recede:1044 tuck:1048 insert:1052 crest:1053) ;;
   bias) pairs=(crest:1053 spill:1056 bias:1057 confluence:1058) ;;
   wedge) pairs=(crest:1053 bias:1057 wedge:1061) ;;
+  border) pairs=(crest:1053 lipband:1064 trainband:1065 twobands:1066) ;;
+  seat) pairs=(crest:1053 trainband:1065 seatband:1069 pairedge:1070) ;;
   *) exit 1 ;;
 esac
 for pair in "${pairs[@]}"; do

@@ -1,0 +1,7 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -1958,2 +1958,2 @@
+-        "A-skirt-teal": lap_sheet("A-skirt-teal", "deep skirt carried over both knees",
+-                                 train_point, "#29546a", rows, TRAIN_COLS),
++        "A-skirt-teal": BoundTrain(**vars(lap_sheet("A-skirt-teal", "deep skirt carried over both knees",
++                                 train_point, "#29546a", rows, TRAIN_COLS))),
