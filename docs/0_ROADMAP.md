@@ -1003,9 +1003,14 @@ in the teacher. The interval is absent in the draft. [The far wing](evidence/202
 restores teal at y680 but the pale facing covers it too early near
 the lap. Opening the falling bow covers more arm and adds blue high
 on the strip. Whole reads tie. Retain waistwing as a study and
-seaglass as control. Trace the cream edge from the waist onto the
-lap. Check whether it is the same material edge across the turn
-before changing the folded surface or the shoulder.
+seaglass as control. [Following the edge](evidence/2026-12-25-lapedge/README.md)
+from far arm to facing reveals a shared turn with the train.
+Both local readers favour winglap for its longer teal return. Whole
+reads tie. Keep winglap for that junction and shortloop as whole
+control. Right-side crops retain a near-vertical torso in the teacher.
+All four draft readers saw a largely frontal face. Compare head
+direction with and without the surrounding hat and shoulder cues
+before adjusting body lean or individual features.
 The whole-figure gate remains open.
 Use draw check with --ref image.jpg --pane 1024 outside
 the isolated build for likeness reviews. A draft-only read can test legibility but not likeness.

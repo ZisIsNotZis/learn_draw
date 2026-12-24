@@ -1,0 +1,7 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -1611,2 +1611,4 @@
+     # the lift for the thickness of the gathered cloth.
++    # Let the far hip fall before the cloth spreads across the knee.
++    t = 1-(1-t)**2
+     return x,y-.75*t*t*(3-2*t)*rise,z

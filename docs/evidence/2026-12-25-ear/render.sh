@@ -9,6 +9,8 @@ py=$PWD/.venv/bin/python
 export CHROME_HEADLESS_SHELL=$(echo ~/.cache/ms-playwright/chromium-*/chrome-linux*/chrome)
 mkdir -p "$1"
 x=$(realpath "$1")/$2
+lapedge=
+case $2 in earlylap) lapedge=1; set -- "$1" seaglass ;; winglap) lapedge=1; set -- "$1" waistwing ;; esac
 farwing=
 case $2 in waistwing|openfall|openwing) farwing=$2; set -- "$1" seaglass ;; esac
 grasp=
@@ -75,6 +77,7 @@ case $grasp in noarc|pairplain) patch -p1 -d "$x" <"$graspdir/noarc.patch" ;; es
 wingdir=docs/evidence/2026-12-25-farwing
 case $farwing in waistwing|openwing) patch -p1 -d "$x" <"$wingdir/wing.patch" ;; esac
 case $farwing in openfall|openwing) patch -p1 -d "$x" <"$wingdir/open.patch" ;; esac
+if [[ -n $lapedge ]]; then patch -p1 -d "$x" <docs/evidence/2026-12-25-lapedge/fall.patch; fi
 w=docs/evidence/2026-12-25-fork
 case $variant in fork|flaretip|whisper) patch -p1 -d "$x" <"$w/fork.patch" ;; esac
 case $variant in flaretip|whisper) patch -p1 -d "$x" <"$w/$variant.patch" ;; esac
