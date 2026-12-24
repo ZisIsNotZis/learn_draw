@@ -913,8 +913,10 @@ pose. The [broader return](evidence/2026-12-25-coil/README.md) clears
 nine poses with neighbouring section limits. Local radius alone fails
 six. Keep softcoil for the opening and longcoil for shape comparison.
 The teacher has separate cream and pink islands beside the cheek. Only
-cream appears in the new studies. Test ear versus shaded inner hair
-under the new curl with neutral ownership across turns before colour.
+cream appears in the new studies. [Matched material samples](evidence/2026-12-25-ear/README.md)
+hit the front of the rear sheet. At 32/4 about half would slide outside
+the shared ear rim. Test attached ear shadow against softcoil, isolating
+the rim stroke. A moving reflection remains possible.
 The whole-figure gate remains open.
 Use draw check with --ref image.jpg --pane 1024 outside
 the isolated build for likeness reviews. A draft-only read can test legibility but not likeness.
