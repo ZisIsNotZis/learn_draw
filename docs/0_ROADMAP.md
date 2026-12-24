@@ -592,9 +592,12 @@ preserved the whole waist and both arm regions. All four readers identified
 the seated reference, yet the draft still looks upright. Narrow trim exposes
 more blue facing and deeper valley strokes survive the warm light. Neither
 change establishes the pose. Keep liningwidth and balance as line controls.
-Trace the waist-to-lap transition next. Locate the roots of the gathers and
-the loaded hip relative to the lower belt rim. Test how the cloth turns there
-before changing its tension marks.
+The [gather study](evidence/2026-12-24-gathers/README.md) seated both tucks
+in the apron itself. All three body-crop readers identified a seated figure.
+Whole-frame readers still find the skirt flat and the blouse boxy. Keep banks
+and wrapbelt as controls. Check how the blouse ends either side of the placket.
+Test a free folded edge in front of the belt while preserving the sleeve seats
+and knee supports. Infer no pocket or fastener from a crease alone.
 No exposed leg belongs here (B5).
 The whole-figure gate remains open.
 Use draw check with --ref image.jpg --pane 1024 outside

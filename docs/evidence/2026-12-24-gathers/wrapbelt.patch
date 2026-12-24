@@ -1,0 +1,7 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -913,0 +914,4 @@
++    # The belt dips over the lap. Gather the blouse toward the near hip,
++    # leaving its lower rim freer to bow around the seated pelvis.
++    fullness = math.sin(math.pi*v)
++    y += r*(.07+.035*drop)*fullness*(.65+.7*v)

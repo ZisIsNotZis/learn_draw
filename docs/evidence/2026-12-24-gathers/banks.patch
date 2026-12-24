@@ -1,0 +1,9 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -1361 +1361,5 @@
+-    ] + falls
++    ] + falls + [
++        # The bank facing the hanging loop catches a narrow contact line.
++        (name+"-bank",name,"fold_edge",tuple(row[-1] for row in parts[name].grid),FOLD_INK)
++        for name,_,_,_ in TUCKS
++    ]

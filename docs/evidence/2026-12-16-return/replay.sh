@@ -21,6 +21,10 @@ done
 # The main sequence follows the cloth and face studies. The depth and
 # tone controls stop after a single change to their respective parent.
 target=${2:-fold}
+# Keep the independent line controls separate from their combined descendants.
+both=(edging/binding edging/creaseweight)
+folds=(gathers/inset gathers/banks gathers/wrapbelt)
+later=()
 case "$target" in
     rest) stop=axis ;;
     shade) stop=train ;;
@@ -29,7 +33,15 @@ case "$target" in
     regard) stop=lower ;;
     slim) stop=flow ;;
     flight) stop=slim ;;
-    binding|creaseweight|balance) stop=liningwidth ;;
+    binding|creaseweight) stop=liningwidth; later=("edging/$target") ;;
+    balance) stop=liningwidth; later=("${both[@]}") ;;
+    inset|banks|wrapbelt)
+        stop=liningwidth
+        later=("${both[@]}")
+        for edit in "${folds[@]}"; do
+            later+=("$edit")
+            if [[ ${edit#*/} == "$target" ]]; then break; fi
+        done ;;
     *) stop=$target ;;
 esac
 steps=(return/light knee/knee knee/bound axis/axis flank/flank fringe/swept
@@ -56,14 +68,9 @@ case "$target" in
     shadeonly) apply_study look/lower ;;
     slim) apply_study quill/slim ;;
 esac
-# Cross the two line policies independently on the same supported cloth.
-edging=$here/../2026-12-24-edging
-case "$target" in
-    binding|balance) patch --batch --fuzz=0 -d "$out" -p1 < "$edging/binding.patch" ;;
-esac
-case "$target" in
-    creaseweight|balance) patch --batch --fuzz=0 -d "$out" -p1 < "$edging/creaseweight.patch" ;;
-esac
+for edit in "${later[@]}"; do
+    patch --batch --fuzz=0 -d "$out" -p1 < "$here/../2026-12-24-$edit.patch"
+done
 cd "$out"
 export PYTHONDONTWRITEBYTECODE=1
 for check in "$here/../2026-12-16-shoulder/contacts.py" "$here/../2026-12-16-gaze/containment.py" "$here/../2026-12-16-wind/proof.py" "$here/../2026-12-16-gesture/proof.py" "$here/proof.py" "$here/../2026-12-16-hand/proof.py" "$here/../2026-12-16-field/proof.py" "$here/../2026-12-16-throat/proof.py" "$hat/proof.py" "$tie/proof.py" "$skirt_check"; do

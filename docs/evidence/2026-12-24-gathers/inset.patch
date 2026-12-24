@@ -1,0 +1,74 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -1208,0 +1209,55 @@
++# Each tuck takes two material columns of the apron. Its root is gathered
++# into the belt and its valley dies out before the hanging panel turns.
++TUCKS = (("A-fold-mint", "long gather over the thigh", 36, 36),
++         ("A-fold-shadow", "short gather beside the hip", 52, 24))
++
++
++class Apron(SheetPart):
++    """The two turned strips own their cells, sharing the same boundary vertices."""
++    def faces(self):
++        cols = len(self.grid[0])-1
++        result = []
++        for index, face in enumerate(super().faces()):
++            i,j = divmod(index//2,cols)
++            if not any(i < stop and col-1 <= j <= col for _,_,col,stop in TUCKS):
++                result.append(face)
++        return result
++
++
++def gathered_apron():
++    # Fan each half-row between fixed outer edges and the pleat banks.
++    # The closing nip reopens gradually in the uncreased hanging cloth.
++    rows,cols = 56,64
++    grid = []
++    for i in range(rows+1):
++        knots = [(0,0.)]
++        for _,_,col,stop in TUCKS:
++            t = min(1.,i/stop)
++            release = max(0.,(i-stop)/(rows-stop))
++            half = 3*(1-t)+.15*t+(.85*release)
++            knots.extend(((col-1,col-half),(col,col),(col+1,col+half)))
++        knots.append((cols,float(cols)))
++        # Keep the existing pull lines and the outer roll fixed.
++        knots.extend((j,float(j)) for j in (30,42,48,58))
++        knots.sort()
++        row = []
++        for j in range(cols+1):
++            (a,u),(b,v) = next((l,r) for l,r in zip(knots,knots[1:]) if l[0]<=j<=r[0])
++            s = (u+(v-u)*(j-a)/(b-a))/cols
++            x,y,z = spread_over_knees(apron_point(i/rows,s))
++            for _,_,col,stop in TUCKS:
++                if j==col and i<stop:
++                    z -= .005*(1-i/stop)
++            row.append((x,y,z))
++        grid.append(tuple(row))
++    grid = tuple(grid)
++    panel = Apron(name="A-skirt-front",intent="light apron rolling over the near knee",
++                  grid=grid,front_fill=MINT,back_fill=MINT)
++    parts = {panel.name:panel}
++    for name,intent,col,stop in TUCKS:
++        strip = tuple(row[col-1:col+2] for row in grid[:stop+1])
++        parts[name] = SheetPart(name=name,intent=intent,grid=strip,
++                                front_fill=PALE_BLUE,back_fill=PALE_BLUE)
++    return parts
++
++
+@@ -1223,6 +1277,0 @@
+-    def pleat(t, s, base, length):
+-        # Pinch a wedge at its outer end, retaining a narrow nonzero seam.
+-        u = t * length
+-        v = base + .042 * t + .055 * (1 - .98*t) * s
+-        return on_lap(u, v, .026)
+-
+@@ -1232,2 +1281 @@
+-        "A-skirt-front": lap_sheet("A-skirt-front", "light apron rolling over the near knee",
+-                                   apron_point, MINT, 56, 64, drape=spread_over_knees),
++        **gathered_apron(),
+@@ -1236,4 +1283,0 @@
+-        "A-fold-mint": lap_sheet("A-fold-mint", "sky reflected inside the gathered fold",
+-                                 lambda t,s: pleat(t,s,.68,.89), PALE_BLUE, 5, 2),
+-        "A-fold-shadow": lap_sheet("A-fold-shadow", "second tapered tuck at the belt",
+-                                   lambda t,s: pleat(t,s,.84,.56), PALE_BLUE, 5, 2),
