@@ -1,0 +1,10 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -638,3 +637,0 @@
+-            # In the turned face each orbit narrows toward the chin. The
+-            # far meridian leans more steeply than the near one.
+-            x -= outward*ry*v*(.18-.14*outward*span)
+@@ -641,0 +639,3 @@
++            # Keep the brow on the skull. The eye turns inward below the
++            # upper lash, with the stronger slope on the far cheek.
++            x -= outward*max(0.,y+.55*ry)*(.18-.14*outward*span)

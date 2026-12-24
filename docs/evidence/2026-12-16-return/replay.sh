@@ -23,7 +23,8 @@ done
 target=${2:-fold}
 # Keep the independent line controls separate from their combined descendants.
 both=(edging/binding edging/creaseweight)
-folds=(gathers/inset gathers/banks gathers/wrapbelt blousing/pool blousing/glide blousing/turnedge rib/rib rib/sternum lean/lean lean/swing sash/sash sash/hollow)
+through_swing=(gathers/inset gathers/banks gathers/wrapbelt blousing/pool blousing/glide blousing/turnedge rib/rib rib/sternum lean/lean lean/swing)
+folds=("${through_swing[@]}" sash/sash sash/hollow)
 later=()
 case "$target" in
     rest) stop=axis ;;
@@ -35,6 +36,10 @@ case "$target" in
     flight) stop=slim ;;
     binding|creaseweight) stop=liningwidth; later=("edging/$target") ;;
     balance) stop=liningwidth; later=("${both[@]}") ;;
+    aperture) stop=liningwidth; later=("${both[@]}" "${through_swing[@]}" orbit/aperture) ;;
+    canthus) stop=liningwidth; later=("${both[@]}" "${through_swing[@]}" orbit/aperture orbit/canthus) ;;
+    meridian) stop=liningwidth; later=("${both[@]}" "${through_swing[@]}" orbit/aperture orbit/canthus orbit/meridian) ;;
+    hinge) stop=liningwidth; later=("${both[@]}" "${through_swing[@]}" orbit/aperture orbit/canthus orbit/meridian orbit/hinge) ;;
     inset|banks|wrapbelt|pool|glide|turnedge|rib|sternum|lean|swing|sash|hollow)
         stop=liningwidth
         later=("${both[@]}")

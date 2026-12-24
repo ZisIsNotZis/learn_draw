@@ -1,0 +1,6 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -637,0 +638,3 @@
++            # In the turned face each orbit narrows toward the chin. The
++            # far meridian leans more steeply than the near one.
++            x -= outward*ry*v*(.18-.14*outward*span)

@@ -1,0 +1,19 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -665 +665 @@
+-        # swells towards the outer corner, ending in one swept tapered flick.
++        # broadens over the iris and turns down with the outer corner.
+@@ -671,2 +671,4 @@
+-            # The upper lid descends across the globe between fixed corners.
+-            drop = .45*math.sin(math.pi*t)**2
++            # The near lid rolls down toward the temple. The far lid
++            # already descends toward the nose in the turned projection.
++            arc = math.sin(math.pi*t)
++            drop = .45*arc**2 + (.19*u*arc if outward>0 else 0.)
+@@ -675 +677 @@
+-            width = .05 + .28*math.sin(math.pi*.79*t)
++            width = .08 + .29*math.sin(math.pi*.79*t)
+@@ -678 +680,2 @@
+-        tip = eye(1.23*outward, -.59)
++        # Turn the last tuft under the thick outer edge.
++        tip = eye(1.19*outward, -.12)

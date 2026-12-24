@@ -609,9 +609,12 @@ Keep both. The [waist study](evidence/2026-12-24-sash/README.md) found that
 the existing background bank already covers 16 of the 20 sampled positions.
 The reference has a separate edge and a short interior stroke. A gathered
 sash is plausible but unconfirmed. Retain those controls separately.
-Return to swing for the face. Check how much of each eye remains visible
-under the lids and fringe relative to the exposed cheek. Distinguish small
-orbits from occlusion before changing iris detail or expression.
+The [eye study](evidence/2026-12-24-orbit/README.md) returned to swing.
+Hair hid little of the eye openings. Both paired readers leaned toward hinge,
+one weakly, yet both still found the head too upright. Keep hinge as the
+supported orbital control. Test head pitch around the ear line separately
+from gaze. Track the cheek tangencies, jaw-to-neck join, temple locks and
+hat seat. Compare the face and full composition before adding iris detail.
 No exposed leg belongs here (B5).
 The whole-figure gate remains open.
 Use draw check with --ref image.jpg --pane 1024 outside

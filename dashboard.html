@@ -5,13 +5,13 @@
 *{box-sizing:border-box}body{margin:auto;padding:0 5vw 5em;max-width:1250px;background:#faf7ef;color:#183b3b;font:16px/1.8 system-ui,sans-serif}header,footer{display:flex;gap:1em;justify-content:space-between;flex-wrap:wrap;padding:1em 0;border-bottom:1px solid #9daaa1}a{color:inherit;text-underline-offset:5px}strong,small{color:#983d24}h1,h2{font-family:serif;line-height:1.24;margin:.45em 0}h1{font-size:clamp(36px,5vw,68px)}h2{font-size:30px}h3,p{margin:.5em 0}section{padding:2em 0;border-bottom:1px solid #9daaa1}.spread,.gallery{display:grid;gap:2em;grid-template-columns:1.2fr 1fr;align-items:center}.gallery{grid-template-columns:repeat(3,1fr);gap:1em;align-items:start}article{padding:1.4em;background:#e3ebe3;border-left:4px solid #42766a}figure{margin:0}img{display:block;width:100%;aspect-ratio:4/3;object-fit:contain;background:#eae5d9}figcaption{padding:.5em 0}summary{cursor:pointer;font-weight:bold}details{padding:.7em 0}nav{display:flex;gap:1em}small{letter-spacing:.1em}ol{padding-left:1.4em}li{padding:.25em 0}@media(max-width:740px){.spread,.gallery{grid-template-columns:1fr;gap:1em}section{padding:1.6em 0}}
 #archive{padding:1.6em 0}#archive>details{border-bottom:1px solid #9daaa1}#archive>details>summary{padding:.35em 0}#archive section:last-child{border:0}summary:hover,summary:focus-visible{color:#983d24}
 </style>
-<header><b>learn_draw　/　绘画研究室</b><nav><a href="#gallery">小展</a><a href="#sash">实验</a><a href="#archive">记录</a><a href="#road">路线</a></nav></header>
+<header><b>learn_draw　/　绘画研究室</b><nav><a href="#gallery">小展</a><a href="#orbit">实验</a><a href="#archive">记录</a><a href="#road">路线</a></nav></header>
 <main>
 <section class="spread"><div><small>研究手记　·　2026 年 12 月 24 日</small>
 <h1>画出重量落在哪里</h1>
 <p>手提起壶，书页托住镜框。换个角度，谁在承重、谁挡住谁，还能一眼看清吗？</p>
 <p>我们从一幅动漫肖像学起，把画法写成可复用的 SVG 与 CSS。最终要合上参考，凭陌生题意独立作画，直至能组织星夜般复杂的光、节奏与空间。</p></div>
-<article><strong>人物关卡仍开放</strong><h2>腰边的蓝绿属于谁？</h2><p>前臂与腰之间露出一块蓝绿，原画里还有一道短线。背景波峰和腰后束布都能解释这片颜色。读者尚未认出确定的物件。</p><a href="#sash">看遮挡关系如何变化 ↓</a></article></section>
+<article><strong>人物关卡仍开放</strong><h2>目光朝左下，头还朝前</h2><p>把眼睛纵向拉开，读者仍觉得像正视。让眼轴从睫毛下方向内收，两位读者开始倾向修正版，其中一位把握很低。两人都觉得头抬得太直。</p><a href="#orbit">看眼睛被挡住了多少 ↓</a></article></section>
 <section id="gallery"><small>01　/　已获小展认可</small><h2>三种支承</h2>
 <p>点图放大。三幅的主题都被读出，桶提梁具体如何扣住挂点仍不清楚。</p>
 <div class="gallery">
@@ -20,7 +20,18 @@
 <figure><a href='docs/evidence/2026-11-30-suspended/artwork.png'><img src='docs/evidence/2026-11-30-suspended/artwork.png' alt='挂钉承受空桶的重量'></a><figcaption><b>雨停以后</b>　挂钉承受空桶的重量</figcaption></figure>
 </div>
 <details><summary>如何复核这三幅画？</summary>隔离构建中，《暮前浇水》和《雨停以后》用 Python 3.11 通过复验。《借光》在 3.11 下 SVG 字节不同，按约定换用 3.14 后，两次独立构建的 SVG 与构造清单均逐字节吻合。<a href="docs/evidence/2026-11-30-r4-gallery/README.md">小展记录与复建入口</a></details></section>
-<section class="spread" id="sash"><div><small>02　/　腰侧的遮挡</small><h2>同一片颜色，两种画法</h2>
+<section class="spread" id="orbit"><div><small>02　/　目光与表情</small><h2>刘海挡住了多少？</h2>
+<p>先看旧稿。暂时拿掉眼睛里的颜色，量出完整眼形。眼皮和睫毛盖住约 14%，发束又挡住远眼的 1.5%、近眼的 3.2%。瞳孔和高光仍然可见。</p>
+<p>第三稿的远眉越过了脸边，恰巧被头发挡住。第四稿让眉毛留在眉骨上，九组角度下都没发现越界。接下来固定眼部画法，让整颗头围绕双耳连线低下去，检查下巴、脖子和帽子是否还接得上。</p>
+<a href="docs/evidence/2026-12-24-orbit/README.md">查看四版眼部实验和读者判断 ↗</a></div>
+<article><strong>旧稿 · 每只眼的面积分配</strong>
+<svg viewBox="0 0 360 168" width="100%" role="img" aria-label="远眼露出84.1%，近眼露出82.4%，发束各挡住1.5%和3.2%" fill="currentColor">
+<!-- 每行按各自完整眼形归一，青色可见，玫红为眼睑和睫毛，深蓝为头发 -->
+<g id="far-eye-share"><text x="0" y="25">远眼　露出 84.1%</text><rect y="38" width="336" height="20" fill="#304c69"/><rect y="38" width="330.9" height="20" fill="#bd526f"/><rect y="38" width="282.4" height="20" fill="#348a80"/></g>
+<g id="near-eye-share"><text x="0" y="90">近眼　露出 82.4%</text><rect y="103" width="336" height="20" fill="#304c69"/><rect y="103" width="325.2" height="20" fill="#bd526f"/><rect y="103" width="276.7" height="20" fill="#348a80"/></g>
+<text x="0" y="154" fill="#236e66">■ 可见</text><text x="93" y="154" fill="#a93e5b">■ 眼睑与睫毛</text><text x="250" y="154" fill="#304c69">■ 发束</text></svg>
+<p>每条都代表一只完整的眼睛。面积按填色轮廓计算，未计墨线与光效。</p></article></section>
+<section class="spread" id="sash"><div><small>前序研究　/　腰侧的遮挡</small><h2>同一片颜色，两种画法</h2>
 <p>在腰边取 20 个位置。旧稿里没有人物表面经过这些点，背景的蓝绿色波峰却已覆盖其中 16 个。把一片束布放在腰带后面，同样的 16 个位置就由布面遮住。</p>
 <p>有人更喜欢旧稿，有人更喜欢带内褶的布面。两人看的组合不同，都没认定这是什么。保留实验稿，下一步回到未加束布的版本，检查眼睛被眼睑和刘海挡住了多少。</p>
 <a href="docs/evidence/2026-12-24-sash/README.md">查看原画线索与对照结果 ↗</a></div>
@@ -573,5 +584,5 @@
 </div>
 <section id="road"><small>03　/　路线与投入</small><h2>从临摹到独立创作</h2>
 <div class="gallery"><div><strong>当前 · 画清人物</strong><p>先看姿态、肩腕连接、服饰和表情能否读懂。保留旧稿，未过评审的试稿不展示。</p></div><div><b>下一步 · 改变姿势</b><p>换动作和视角后，接触点要跟着动，不能穿插，也要认得出同一个人。</p></div><div><b>终点 · 面对新题</b><p>凭意图完成原创插画。小品提供局部证据，封存题仍隔离，完整作品由本人评判。</p></div></div>
-<p>本轮在本地 CPU 上隔离重建两版整图，每版 11 项测试分别耗时约 235 和 245 秒。每版检查九组姿态，另做两次原画辨认、两次整图盲读和两次局部对照。当前无需协助，封存题须另行释放。</p></section>
+<p>本轮在本地 CPU 上隔离重建四版整图，每版 11 项测试用时约 170–181 秒。另做九组头部角度检查、四次整图盲读和五次面部对照。当前无需协助，封存题须另行释放。</p></section>
 </main><footer><a href="docs/project-status.md">证据索引</a><a href="docs/what-a-stranger-can-do.md">亲手改一次姿态</a><a href="#">返回顶部 ↑</a></footer></html>
