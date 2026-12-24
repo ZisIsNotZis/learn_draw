@@ -1,0 +1,19 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -1258,4 +1258,12 @@
+-    t = min(1.,max(0.,(pin-x)/(pin-near[0])))
+-    # Free cloth drifts a third of the inter-knee span. Ease the bias
+-    # across the thigh so both sides of the sewn fold stay together.
+-    return suspended((x-(near[0]-far[0])/3*t*t*(3-2*t),y,z))
++    # Seat the lifted material station on the moving knee. Fan the
++    # outer corner with uniform strain between the three fixed points.
++    corner = compress(apron_point(1,0))[0]
++    lift = compress(apron_point(1,APRON_KNEE))[0]
++    def fraction(a,b):
++        t = min(1.,max(0.,(x-a)/(b-a)))
++        return t
++    fan = -(near[0]-far[0])/3
++    hold = near[0]-lift
++    drift = (fan+(hold-fan)*fraction(corner,lift)
++             if x<lift else hold*(1-fraction(lift,pin)))
++    return suspended((x+drift,y,z))

@@ -658,8 +658,15 @@ reader could rank the four crops. The combined figure still suggested
 sitting or kneeling and the arm still read as a leg. Keep cufflip as
 control. The binding crest projects 67 units left of the near knee.
 Removing lateral spread moves it 20 units right of the knee but also
-retracts the far edge by 94. Separate knee support from far-edge spread,
-then distinguish the contour from folds radiating out of the waist.
+retracts the far edge by 94. The [moving knee study](evidence/2026-12-24-knee/README.md)
+found that the crest moved left as the knee moved right. Holding a material
+station on the knee and preserving half the rise before suspension restored
+rightward motion through 25 poses. Keep threadseat for structural work.
+It keeps the pull on one thread and reproduces the reviewed seatloft SVG
+at rest. Readers weakly preferred that support but still confused the arm
+with a leg and the skirt with trousers. Test the rose foreground separately
+from the doubled facing contour. The mesh report omits the final light
+overlay crossing the second crop.
 No exposed leg belongs here (B5).
 The whole-figure gate remains open.
 Use draw check with --ref image.jpg --pane 1024 outside

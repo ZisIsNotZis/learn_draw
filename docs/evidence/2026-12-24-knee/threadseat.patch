@@ -1,0 +1,11 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -1504,4 +1504,4 @@
+-        # Follow the thread above the lifted binding into the waist.
+-        # Release it before the turn to leave the crown unmarked.
+-        for j, stop in ((max(range(len(apron[-1])//4),
+-                             key=lambda k:apron[-1][2*k][1]), 13), (24, 9))
++        # Keep the pull on the first paired thread on the hip side
++        # of the lifted station. Leave the crown itself unmarked.
++        for j, stop in ((round(APRON_KNEE*(len(apron[-1])-1)/2)+1, 13),
++                        (24, 9))

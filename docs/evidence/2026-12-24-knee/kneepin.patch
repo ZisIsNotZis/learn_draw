@@ -1,0 +1,12 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -1257,4 +1257,5 @@
+-    pin = belt(0,.58)[0]
+-    t = min(1.,max(0.,(pin-x)/(pin-near[0])))
+-    # Free cloth drifts a third of the inter-knee span. Ease the bias
+-    # across the thigh so both sides of the sewn fold stay together.
++    # The near knee holds the cloth. Only the loose span beyond it
++    # fans out, reaching full width one third of a knee span away.
++    reach = (near[0]-far[0])/3
++    t = min(1.,max(0.,(near[0]-x)/reach))
++    # Ease the bias across both sides of the sewn fold.

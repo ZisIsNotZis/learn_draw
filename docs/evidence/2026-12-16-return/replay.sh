@@ -36,7 +36,7 @@ case "$target" in
     flight) stop=slim ;;
     binding|creaseweight) stop=liningwidth; later=("edging/$target") ;;
     balance) stop=liningwidth; later=("${both[@]}") ;;
-    aperture|canthus|meridian|hinge|nod|nodaxis|cleft|ringlet|earseat|nape|yoke|dropwing|lapel|anchored|sailor|boundwing|rollarc|lowroll|turnsilk|bluefold|notch|sweepcuff|elbow|cuffshade|slip|drapehand|foldshade|cufflip|frontaxis|laploop|hang|bearing)
+    aperture|canthus|meridian|hinge|nod|nodaxis|cleft|ringlet|earseat|nape|yoke|dropwing|lapel|anchored|sailor|boundwing|rollarc|lowroll|turnsilk|bluefold|notch|sweepcuff|elbow|cuffshade|slip|drapehand|foldshade|cufflip|frontaxis|laploop|hang|bearing|kneepin|kneepull|kneeseat|kneelock|kneespan|loft|seatloft|threadseat)
         stop=liningwidth
         later=("${both[@]}" "${through_swing[@]}")
         for edit in orbit/aperture orbit/canthus orbit/meridian orbit/hinge pitch/nod; do
@@ -65,8 +65,13 @@ case "$target" in
             slip) later+=(pitch/cleft ringlet/ringlet nape/nape nape/yoke wings/dropwing wings/sailor wings/boundwing roll/rollarc roll/turnsilk roll/bluefold tips/notch tips/sweepcuff tips/elbow tips/cuffshade palm/slip) ;;
             drapehand) later+=(pitch/cleft ringlet/ringlet nape/nape nape/yoke wings/dropwing wings/sailor wings/boundwing roll/rollarc roll/turnsilk roll/bluefold tips/notch tips/sweepcuff tips/elbow tips/cuffshade palm/slip palm/drapehand) ;;
             foldshade) later+=(pitch/cleft ringlet/ringlet nape/nape nape/yoke wings/dropwing wings/sailor wings/boundwing roll/rollarc roll/turnsilk roll/bluefold tips/notch tips/sweepcuff tips/elbow tips/cuffshade palm/slip palm/drapehand palm/foldshade) ;;
-            cufflip|frontaxis|laploop|hang|bearing) later+=(pitch/cleft ringlet/ringlet nape/nape nape/yoke wings/dropwing wings/sailor wings/boundwing roll/rollarc roll/turnsilk roll/bluefold tips/notch tips/sweepcuff tips/elbow tips/cuffshade palm/slip palm/drapehand palm/foldshade palm/cufflip)
+            cufflip|frontaxis|laploop|hang|bearing|kneepin|kneepull|kneeseat|kneelock|kneespan|loft|seatloft|threadseat) later+=(pitch/cleft ringlet/ringlet nape/nape nape/yoke wings/dropwing wings/sailor wings/boundwing roll/rollarc roll/turnsilk roll/bluefold tips/notch tips/sweepcuff tips/elbow tips/cuffshade palm/slip palm/drapehand palm/foldshade palm/cufflip)
                 case "$target" in
+                    loft) later+=(knee/loft knee/kneepull) ;;
+                    seatloft) later+=(knee/loft knee/kneelock knee/kneepull) ;;
+                    threadseat) later+=(knee/loft knee/kneelock knee/kneepull knee/threadseat) ;;
+                    kneepin|kneepull|kneelock|kneespan) later+=("knee/$target") ;;
+                    kneeseat) later+=(knee/kneepin knee/kneepull) ;;
                     frontaxis|laploop|hang) later+=("bearing/$target") ;;
                     bearing) later+=(bearing/frontaxis bearing/hang) ;;
                 esac ;;
@@ -108,6 +113,8 @@ esac
 for edit in "${later[@]}"; do
     patch --batch --fuzz=0 -d "$out" -p1 < "$here/../2026-12-24-$edit.patch"
 done
+# Later studies provide their own pose-specific checks before rendering.
+if [[ ${3:-} == --prepare-only ]]; then exit 0; fi
 cd "$out"
 export PYTHONDONTWRITEBYTECODE=1
 for check in "$here/../2026-12-16-shoulder/contacts.py" "$here/../2026-12-16-gaze/containment.py" "$here/../2026-12-16-wind/proof.py" "$here/../2026-12-16-gesture/proof.py" "$here/proof.py" "$here/../2026-12-16-hand/proof.py" "$here/../2026-12-16-field/proof.py" "$here/../2026-12-16-throat/proof.py" "$hat/proof.py" "$tie/proof.py" "$skirt_check"; do

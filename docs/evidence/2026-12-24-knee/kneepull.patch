@@ -1,0 +1,8 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -1495 +1495,4 @@
+-        for j, stop in ((10, 12), (24, 9))
++        # Follow the thread above the lifted binding into the waist.
++        # Release it before the turn to leave the crown unmarked.
++        for j, stop in ((max(range(len(apron[-1])//4),
++                             key=lambda k:apron[-1][2*k][1]), 13), (24, 9))
