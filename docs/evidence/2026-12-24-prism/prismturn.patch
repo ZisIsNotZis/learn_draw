@@ -1,0 +1,12 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -464,0 +465,9 @@
++    # Anchor colour travel to the outward fold rather than the chord
++    # joining the two off-axis ends. Amber runs across the bottom bank.
++    left = min(rose["rim"],key=lambda p:p[0])
++    foot = max((p for p in rose["rim"] if p[1]<HEIGHT),key=lambda p:p[0])
++    rose["axis"] = left,foot
++    # The turquoise current cools the wrist and turns green below it,
++    # even where its lower bend doubles back toward the left.
++    start,end = mint["axis"]
++    mint["axis"] = start,(start[0],end[1])

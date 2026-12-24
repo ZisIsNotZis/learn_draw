@@ -763,14 +763,20 @@ tips. The lower arc left the frame entirely near its outside turn.
 Keep quillarc for continuity and a finer upper crest, with windeye as
 control. Neither reader could rank the final pair. Stop curl edits.
 
-Next trace the foreground across the lap and hand. At y=990 the
-warm light falls short of the teacher's amber patch. The mint light
-misses a green rise at x642–713. Another green interval begins at
-x800. Inspect the pink arc near the fingers and the colour changes
-where the lights intersect. Test the paths and their overlap separately,
-holding the figure fixed. Earlier returnlight variants held axes fixed.
-Check the full seated gesture independently. The seated pose and
-downcast expression remain unresolved.
+[The foreground study](evidence/2026-12-24-prism/README.md)
+restores the separate green rise, warm exit and pink arc. Keep
+prismturn for those crossings and quillarc as control. Two readers
+split over the paths and the gradient test had no clear preference.
+One standalone read of prismboth suggested sitting but could not
+establish support. Stop foreground edits.
+
+Next test the uninked free edge of the dark skirt beside the hand.
+The palm covers cloth and the index passes behind it at nine hip
+positions, yet two readers could not establish contact. The arm and
+hand interrupt the projected edge from (797,825) to (825,868).
+Check the teacher and test a continuous material edge clipped by depth,
+with and without the new lights. Verify stroke clearance and movement
+at the fingers, then read the whole pose without prompting.
 Neither earlier rubric
 panel passed all sight checks. The largest connected mint field in
 cuffguide ends at x=717, y=383–385.

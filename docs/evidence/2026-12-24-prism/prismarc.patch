@@ -1,0 +1,25 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -399 +399 @@
+-    """Two translucent currents turn in opposite directions in front of the lap."""
++    """Camera-plane lights cross in front of the lap, independent of the sitter."""
+@@ -433 +433,18 @@
+-    return rose,mint
++    # A rose glint wheels under the hand. Its taper follows the
++    # angle of the turn, letting the broad mint light show through.
++    radius = .061*WIDTH
++    centre = (.868*WIDTH,.958*HEIGHT)
++    def return_edge(side):
++        points = []
++        for i in range(65):
++            t = i/64
++            angle = math.pi*(1.59-1.28*t)
++            spread = radius*(.025+.16*math.sin(math.pi*t)**2)
++            r = radius+side*spread
++            points.append((centre[0]+r*math.cos(angle),centre[1]+r*math.sin(angle)))
++        return points
++    halo = dict(name="A-rose-return",intent="pink rim turning amber where the currents cross",
++                rim=return_edge(1)+return_edge(-1)[::-1],
++                axis=((centre[0],centre[1]-radius),(centre[0],centre[1]+radius)),
++                stops=((0,"#a83350"),(.48,"#aa3b57"),(1,"#d98356")))
++    return rose,mint,halo
