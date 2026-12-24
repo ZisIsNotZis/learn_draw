@@ -813,11 +813,18 @@ for the landed apron, with thighturn as the order control. The upper
 pull prevents sampled inversions under both orders. Readers tied the
 viable variants. One solitary reader saw sitting, one was uncertain.
 
-Next locate the saddle between the navy turn and the belt. The far
-facing still owns the entire upper boundary. Test whether a separate
-near-knee roll can rise from the apron binding and occlude the facing
-before the beltward climb. Check the actual support mesh, both
-silhouettes and the transverse crease before adding any interior ink.
+The [knee roll](evidence/2026-12-24-saddle/README.md) changes
+the upper silhouette by depth. In saddleroll the lining rises over
+the near knee and the far facing takes over toward the belt. The
+crease junction drops seven units. Readers still disagree about
+support. Retain fanseat as control. Dyeing one or two rows gave
+no consistent preference. At x475 the cool screen covers the
+entire single row.
+
+Next test whether the roll follows the knee as the leg moves.
+Compare the exposed crest and hollow against the moving support,
+including the handoff to the far facing. Separate the effect of
+the cool screen before inferring binding width from colour.
 The whole-figure gate remains open.
 Use draw check with --ref image.jpg --pane 1024 outside
 the isolated build for likeness reviews. A draft-only read can test legibility but not likeness.

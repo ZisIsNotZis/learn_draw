@@ -1,0 +1,14 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -1383,0 +1384,8 @@
++    # A shallow hollow takes up slack between the raised roll and
++    # the pull from the belt. Fade the load before the hanging seam.
++    pin = belt(0,.58)[0]
++    distance = (x-near[0])/(pin-near[0])
++    if abs(distance)<1:
++        offset = HEIGHT-y-near[1]
++        weight = (1-distance**2)**2*math.exp(-(max(0.,offset)/(.17*span))**2)
++        y -= .062*span*weight
+@@ -1385 +1393 @@
+-        return point
++        return x,y,z

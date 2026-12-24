@@ -1,0 +1,18 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -1506,0 +1507,12 @@
++class BoundFacing(SheetPart):
++    """Navy binding sewn to the returning lip, following both faces of the turn."""
++    def faces(self):
++        # The binding travels a fixed fraction of the material return.
++        # Its projected width opens with the fold and narrows in the nip.
++        strips = (len(self.grid)-1)//2-1
++        rows = strips*1//6
++        first = (len(self.grid)-1-rows)*2*(len(self.grid[0])-1)
++        return [(tri,CUFF_NAVY if i>=first else dye,name)
++                for i,(tri,dye,name) in enumerate(super().faces())]
++
++
+@@ -1543 +1555 @@
+-    return SheetPart(name="A-underskirt",intent="facing lifting back over its hanging side",
++    return BoundFacing(name="A-underskirt",intent="facing lifting back over its hanging side",
