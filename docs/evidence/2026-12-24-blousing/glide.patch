@@ -1,0 +1,36 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -993,15 +993,21 @@
+     # The loose fronts begin on the same seam as the fitted lining.
+     # Keep a channel for the facing as it turns with the chest.
+-    centre = round(24*front(.875))
++    centre = 24*front(.875)
++    # Snap numerical residue only. A duplicate knot gives a zero-area face.
++    if abs(centre-round(centre)) < 1e-10:
++        centre = round(centre)
+     for side,start,end,sag in (("far",centre-4,centre-1,.16),
+                                ("near",centre+2,centre+7,.38)):
++        # Include every crossed grid knot so the whole seam stays on cloth.
++        cols = [start,*range(math.floor(start)+1,math.ceil(end)),end]
+         def loose(t,w):
+-            col = start+round(w*(end-start))
++            col = cols[round(w*(len(cols)-1))]
++            w = (col-start)/(end-start)
+             if t == 0:
+-                return cloth.grid[12][col]
+-            x,y,z = cloth.grid[14][col]
++                return on_shirt(.75,col/24)
++            x,y,z = on_shirt(.875,col/24)
+             wave = math.sin(math.pi*w)
+             if t <= .5:
+-                a = cloth.grid[12][col]
++                a = on_shirt(.75,col/24)
+                 return tuple(p+(q-p)*2*t for p,q in zip(a,(x,y,.34+.006*wave)))
+             # More fabric hangs beside the near hip. Turn up at the corners.
+@@ -1010,5 +1016,5 @@
+                          zip((x,y,.34+.006*wave),(bx,HEIGHT-by,.336+.008*wave)))
+         flap = cloth_sheet("A-blouse-fall-"+side,"loose "+side+" front over belt",
+-                           loose,CREAM,8,end-start)
++                           loose,CREAM,8,len(cols)-1)
+         parts[flap.name] = flap
+         # Follow the two turned edges and the free hem in one stroke.

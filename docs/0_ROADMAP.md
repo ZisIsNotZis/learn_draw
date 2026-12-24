@@ -595,9 +595,13 @@ change establishes the pose. Keep liningwidth and balance as line controls.
 The [gather study](evidence/2026-12-24-gathers/README.md) seated both tucks
 in the apron itself. All three body-crop readers identified a seated figure.
 Whole-frame readers still find the skirt flat and the blouse boxy. Keep banks
-and wrapbelt as controls. Check how the blouse ends either side of the placket.
-Test a free folded edge in front of the belt while preserving the sleeve seats
-and knee supports. Infer no pocket or fastener from a crease alone.
+and wrapbelt as controls. The [loose fronts](evidence/2026-12-24-blousing/README.md)
+clear the belt, yet their heavy rims read as loops and thin rims leave the
+attachment unclear. Keep glide and turnedge as ink controls. At three turns
+the blouse middle still recedes behind its side chord halfway down the chest.
+Separate the hollow at the collar from the cloth turning over the rib cage.
+Hold side seams and belt fixed, project the opening with the chest, and check
+sleeve, ribbon and loose-front contacts before judging the whole figure.
 No exposed leg belongs here (B5).
 The whole-figure gate remains open.
 Use draw check with --ref image.jpg --pane 1024 outside

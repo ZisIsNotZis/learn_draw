@@ -1,0 +1,32 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -992,0 +993,25 @@
++    # The loose fronts begin on the same seam as the fitted lining.
++    # Keep a channel for the facing as it turns with the chest.
++    centre = round(24*front(.875))
++    for side,start,end,sag in (("far",centre-4,centre-1,.16),
++                               ("near",centre+2,centre+7,.38)):
++        def loose(t,w):
++            col = start+round(w*(end-start))
++            if t == 0:
++                return cloth.grid[12][col]
++            x,y,z = cloth.grid[14][col]
++            wave = math.sin(math.pi*w)
++            if t <= .5:
++                a = cloth.grid[12][col]
++                return tuple(p+(q-p)*2*t for p,q in zip(a,(x,y,.34+.006*wave)))
++            # More fabric hangs beside the near hip. Turn up at the corners.
++            bx,by = belt(.02+.96*col/24,.1+sag*wave)
++            return tuple(p+(q-p)*(2*t-1) for p,q in
++                         zip((x,y,.34+.006*wave),(bx,HEIGHT-by,.336+.008*wave)))
++        flap = cloth_sheet("A-blouse-fall-"+side,"loose "+side+" front over belt",
++                           loose,CREAM,8,end-start)
++        parts[flap.name] = flap
++        # Follow the two turned edges and the free hem in one stroke.
++        rim = tuple(row[0] for row in flap.grid)+flap.grid[-1][1:]+tuple(
++            row[-1] for row in flap.grid[-2::-1])
++        lines.append((flap.name+"-rim",flap.name,"hem",rim,FOLD_INK))
+@@ -1577 +1602,2 @@
+-    "bodice": (["A-bodice-upper"], "one blouse seated between both sleeves"),
++    "bodice": (["A-bodice-upper", "A-blouse-fall-far", "A-blouse-fall-near"],
++               "fitted blouse and loose fronts above the belt"),

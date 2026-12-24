@@ -1,0 +1,8 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -1020 +1020 @@
+-        # Follow the two turned edges and the free hem in one stroke.
++        # A thin contact separates cream cloth from its lining and the belt.
+@@ -1023 +1023 @@
+-        lines.append((flap.name+"-rim",flap.name,"hem",rim,FOLD_INK))
++        lines.append((flap.name+"-rim",flap.name,"contact",rim,FOLD_INK))

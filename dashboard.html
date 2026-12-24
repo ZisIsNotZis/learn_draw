@@ -5,13 +5,13 @@
 *{box-sizing:border-box}body{margin:auto;padding:0 5vw 5em;max-width:1250px;background:#faf7ef;color:#183b3b;font:16px/1.8 system-ui,sans-serif}header,footer{display:flex;gap:1em;justify-content:space-between;flex-wrap:wrap;padding:1em 0;border-bottom:1px solid #9daaa1}a{color:inherit;text-underline-offset:5px}strong,small{color:#983d24}h1,h2{font-family:serif;line-height:1.24;margin:.45em 0}h1{font-size:clamp(36px,5vw,68px)}h2{font-size:30px}h3,p{margin:.5em 0}section{padding:2em 0;border-bottom:1px solid #9daaa1}.spread,.gallery{display:grid;gap:2em;grid-template-columns:1.2fr 1fr;align-items:center}.gallery{grid-template-columns:repeat(3,1fr);gap:1em;align-items:start}article{padding:1.4em;background:#e3ebe3;border-left:4px solid #42766a}figure{margin:0}img{display:block;width:100%;aspect-ratio:4/3;object-fit:contain;background:#eae5d9}figcaption{padding:.5em 0}summary{cursor:pointer;font-weight:bold}details{padding:.7em 0}nav{display:flex;gap:1em}small{letter-spacing:.1em}ol{padding-left:1.4em}li{padding:.25em 0}@media(max-width:740px){.spread,.gallery{grid-template-columns:1fr;gap:1em}section{padding:1.6em 0}}
 #archive{padding:1.6em 0}#archive>details{border-bottom:1px solid #9daaa1}#archive>details>summary{padding:.35em 0}#archive section:last-child{border:0}summary:hover,summary:focus-visible{color:#983d24}
 </style>
-<header><b>learn_draw　/　绘画研究室</b><nav><a href="#gallery">小展</a><a href="#gathers">实验</a><a href="#archive">记录</a><a href="#road">路线</a></nav></header>
+<header><b>learn_draw　/　绘画研究室</b><nav><a href="#gallery">小展</a><a href="#blousing">实验</a><a href="#archive">记录</a><a href="#road">路线</a></nav></header>
 <main>
 <section class="spread"><div><small>研究手记　·　2026 年 12 月 24 日</small>
 <h1>画出重量落在哪里</h1>
 <p>手提起壶，书页托住镜框。换个角度，谁在承重、谁挡住谁，还能一眼看清吗？</p>
 <p>我们从一幅动漫肖像学起，把画法写成可复用的 SVG 与 CSS。最终要合上参考，凭陌生题意独立作画，直至能组织星夜般复杂的光、节奏与空间。</p></div>
-<article><strong>人物关卡仍开放</strong><h2>把两条褶缝回裙面</h2><p>原来两片蓝色褶面悬在裙子前面。现在它们与裙面共用布边，腰带也随髋部弯下去。三位读者在身体对照里都看出了坐姿。看整图时，裙面仍显得平，上衣也缺少层次。</p><a href="#gathers">查看布面剖面和复核结果 ↓</a></article></section>
+<article><strong>人物关卡仍开放</strong><h2>为什么衣摆像吊带？</h2><p>两片浅布已经搭到腰带前方。读者却看见了几条悬着的 U 形装饰。追查画笔，发现细薄的布边和深蓝门襟用了同样的宽度。</p><a href="#blousing">对照两种笔宽和转身试验 ↓</a></article></section>
 <section id="gallery"><small>01　/　已获小展认可</small><h2>三种支承</h2>
 <p>点图放大。三幅的主题都被读出，桶提梁具体如何扣住挂点仍不清楚。</p>
 <div class="gallery">
@@ -20,7 +20,22 @@
 <figure><a href='docs/evidence/2026-11-30-suspended/artwork.png'><img src='docs/evidence/2026-11-30-suspended/artwork.png' alt='挂钉承受空桶的重量'></a><figcaption><b>雨停以后</b>　挂钉承受空桶的重量</figcaption></figure>
 </div>
 <details><summary>如何复核这三幅画？</summary>隔离构建中，《暮前浇水》和《雨停以后》用 Python 3.11 通过复验。《借光》在 3.11 下 SVG 字节不同，按约定换用 3.14 后，两次独立构建的 SVG 与构造清单均逐字节吻合。<a href="docs/evidence/2026-11-30-r4-gallery/README.md">小展记录与复建入口</a></details></section>
-<section class="spread" id="gathers"><div><small>02　/　腰带和褶根</small><h2>从腰带下方，顺着布往下看</h2>
+<section class="spread" id="blousing"><div><small>02　/　门襟与外翻布</small><h2>一条边需要多宽？</h2>
+<p>原画里，门襟两边的浅布盖住一部分腰带。直接让鼓出的衣身收回带后，布就穿过了腰带。现在内层仍扎在带下，外层从腰线上方垂下来。</p>
+<p>转身时，接缝原本会从一列跳到下一列，衣角一下移动近 7 个画面单位。让接缝沿布边连续取点，在三个临界角附近追踪两片布，每组 1,458 个位置，最大位移小于 0.003。</p>
+<a href="docs/evidence/2026-12-24-blousing/README.md">查看结构、盲读与复现步骤 ↗</a></div>
+<article><strong>同一条折边，两种读法</strong>
+<svg viewBox="0 0 380 170" width="100%" role="img" aria-label="相同折边的笔宽示意，左侧 9.5，右侧 1.35，蓝色门襟保持原宽" fill="currentColor">
+<!-- 复用同一条衣边，隔离笔宽的影响 -->
+<defs><path id="fall-example" d="M0 0v55 q20 30 40 0 V0" fill="none" stroke="#5b6a72" stroke-linecap="round"/></defs>
+<!-- 两条深色直线表示相同的门襟 -->
+<g id="placket-samples" stroke="#29354d" stroke-width="9.5"><path id="placket-pair" d="M48 24v84 M238 24v84"/></g>
+<!-- 左侧沿用门襟宽度，右侧换作接缝宽度 -->
+<use href="#fall-example" x="71" y="40" stroke-width="9.5"/>
+<use href="#fall-example" x="261" y="40" stroke-width="1.35"/>
+<text x="18" y="148">宽笔　9.50</text><text x="208" y="148">细笔　1.35</text></svg>
+<p>布面和颜色相同。读者在粗笔稿看到了带环，细笔稿的垂线仍像装饰。接下来查衣身本身。三个转角下，胸前的布都比两侧连线更靠后。</p></article></section>
+<section class="spread" id="gathers"><div><small>前序研究　/　腰带和褶根</small><h2>从腰带下方，顺着布往下看</h2>
 <p>把裙面的一小段向里压，褶根宽，越往下越窄。两条褶接管了原有网格的 240 个三角面，裙面与褶片合计仍是 7,168 个。没有多盖一层布。</p>
 <p>第二稿沿每条褶的一侧落笔。第三稿保持腰带两端不动，让下缘中点降低约 12 个画面单位。褶根跟着腰带走，手腕位置保持不变。</p>
 <a href="docs/evidence/2026-12-24-gathers/README.md">查看三版构造和独立复核 ↗</a></div>
@@ -513,5 +528,5 @@
 </div>
 <section id="road"><small>03　/　路线与投入</small><h2>从临摹到独立创作</h2>
 <div class="gallery"><div><strong>当前 · 画清人物</strong><p>先看姿态、肩腕连接、服饰和表情能否读懂。保留旧稿，未过评审的试稿不展示。</p></div><div><b>下一步 · 改变姿势</b><p>换动作和视角后，接触点要跟着动，不能穿插，也要认得出同一个人。</p></div><div><b>终点 · 面对新题</b><p>凭意图完成原创插画。小品提供局部证据，封存题仍隔离，完整作品由本人评判。</p></div></div>
-<p>本轮在本地 CPU 上隔离重建三版整图，每版 11 项测试用时约 217–232 秒。三次整图盲读、三次身体对照和一次独立执行复核。两轮共四次六轴评审尝试未取得有效的成对评分。当前无需协助，封存题须另行释放。</p></section>
+<p>本轮在本地 CPU 上重建三版整图，每版 11 项测试耗时约 211–227 秒。另有一版因穿过腰带在结构检查阶段淘汰。三次整图盲读、三次身体对照、一次两稿比较和一次独立结构复核。当前无需协助，封存题须另行释放。</p></section>
 </main><footer><a href="docs/project-status.md">证据索引</a><a href="docs/what-a-stranger-can-do.md">亲手改一次姿态</a><a href="#">返回顶部 ↑</a></footer></html>

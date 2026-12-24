@@ -1,0 +1,20 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -939,0 +940,2 @@
++    def front(u):
++        return .5-math.sin(chest()[2])*(.29+.13*u)
+@@ -954,0 +957,11 @@
++        # Excess cloth pools either side of the opening. The near lobe
++        # hangs lower, then both turn inward to the seated seam.
++        if u == 15/16:
++            gap = v-front(u)
++            roll = sum(h*math.exp(-((gap-sign*.115)/width)**2)
++                       for sign,h,width in ((-1,.14,.075),(1,.32,.09)))
++            x,y = belt(.02+.96*v,.14+roll)
++            return x,HEIGHT-y,.34+.04*roll
++        if u == 1:
++            x,y = belt(.02+.96*v,.72)
++            return x,HEIGHT-y,.301+.008*v
+@@ -973,2 +985,0 @@
+-    def front(u):
+-        return .5-math.sin(chest()[2])*(.29+.13*u)
