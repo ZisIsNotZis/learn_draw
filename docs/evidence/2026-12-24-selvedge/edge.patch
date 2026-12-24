@@ -1,0 +1,9 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -1674 +1674,5 @@
+-    return [("A-skirt-hem-trim", "A-underskirt", "trim", parts["A-underskirt"].grid[-1], CUFF_NAVY),
++    # The free edge at the hip passes behind the palm and over
++    # the curling fingers. Let the depth test lift the pen.
++    return [("A-skirt-selvedge","A-skirt-teal","free_edge",
++             tuple(row[-1] for row in train),CONTOUR_INK),
++            ("A-skirt-hem-trim", "A-underskirt", "trim", parts["A-underskirt"].grid[-1], CUFF_NAVY),

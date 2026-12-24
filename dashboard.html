@@ -12,7 +12,7 @@
 <h1>画出重量落在哪里</h1>
 <p>手提起壶，书页托住镜框。换个角度，谁在承重、谁挡住谁，还能一眼看清吗？</p>
 <p>我们从一幅动漫肖像学起，把画法写成可复用的 SVG 与 CSS。最终要合上参考，凭陌生题意独立作画，直至能组织星夜般复杂的光、节奏与空间。</p></div>
-<article><strong>人物关卡仍开放</strong><h2>手指碰到裙子了吗？</h2><p>两位读者都拿不准。把光带、手掌和裙布分开检查，才看清手掌压在布前，食指绕到了布后。</p><a href="#prism">看光带怎样穿过裙面 ↓</a></article></section>
+<article><strong>人物关卡仍开放</strong><h2>这次能看出坐姿吗？</h2><p>两位读者只看试稿，都觉得人物像坐着或半倚着。但他们也都看出了些许惊讶。另两位只看原画，读出的神情更平静。</p><a href="#selvedge">看裙边怎样接住手指 ↓</a></article></section>
 <section id="gallery"><small>01　/　已获小展认可</small><h2>三种支承</h2>
 <p>点图放大。三幅的主题都被读出，桶提梁具体如何扣住挂点仍不清楚。</p>
 <div class="gallery">
@@ -21,9 +21,16 @@
 <figure><a href='docs/evidence/2026-11-30-suspended/artwork.png'><img src='docs/evidence/2026-11-30-suspended/artwork.png' alt='挂钉承受空桶的重量'></a><figcaption><b>雨停以后</b>　挂钉承受空桶的重量</figcaption></figure>
 </div>
 <details><summary>如何复核这三幅画？</summary>隔离构建中，《暮前浇水》和《雨停以后》用 Python 3.11 通过复验。《借光》在 3.11 下 SVG 字节不同，按约定换用 3.14 后，两次独立构建的 SVG 与构造清单均逐字节吻合。<a href="docs/evidence/2026-11-30-r4-gallery/README.md">小展记录与复建入口</a></details></section>
-<section class="spread" id="prism"><div><small>02　/　前景与手势</small><h2>粉色弧线为什么变黄？</h2>
+<section class="spread" id="selvedge"><div><small>02　/　手与裙边</small><h2>一条线被手挡住，另一条从手下垂落</h2>
+<p>沿原画的手掌往下看，深裙上有两条线。外侧是斜向的布边，内侧近乎竖直。我让裙边经过整块布面，再由手掌的深度决定哪里停笔。内侧褶线从食指根部的高度往下走。</p>
+<p>单看手边，读者仍然分不清是在抓、按还是轻搭。单看整幅画，两位读者都看出了坐姿，但不能据此把功劳归给这两条线。接下来会固定眼睛，检查嘴部收笔对表情的影响。</p>
+<a href="docs/evidence/2026-12-24-selvedge/README.md">查看六版对照和独立读图记录 ↗</a></div>
+<article><h3>哪几根手指碰到裙边线？</h3><p>让髋部向不同方向移动，九个位置的结果一致。数值为两道笔画之间最窄的空隙，单位与原画像素相同。</p>
+<table><thead><tr><th>手指</th><th>笔画关系</th></tr></thead><tbody><tr><td>拇指</td><td>相隔 0.67，肉眼难分</td></tr><tr><td>食指、中指、无名指</td><td>两侧都与裙边相接</td></tr><tr><td>小指</td><td>相隔 2.85</td></tr></tbody></table>
+<p>轮廓能说明遮挡关系。手上用了多少力，仍需从整个人的姿势判断。</p></article></section>
+<section class="spread" id="prism"><div><small>前序研究　/　前景与手势</small><h2>粉色弧线为什么变黄？</h2>
 <p>原画里，手边的粉弧进入绿光后变成浅黄。我从深裙上取了四处颜色。用滤色推算，交叠处的颜色接近原画。把两份光直接相加，绿色就亮得过头了。</p>
-<p>补上粉弧和裙底另一片绿光后，一位读者看出了斜坐的姿势，但仍说不准身体靠什么支撑。检查九种髋部位置，食指都有一段绕到裙后。下一步试画手旁那段裙边，让手掌挡住它，看看能不能读出手势。</p>
+<p>补上粉弧和裙底另一片绿光后，一位读者看出了斜坐的姿势，但仍说不准身体靠什么支撑。检查九种髋部位置，食指都有一段绕到裙后。</p>
 <a href="docs/evidence/2026-12-24-prism/README.md">复核取样位置、遮挡和五版对照 ↗</a></div>
 <article><h3>同一块深裙上的四处取样</h3><p>上排取自原画。下排用前三种颜色推算交叠处，两种算法都假设附近的底色和光强变化很小。</p>
 <svg viewBox="0 0 320 158" role="img" aria-label="原画交叠处为浅黄绿色。滤色推算接近原画，直接叠加更亮。">
@@ -868,5 +875,5 @@
 </div>
 <section id="road"><small>03　/　路线与投入</small><h2>从临摹到独立创作</h2>
 <div class="gallery"><div><strong>当前 · 画清人物</strong><p>先看姿态、肩腕连接、服饰和表情能否读懂。保留旧稿，未过评审的试稿不展示。</p></div><div><b>下一步 · 改变姿势</b><p>换动作和视角后，接触点要跟着动，不能穿插，也要认得出同一个人。</p></div><div><b>终点 · 面对新题</b><p>凭意图完成原创插画。小品提供局部证据，封存题仍隔离，完整作品由本人评判。</p></div></div>
-<p>本轮四份新稿各通过 11 项常规测试，每稿耗时约 159 至 203 秒。完成四次整图盲评、四次局部对照和一次单图姿态观察。当前无需协助，封存题须另行释放。</p></section>
+<p>本轮四份新稿各通过 11 项常规测试，每稿耗时约 175 至 195 秒。完成四次整图盲评、四次局部对照和四次独立单图观察。当前无需协助，封存题须另行释放。</p></section>
 </main><footer><a href="docs/project-status.md">证据索引</a><a href="docs/what-a-stranger-can-do.md">亲手改一次姿态</a><a href="#">返回顶部 ↑</a></footer></html>

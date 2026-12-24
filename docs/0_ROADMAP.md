@@ -770,13 +770,20 @@ split over the paths and the gradient test had no clear preference.
 One standalone read of prismboth suggested sitting but could not
 establish support. Stop foreground edits.
 
-Next test the uninked free edge of the dark skirt beside the hand.
-The palm covers cloth and the index passes behind it at nine hip
-positions, yet two readers could not establish contact. The arm and
-hand interrupt the projected edge from (797,825) to (825,868).
-Check the teacher and test a continuous material edge clipped by depth,
-with and without the new lights. Verify stroke clearance and movement
-at the fingers, then read the whole pose without prompting.
+[The skirt boundary](evidence/2026-12-24-selvedge/README.md)
+now meets the first three fingers in nine hip positions. An inner
+crease falls from knuckle level. Keep gripedge for these two marks and
+prismturn as control. Two local pairs could not rank the line changes.
+Two separate readers per image suggested sitting for both gripedge
+and the teacher. Neither image established a precise support point.
+Stop hand edits. There is no evidence for adding a seat or a leg.
+
+Next compare the resting mouth against the teacher. Both unprompted
+gripedge readers saw surprise and a slightly open mouth. Both teacher
+readers saw a calm, flat or closed mouth. The current filled ellipse
+has radii 6.8 and 1.45. Check the nose, mouth and chin together, then
+isolate the lip line from placement with eyes and head fixed. Verify
+expression on whole images. Do not infer gaze from mouth shape.
 Neither earlier rubric
 panel passed all sight checks. The largest connected mint field in
 cuffguide ends at x=717, y=383–385.

@@ -1,0 +1,18 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -1628 +1628 @@
+-            for k in range(min(x,y)+1,max(x,y)):
++            for k in range(math.floor(min(x,y))+1,math.ceil(max(x,y))):
+@@ -1664,0 +1665,12 @@
++    # The index hooks around the free side. A narrow fold falls from
++    # its level, easing inward by one warp thread every five rows.
++    level = parts["A-finger-1"].grid[0][0][1]
++    bank = len(train[0])-1
++    for i,(before,after) in enumerate(zip(train,train[1:])):
++        top,bottom = before[bank][1],after[bank][1]
++        if top >= level > bottom:
++            root = i+(top-level)/(top-bottom)
++            break
++    else:
++        raise ValueError("knuckle beyond the free edge")
++    crease("grip",(root,bank),(min(root+release,len(train)-1),bank-release/5),None)
