@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Hold the cheek and ear support fixed while testing the contact stroke.
+# Build cheek controls and the eye variants sharing the unlined ear.
 set -eu
 unset PYTHONPATH
 j=docs/evidence/2026-12-25-ear
@@ -11,15 +11,18 @@ mkdir -p "$1"
 x=$(realpath "$1")/$2
 bash "$d/replay.sh" "$x" softcoil --prepare-only >"$x.log"
 case $2 in
-  rim|shade) patch -p1 -d "$x" <"$j/ear.patch" ;;
+  rim|shade|reach|bank|both) patch -p1 -d "$x" <"$j/ear.patch" ;;
   softcoil) ;;
   *) exit 1 ;;
 esac
-if [[ $2 == shade ]]; then
+if [[ $2 != rim && $2 != softcoil ]]; then
   sed -i '/rows=.*ear rim against the rear hair/c\                 rows=())' "$x/$p/source/full/figure.py"
   grep -q 'near ear in the shadow' "$x/$p/source/full/figure.py"
   ! grep -q 'ear rim against' "$x/$p/source/full/figure.py"
 fi
+c=docs/evidence/2026-12-25-canthus
+case $2 in reach|both) patch -p1 -d "$x" <"$c/reach.patch" ;; esac
+case $2 in bank|both) patch -p1 -d "$x" <"$c/bank.patch" ;; esac
 (
  cd "$x"
  test ! -e image.jpg

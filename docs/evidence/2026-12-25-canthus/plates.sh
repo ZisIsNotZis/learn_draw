@@ -1,0 +1,20 @@
+#!/usr/bin/env bash
+# Neutral copies for report-only reads and two scales of paired comparisons.
+set -eu
+root=$(realpath "$1")
+dir=$(realpath "$2")
+for pair in shade:1029 reach:1033 bank:1034 both:1035; do
+  v=${pair%:*}
+  y=$dir/p${pair#*:}
+  mkdir -p "$y"
+  x=$root/$v/check1
+  for name in draft-fullres side-by-side region-1 region-2 region-3; do
+    cp "$x/$name.png" "$y/$name.png"
+    cmp "$x/$name.png" "$y/$name.png"
+  done
+  scripts/draw compare image.jpg "$x/draft-fullres.png" --region 460,0,500,510 --zoom 1 -o "$root/${v}u.png"
+  scripts/draw compare image.jpg "$x/draft-fullres.png" --region 590,210,220,122 --zoom 3 -o "$root/${v}e.png"
+  cp "$root/${v}u.png" "$y/06.png"
+  cp "$root/${v}e.png" "$y/07.png"
+done
+.venv/bin/python -B docs/evidence/2026-12-25-canthus/verify.py "$root"

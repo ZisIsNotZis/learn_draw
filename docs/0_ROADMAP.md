@@ -919,8 +919,12 @@ the shared ear rim. [Attached ear shadow](evidence/2026-12-25-ear/README.md#ear-
 restores a second island. Both local and both whole comparisons tied with
 and without the ear and its rim. Keep shade for the attachment. Stop ear
 edits. The near iris meets the outer lid where the teacher has a pale
-interval. Test the outer aperture separately from pigment placement,
-holding paired gaze fixed. Check lid closure across turns.
+interval. [Outer aperture and pigment placement](evidence/2026-12-25-canthus/README.md)
+each recover a sliver of white. Both together move the rose inward.
+Nine turns contain the iris but no comparison yields a stable preference.
+Keep reach and shade. Test a separate blue upper iris on those two
+apertures with the pupil, rose, glint and lash fixed. If tied return to
+whole gesture.
 The whole-figure gate remains open.
 Use draw check with --ref image.jpg --pane 1024 outside
 the isolated build for likeness reviews. A draft-only read can test legibility but not likeness.

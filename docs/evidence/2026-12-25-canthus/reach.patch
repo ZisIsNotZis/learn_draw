@@ -1,0 +1,26 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -821 +821,6 @@
+-        layer("eye", "sclera enclosed by the lids", .36, oval(0,0,1,1), EYE_WHITE)
++        # Open the temple side around the globe. Keep the nasal corner,
++        # pupil and brow fixed. Carry the lid seam and lash with the rim.
++        def aperture(u,v):
++            extension = .50*span*max(0.,u)**2 if outward>0 else 0.
++            return eye(u+extension,v)
++        layer("eye", "sclera enclosed by the lids", .36, tuple(aperture(math.cos(i*math.tau/72),math.sin(i*math.tau/72)) for i in range(72)), EYE_WHITE)
+@@ -829 +834 @@
+-            return eye(u*(1.16 if outward>0 else 1.), v*(1.37 if v>0 else 1.18))
++            return aperture(u*(1.16 if outward>0 else 1.), v*(1.37 if v>0 else 1.18))
+@@ -884,2 +889,2 @@
+-            lid.append(eye(u, v+drop))
+-            fold.append(eye(u, v-.12))
++            lid.append(aperture(u, v+drop))
++            fold.append(aperture(u, v-.12))
+@@ -887,2 +892,2 @@
+-            ridge.append(eye(u*(1+width*.42), v+drop-width))
+-            crease.append(eye(u*.86, v-.49))
++            ridge.append(aperture(u*(1+width*.42), v+drop-width))
++            crease.append(aperture(u*.86, v-.49))
+@@ -890 +895 @@
+-        tip = eye(1.19*outward, .14 if outward > 0 else -.12)
++        tip = aperture(1.19*outward, .14 if outward > 0 else -.12)
