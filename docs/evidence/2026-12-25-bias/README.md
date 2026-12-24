@@ -50,9 +50,9 @@ SVG widths before ink, so compare the taper only.
 | y | teacher pixels inclusive | crest | bias | 1061 wedge |
 |---|---|---:|---:|---:|
 |740|644–681|13.9|17.2|43.4|
-|750|636–666|12.5|17.5|34.9|
-|760|629–650|9.2|15.3|18.9|
-|770|621–631|4.6|11.0|0|
+|750|636–666|12.4|17.4|34.9|
+|760|629–650|9.1|15.3|18.9|
+|770|621–631|4.5|11.0|0|
 |780|none|0|5.5|0|
 
 Wedge retains the original stop, brings the centre to the adjacent
