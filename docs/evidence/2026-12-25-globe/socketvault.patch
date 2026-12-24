@@ -1,0 +1,49 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -783 +783 @@
+-        # Averted gaze. Iris and glint share an eye-relative displacement.
++        # Averted gaze. Keep the corneal reflection fixed under the light.
+@@ -799,0 +800,25 @@
++        # The near globe turns through the exposed outer corner.
++        # Wrap both lids around its sides, sharing the scleral rim.
++        # At the foreshortened far temple their thickness tapers away.
++        opening = parts["A-eye-"+side].outline
++        def rim(i):
++            angle = i*math.tau/72
++            u,v = math.cos(angle),math.sin(angle)
++            return eye(u*(1.16 if outward>0 else 1.), v*(1.37 if v>0 else 1.18))
++        steps = range(36,-1,-1) if outward>0 else range(35,0,-1)
++        layer("lower-lid", "cheek rising over the base of the globe", .377,
++              tuple(opening[:37])+tuple(rim(i) for i in steps), SKIN)
++        # The upper socket runs behind the lash fold and ends where
++        # the cheek begins. Use the same two endpoint samples.
++        layer("socket", "skin returning around the upper globe", .377,
++              tuple(opening[36:])+tuple(opening[:1])+
++              tuple(rim((-i)%72) for i in reversed(steps)), SKIN)
++
++        # The far eye supplies a common projected excursion for the
++        # iris, its coloured return and the pupil as the gaze drops.
++        if outward < 0:
++            lowered = eye(focus,v+.24)
++            look = lowered.u-px.u,lowered.v-px.v
++        def gaze(ring):
++            return tuple(Point(p.u+look[0],p.v+look[1]) for p in ring)
++
+@@ -806 +831,4 @@
+-            return eye(gx+.695*u+(focus-gx)*lift*.65, gy+.805*v-.10*lift)
++            # Extend the upper pigment under the descending lid.
++            # Recover the lost height at the crown, tapering to the equator.
++            return eye(gx+.695*u+(focus-gx)*lift*.65,
++                       gy+.805*v-.10*lift+.32*min(v,0.))
+@@ -808 +836 @@
+-              tuple(pigment(i) for i in range(72)), HAIR_DEEP)
++              gaze(pigment(i) for i in range(72)), HAIR_DEEP)
+@@ -810 +838 @@
+-              oval(gx,gy+.29,.575,.45), IRIS)
++              gaze(oval(gx,gy+.29,.575,.45)), IRIS)
+@@ -812 +840 @@
+-              oval(focus,v,.14,.23), PUPIL_GREEN)
++              gaze(oval(focus,v,.14,.23)), PUPIL_GREEN)
+@@ -2064,0 +2093,2 @@
++    "sockets": (["A-socket-left", "A-socket-right"], "skin around the upper globe"),
++    "lower-lids": (["A-lower-lid-left", "A-lower-lid-right"], "skin resting against the lower globe"),

@@ -6,13 +6,13 @@
 #archive{padding:1.6em 0}#archive>details{border-bottom:1px solid #9daaa1}#archive>details>summary{padding:.35em 0}#archive section:last-child{border:0}summary:hover,summary:focus-visible{color:#983d24}
 #returnlight meter{appearance:none;background:#29354d;border:0;margin:.3rem 0 1rem}#returnlight meter::-webkit-meter-bar{background:#29354d;border:0;border-radius:0}#returnlight meter::-webkit-meter-optimum-value{background:#a8c4d4}#returnlight meter::-moz-meter-bar{background:#a8c4d4}
 </style>
-<header><b>learn_draw　/　绘画研究室</b><nav><a href="#gallery">小展</a><a href="#regard">实验</a><a href="#archive">记录</a><a href="#road">路线</a></nav></header>
+<header><b>learn_draw　/　绘画研究室</b><nav><a href="#gallery">小展</a><a href="#globe">实验</a><a href="#archive">记录</a><a href="#road">路线</a></nav></header>
 <main>
 <section class="spread"><div><small>研究手记　·　2026 年 12 月 25 日</small>
 <h1>画出重量落在哪里</h1>
 <p>手提起壶，书页托住镜框。换个角度，谁在承重、谁挡住谁，还能一眼看清吗？</p>
 <p>我们从一幅动漫肖像学起，把画法写成可复用的 SVG 与 CSS。最终要合上参考，凭陌生题意独立作画，直至能组织星夜般复杂的光、节奏与空间。</p></div>
-<article><strong>人物关卡仍开放</strong><h2>她在往下看吗？</h2><p>遮住眼睛，两位读者都觉得新下颌稍接近原画。露出眼睛，意见开始分开。把瞳孔往下挪，会让她看起来更低垂吗？</p><a href="#regard">看四种眼神的对照结果 ↓</a></article></section>
+<article><strong>人物关卡仍开放</strong><h2>看向左边，还是左下方？</h2><p>两位读者单看原画，都觉得她略向左下方看。新稿里，两位读者都看出了向左，只有一位觉得可能也在向下看。</p><a href="#globe">看看眼睑怎样遮住虹膜 ↓</a></article></section>
 <section id="gallery"><small>01　/　已获小展认可</small><h2>三种支承</h2>
 <p>点图放大。三幅的主题都被读出，桶提梁具体如何扣住挂点仍不清楚。</p>
 <div class="gallery">
@@ -21,7 +21,27 @@
 <figure><a href='docs/evidence/2026-11-30-suspended/artwork.png'><img src='docs/evidence/2026-11-30-suspended/artwork.png' alt='挂钉承受空桶的重量'></a><figcaption><b>雨停以后</b>　挂钉承受空桶的重量</figcaption></figure>
 </div>
 <details><summary>如何复核这三幅画？</summary>隔离构建中，《暮前浇水》和《雨停以后》用 Python 3.11 通过复验。《借光》在 3.11 下 SVG 字节不同，按约定换用 3.14 后，两次独立构建的 SVG 与构造清单均逐字节吻合。<a href="docs/evidence/2026-11-30-r4-gallery/README.md">小展记录与复建入口</a></details></section>
-<section class="spread" id="regard"><div><small>02　/　头部与视线</small><h2>瞳点回到原处，眼神却变了</h2>
+<section class="spread" id="globe"><div><small>02　/　视线和眼睑</small>
+<h2>虹膜随瞳孔一起转，眼睑留在原位</h2>
+<p>测试时，虹膜的下缘越过了眼白。只加下睑，近眼的颜色会从外眼角漏出来。让上下眼睑在眼角接合后，九种转头和侧倾姿势都能遮住越界的部分。</p>
+<p>原画里，绿色瞳点比粉色区域中心高约 9 个单位。单独下移瞳点，这段距离缩到约 2 个单位。两层颜色一起走，距离回到约 8 个单位。</p>
+<p>两位读者都认为三份放大图很难分出优劣，眼睛仍比原画更圆、更对称。我们保留眼睑构造，继续检验人物的整体神情。</p>
+<a href="docs/evidence/2026-12-25-globe/README.md">查看遮挡检验和独立读图记录 ↗</a></div>
+<article><strong>同一双眼睛，三种遮挡关系</strong>
+<svg viewBox="0 0 350 205" role="img" aria-label="近眼中央竖截线。静止时睫毛与虹膜重叠3.70个单位。虹膜下移后两者相距2.05。让虹膜上缘延伸到睫毛后面，重新重叠4.78。">
+<g fill="currentColor" text-anchor="middle" font-size="13"><text x="61" y="28">原位</text><text x="175" y="28">向下转</text><text x="289" y="28">上缘延伸</text></g>
+<path d="M8 90H342" stroke="#859199" stroke-dasharray="3 4"/>
+<g transform="translate(61,90)"><rect x="-12" y="-22.20" width="24" height="82.20" rx="2" fill="#357b92"/><rect x="-28" y="-35" width="56" height="35" rx="3" fill="#30263d" opacity=".85"/><path d="M15 -22.20h10M20 -22.20V0M15 0h10" stroke="#b45844" fill="none" stroke-width="2"/><text y="88" text-anchor="middle" fill="currentColor" font-size="12">重叠 3.70</text></g><g transform="translate(175,90)"><rect x="-12" y="12.30" width="24" height="47.70" rx="2" fill="#357b92"/><rect x="-28" y="-35" width="56" height="35" rx="3" fill="#30263d" opacity=".85"/><path d="M15 12.30h10M20 12.30V0M15 0h10" stroke="#b45844" fill="none" stroke-width="2"/><text y="88" text-anchor="middle" fill="currentColor" font-size="12">间隙 2.05</text></g><g transform="translate(289,90)"><rect x="-12" y="-28.68" width="24" height="88.68" rx="2" fill="#357b92"/><rect x="-28" y="-35" width="56" height="35" rx="3" fill="#30263d" opacity=".85"/><path d="M15 -28.68h10M20 -28.68V0M15 0h10" stroke="#b45844" fill="none" stroke-width="2"/><text y="88" text-anchor="middle" fill="currentColor" font-size="12">重叠 4.78</text></g></svg>
+<p>沿近眼瞳孔中线取样。深色表示上睫毛，蓝色表示虹膜。红线只标出二者交接处的距离，图中省略了眼睛其余部分。</p></article></section>
+<section class="spread" id="shirt-depth"><div><small>接下来　/　衣料与受力</small><h2>为什么画了褶子，衣服看起来还是平的？</h2>
+<p>六条褶线都画在贴身的衬衣上，外面还有两片从胸前垂到腰带的布。只在遮挡计算中拿掉蝴蝶结，六条线的可见长度都没变。拿掉外层衣片，六条线都露出更多。</p>
+<p>下一步保留内层，找出外层真正受拉和起褶的位置。</p></div>
+<article><strong>远侧长褶　·　全长 73.7</strong>
+<p>正常遮挡　5.2</p><meter style="width:100%" max="73.7" value="5.2">5.2</meter>
+<p>去掉蝴蝶结　5.2</p><meter style="width:100%" max="73.7" value="5.2">5.2</meter>
+<p>去掉两片外层布　53.6</p><meter style="width:100%" max="73.7" value="53.6">53.6</meter>
+<p>数字是褶线投影的可见长度。这个实验只能确定谁挡住了线。</p></article></section>
+<section class="spread" id="regard"><div><small>前序研究　/　头部与视线</small><h2>瞳点回到原处，眼神却变了</h2>
 <p>低头时，下巴原有的前伸量几乎被抵消。保持耳朵到下巴的距离，把下颌向前转，颏尖便随转头向左收。代价是嘴也被带向左侧。</p>
 <p>接着试了四种组合。抬高眼眶再下移瞳孔，绿色瞳点回到接近原画的高度，粉色虹膜却高了许多。看整张脸时，两位读者对哪种眼神最接近原画意见不一。</p>
 <p>暂留新下颌。下一轮让瞳孔和虹膜一起转动，检验上眼睑自然遮住虹膜时的神情。</p>
@@ -957,5 +977,5 @@
 </div>
 <section id="road"><small>03　/　路线与投入</small><h2>从临摹到独立创作</h2>
 <div class="gallery"><div><strong>当前 · 画清人物</strong><p>先看姿态、肩腕连接、服饰和表情能否读懂。保留旧稿，未过评审的试稿不展示。</p></div><div><b>下一步 · 改变姿势</b><p>换动作和视角后，接触点要跟着动，不能穿插，也要认得出同一个人。</p></div><div><b>终点 · 面对新题</b><p>凭意图完成原创插画。小品提供局部证据，封存题仍隔离，完整作品由本人评判。</p></div></div>
-<p>头部研究复建了十份构造，五份在结构检查时淘汰。四份新稿各通过 11 项测试，每次约 174 至 203 秒。完成五次整图观察和八次局部对照。</p><p>膝部研究的五份新稿各通过 11 项测试，每次约 176 至 195 秒。完成五次整图盲评、六次局部对照和两次独立单图观察。随后复用三份模型，按两种间距检查 15 种姿势。另有四次分组单图观察。整图评分首组核验未通过，换两位读者重新评画。当前无需协助，封存题须另行释放。</p></section>
+<p>四份新稿各通过 11 项测试，每次约 168 至 206 秒。本轮新增四份整图检查、六次局部对照和六次独立单图观察。两份眼角漏色的构造在渲染前淘汰。</p><p>头部研究复建了十份构造，五份在结构检查时淘汰。四份新稿各通过 11 项测试，每次约 174 至 203 秒。完成五次整图观察和八次局部对照。</p><p>膝部研究的五份新稿各通过 11 项测试，每次约 176 至 195 秒。完成五次整图盲评、六次局部对照和两次独立单图观察。随后复用三份模型，按两种间距检查 15 种姿势。另有四次分组单图观察。整图评分首组核验未通过，换两位读者重新评画。当前无需协助，封存题须另行释放。</p></section>
 </main><footer><a href="docs/project-status.md">证据索引</a><a href="docs/what-a-stranger-can-do.md">亲手改一次姿态</a><a href="#">返回顶部 ↑</a></footer></html>

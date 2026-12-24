@@ -1,0 +1,40 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -783 +783 @@
+-        # Averted gaze. Iris and glint share an eye-relative displacement.
++        # Averted gaze. Keep the corneal reflection fixed under the light.
+@@ -799,0 +800,17 @@
++        # The lower lid continues the cheek across the base of the
++        # globe. Both rims meet at the canthi, the inner edge follows
++        # the same equator-to-equator arc as the sclera.
++        opening = parts["A-eye-"+side].outline[:37]
++        skirt = tuple(eye(math.cos(i*math.pi/36),1.37*math.sin(i*math.pi/36))
++                      for i in range(35,0,-1))
++        layer("lower-lid", "cheek rising over the base of the globe", .377,
++              tuple(opening)+skirt, SKIN)
++
++        # The far eye supplies a common projected excursion for the
++        # iris, its coloured return and the pupil as the gaze drops.
++        if outward < 0:
++            lowered = eye(focus,v+.24)
++            look = lowered.u-px.u,lowered.v-px.v
++        def gaze(ring):
++            return tuple(Point(p.u+look[0],p.v+look[1]) for p in ring)
++
+@@ -806 +823,4 @@
+-            return eye(gx+.695*u+(focus-gx)*lift*.65, gy+.805*v-.10*lift)
++            # Extend the upper pigment under the descending lid.
++            # Recover the lost height at the crown, tapering to the equator.
++            return eye(gx+.695*u+(focus-gx)*lift*.65,
++                       gy+.805*v-.10*lift+.32*min(v,0.))
+@@ -808 +828 @@
+-              tuple(pigment(i) for i in range(72)), HAIR_DEEP)
++              gaze(pigment(i) for i in range(72)), HAIR_DEEP)
+@@ -810 +830 @@
+-              oval(gx,gy+.29,.575,.45), IRIS)
++              gaze(oval(gx,gy+.29,.575,.45)), IRIS)
+@@ -812 +832 @@
+-              oval(focus,v,.14,.23), PUPIL_GREEN)
++              gaze(oval(focus,v,.14,.23)), PUPIL_GREEN)
+@@ -2064,0 +2085 @@
++    "lower-lids": (["A-lower-lid-left", "A-lower-lid-right"], "skin resting against the lower globe"),

@@ -1,0 +1,9 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -783 +783 @@
+-        # Averted gaze. Keep the corneal reflection fixed under the light.
++        # Averted gaze. The small reflected spot turns with the iris.
+@@ -842 +842,2 @@
+-              oval(focus,v-.38,.105,.135), HIGHLIGHT)
++              # Keep a narrow interval above the pupil on the blue bank.
++              gaze(oval(focus,v-.38,.105,.135)), HIGHLIGHT)

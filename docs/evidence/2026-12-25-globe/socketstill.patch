@@ -1,0 +1,23 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -799,0 +800,17 @@
++        # The near globe turns through the exposed outer corner.
++        # Wrap both lids around its sides, sharing the scleral rim.
++        # At the foreshortened far temple their thickness tapers away.
++        opening = parts["A-eye-"+side].outline
++        def rim(i):
++            angle = i*math.tau/72
++            u,v = math.cos(angle),math.sin(angle)
++            return eye(u*(1.16 if outward>0 else 1.), v*(1.37 if v>0 else 1.18))
++        steps = range(36,-1,-1) if outward>0 else range(35,0,-1)
++        layer("lower-lid", "cheek rising over the base of the globe", .377,
++              tuple(opening[:37])+tuple(rim(i) for i in steps), SKIN)
++        # The upper socket runs behind the lash fold and ends where
++        # the cheek begins. Use the same two endpoint samples.
++        layer("socket", "skin returning around the upper globe", .377,
++              tuple(opening[36:])+tuple(opening[:1])+
++              tuple(rim((-i)%72) for i in reversed(steps)), SKIN)
++
+@@ -2064,0 +2082,2 @@
++    "sockets": (["A-socket-left", "A-socket-right"], "skin around the upper globe"),
++    "lower-lids": (["A-lower-lid-left", "A-lower-lid-right"], "skin resting against the lower globe"),

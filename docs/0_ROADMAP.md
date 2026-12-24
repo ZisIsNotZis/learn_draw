@@ -840,11 +840,19 @@ Raising the orbital band needs the cheek tangent to follow. Keep
 templerise as control. Moving the pupil alone compresses the green
 to rose separation and did not give a stable expression preference.
 
-Next seat the iris and pupil as a unit behind the lids. Distinguish
-the projected globe from its visible opening before revisiting the
-old containment failures. Test the exposed crescent, iris contact,
-glint and pupil visibility through the head turns. Keep the simplified
-middle distance open as a separate composition issue.
+[The globe and lids](evidence/2026-12-25-globe/README.md) move both
+iris layers with the pupil and wrap the skin around the eye corners.
+The aperture now occludes the lower iris at all nine sampled turns.
+Keep glintseat for the attached reflection, socketvault as control.
+Both readers saw a hint of downcast gaze in the teacher. Only one
+of two allowed it in glintseat. No firm preference. Stop eye edits.
+
+Next test the two hanging blouse fronts. The six compression marks
+are on the fitted shirt. Removing the bow from the depth test changes
+none of their visible lengths. Removing the fronts exposes more of
+all six. Locate the actual gather and free edges on the loose cloth,
+checking the shirt, sleeve, belt and lit negative spaces before
+deciding which folds deserve ink. Preserve the buried lining.
 The whole-figure gate remains open.
 Use draw check with --ref image.jpg --pane 1024 outside
 the isolated build for likeness reviews. A draft-only read can test legibility but not likeness.
