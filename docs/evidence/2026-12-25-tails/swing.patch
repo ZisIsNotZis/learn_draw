@@ -1,0 +1,10 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/ribbon.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/ribbon.py
+@@ -52 +52,2 @@
+-        angle = .15 + .71*t**4
++        # The outer corner leads the fall as the cloth rolls over.
++        angle = .15 - .64*t**4
+@@ -103 +104,2 @@
+-        x -= REACH*u*u
++        # Catch the wind at the throat, then let the free end hang.
++        x -= REACH*(u*u + 1.85*u*u*(1-u) - .32*u**4)

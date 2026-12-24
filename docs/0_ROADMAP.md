@@ -965,8 +965,16 @@ Keep fork as a local construction. Enlarged preferences split between
 fork and hidden. Interior ink has no reliable winner. The wider opening
 splits too early despite weak whole support. All three reports flag the
 bow tail. Blue accounts for 39.5% of visible ribbon in the report window.
-All bow ink there covers at most 13% of the fill area. Identify which
-tail hides which blouse folds before changing its hang.
+All bow ink there covers at most 13% of the fill area. The
+[tail study](evidence/2026-12-25-tails/README.md) attributes the missing
+placket segment to the rose front. Both new viable paths clear it locally
+but hide more sleeve. Both local readers prefer swing. Whole reads split.
+Keep gravity for the unchanged tie and the open blue reverse. Pause bow work.
+Swing scores A4 B4 C4 D3.5 E4 F3 with no contested axis. Both readers
+name expression first. Test whether the level gaze persists when the
+surrounding head and hat cues are removed, with matched teacher and draft
+crops at native scale. Separate head attitude from lid aperture before
+any more iris edits. Composition also remains below the gate.
 The whole-figure gate remains open.
 Use draw check with --ref image.jpg --pane 1024 outside
 the isolated build for likeness reviews. A draft-only read can test legibility but not likeness.

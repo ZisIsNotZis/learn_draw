@@ -1,0 +1,12 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/ribbon.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/ribbon.py
+@@ -103,2 +103,7 @@
+-        x -= REACH*u*u
+-        y += 3*PINCH*u**3
++        # A gust carries the free strip out, then the end falls under its own weight.
++        x = -PINCH/2 - REACH*1.62*u*u*(3-2*u)
++        # Keep the hanging corner open as the end turns away from the gust.
++        width = math.hypot(dx,dy)
++        tilt = .15 + .54*math.sin(math.pi*u) + .28*u
++        dx,dy = width*math.cos(tilt),width*math.sin(tilt)
++        y += 4*PINCH*u**3
