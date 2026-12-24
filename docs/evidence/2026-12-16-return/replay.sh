@@ -36,10 +36,17 @@ case "$target" in
     flight) stop=slim ;;
     binding|creaseweight) stop=liningwidth; later=("edging/$target") ;;
     balance) stop=liningwidth; later=("${both[@]}") ;;
-    aperture) stop=liningwidth; later=("${both[@]}" "${through_swing[@]}" orbit/aperture) ;;
-    canthus) stop=liningwidth; later=("${both[@]}" "${through_swing[@]}" orbit/aperture orbit/canthus) ;;
-    meridian) stop=liningwidth; later=("${both[@]}" "${through_swing[@]}" orbit/aperture orbit/canthus orbit/meridian) ;;
-    hinge) stop=liningwidth; later=("${both[@]}" "${through_swing[@]}" orbit/aperture orbit/canthus orbit/meridian orbit/hinge) ;;
+    aperture|canthus|meridian|hinge|nod|nodaxis|cleft)
+        stop=liningwidth
+        later=("${both[@]}" "${through_swing[@]}")
+        for edit in orbit/aperture orbit/canthus orbit/meridian orbit/hinge pitch/nod; do
+            later+=("$edit")
+            if [[ ${edit#*/} == "$target" ]]; then break; fi
+        done
+        case "$target" in
+            nodaxis) later+=(pitch/axis) ;;
+            cleft) later+=(pitch/cleft) ;;
+        esac ;;
     inset|banks|wrapbelt|pool|glide|turnedge|rib|sternum|lean|swing|sash|hollow)
         stop=liningwidth
         later=("${both[@]}")

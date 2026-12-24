@@ -1,0 +1,25 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -166,0 +167,3 @@
++    # The fringe follows the brow shelf, shallower than the nose bridge.
++    shelf = skull_point(0,0,.30)
++    bridge = (bridge[0],shelf[1])
+@@ -343,0 +347 @@
++    nod=9.,  # pitch about the local ear line
+@@ -521 +525 @@
+-    """Orthographic yaw and roll of a landmark in head-radius units."""
++    """Orthographic pitch, yaw and roll of a landmark in head-radius units."""
+@@ -524,0 +529,4 @@
++    # Rotate the sagittal plane around the transverse ear axis before yaw.
++    pitch = math.radians(LAYOUT["nod"])
++    c,s = math.cos(pitch),math.sin(pitch)
++    down,forward = c*down+s*forward,c*forward-s*down
+@@ -532,0 +541,4 @@
++    # The tangent slides over a rounded cheek as the head nods.
++    # Invert the pitch at the support rather than rotating a fixed latitude.
++    pitch = math.radians(LAYOUT["nod"])
++    c,s = math.cos(pitch),math.sin(pitch)
+@@ -534 +546,2 @@
+-        return skull_point(sign*math.cos(yaw),.09, -sign*math.sin(yaw))
++        z = -sign*math.sin(yaw)
++        return skull_point(sign*math.cos(yaw),.09*c-z*s,z*c+.09*s)

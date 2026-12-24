@@ -612,9 +612,13 @@ sash is plausible but unconfirmed. Retain those controls separately.
 The [eye study](evidence/2026-12-24-orbit/README.md) returned to swing.
 Hair hid little of the eye openings. Both paired readers leaned toward hinge,
 one weakly, yet both still found the head too upright. Keep hinge as the
-supported orbital control. Test head pitch around the ear line separately
-from gaze. Track the cheek tangencies, jaw-to-neck join, temple locks and
-hat seat. Compare the face and full composition before adding iris detail.
+supported orbital control. The [pitch study](evidence/2026-12-24-pitch/README.md)
+shortened the nose-to-chin interval and opened a gap beside the far cheek.
+Readers split on both comparisons. Keep nod and cleft as controls. Check
+the near cheek next. Follow the short curl from its temple root past the
+ear and back toward the neck. Distinguish the exposed pink plane from
+reflected hair colour before assigning a new component. Check the full
+silhouette and expression with the iris design held fixed.
 No exposed leg belongs here (B5).
 The whole-figure gate remains open.
 Use draw check with --ref image.jpg --pane 1024 outside

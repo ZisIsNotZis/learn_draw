@@ -1,0 +1,25 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -772 +772,4 @@
+-            end_x = u - (chin[0]-left[0])*(1-v)
++            # The nape descends behind the jaw. Only the temple fan
++            # carries the wind away from the far side of the face.
++            tuck = max(0.,1-j/(2*len(roots)//3))
++            end_x = u - (chin[0]-left[0])*(1-v)*(1-.8*tuck)
+@@ -777 +780 @@
+-            sweep = -math.sin(math.pi*t)*(chin[0]-left[0])*(.72-v)
++            sweep = -math.sin(math.pi*t)*(chin[0]-left[0])*(.72-v)*(1-tuck)
+@@ -825,0 +829,5 @@
++    # The main strand descends alongside the cheek before turning
++    # to feed the wind. A finer hook peels off above it.
++    radius = L["head_radius"]
++    def from_temple(dx,dy):
++        return temple[0]+dx*radius,temple[1]+dy*radius
+@@ -827 +835,2 @@
+-               (temple, (559,268), (602,313), (566,362)), 32, .362, True)
++               (temple,from_temple(.36,.64),from_temple(.45,1.26),
++                from_temple(.02,1.89)), .20*radius, .362, True)
+@@ -881 +890,2 @@
+-         (temple, (555,299), (620,355), (555,351)), 12, .404)
++         (temple,from_temple(-.44,.76),from_temple(-.55,1.37),
++          from_temple(-.16,1.38)), .085*radius, .404)

@@ -1,0 +1,7 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -654,0 +655,4 @@
++            # Carry the orbital vertical through the same pitch and yaw
++            # as the nose. Its downward axis now also recedes in depth.
++            pitch = math.radians(LAYOUT["nod"])
++            x,y = x+y*math.sin(pitch)*span,y*math.cos(pitch)
