@@ -1,0 +1,19 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -883,0 +884,10 @@
++    # Short forelocks descend from the fringe in the orbital frame.
++    # The broad end crosses the nasal bank of the upper lash.
++    cx,cy = orbit(1)
++    roll = math.radians(L["eye_roll"])
++    def above_eye(run,drop):
++        return (cx+radius*(run*math.cos(roll)-drop*math.sin(roll)),
++                cy+radius*(run*math.sin(roll)+drop*math.cos(roll)))
++    lock("brow-fan", "lower fringe crossing the inner lash",
++         tuple(above_eye(*q) for q in ((-.76,-1.27),(-.72,-.79),
++              (-.54,-.40),(-.14,-.22))), .151*radius, .392, count=36)
+@@ -1759 +1769 @@
+-    for key in ("A-hair-wisp", "A-hair-loop"):
++    for key in ("A-hair-wisp", "A-hair-loop","A-hair-brow-fan"):
+@@ -1777 +1787 @@
+-    "hair-bangs": (["A-hair-bangs","A-hair-temple"], "forehead locks over the temple fall"),
++    "hair-bangs": (["A-hair-bangs","A-hair-temple","A-hair-brow-fan"], "forehead locks over the temple fall"),

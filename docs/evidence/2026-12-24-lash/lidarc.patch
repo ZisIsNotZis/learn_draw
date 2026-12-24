@@ -1,0 +1,10 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -719,0 +720,4 @@
++            # Turn the opening along the globe. Lift the nasal corner
++            # and let the temple end reach the lateral equator.
++            if outward > 0:
++                a += .08*math.pi
+@@ -733 +737 @@
+-        tip = eye(1.19*outward, -.12)
++        tip = eye(1.19*outward, .14 if outward > 0 else -.12)

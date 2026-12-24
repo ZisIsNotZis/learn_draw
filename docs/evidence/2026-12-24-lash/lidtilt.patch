@@ -1,0 +1,12 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -721,2 +721,2 @@
+-            # The near lid rolls down toward the temple. The far lid
+-            # already descends toward the nose in the turned projection.
++            # Keep the canthi fixed. The even term controls opening,
++            # the odd term shifts the near lid crest toward the nose.
+@@ -724 +724,3 @@
+-            drop = .45*arc**2 + (.19*u*arc if outward>0 else 0.)
++            drop = .45*arc**2
++            if outward > 0:
++                drop = .45*arc**2 + .36*u*arc

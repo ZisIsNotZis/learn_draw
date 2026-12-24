@@ -36,7 +36,7 @@ case "$target" in
     flight) stop=slim ;;
     binding|creaseweight) stop=liningwidth; later=("edging/$target") ;;
     balance) stop=liningwidth; later=("${both[@]}") ;;
-    aperture|canthus|meridian|hinge|nod|nodaxis|cleft|ringlet|earseat|nape|yoke|dropwing|lapel|anchored|sailor|boundwing|rollarc|lowroll|turnsilk|bluefold|notch|sweepcuff|elbow|cuffshade|slip|drapehand|foldshade|cufflip|frontaxis|laploop|hang|bearing|kneepin|kneepull|kneeseat|kneelock|kneespan|loft|seatloft|threadseat|quiet|braid|wrap|quietwrap|zig|zigwrap|hipfork|coolbank|foldbank|leeward|backsweep|longarc|gust|cuffguide|gripfront|gripcurl|gripskin|templefold|templelight|earloop|earlift|browfan|browrose|browboth|twinaxis|twinnod|pairlevel|pairnod|pairmark|pairiris|pairroll)
+    aperture|canthus|meridian|hinge|nod|nodaxis|cleft|ringlet|earseat|nape|yoke|dropwing|lapel|anchored|sailor|boundwing|rollarc|lowroll|turnsilk|bluefold|notch|sweepcuff|elbow|cuffshade|slip|drapehand|foldshade|cufflip|frontaxis|laploop|hang|bearing|kneepin|kneepull|kneeseat|kneelock|kneespan|loft|seatloft|threadseat|quiet|braid|wrap|quietwrap|zig|zigwrap|hipfork|coolbank|foldbank|leeward|backsweep|longarc|gust|cuffguide|gripfront|gripcurl|gripskin|templefold|templelight|earloop|earlift|browfan|browrose|browboth|twinaxis|twinnod|pairlevel|pairnod|pairmark|pairiris|pairroll|lidrise|lidtilt|lidcrest|lidarc|irisbank|irisvault|lidrest|lashfan|lashpair|lashdepth)
         stop=liningwidth
         later=("${both[@]}" "${through_swing[@]}")
         for edit in orbit/aperture orbit/canthus orbit/meridian orbit/hinge pitch/nod; do
@@ -65,11 +65,11 @@ case "$target" in
             slip) later+=(pitch/cleft ringlet/ringlet nape/nape nape/yoke wings/dropwing wings/sailor wings/boundwing roll/rollarc roll/turnsilk roll/bluefold tips/notch tips/sweepcuff tips/elbow tips/cuffshade palm/slip) ;;
             drapehand) later+=(pitch/cleft ringlet/ringlet nape/nape nape/yoke wings/dropwing wings/sailor wings/boundwing roll/rollarc roll/turnsilk roll/bluefold tips/notch tips/sweepcuff tips/elbow tips/cuffshade palm/slip palm/drapehand) ;;
             foldshade) later+=(pitch/cleft ringlet/ringlet nape/nape nape/yoke wings/dropwing wings/sailor wings/boundwing roll/rollarc roll/turnsilk roll/bluefold tips/notch tips/sweepcuff tips/elbow tips/cuffshade palm/slip palm/drapehand palm/foldshade) ;;
-            cufflip|frontaxis|laploop|hang|bearing|kneepin|kneepull|kneeseat|kneelock|kneespan|loft|seatloft|threadseat|quiet|braid|wrap|quietwrap|zig|zigwrap|hipfork|coolbank|foldbank|leeward|backsweep|longarc|gust|cuffguide|gripfront|gripcurl|gripskin|templefold|templelight|earloop|earlift|browfan|browrose|browboth|twinaxis|twinnod|pairlevel|pairnod|pairmark|pairiris|pairroll) later+=(pitch/cleft ringlet/ringlet nape/nape nape/yoke wings/dropwing wings/sailor wings/boundwing roll/rollarc roll/turnsilk roll/bluefold tips/notch tips/sweepcuff tips/elbow tips/cuffshade palm/slip palm/drapehand palm/foldshade palm/cufflip)
+            cufflip|frontaxis|laploop|hang|bearing|kneepin|kneepull|kneeseat|kneelock|kneespan|loft|seatloft|threadseat|quiet|braid|wrap|quietwrap|zig|zigwrap|hipfork|coolbank|foldbank|leeward|backsweep|longarc|gust|cuffguide|gripfront|gripcurl|gripskin|templefold|templelight|earloop|earlift|browfan|browrose|browboth|twinaxis|twinnod|pairlevel|pairnod|pairmark|pairiris|pairroll|lidrise|lidtilt|lidcrest|lidarc|irisbank|irisvault|lidrest|lashfan|lashpair|lashdepth) later+=(pitch/cleft ringlet/ringlet nape/nape nape/yoke wings/dropwing wings/sailor wings/boundwing roll/rollarc roll/turnsilk roll/bluefold tips/notch tips/sweepcuff tips/elbow tips/cuffshade palm/slip palm/drapehand palm/foldshade palm/cufflip)
                 case "$target" in
                     loft) later+=(knee/loft knee/kneepull) ;;
                     seatloft) later+=(knee/loft knee/kneelock knee/kneepull) ;;
-                    threadseat|quiet|braid|wrap|quietwrap|zig|zigwrap|hipfork|coolbank|foldbank|leeward|backsweep|longarc|gust|cuffguide|gripfront|gripcurl|gripskin|templefold|templelight|earloop|earlift|browfan|browrose|browboth|twinaxis|twinnod|pairlevel|pairnod|pairmark|pairiris|pairroll) later+=(knee/loft knee/kneelock knee/kneepull knee/threadseat)
+                    threadseat|quiet|braid|wrap|quietwrap|zig|zigwrap|hipfork|coolbank|foldbank|leeward|backsweep|longarc|gust|cuffguide|gripfront|gripcurl|gripskin|templefold|templelight|earloop|earlift|browfan|browrose|browboth|twinaxis|twinnod|pairlevel|pairnod|pairmark|pairiris|pairroll|lidrise|lidtilt|lidcrest|lidarc|irisbank|irisvault|lidrest|lashfan|lashpair|lashdepth) later+=(knee/loft knee/kneelock knee/kneepull knee/threadseat)
                         case "$target" in
                             braid|wrap|quietwrap|zigwrap) later+=(returnlight/braid) ;;
                         esac
@@ -91,6 +91,12 @@ case "$target" in
                             browfan|browrose|browboth) later+=(sleevewind/cuffguide grip/gripfront grip/gripskin temple/templelight "brow/$target") ;;
                             twinaxis|twinnod|pairlevel|pairnod|pairmark|pairiris) later+=(sleevewind/cuffguide grip/gripfront grip/gripskin temple/templelight "brow/$target") ;;
                             pairroll) later+=(sleevewind/cuffguide grip/gripfront grip/gripskin temple/templelight brow/pairiris brow/pairroll) ;;
+                            lidrise|lidtilt|lidcrest) later+=(sleevewind/cuffguide grip/gripfront grip/gripskin temple/templelight brow/pairiris brow/pairroll "lash/$target") ;;
+                            lidarc) later+=(sleevewind/cuffguide grip/gripfront grip/gripskin temple/templelight brow/pairiris brow/pairroll lash/lidcrest lash/lidarc) ;;
+                            irisbank|irisvault) later+=(sleevewind/cuffguide grip/gripfront grip/gripskin temple/templelight brow/pairiris brow/pairroll lash/lidcrest lash/lidarc "lash/$target") ;;
+                            lidrest) later+=(sleevewind/cuffguide grip/gripfront grip/gripskin temple/templelight brow/pairiris brow/pairroll lash/lidcrest lash/lidarc lash/irisvault lash/lidrest) ;;
+                            lashfan|lashpair) later+=(sleevewind/cuffguide grip/gripfront grip/gripskin temple/templelight brow/pairiris brow/pairroll lash/lidcrest lash/lidarc lash/irisvault lash/lidrest "lash/$target") ;;
+                            lashdepth) later+=(sleevewind/cuffguide grip/gripfront grip/gripskin temple/templelight brow/pairiris brow/pairroll lash/lidcrest lash/lidarc lash/irisvault lash/lidrest lash/lashpair lash/lashdepth) ;;
                         esac ;;
                     kneepin|kneepull|kneelock|kneespan) later+=("knee/$target") ;;
                     kneeseat) later+=(knee/kneepin knee/kneepull) ;;

@@ -1,0 +1,10 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -733,2 +733,2 @@
+-            # Keep the canthi fixed. The even term controls opening,
+-            # the odd term shifts the near lid crest toward the nose.
++            # Lower the raised middle while retaining the turned corners.
++            # The odd term shifts the near lid crest toward the nose.
+@@ -738 +738 @@
+-                drop = .30*arc**2 + .36*u*arc
++                drop = .45*arc**2 + .36*u*arc

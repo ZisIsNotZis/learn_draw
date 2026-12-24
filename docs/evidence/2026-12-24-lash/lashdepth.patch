@@ -1,0 +1,12 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -890,0 +891,3 @@
++    # Two distinct layers in the gap from lashes to swept fringe.
++    lash_z, fringe_z = .380, .396
++    step = (fringe_z-lash_z)/3
+@@ -893 +896 @@
+-              (-.54,-.40),(-.14,-.22))), .151*radius, .392, count=36)
++              (-.54,-.40),(-.14,-.22))), .151*radius, lash_z+step, count=36)
+@@ -897 +900 @@
+-              (-.08,-.41),(.22,-.12))), .054*radius, .394, count=36)
++              (-.08,-.41),(.22,-.12))), .054*radius, fringe_z-step, count=36)

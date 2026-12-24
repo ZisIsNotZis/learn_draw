@@ -1,0 +1,13 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -706 +706,9 @@
+-        layer("iris", "deep upper iris in the lash shadow", .365, oval(gx,gy,.695,.805), HAIR_DEEP)
++        # Under the raised lid the upper iris leans toward the pupil.
++        # Keep the equator and lower half, carrying the crown inward.
++        def pigment(i):
++            angle = i*math.tau/72
++            u,v = math.cos(angle),math.sin(angle)
++            lift = min(v,0.)**2 if outward>0 else 0.
++            return eye(gx+.695*u+(focus-gx)*lift*.65, gy+.805*v)
++        layer("iris", "deep upper iris in the lash shadow", .365,
++              tuple(pigment(i) for i in range(72)), HAIR_DEEP)

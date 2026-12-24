@@ -706,9 +706,19 @@ Using a shared offset from the narrower eye preserves orbital spacing in
 nine poses. Keep pairiris and its tilted variant pairroll alongside
 templelight. One single-image read of pairroll suggested a
 down-left gaze, with uncertainty. The paired readers disagreed.
-Next distinguish the slant of the eye opening from the line between
-pupils. Compare the inner and outer corners and the upper lash crest
-against the reference, keeping the iris placements and head pose fixed.
+The [lash study](evidence/2026-12-24-lash/README.md) separated the
+canthi from the iris and recovered contact directly above the near pupil.
+The reference fringe crosses the upper lash. Keeping it entirely clear
+excludes that feature. At the old hair depths the fill was occluded but
+most root strokes showed through. Keep lashdepth for the corrected depth
+order and pairroll for comparison. The two final head readers could not
+rank the variants and the eyes still read too open. Stop local eye edits.
+
+Next test the whole gesture. Before changing the clothes again, distinguish
+the posture suggested by the head, shoulders and belt from the one read
+with the extended arm and lap. Use matched framing on the reference and
+study, verify the projected shoulder, cuff, elbow, wrist and knee landmarks,
+and use independent pose reads to decide which attachment to revisit.
 Neither earlier rubric
 panel passed all sight checks. The largest connected mint field in
 cuffguide ends at x=717, y=383–385.
