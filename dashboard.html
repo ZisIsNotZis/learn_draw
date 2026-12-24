@@ -5,13 +5,13 @@
 *{box-sizing:border-box}body{margin:auto;padding:0 5vw 5em;max-width:1250px;background:#faf7ef;color:#183b3b;font:16px/1.8 system-ui,sans-serif}header,footer{display:flex;gap:1em;justify-content:space-between;flex-wrap:wrap;padding:1em 0;border-bottom:1px solid #9daaa1}a{color:inherit;text-underline-offset:5px}strong,small{color:#983d24}h1,h2{font-family:serif;line-height:1.24;margin:.45em 0}h1{font-size:clamp(36px,5vw,68px)}h2{font-size:30px}h3,p{margin:.5em 0}section{padding:2em 0;border-bottom:1px solid #9daaa1}.spread,.gallery{display:grid;gap:2em;grid-template-columns:1.2fr 1fr;align-items:center}.gallery{grid-template-columns:repeat(3,1fr);gap:1em;align-items:start}article{padding:1.4em;background:#e3ebe3;border-left:4px solid #42766a}figure{margin:0}img{display:block;width:100%;aspect-ratio:4/3;object-fit:contain;background:#eae5d9}figcaption{padding:.5em 0}summary{cursor:pointer;font-weight:bold}details{padding:.7em 0}nav{display:flex;gap:1em}small{letter-spacing:.1em}ol{padding-left:1.4em}li{padding:.25em 0}@media(max-width:740px){.spread,.gallery{grid-template-columns:1fr;gap:1em}section{padding:1.6em 0}}
 #archive{padding:1.6em 0}#archive>details{border-bottom:1px solid #9daaa1}#archive>details>summary{padding:.35em 0}#archive section:last-child{border:0}summary:hover,summary:focus-visible{color:#983d24}
 </style>
-<header><b>learn_draw　/　绘画研究室</b><nav><a href="#gallery">小展</a><a href="#pitch">实验</a><a href="#archive">记录</a><a href="#road">路线</a></nav></header>
+<header><b>learn_draw　/　绘画研究室</b><nav><a href="#gallery">小展</a><a href="#ringlet">实验</a><a href="#archive">记录</a><a href="#road">路线</a></nav></header>
 <main>
 <section class="spread"><div><small>研究手记　·　2026 年 12 月 24 日</small>
 <h1>画出重量落在哪里</h1>
 <p>手提起壶，书页托住镜框。换个角度，谁在承重、谁挡住谁，还能一眼看清吗？</p>
 <p>我们从一幅动漫肖像学起，把画法写成可复用的 SVG 与 CSS。最终要合上参考，凭陌生题意独立作画，直至能组织星夜般复杂的光、节奏与空间。</p></div>
-<article><strong>人物关卡仍开放</strong><h2>低头时，脸边露出什么？</h2><p>低头后，鼻尖离下巴近了。把远侧后发收回下颌旁，鬓角也露出了一道空隙。读者对两次改动画面的偏好都不一致。</p><a href="#pitch">看头部与发束怎样分开检查 ↓</a></article></section>
+<article><strong>人物关卡仍开放</strong><h2>卷发后面是耳朵吗？</h2><p>读者看出了沿脸颊回转的发束。加上一小块耳廓后，两位读者仍分不出两稿。下一步看长发遮住了多少颈部。</p><a href="#ringlet">看鬓角的三处取样 ↓</a></article></section>
 <section id="gallery"><small>01　/　已获小展认可</small><h2>三种支承</h2>
 <p>点图放大。三幅的主题都被读出，桶提梁具体如何扣住挂点仍不清楚。</p>
 <div class="gallery">
@@ -20,9 +20,19 @@
 <figure><a href='docs/evidence/2026-11-30-suspended/artwork.png'><img src='docs/evidence/2026-11-30-suspended/artwork.png' alt='挂钉承受空桶的重量'></a><figcaption><b>雨停以后</b>　挂钉承受空桶的重量</figcaption></figure>
 </div>
 <details><summary>如何复核这三幅画？</summary>隔离构建中，《暮前浇水》和《雨停以后》用 Python 3.11 通过复验。《借光》在 3.11 下 SVG 字节不同，按约定换用 3.14 后，两次独立构建的 SVG 与构造清单均逐字节吻合。<a href="docs/evidence/2026-11-30-r4-gallery/README.md">小展记录与复建入口</a></details></section>
-<section class="spread" id="pitch"><div><small>02　/　头部俯仰与鬓发</small><h2>鼻尖落得比下巴快</h2>
+<section class="spread" id="ringlet"><div><small>02　/　近侧卷发</small><h2>粉色能说明什么？</h2>
+<p>原画里，卷发后面透出的粉色接近颈部阴影。沿三处取样点向画里看，卷发稿露出了后发。把耳廓接到下颌与颈后交界处，三条视线才都落到耳朵上。</p>
+<p>两稿差异只占一个宽 23、高 43 像素的小区域。读者能辨认发束的 S 形，却看不清耳根。先保留卷发，沿下巴到衣领检查颈部为何显窄。</p>
+<a href="docs/evidence/2026-12-24-ringlet/README.md">查看发束构造、深度核对和盲读 ↗</a></div>
+<article><h3>原画里的三种颜色</h3>
+<table><thead><tr><th>取样位置</th><th>原色</th><th>RGB</th></tr></thead><tbody>
+<tr><td>鬓角后</td><td style="background:#d3afc7"></td><td>211 · 175 · 199</td></tr>
+<tr><td>颈侧</td><td style="background:#d9aebf"></td><td>217 · 174 · 191</td></tr>
+<tr><td>眉侧</td><td style="background:#dbacc1"></td><td>219 · 172 · 193</td></tr>
+</tbody></table><p>眉侧也有相近的粉色。单凭颜色，很难区分阴影中的皮肤和发丝内侧。</p></article></section>
+<section class="spread" id="pitch"><div><small>前序研究　/　头部俯仰与鬓发</small><h2>鼻尖落得比下巴快</h2>
 <p>沿双耳连线低头 9°，鼻尖下降约 10 个画面单位，下巴只下降约 1.5。保持帽檐角度，后发仍从帽子内圈长出。读者仍觉得脸偏向正面。</p>
-<p>再把远侧发束分开。一位读者觉得弯钩更松，另一位更喜欢旧稿的层次。下一步看近侧卷发怎样绕过脸颊，查清后面露出的粉色属于哪里。</p>
+<p>再把远侧发束分开。一位读者觉得弯钩更松，另一位更喜欢旧稿的层次。这两稿给近侧卷发实验提供了对照。</p>
 <a href="docs/evidence/2026-12-24-pitch/README.md">查看两个对照、失败构造与盲读 ↗</a></div>
 <article><strong>鼻尖到下巴的纵向距离</strong>
 <svg viewBox="0 0 340 166" width="100%" role="img" aria-label="俯仰从零度到九度，鼻尖至下巴的纵向距离从61.3缩短至52.4" fill="currentColor">
@@ -598,5 +608,5 @@
 </div>
 <section id="road"><small>03　/　路线与投入</small><h2>从临摹到独立创作</h2>
 <div class="gallery"><div><strong>当前 · 画清人物</strong><p>先看姿态、肩腕连接、服饰和表情能否读懂。保留旧稿，未过评审的试稿不展示。</p></div><div><b>下一步 · 改变姿势</b><p>换动作和视角后，接触点要跟着动，不能穿插，也要认得出同一个人。</p></div><div><b>终点 · 面对新题</b><p>凭意图完成原创插画。小品提供局部证据，封存题仍隔离，完整作品由本人评判。</p></div></div>
-<p>本轮在本地 CPU 上隔离重建两版整图，每版 11 项测试分别用时约 190 和 175 秒。另做九组头部角度检查、九组帽檐角度检查、两次整图盲读和四次局部对照。当前无需协助，封存题须另行释放。</p></section>
+<p>本轮在本地 CPU 上隔离重建卷发稿和耳部稿，每稿 11 项测试分别用时约 159 和 149 秒。另做九组头部角度检查、九组帽檐角度检查、两次整图盲读和三次局部对照。当前无需协助，封存题须另行释放。</p></section>
 </main><footer><a href="docs/project-status.md">证据索引</a><a href="docs/what-a-stranger-can-do.md">亲手改一次姿态</a><a href="#">返回顶部 ↑</a></footer></html>

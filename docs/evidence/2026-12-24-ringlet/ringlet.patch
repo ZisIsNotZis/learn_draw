@@ -1,0 +1,26 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -897,3 +897,20 @@
+-    lock("lock-right", "the near forelock turning below the cheek",
+-         tuple(skull_point(*p) for p in ((1.34,-.78,.15),(1.47,.13,.25),
+-               (1.03,.87,.52),(.83,1.38,.56))), 16, .409)
++    # At the cheek the lock releases from the temple, rolls outward
++    # under the ear, then turns in again beside the neck.
++    root = skull_point(1.34,-.78,.15)
++    chin,_,_,cheek = head_ring()
++    end = (chin[0]+.43*radius,chin[1]+.17*radius)
++    curl = []
++    for i in range(73):
++        t = i/72
++        release = max(0.,(t-.41)/.59)
++        bend = release*release*(3-2*release)
++        x = lerp2(root,cheek,.8*math.sin(math.pi*t))[0]
++        x += radius*(.10*math.sin(math.pi*t)+(end[0]-cheek[0])/radius*bend)
++        phase = math.pi*(4.5*release-.5)
++        ease = min(1.,release*4)
++        x += .17*radius*math.sin(phase)*ease**2*(3-2*ease)
++        y = root[1]+(end[1]-root[1])*t
++        # Horizontal sections follow the fall, swelling at the turn.
++        half = radius*(.016+.14*(1-t)+.049*math.sin(math.pi*release)**2)
++        curl.append(((x+half,HEIGHT-y,.409),(x-half,HEIGHT-y,.409)))
++    plume("lock-right","the temple curl turning past the cheek to the neck",curl)

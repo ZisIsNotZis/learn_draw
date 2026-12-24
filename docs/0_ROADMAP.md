@@ -614,11 +614,14 @@ Hair hid little of the eye openings. Both paired readers leaned toward hinge,
 one weakly, yet both still found the head too upright. Keep hinge as the
 supported orbital control. The [pitch study](evidence/2026-12-24-pitch/README.md)
 shortened the nose-to-chin interval and opened a gap beside the far cheek.
-Readers split on both comparisons. Keep nod and cleft as controls. Check
-the near cheek next. Follow the short curl from its temple root past the
-ear and back toward the neck. Distinguish the exposed pink plane from
-reflected hair colour before assigning a new component. Check the full
-silhouette and expression with the iris design held fixed.
+Readers split on both comparisons. Keep nod and cleft as controls.
+In the [temple curl study](evidence/2026-12-24-ringlet/README.md), one reader
+preferred ringlet over cleft. Both readers comparing the ear variant with
+ringlet saw the S turn but could not distinguish the two versions. Keep
+ringlet as a working control. Leave the ear attribution open. Next check
+the width of the neck between jaw and collar and the course of the long
+lock behind the curl. Separate the exposure of the nape from the width of
+its support before changing skin colour. Recheck the whole silhouette.
 No exposed leg belongs here (B5).
 The whole-figure gate remains open.
 Use draw check with --ref image.jpg --pane 1024 outside

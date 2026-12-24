@@ -1,0 +1,17 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -590,0 +591,9 @@
++    # The ear shares the cheek down to the first nape vertex.
++    base = arc[:len(arc)*2//5+1]
++    top,lobe = base[0],base[-1]
++    r = L["head_radius"]
++    rim = fam._bezier(top,(top[0]+.28*r,top[1]-.04*r),
++                      (lobe[0]+.34*r,lobe[1]-.06*r),lobe,18)
++    ear = planar("A-near-ear","near ear in the shadow of the temple curl",.30,
++                 tuple(full(*q) for q in base+rim[-2:0:-1]), fill="#d9afc4",
++                 rows=[("contact",tuple(full(*q) for q in rim),"ear rim against the rear hair")])
+@@ -616 +625 @@
+-    return {"A-face": face, "A-neck": neck,
++    return {"A-face": face, "A-near-ear": ear, "A-neck": neck,
+@@ -1665,0 +1675 @@
++    "ear": (["A-near-ear"], "near ear joining cheek and nape"),
