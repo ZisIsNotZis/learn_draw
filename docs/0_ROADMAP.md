@@ -863,10 +863,15 @@ wrist contact but did not resolve the impression of length.
 doubles the dark lining without covering any more skin. Lowering
 the whole sleeve shortens the forearm but earns no native preference.
 Keep deepreturn as an option and bankfront as the wider control.
-Stop cuff edits. Test the line of support from head through the
-turned chest to the loaded knee in the whole composition. Compare
-a change in the relationship of those masses with the existing
-local shoulder swing before adding more garment detail.
+Stop cuff edits.
+
+[Carrying the chest over the seat](evidence/2026-12-25-balance/README.md)
+preserves the wrist, skirt and projected trunk span. Holding the far
+cuff station clears the rearward swing. Neither new pose reads as
+seated to either draft-only reader. Keep bankfront. Isolate the
+foreground screens over the hip and knee before changing the skirt.
+Use separate single-image reads for the teacher, control and exposed
+cloth, with identical questions about action and contact.
 The whole-figure gate remains open.
 Use draw check with --ref image.jpg --pane 1024 outside
 the isolated build for likeness reviews. A draft-only read can test legibility but not likeness.

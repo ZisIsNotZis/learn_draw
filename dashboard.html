@@ -6,13 +6,13 @@
 #archive{padding:1.6em 0}#archive>details{border-bottom:1px solid #9daaa1}#archive>details>summary{padding:.35em 0}#archive section:last-child{border:0}summary:hover,summary:focus-visible{color:#983d24}
 #returnlight meter{appearance:none;background:#29354d;border:0;margin:.3rem 0 1rem}#returnlight meter::-webkit-meter-bar{background:#29354d;border:0;border-radius:0}#returnlight meter::-webkit-meter-optimum-value{background:#a8c4d4}#returnlight meter::-moz-meter-bar{background:#a8c4d4}
 </style>
-<header><b>learn_draw　/　绘画研究室</b><nav><a href="#gallery">小展</a><a href="#binding">实验</a><a href="#archive">记录</a><a href="#road">路线</a></nav></header>
+<header><b>learn_draw　/　绘画研究室</b><nav><a href="#gallery">小展</a><a href="#balance">实验</a><a href="#archive">记录</a><a href="#road">路线</a></nav></header>
 <main>
 <section class="spread"><div><small>研究手记　·　2026 年 12 月 25 日</small>
 <h1>画出重量落在哪里</h1>
 <p>手提起壶，书页托住镜框。换个角度，谁在承重、谁挡住谁，还能一眼看清吗？</p>
 <p>我们从一幅动漫肖像学起，把画法写成可复用的 SVG 与 CSS。最终要合上参考，凭陌生题意独立作画，直至能组织星夜般复杂的光、节奏与空间。</p></div>
-<article><strong>人物关卡仍开放</strong><h2>袖口更深，露出的手臂会更短吗？</h2><p>翻边藏在手臂后方。加深翻边，能看见的内衬几乎翻倍，露出的皮肤却一样多。</p><a href="#binding">看两种改法的区别 ↓</a></article></section>
+<article><strong>人物关卡仍开放</strong><h2>拿掉原画，还看得出她坐着吗？</h2><p>对照原画，两位读者都看到了坐姿。另两位只看试稿，都把两种新姿势读成直立，手臂垂在身侧。</p><a href="#balance">看重心怎样移动 ↓</a></article></section>
 <section id="gallery"><small>01　/　已获小展认可</small><h2>三种支承</h2>
 <p>点图放大。三幅的主题都被读出，桶提梁具体如何扣住挂点仍不清楚。</p>
 <div class="gallery">
@@ -21,10 +21,33 @@
 <figure><a href='docs/evidence/2026-11-30-suspended/artwork.png'><img src='docs/evidence/2026-11-30-suspended/artwork.png' alt='挂钉承受空桶的重量'></a><figcaption><b>雨停以后</b>　挂钉承受空桶的重量</figcaption></figure>
 </div>
 <details><summary>如何复核这三幅画？</summary>隔离构建中，《暮前浇水》和《雨停以后》用 Python 3.11 通过复验。《借光》在 3.11 下 SVG 字节不同，按约定换用 3.14 后，两次独立构建的 SVG 与构造清单均逐字节吻合。<a href="docs/evidence/2026-11-30-r4-gallery/README.md">小展记录与复建入口</a></details></section>
-<section class="spread" id="binding"><div><small>02　/　从袖口回到坐姿</small>
+<section class="spread" id="balance"><div><small>02　/　坐姿与支撑</small>
+<h2>腰带不动，让上身前后摆</h2>
+<p>头和肩一起向膝盖靠近，再试着向髋部后靠。腰带、裙面和手腕留在原处。后靠时远侧袖子穿过了衣身，按袖长反推摆角、让袖口留在原来的竖线上，才避开了这次穿插。</p>
+<p>只看原画的两位读者都提到，浅色衣料从腰间铺向深色裙面，让人想到坐着或跨坐。新稿缺少这个信号。下一步单独拿掉膝前透色，检查裙面本身能否让人读出坐姿。</p>
+<a href="docs/evidence/2026-12-25-balance/README.md">查看四种构造与十次独立观察 ↗</a></div>
+<article><strong>从下颌经过胸口，落到腰带与膝面</strong>
+<svg viewBox="0 0 360 234" role="img" aria-label="胸腰连线相对竖直方向的夹角依次为7.8、15.8和21.2度。">
+<g transform="translate(60 0)"><g fill="currentColor" font-size="12" text-anchor="middle"><text y="14">向膝侧</text><text y="228">7.8°</text></g>
+<g transform="translate(7 168) scale(.32) translate(-680 -709)" fill="none" stroke-linecap="round">
+<path aria-label="腰带竖直参照" d="M680 365V709" stroke="currentColor" opacity=".35" stroke-dasharray="10 10" stroke-width="3"/>
+<path aria-label="膝面与髋部位置" d="M480 776L680 709L795 822" stroke="#b85843" stroke-width="9"/>
+<path aria-label="下颌到胸腰的连线" d="M654 372L715 450L680 709" stroke="#28736c" stroke-width="10"/>
+<g fill="currentColor"><circle cx="654" cy="372" r="19"/><circle cx="715" cy="450" r="13"/><circle cx="680" cy="709" r="12"/></g></g></g><g transform="translate(180 0)"><g fill="currentColor" font-size="12" text-anchor="middle"><text y="14">原构造</text><text y="228">15.8°</text></g>
+<g transform="translate(7 168) scale(.32) translate(-680 -709)" fill="none" stroke-linecap="round">
+<path aria-label="腰带竖直参照" d="M680 365V709" stroke="currentColor" opacity=".35" stroke-dasharray="10 10" stroke-width="3"/>
+<path aria-label="膝面与髋部位置" d="M480 776L680 709L795 822" stroke="#b85843" stroke-width="9"/>
+<path aria-label="下颌到胸腰的连线" d="M690 379L751 457L680 709" stroke="#28736c" stroke-width="10"/>
+<g fill="currentColor"><circle cx="690" cy="379" r="19"/><circle cx="751" cy="457" r="13"/><circle cx="680" cy="709" r="12"/></g></g></g><g transform="translate(300 0)"><g fill="currentColor" font-size="12" text-anchor="middle"><text y="14">向髋侧</text><text y="228">21.2°</text></g>
+<g transform="translate(7 168) scale(.32) translate(-680 -709)" fill="none" stroke-linecap="round">
+<path aria-label="腰带竖直参照" d="M680 365V709" stroke="currentColor" opacity=".35" stroke-dasharray="10 10" stroke-width="3"/>
+<path aria-label="膝面与髋部位置" d="M480 776L680 709L795 822" stroke="#b85843" stroke-width="9"/>
+<path aria-label="下颌到胸腰的连线" d="M713 387L775 465L680 709" stroke="#28736c" stroke-width="10"/>
+<g fill="currentColor"><circle cx="713" cy="387" r="19"/><circle cx="775" cy="465" r="13"/><circle cx="680" cy="709" r="12"/></g></g></g></svg><p>绿线连接下颌、胸口与腰带，橙线标示固定的膝、腰和髋。角度取胸腰连线与竖线的夹角。三图同尺度，仅表示画面位置，无法推算实际受力。</p></article></section>
+<section class="spread" id="binding"><div><small>前序研究　/　从袖口回到坐姿</small>
 <h2>同样向下，谁挡住了谁？</h2>
 <p>固定手腕，先让深色翻边在手臂背后垂得更低。再换一种画法，让整只袖子随上臂下移。后一种画法把肘部也带低了约 17 个单位，前臂才显得短了些。</p>
-<p>看整条手臂时，一位读者偏好原稿和加深翻边的两版，另一位看不出区别。暂留翻边画法，停止改袖口。接下来把头、胸口和膝面放在一起看，检查人物的重量落在哪里。</p>
+<p>看整条手臂时，一位读者偏好原稿和加深翻边的两版，另一位看不出区别。暂留翻边画法，停止改袖口。这一结果促使我们回到整幅坐姿。</p>
 <a href="docs/evidence/2026-12-25-binding/README.md">查看袖口构造、投影面积与盲评 ↗</a></div>
 <article><strong>人物表面在画面上露出多少？</strong>
 <svg viewBox="0 0 340 206" role="img" aria-label="三稿的内衬面积依次为216、413、216，受光前臂面积依次为7044、7044、6500。">
@@ -1017,5 +1040,5 @@
 </div>
 <section id="road"><small>03　/　路线与投入</small><h2>从临摹到独立创作</h2>
 <div class="gallery"><div><strong>当前 · 画清人物</strong><p>先看姿态、肩腕连接、服饰和表情能否读懂。保留旧稿，未过评审的试稿不展示。</p></div><div><b>下一步 · 改变姿势</b><p>换动作和视角后，接触点要跟着动，不能穿插，也要认得出同一个人。</p></div><div><b>终点 · 面对新题</b><p>凭意图完成原创插画。小品提供局部证据，封存题仍隔离，完整作品由本人评判。</p></div></div>
-<p>袖口两稿各通过 11 项测试，分别用时约 183 和 184 秒。核对 11 个转角的衣袖接缝、发丝和手腕，完成两次整图盲评及四次局部比较。</p><p>手臂两稿各通过 11 项测试，耗时约 186 和 184 秒。三种构造各查 19 种姿势，完成两次整图盲评与四次局部对照，其中一次可能混看了放大图。</p><p>腰侧两份试稿各通过 11 项测试，分别耗时约 178 和 181 秒。检查了 11 个转角，完成两次整图盲评和四次局部对照。</p><p>衣身研究新增两份试稿，各通过 11 项测试，耗时约 184 至 186 秒。完成两次整图盲评和四次局部对照。</p><p>眼睑研究的四份新稿各通过 11 项测试，每次约 168 至 206 秒。共完成四份整图检查、六次局部对照和六次独立单图观察。两份眼角漏色的构造在渲染前淘汰。</p><p>头部研究复建了十份构造，五份在结构检查时淘汰。四份新稿各通过 11 项测试，每次约 174 至 203 秒。完成五次整图观察和八次局部对照。</p><p>膝部研究的五份新稿各通过 11 项测试，每次约 176 至 195 秒。完成五次整图盲评、六次局部对照和两次独立单图观察。随后复用三份模型，按两种间距检查 15 种姿势。另有四次分组单图观察。整图评分首组核验未通过，换两位读者重新评画。当前无需协助，封存题须另行释放。</p></section>
+<p>重心研究检验了四份构造，两份因远袖穿插淘汰。两份新稿各通过 11 项测试，约 171 和 170 秒。完成四次整图检查、两次排序、两次试稿组观察和两次原画单图观察。</p><p>袖口两稿各通过 11 项测试，分别用时约 183 和 184 秒。核对 11 个转角的衣袖接缝、发丝和手腕，完成两次整图盲评及四次局部比较。</p><p>手臂两稿各通过 11 项测试，耗时约 186 和 184 秒。三种构造各查 19 种姿势，完成两次整图盲评与四次局部对照，其中一次可能混看了放大图。</p><p>腰侧两份试稿各通过 11 项测试，分别耗时约 178 和 181 秒。检查了 11 个转角，完成两次整图盲评和四次局部对照。</p><p>衣身研究新增两份试稿，各通过 11 项测试，耗时约 184 至 186 秒。完成两次整图盲评和四次局部对照。</p><p>眼睑研究的四份新稿各通过 11 项测试，每次约 168 至 206 秒。共完成四份整图检查、六次局部对照和六次独立单图观察。两份眼角漏色的构造在渲染前淘汰。</p><p>头部研究复建了十份构造，五份在结构检查时淘汰。四份新稿各通过 11 项测试，每次约 174 至 203 秒。完成五次整图观察和八次局部对照。</p><p>膝部研究的五份新稿各通过 11 项测试，每次约 176 至 195 秒。完成五次整图盲评、六次局部对照和两次独立单图观察。随后复用三份模型，按两种间距检查 15 种姿势。另有四次分组单图观察。整图评分首组核验未通过，换两位读者重新评画。当前无需协助，封存题须另行释放。</p></section>
 </main><footer><a href="docs/project-status.md">证据索引</a><a href="docs/what-a-stranger-can-do.md">亲手改一次姿态</a><a href="#">返回顶部 ↑</a></footer></html>

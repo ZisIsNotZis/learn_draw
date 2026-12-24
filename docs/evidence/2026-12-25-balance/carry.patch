@@ -1,0 +1,27 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -1242,0 +1243,24 @@
++def carry_over_seat(layout, share):
++    """Swing the rib cage about the seated belt and keep the gaze level."""
++    seat = belt(.5,.5)
++    centre = chest()[0]
++    run = centre[0]-seat[0]
++    # Transfer part of the overhang towards the knees or back to the hip.
++    # The projected sternum-to-waist span stays fixed in both poses.
++    dx = -share*run
++    rise = math.sqrt(math.dist(centre,seat)**2-(run+dx)**2)
++    dy = seat[1]-rise-centre[1]
++    def carry(point):
++        return point[0]+dx,point[1]+dy
++    result = dict(layout)
++    for key in ("hat_center","skull","back_reach"):
++        result[key] = carry(layout[key])
++    for key in ("bangs_anchors","collar_left","collar_right"):
++        result[key] = tuple(map(carry,layout[key]))
++    result["bang_depth"] = tuple(y+dy for y in layout["bang_depth"])
++    return result
++
++
++LAYOUT = carry_over_seat(LAYOUT,0.)
++
++

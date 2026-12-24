@@ -1,0 +1,14 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -1205,2 +1205,6 @@
+         shift = LAYOUT["shoulder_shift"]
++        # Swing the free far sleeve under its former support as the chest
++        # recedes. The near arm still reaches from its cuff to the skirt.
++        if sign < 0:
++            shift += LAYOUT["seat_swing"]
+         # The reach belongs to the torso, independent of skirt and hip edits.
+@@ -1254,3 +1258,3 @@
+         return point[0]+dx,point[1]+dy
+-    result = dict(layout)
++    result = dict(layout,seat_swing=dx)
+     for key in ("hat_center","skull","back_reach"):

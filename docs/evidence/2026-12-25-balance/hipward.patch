@@ -1,0 +1,5 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -1264 +1264 @@
+-LAYOUT = carry_over_seat(LAYOUT,0.)
++LAYOUT = carry_over_seat(LAYOUT,-.33)

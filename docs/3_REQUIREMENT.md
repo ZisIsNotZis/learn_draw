@@ -240,6 +240,11 @@ duck"). But it can also make spatial claims that are geometrically impossible ("
 right" at identical canvas scale) — verify every critic claim against measurements before acting. In the
 warmup-duck close-out review 3 of ~9 findings are actionable, the rest perceptual/minor.
 
+For action and support, ask what a single figure is doing before
+showing any comparison. A reference can suggest an action the draft
+alone fails to convey. Keep independent likeness and legibility
+reads separate. See the [seated comparison](evidence/2026-12-25-balance/README.md).
+
 ## P25 — A per-element diagnostic is not an objective (13-assembly, M1)
 
 Reshaping the hair so its centroid moves from (0.825, 0.472) toward the reference's measured (0.713,

@@ -1,0 +1,17 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -1205,8 +1205,10 @@
+         shift = LAYOUT["shoulder_shift"]
+-        # Swing the free far sleeve under its former support as the chest
+-        # recedes. The near arm still reaches from its cuff to the skirt.
+-        if sign < 0:
+-            shift += LAYOUT["seat_swing"]
+         # The reach belongs to the torso, independent of skirt and hip edits.
+         angle = math.atan2(shift,2.25*r)
++        if sign < 0:
++            # Hold the horizontal station of the far cuff as the shoulder
++            # swings back. Solve the triangle at the current chest yaw.
++            reach = math.hypot(1.,.29)*length
++            spread = math.atan(.29)
++            angle = math.asin(math.sin(angle+spread)+LAYOUT["seat_swing"]/reach)-spread
+         c,s = math.cos(angle),math.sin(angle)
