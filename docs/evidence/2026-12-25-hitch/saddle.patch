@@ -1,0 +1,19 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -1510 +1510 @@
+-    return x,y,z
++    return x,y+rising_edge(x,y),z
+@@ -1599,0 +1600,13 @@
++
++
++def rising_edge(x,y):
++    # Lift the binding up the flank. Below the hip the hanging loop
++    # keeps its full length. Weight the rise toward the side of the lap.
++    _,knee,hip = LAYOUT["lap_supports"]
++    axis = belt(.5,1)[0]
++    top = belt(1,1)[1]
++    t = (HEIGHT-y-top)/(hip[1]-top)
++    if not 0<t<1:
++        return 0.
++    side = min(1.,max(0.,(x-axis)/(hip[0]-axis)))
++    return (hip[1]-top)*.30*side*(27/4)*t*t*(1-t)

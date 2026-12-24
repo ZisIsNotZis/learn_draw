@@ -927,9 +927,13 @@ both enlarged reads in azurewide. Native reads remain mixed. Stop eye
 edits. Rounding the thigh away from the forearm clears 19 limb poses
 and shortens the teal gap. Both whole reads tie. Keep recede as a local
 control. Its facing only begins around y789 at x775, where pale blue in
-the teacher starts at 755. Test an earlier binding turn while preserving
-the hanging loop and wrist clearance. Check for a second gap below the
-first overlap across hip shifts. Keep shortloop for the whole control.
+the teacher starts at 755. [Raising the binding](evidence/2026-12-25-hitch/README.md)
+brings visible blue to y771 in tuck, but narrows the upper gap and
+leaves a second opening near the wrist. Both whole comparisons tie.
+Two pinned profiles reverse apron triangles before half the intended
+rise in the most restrictive pose. Redirect the panel rows into an
+interior crest with the outer edge still on the thigh. Keep recede
+for the side contour, tuck for the rise and shortloop for the whole.
 The whole-figure gate remains open.
 Use draw check with --ref image.jpg --pane 1024 outside
 the isolated build for likeness reviews. A draft-only read can test legibility but not likeness.

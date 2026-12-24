@@ -2,7 +2,13 @@
 # Control and flank at whole scale, with an enlarged view across the lap.
 set -eu
 root=$(realpath "$1")
-for pair in azurewide:1040 recede:1044; do
+shifted=${3:-azure}
+case "$shifted" in
+  azure) pairs=(azurewide:1040 recede:1044) ;;
+  hitch) pairs=(recede:1044 saddle:1047 tuck:1048 flare:1049) ;;
+  *) exit 1 ;;
+esac
+for pair in "${pairs[@]}"; do
   x=$root/${pair%:*}/check1
   y=$2/p${pair#*:}
   mkdir -p "$y"
@@ -12,4 +18,4 @@ for pair in azurewide:1040 recede:1044; do
   done
   scripts/draw compare image.jpg "$x/draft-fullres.png" --region 470,580,520,420 --zoom 2 -o "$y/08.png"
 done
-.venv/bin/python -B docs/evidence/2026-12-25-azure/pair.py "$root" "$2"
+.venv/bin/python -B docs/evidence/2026-12-25-azure/pair.py "$root" "$2" "${pairs[@]}"

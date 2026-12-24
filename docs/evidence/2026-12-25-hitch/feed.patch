@@ -1,0 +1,23 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -1574 +1574 @@
+-def apron_drop(s):
++def hanging_drop(s):
+@@ -1580,0 +1581,10 @@
++
++
++def apron_drop(s):
++    # Above the thigh ridge, gather the rising hem toward the belt.
++    # Preserve the low loop and its tangent at the ridge.
++    drop = hanging_drop(s)
++    if s <= APRON_LOOP or drop >= 1:
++        return drop
++    lift = (1-drop)**2/(1-hanging_drop(1))
++    return drop-lift
+@@ -1645 +1655,5 @@
+-    edge = (x+2*width*t*outward*bias, y-width*t, z-.006*t)
++    # Release the lifted material into the facing. The free edge
++    # keeps its hanging level while the binding rides up the thigh.
++    old = on_lap(hanging_drop(s),apron_span(s),.022)
++    feed = y-old[1]
++    edge = (x+2*width*t*outward*bias, y-(width+feed)*t, z-.006*t)

@@ -4,12 +4,13 @@ from PIL import Image,ImageChops
 import sys,json
 import xml.etree.ElementTree as ET
 from hashlib import sha256
-root,plates=map(Path,sys.argv[1:])
+root,plates=map(Path,sys.argv[1:3])
 p=Path('.scratch/35-r1-articulated-study/evidence/A-full-figure-v2')
 ref=Image.open('image.jpg').convert('RGB')
 frames=[]
 paths=[]
-for v,n in [('azurewide',1040),('recede',1044)]:
+for item in sys.argv[3:] or ['azurewide:1040','recede:1044']:
+    v,n=item.split(':')
     x=root/v
     file=x/'check1/draft-fullres.png'
     frame=Image.open(file).convert('RGB')
@@ -24,6 +25,7 @@ for v,n in [('azurewide',1040),('recede',1044)]:
     print(v,report['faces'],sha256(file.read_bytes()).hexdigest())
     paths.append({node.get('id'):node.attrib for node in ET.parse(x/p/'artwork.svg').iter()
                   if node.tag.endswith(('path','rect'))})
-a,b=paths
-print('changed',sorted(k for k in a.keys()|b.keys() if a.get(k)!=b.get(k)))
-print('bounds',ImageChops.difference(*frames).getbbox())
+a=paths[0]
+for b,frame in zip(paths[1:],frames[1:]):
+    print('changed',sorted(k for k in a.keys()|b.keys() if a.get(k)!=b.get(k)))
+    print('bounds',ImageChops.difference(frames[0],frame).getbbox())

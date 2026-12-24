@@ -1,0 +1,30 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -1602 +1605,16 @@
+-def spread_over_knees(point):
++def rising_edge(x,y,s):
++    # Lift the binding up the flank. Below the hip the hanging loop
++    # keeps its full length. Weight the rise toward the side of the lap.
++    _,_,hip = LAYOUT["lap_supports"]
++    top = belt(1,1)[1]
++    t = (HEIGHT-y-top)/(hip[1]-top)
++    if not 0<t<1:
++        return 0.
++    # The side seam stays on the thigh. Gather the last third
++    # of the rising branch between the low loop and this fixed edge.
++    q = min(1.,max(0.,(s-APRON_LOOP)/(1-APRON_LOOP)))
++    side = (q**4*(1-q))/(.8**4*.2)
++    return (hip[1]-top)*.30*side*(27/4)*t*t*(1-t)
++
++
++def spread_over_knees(point,s):
+@@ -1620 +1638,2 @@
+-    return settle((x+drift,y,z))
++    x,y,z = settle((x+drift,y,z))
++    return x,y+rising_edge(x,y,s),z
+@@ -1683 +1702 @@
+-        x,y,z = spread_over_knees((x+gain*allowance[j],y,z))
++        x,y,z = spread_over_knees((x+gain*allowance[j],y,z),j/64)
+@@ -1844 +1863 @@
+-            x,y,z = spread_over_knees(apron_point(i/rows,s))
++            x,y,z = spread_over_knees(apron_point(i/rows,s),s)
