@@ -1,0 +1,13 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -506 +506,2 @@
+-    throat = (x, sum(scale_about_xy((L[key][-1],))[0][1] for key in ("collar_left", "collar_right"))/2)
++    # The V stays on the collar when the pin slides below it.
++    throat = lerp2(*(scale_about_xy(L["collar_"+side])[-1] for side in ("left","right")), .5)
+@@ -596 +597 @@
+-    throat = (pin[0], (left[-1][1]+right[-1][1])/2)
++    throat = lerp2(left[-1],right[-1],.5)
+@@ -606 +607,2 @@
+-    seat = lerp2(throat,(pin[0],HEIGHT-pin[1]),.65)
++    # Keep the bib centred behind the V, independent of the pin slant.
++    seat = lerp2(throat,(throat[0],HEIGHT-pin[1]),.65)

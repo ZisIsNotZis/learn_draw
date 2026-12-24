@@ -28,5 +28,6 @@ def inspect(file):
     return leaves,doc["fill-A-neck"],{k:v for k,v in doc.items() if k and k.startswith("fill-A-bow")}
 
 
-base,nape,yoke=map(inspect,map(Path,sys.argv[1:]))
-assert nape==yoke and nape[2] and all(a!=b for a,b in zip(base,nape))
+if __name__=="__main__":
+    base,nape,yoke=map(inspect,map(Path,sys.argv[1:]))
+    assert nape==yoke and nape[2] and all(a!=b for a,b in zip(base,nape))

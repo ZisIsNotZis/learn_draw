@@ -1,0 +1,11 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/ribbon.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/ribbon.py
+@@ -82 +82 @@
+-    # over the pin. The free rim cups inward midway across its width.
++    # at the pin. Let the loop hang below the collar roll.
+@@ -87 +87 @@
+-            y -= PINCH*spread*(2.25-.38*hand)
++            y -= PINCH*spread*(.18-.14*hand)
+@@ -92 +92 @@
+-                y -= 1.45*PINCH*math.sin(math.pi*distance)**2
++                y -= .42*PINCH*math.sin(math.pi*distance)**2

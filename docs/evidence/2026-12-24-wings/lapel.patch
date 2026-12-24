@@ -1,0 +1,13 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/ribbon.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/ribbon.py
+@@ -98 +98,2 @@
+-    # Tie at the bisector between the throat and the lower sailor-collar points.
++    # Follow the slant from the middle of the collar stands through
++    # the V. The knot sits half a collar depth below the old pin.
+@@ -100,2 +101,4 @@
+-    cx = (left[-1][0] + right[-1][0]) / 2
+-    cy = (left[-1][1] + right[-1][1])/2 + unit * .54
++    stand = tuple((a+b)/2 for a,b in zip(left[0],right[0]))
++    throat = tuple((a+b)/2 for a,b in zip(left[-1],right[-1]))
++    cx = throat[0] + .5*(throat[0]-stand[0])
++    cy = throat[1] + unit*.54 + .5*(throat[1]-stand[1])

@@ -1,0 +1,12 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/assemble_full.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/assemble_full.py
+@@ -168 +168,2 @@
+-        if name == "A-blouse-placket":
++        bound = name == "A-blouse-placket" or (owner.startswith("A-collar-") and line_class == "hem")
++        if bound:
+@@ -170 +171 @@
+-            out.append("<!-- Keep the entire placket on visible blouse fabric. -->")
++            out.append("<!-- Keep the sewn band on its visible support. -->")
+@@ -189 +190 @@
+-        if name == "A-blouse-placket":
++        if bound:

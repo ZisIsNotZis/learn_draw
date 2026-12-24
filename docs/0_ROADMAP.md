@@ -625,8 +625,15 @@ hair in ten sections. The lower opening was displaced toward the right.
 Both trials bring the opening forward. Nape also moved the chest, failing
 the fixed shoulder check. Yoke preserved the shoulder and arm construction.
 Readers split, so use yoke for isolation and keep ringlet as the comparison.
-Next follow the collar edges under the bow wings. Check whether the folds
-or the width of the wings interrupt the line from shoulder to placket.
+The [wing study](evidence/2026-12-24-wings/README.md) exposed the whole
+left shoulder roll by lowering the loops at fixed span, but the right
+inner fold almost disappeared. Readers split on both bow height and
+binding. Keep yoke and dropwing for comparison and boundwing as the
+cloth-clipped line control. At the shoulder the sampled outline turns
+about 55 degrees where the dark band begins. Test a shared tangent there
+with the pin fixed before revisiting the fold or tail colours. The wings
+show opposite material faces, so a blue reverse would also recolour one
+wing. Check the tail turns separately.
 No exposed leg belongs here (B5).
 The whole-figure gate remains open.
 Use draw check with --ref image.jpg --pane 1024 outside

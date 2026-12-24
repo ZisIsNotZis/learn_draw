@@ -1,0 +1,8 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -521 +521,4 @@
+-            edge, rows=[("free_edge", edge, "curved collar edge from throat to tie")],
++            # Narrow contour around the neck, navy binding along the
++            # underside from shoulder turn to pin. Share the turn once.
++            edge, rows=[("free_edge", edge[:len(inside)+len(roll)-1], "neck and shoulder roll"),
++                        ("hem", edge[-len(hem):], "sailor binding from the turn to the bow pin")],
