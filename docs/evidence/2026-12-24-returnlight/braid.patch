@@ -1,0 +1,10 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -89,0 +90,2 @@
++# A folded binding carries a hem's breadth on either side of its turn.
++LINE_POLICY["binding"] = (CUFF_NAVY, 2*LINE_POLICY["hem"][1])
+@@ -1485,2 +1487,2 @@
+-    # Reserve the broad navy stripe for the placket. Give the folded lining a narrow trim.
++    # Bind both sides of the folded lip with the same navy as the placket.
+-    return [("A-skirt-hem-trim", "A-underskirt", "trim", parts["A-underskirt"].grid[-1], CUFF_NAVY),
++    return [("A-skirt-hem-trim", "A-underskirt", "binding", parts["A-underskirt"].grid[-1], CUFF_NAVY),

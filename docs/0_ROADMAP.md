@@ -664,9 +664,13 @@ station on the knee and preserving half the rise before suspension restored
 rightward motion through 25 poses. Keep threadseat for structural work.
 It keeps the pull on one thread and reproduces the reviewed seatloft SVG
 at rest. Readers weakly preferred that support but still confused the arm
-with a leg and the skirt with trousers. Test the rose foreground separately
-from the doubled facing contour. The mesh report omits the final light
-overlay crossing the second crop.
+with a leg and the skirt with trousers. The [foreground and binding comparison](evidence/2026-12-24-returnlight/README.md)
+kept all meshes fixed. Removing the rose light still left a seat-like
+dark panel. Binding the wide stroke to visible cloth stopped spill but
+left the same fraction of blue lining covered. Readers split on width.
+Keep threadseat. Check whether the deep skirt reads as a seat because
+the hip valley and its lip emerge separately under the apron. Hold the
+light and trim fixed and test whether the arm still reads as a leg.
 No exposed leg belongs here (B5).
 The whole-figure gate remains open.
 Use draw check with --ref image.jpg --pane 1024 outside

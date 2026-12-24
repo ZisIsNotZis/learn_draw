@@ -1,0 +1,6 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -414 +414,2 @@
+-    return rose,mint
++    # Control: remove only the warm current crossing the bent knees.
++    return (mint,)

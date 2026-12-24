@@ -1,0 +1,14 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -381 +381 @@
+-    def band(name,intent,curve,width,folds,palette):
++    def band(name,intent,curve,width,folds,palette,zig=False):
+@@ -395,0 +396,5 @@
++                if zig:
++                    # The warm reflection changes direction as one strip.
++                    # At a bend both banks swing together, keeping the
++                    # ribbon open instead of pinching it at every return.
++                    spread = width*(.87+side*phase*.47)
+@@ -410 +415 @@
+-                 (.87,"#e6af56"),(1,"#efad4c")))
++                 (.87,"#e6af56"),(1,"#efad4c")),zig=True)

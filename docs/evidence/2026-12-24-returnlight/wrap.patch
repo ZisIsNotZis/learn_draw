@@ -1,0 +1,7 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/assemble_full.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/assemble_full.py
+@@ -168 +168,3 @@
+-        bound = name == "A-blouse-placket" or (owner.startswith("A-collar-") and line_class == "hem")
++        # Both halves of a folded binding stop at the visible cloth boundary.
++        bound = (line_class == "binding" or name == "A-blouse-placket"
++                 or (owner.startswith("A-collar-") and line_class == "hem"))
