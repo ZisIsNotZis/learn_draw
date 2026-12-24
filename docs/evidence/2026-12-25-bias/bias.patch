@@ -1,0 +1,12 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -1824 +1824 @@
+-TUCKS = (("A-fold-mint", "long gather over the thigh", 36, 36),
++TUCKS = (("A-fold-mint", "long gather over the thigh", 36, 46),
+@@ -1863 +1863,5 @@
+-            knots.extend(((col-1,col-half),(col,col),(col+1,col+half)))
++            # The long valley drifts toward the knee pull, then opens into the hem.
++            centre = col
++            if col == TUCKS[0][2]:
++                centre -= (col-30-1)*t*(1-release)
++            knots.extend(((col-1,centre-half),(col,centre),(col+1,centre+half)))

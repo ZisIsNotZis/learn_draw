@@ -1,0 +1,10 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -1434 +1434,2 @@
+-            # Part of the drop is taken up in the two rolls.
++            # Let the near front hang over the belt toward the gathered thigh.
++            # The far roll still takes up half the drop.
+@@ -1437 +1438,2 @@
+-            return x,y+hem*(low-high)*.5,z
++            takeup = .5 if side=="far" else 0.
++            return x,y+hem*(low-high)*takeup,z

@@ -937,8 +937,14 @@ inside the gather and triangulating the rim preserves the side contour
 and raises the lining without reversals in nine hip poses. Both local
 reads favour the new pair. Whole reads give one weak crest preference
 and one tie. Keep crest for construction and shortloop for the whole.
-Test whether shirt overlap and the main diagonal gather explain the
-upright reading at fixed body landmarks before changing the torso axis.
+[Shirt drop and the long gather](evidence/2026-12-25-bias/README.md)
+change independently at fixed body landmarks. Both whole readers tie
+the four-way comparison. A broader waist pleat also fails to improve
+the seated turn consistently. Stop interior pleat edits. At x540 two
+dark runs in the teacher fall on different supports in crest. At x620
+and 660 the lower arc starts beyond the facing. Compare a turned border
+of finite material width with a separate border carried by the train,
+preserving the pale return. Check their motion over the raised knee.
 The whole-figure gate remains open.
 Use draw check with --ref image.jpg --pane 1024 outside
 the isolated build for likeness reviews. A draft-only read can test legibility but not likeness.

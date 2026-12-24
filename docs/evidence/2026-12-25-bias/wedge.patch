@@ -1,0 +1,14 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -1863 +1863,7 @@
+-            knots.extend(((col-1,col-half),(col,col),(col+1,col+half)))
++            # Spread the long pleat across the waist, then gather its banks
++            # toward the knee before the hanging panel turns down.
++            centre = col
++            if col == TUCKS[0][2]:
++                centre -= (col-30)*(1-release)
++                half += (col-30)*(1-t)
++            knots.extend(((col-1,centre-half),(col,centre),(col+1,centre+half)))
+@@ -1866 +1872 @@
+-        knots.extend((j,float(j)) for j in (30,42,48,58))
++        knots.extend((j,float(j)) for j in (2*(round(APRON_KNEE*cols/2)+1),48,58))
