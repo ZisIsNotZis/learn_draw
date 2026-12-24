@@ -868,10 +868,17 @@ Stop cuff edits.
 [Carrying the chest over the seat](evidence/2026-12-25-balance/README.md)
 preserves the wrist, skirt and projected trunk span. Holding the far
 cuff station clears the rearward swing. Neither new pose reads as
-seated to either draft-only reader. Keep bankfront. Isolate the
-foreground screens over the hip and knee before changing the skirt.
-Use separate single-image reads for the teacher, control and exposed
-cloth, with identical questions about action and contact.
+seated to either draft-only reader. Keep bankfront.
+
+[Isolating the foreground](evidence/2026-12-25-screens/README.md)
+leaves the hand and forearm clear in all four conditions. Both
+single-image readers allowed sitting in bankfront and the teacher.
+Removing all lights did not clarify the pose. Keep both groups.
+Check the broad turn from the pale lap to the dark train next.
+Test an actual overlapping return of the dark cloth at the knee
+against the existing single projected sheet. Follow the edges
+from the waist and preserve the grip. Avoid tuning the narrow
+valley marks or inventing a seat absent from the teacher.
 The whole-figure gate remains open.
 Use draw check with --ref image.jpg --pane 1024 outside
 the isolated build for likeness reviews. A draft-only read can test legibility but not likeness.
