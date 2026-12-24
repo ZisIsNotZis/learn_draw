@@ -1,0 +1,18 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -1145,0 +1146,3 @@
++        else:
++            # Gather the far puff on the free side, clear of the rib cage.
++            spec.update(outer_puff=.24*r)
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/parts/sleeve.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/parts/sleeve.py
+@@ -57,0 +58 @@
++                      outer_puff=spec.get("outer_puff",0.),
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/parts/families.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/parts/families.py
+@@ -428 +428,4 @@
+-    return _sub(c,_mul(n,r+ease)),_add(c,_mul(n,r))
++    # Extra fullness on the negative normal follows the sleeve's
++    # natural puff. The opposite edge stays on the original pattern.
++    puff = p.get("outer_puff",0.)*_beta(t,1.2,2.2)
++    return _sub(c,_mul(n,r+ease+puff)),_add(c,_mul(n,r))

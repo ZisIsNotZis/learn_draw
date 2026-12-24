@@ -12,7 +12,7 @@
 <h1>画出重量落在哪里</h1>
 <p>手提起壶，书页托住镜框。换个角度，谁在承重、谁挡住谁，还能一眼看清吗？</p>
 <p>我们从一幅动漫肖像学起，把画法写成可复用的 SVG 与 CSS。最终要合上参考，凭陌生题意独立作画，直至能组织星夜般复杂的光、节奏与空间。</p></div>
-<article><strong>人物关卡仍开放</strong><h2>她还显得惊讶吗？</h2><p>上轮两位读者都觉得她微张着嘴。这次保留眼神，收短嘴线。两位只看新稿的读者都觉得她很平静，也都看出了坐姿。躯干仍显僵硬。</p><a href="#rest">看两笔怎样影响表情 ↓</a></article></section>
+<article><strong>人物关卡仍开放</strong><h2>为什么看起来坐得很直？</h2><p>从两肩中点连到腰部，衣身其实已经偏离竖直约 17°。我固定身体，只改变远袖和领口。两位读者都看出了轻微倾斜，也都无法给四种姿态排出先后。</p><a href="#shirt-turn">看远袖怎样避开衣身 ↓</a></article></section>
 <section id="gallery"><small>01　/　已获小展认可</small><h2>三种支承</h2>
 <p>点图放大。三幅的主题都被读出，桶提梁具体如何扣住挂点仍不清楚。</p>
 <div class="gallery">
@@ -21,7 +21,22 @@
 <figure><a href='docs/evidence/2026-11-30-suspended/artwork.png'><img src='docs/evidence/2026-11-30-suspended/artwork.png' alt='挂钉承受空桶的重量'></a><figcaption><b>雨停以后</b>　挂钉承受空桶的重量</figcaption></figure>
 </div>
 <details><summary>如何复核这三幅画？</summary>隔离构建中，《暮前浇水》和《雨停以后》用 Python 3.11 通过复验。《借光》在 3.11 下 SVG 字节不同，按约定换用 3.14 后，两次独立构建的 SVG 与构造清单均逐字节吻合。<a href="docs/evidence/2026-11-30-r4-gallery/README.md">小展记录与复建入口</a></details></section>
-<section class="spread" id="rest"><div><small>02　/　表情</small><h2>短嘴线，淡鼻尖</h2>
+<section class="spread" id="shirt-turn"><div><small>02　/　上身姿态</small><h2>远袖鼓起来，哪条边该动？</h2>
+<p>我先加宽袖筒，再把它往外挪。两处变化沿袖长展开的速度不同，转身到 36° 时，内侧布料穿过了衣身。改成只让外侧鼓起，整段测试都保住了内缘。</p>
+<p>新袖子仍然在靠近肩头的地方鼓得太早。暂时只保留领口随胸廓向前转的版本。它把蝴蝶结带到了更合适的位置，也让门襟提前露了出来。</p>
+<a href="docs/evidence/2026-12-24-axis/README.md">查看六版对照与穿插复验 ↗</a></div>
+<article><strong>衣身与远袖相穿的三角面配对数</strong>
+<svg viewBox="0 0 310 134" role="img" aria-label="从26度到35度两种袖型均未检出穿插，36度时整体加宽出现五对，只扩外缘仍为零" style="width:100%;fill:currentColor;font-size:12px">
+<text x="0" y="33">整体加宽</text><text x="0" y="77">只扩外缘</text>
+<path d="M75 29H263 M75 73H286" stroke="#35847a" stroke-width="9" stroke-linecap="round" stroke-dasharray="0.1 21"/>
+<circle cx="285" cy="29" r="13" fill="#aa5037"/><text x="281" y="33" fill="white">5</text>
+<path d="M75 93H285" stroke="currentColor"/><text x="64" y="111">26°</text><text x="169" y="111">31°</text><text x="274" y="111">36°</text></svg>
+<p>每个绿点代表一个没有检出穿插的转角。检查只覆盖 11 个整数角度，不能保证中间每个姿态都安全。</p></article>
+<article style="grid-column:1/-1"><strong>整幅盲评　·　两位通过原图核验的读者</strong>
+<h2>最难读懂的地方在裙面</h2><p>两位读者都看出了坐姿，也都看不清手和衣片怎样压过裙边。下一步固定裙子和手臂，分开检查左下粉色折带与淡蓝色光斑，看看它们怎样影响布料的层次。</p>
+<p>每项满分 5 分，均须达到 4 分。加粗的三项仍未达标。</p>
+<div style="display:flex;flex-wrap:wrap;gap:1em"><b>身份 3.5</b><span>人体 4.5</span><b>轮廓 3.5</b><span>五官与手 4</span><span>遮挡 4</span><b>风格与构图 2.5</b></div></article></section>
+<section class="spread" id="rest"><div><small>前序研究　/　表情</small><h2>短嘴线，淡鼻尖</h2>
 <p>我把嘴的位置和笔画的长短粗细拆开试。看四组局部对照时，一位读者觉得短线更像闭口，另一位分不出差别。嘴应该抬高多少，读者没有一致偏好。</p>
 <p>鼻尖随头部转动，鼻底仍用来定位嘴唇。加深鼻线没有让表情更接近原画，反倒有人觉得笔重。暂留浅色，眼神方向仍待确认。</p>
 <a href="docs/evidence/2026-12-24-rest/README.md">查看七版证据与复建方法 ↗</a></div>
@@ -884,5 +899,5 @@
 </div>
 <section id="road"><small>03　/　路线与投入</small><h2>从临摹到独立创作</h2>
 <div class="gallery"><div><strong>当前 · 画清人物</strong><p>先看姿态、肩腕连接、服饰和表情能否读懂。保留旧稿，未过评审的试稿不展示。</p></div><div><b>下一步 · 改变姿势</b><p>换动作和视角后，接触点要跟着动，不能穿插，也要认得出同一个人。</p></div><div><b>终点 · 面对新题</b><p>凭意图完成原创插画。小品提供局部证据，封存题仍隔离，完整作品由本人评判。</p></div></div>
-<p>本轮六份新稿各通过 11 项常规测试，每份测试耗时约 182 至 186 秒。完成六次整图盲评、四次局部对照和六次独立单图观察。当前无需协助，封存题须另行释放。</p></section>
+<p>本轮五份新稿各通过 11 项常规测试，每份测试耗时约 200 至 220 秒。六版共检查 66 种版本与姿态组合，完成五次整图盲评和两次局部对照。当前无需协助，封存题须另行释放。</p></section>
 </main><footer><a href="docs/project-status.md">证据索引</a><a href="docs/what-a-stranger-can-do.md">亲手改一次姿态</a><a href="#">返回顶部 ↑</a></footer></html>

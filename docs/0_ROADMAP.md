@@ -784,14 +784,21 @@ expressions. One local reader favoured shorter lips, another tied all.
 The pale projected nose slope preserves the lower-face anchor. Neither
 nose comparison established an emotional advantage. Gaze remains uncertain.
 
-Next test the repeated impression of a rigid torso. Compare teacher and
-tipplane shoulder, collar, waist and implied hip axes before changing
-pose. Distinguish an upright trunk from front-facing clothing cues
-by holding one fixed while testing the other. Preserve the head turn,
-hand attachment and seated read. Do not invent a support point.
-Neither earlier rubric
-panel passed all sight checks. The largest connected mint field in
-cuffguide ends at x=717, y=383–385.
+[Clothing and lean](evidence/2026-12-24-axis/README.md) keeps pinroll
+as a working collar study, tipplane as control. Both readers tied the
+four viable crops. The projected shoulder-to-belt axis already leans
+17.19° and the navy facing slopes more than the teacher's lower segment.
+Do not add lean on this evidence. A radius and drift change pierced
+the shirt at 36°. One-sided fullness cleared it but swelled too high.
+
+Two sighted independent pinroll reads give A3.5 B4.5 C3.5 D4 E4 F2.5.
+No contested axis. Identity, silhouette and composition miss the gate.
+Both readers found the crossing of garment and hand over skirt unclear.
+
+Next separate the teacher's pale blue and rose crests above the left
+lap. Test the fork against the single warm band and distinguish the
+turns in its banks from the underlying train. Hold the supported skirt
+and arm fixed. Check whole-picture depth and reading of the lap.
 The whole-figure gate remains open.
 Use draw check with --ref image.jpg --pane 1024 outside
 the isolated build for likeness reviews. A draft-only read can test legibility but not likeness.

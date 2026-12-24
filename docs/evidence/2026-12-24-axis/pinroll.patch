@@ -1,0 +1,16 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -395 +395,12 @@
+-LAYOUT = drape_collar(lean(LAYOUT,.25))
++def turn_opening(layout):
++    # The sailor points and bow ride the projecting front of the chest.
++    # Their shared pin sits half a neck width ahead of the collar stands.
++    left,right = (layout["collar_"+s][0] for s in ("left","right"))
++    reach = math.dist(left,right)*.5*math.sin(math.radians(layout["turn"]))
++    def leaf(points):
++        x,y = points[-1]
++        return (*points[:-1],(x-reach,y))
++    return {**layout, **{key:leaf(layout[key]) for key in ("collar_left","collar_right")}}
++
++
++LAYOUT = turn_opening(drape_collar(lean(LAYOUT,.25)))

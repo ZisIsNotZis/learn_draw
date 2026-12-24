@@ -81,6 +81,11 @@ must not override the spatial architecture or the milestone gates.
    named shape in the target's lower half (the salmon shard at ≈ x250–400, y700–950). A reviewer that
    cannot answer is not sighted, and its verdict is **void, not low** — the review is recorded as *not
    run*.
+   For the original 1024-square teacher, specify the sample at (100,420)
+   and measure the largest eight-connected component at per-channel RGB
+   tolerances ±20 and ±25. Ask for the sampled colour and tip without
+   supplying either answer. The [sample audit](evidence/2026-12-24-axis/README.md)
+   shows how the gradient can split the field at other seeds.
 3. **Two independent reviewers, always.** A single review is recorded as *provisional*. A harness
    replay of a previous result is **not** a second opinion: the review is dispatched again, and the
    log says so.
