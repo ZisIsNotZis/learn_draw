@@ -1,0 +1,8 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -43 +43 @@
+-HAIR_DEEP = "#27606b"
++IRIS_BLUE = "#416cb0"  # Cool upper pigment under the lash, above the rose return.
+@@ -858 +858 @@
+-              gaze(pigment(i) for i in range(72)), HAIR_DEEP)
++              gaze(pigment(i) for i in range(72)), IRIS_BLUE)

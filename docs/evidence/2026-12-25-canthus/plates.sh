@@ -3,7 +3,13 @@
 set -eu
 root=$(realpath "$1")
 dir=$(realpath "$2")
-for pair in shade:1029 reach:1033 bank:1034 both:1035; do
+case ${3:-canthus} in
+  canthus) pairs=(shade:1029 reach:1033 bank:1034 both:1035) ;;
+  azure) pairs=(shade:1029 reach:1033 azure:1039 azurewide:1040) ;;
+  *) exit 1 ;;
+esac
+mkdir -p "$dir"
+for pair in "${pairs[@]}"; do
   v=${pair%:*}
   y=$dir/p${pair#*:}
   mkdir -p "$y"
@@ -17,4 +23,4 @@ for pair in shade:1029 reach:1033 bank:1034 both:1035; do
   cp "$root/${v}u.png" "$y/06.png"
   cp "$root/${v}e.png" "$y/07.png"
 done
-.venv/bin/python -B docs/evidence/2026-12-25-canthus/verify.py "$root"
+.venv/bin/python -B docs/evidence/2026-12-25-${3:-canthus}/verify.py "$root"

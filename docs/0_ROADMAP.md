@@ -922,9 +922,14 @@ edits. The near iris meets the outer lid where the teacher has a pale
 interval. [Outer aperture and pigment placement](evidence/2026-12-25-canthus/README.md)
 each recover a sliver of white. Both together move the rose inward.
 Nine turns contain the iris but no comparison yields a stable preference.
-Keep reach and shade. Test a separate blue upper iris on those two
-apertures with the pupil, rose, glint and lash fixed. If tied return to
-whole gesture.
+[Separate blue irises](evidence/2026-12-25-azure/README.md) won
+both enlarged reads in azurewide. Native reads remain mixed. Stop eye
+edits. Rounding the thigh away from the forearm clears 19 limb poses
+and shortens the teal gap. Both whole reads tie. Keep recede as a local
+control. Its facing only begins around y789 at x775, where pale blue in
+the teacher starts at 755. Test an earlier binding turn while preserving
+the hanging loop and wrist clearance. Check for a second gap below the
+first overlap across hip shifts. Keep shortloop for the whole control.
 The whole-figure gate remains open.
 Use draw check with --ref image.jpg --pane 1024 outside
 the isolated build for likeness reviews. A draft-only read can test legibility but not likeness.

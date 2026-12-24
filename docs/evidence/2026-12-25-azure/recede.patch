@@ -1,0 +1,18 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -1497 +1497,14 @@
+-    return suspended(compress(point))
++    x,y,z = suspended(compress(point))
++    # The upper thigh rounds out beneath the belt. Both leaves
++    # follow its flank, returning to the loaded hip under the wrist.
++    _,_,hip = LAYOUT["lap_supports"]
++    waist = belt(1,1)
++    t = (HEIGHT-y-waist[1])/(hip[1]-waist[1])
++    if 0<t<1:
++        axis = belt(.5,1)[0]
++        side = min(1.,max(0.,(x-axis)/(hip[0]-axis)))
++        # Follow the receding side of the thigh as it turns away from the knee.
++        roundness = side**2*(27/4)*t*t*(1-t)
++        x += LAYOUT["seat_depth"]*roundness
++        z -= .018*roundness
++    return x,y,z

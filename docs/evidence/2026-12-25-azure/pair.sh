@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+# Control and flank at whole scale, with an enlarged view across the lap.
+set -eu
+root=$(realpath "$1")
+for pair in azurewide:1040 recede:1044; do
+  x=$root/${pair%:*}/check1
+  y=$2/p${pair#*:}
+  mkdir -p "$y"
+  for n in draft-fullres side-by-side region-1 region-2 region-3; do
+    cp "$x/$n.png" "$y/$n.png"
+    cmp "$x/$n.png" "$y/$n.png"
+  done
+  scripts/draw compare image.jpg "$x/draft-fullres.png" --region 470,580,520,420 --zoom 2 -o "$y/08.png"
+done
+.venv/bin/python -B docs/evidence/2026-12-25-azure/pair.py "$root" "$2"
