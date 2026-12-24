@@ -1,6 +1,9 @@
 #!/usr/bin/env bash
 set -eu
-for pair in winglap:1159 azimuth:1174 incline:1175 oblique:1176; do
+if (( $# == 2 )); then
+    set -- "$@" winglap:1159 azimuth:1174 incline:1175 oblique:1176
+fi
+for pair in "${@:3}"; do
     x=$1/${pair%:*}/check1
     y=$2/p${pair#*:}
     mkdir -p "$y"

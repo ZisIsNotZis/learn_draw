@@ -1,0 +1,6 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -706 +706,2 @@
+-        angle = (cheek[0]+dx*(.26 if far else .33),cheek[1]+height*(.66 if far else .74))
++        # Bring the near jaw angle up and in beneath the cheekbone.
++        angle = (cheek[0]+dx*(.26 if far else .43),cheek[1]+height*(.66 if far else .70))

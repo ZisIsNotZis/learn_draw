@@ -1,0 +1,11 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -1262,6 +1262,8 @@
+         advance = math.sin(math.pi*release/2)
+         swing = radius*(.21-.09*release)
+         centre = end[0]+(cheek[0]-end[0])*(1-advance)
++        # Bow the free section toward the chin without moving either anchor.
++        centre -= (cheek[0]-chin[0])*.12*math.sin(math.pi*release)**2
+         weight = min(1.,release*3)
+         x = x+(centre+swing*math.cos(3.5*math.pi*release)-x)*weight**2*(3-2*weight)
+         y = root[1]+(end[1]-root[1])*t

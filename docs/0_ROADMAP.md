@@ -1015,8 +1015,15 @@ A stronger turn and nod together won one whole read. The reverse
 order tied and the local reads did not corroborate it. Keep winglap.
 Exposed warm runs are similar just below the eyes but longer on
 the lower cheek. At y325 the near lock interrupts the face. At y345
-the face ends first. Separate jaw taper from side-lock sweep before
-changing head scale or reopening sleeve tips.
+the face ends first. [Separating the two borders](evidence/2026-12-25-cheekturn/README.md)
+shows that moving the curl transfers nine samples of exposed skin
+between its banks. Both local comparisons include winglap among
+their first choices and both whole reads tie. Keep winglap. Its
+whole review gives A4 B4.5 C4 D3.5 E4.5 F4 after rechecking a
+perceived extra limb against the sleeve and hand. No axis contested.
+One reader finds the hand angular and contact unclear. Check wrist
+turn, thumb opposition and skirt contact with and without the
+forearm before revisiting the earlier finger and cloth controls.
 The whole-figure gate remains open.
 Use draw check with --ref image.jpg --pane 1024 outside
 the isolated build for likeness reviews. A draft-only read can test legibility but not likeness.
