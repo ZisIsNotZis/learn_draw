@@ -1,0 +1,41 @@
+#!/usr/bin/env bash
+# Hold the cheek and ear support fixed while testing the contact stroke.
+set -eu
+unset PYTHONPATH
+j=docs/evidence/2026-12-25-ear
+d=docs/evidence/2026-12-16-return
+p=.scratch/35-r1-articulated-study/evidence/A-full-figure-v2
+py=$PWD/.venv/bin/python
+export CHROME_HEADLESS_SHELL=$(echo ~/.cache/ms-playwright/chromium-*/chrome-linux*/chrome)
+mkdir -p "$1"
+x=$(realpath "$1")/$2
+bash "$d/replay.sh" "$x" softcoil --prepare-only >"$x.log"
+case $2 in
+  rim|shade) patch -p1 -d "$x" <"$j/ear.patch" ;;
+  softcoil) ;;
+  *) exit 1 ;;
+esac
+if [[ $2 == shade ]]; then
+  sed -i '/rows=.*ear rim against the rear hair/c\                 rows=())' "$x/$p/source/full/figure.py"
+  grep -q 'near ear in the shadow' "$x/$p/source/full/figure.py"
+  ! grep -q 'ear rim against' "$x/$p/source/full/figure.py"
+fi
+(
+ cd "$x"
+ test ! -e image.jpg
+ "$py" -B "$p/source/build_full.py" --out "$p/artwork.svg" --report "$p/build-report.json" >build.log
+)
+(
+ cd "$x"
+ "$py" -B -m unittest discover -s "$p/tests" -t "$p" >tests.log 2>&1
+) &
+tests=$!
+trap 'wait "$tests" || true' EXIT
+for i in 1 2; do
+  scripts/draw check "$x/$p/artwork.svg" --ref image.jpg --pane 1024 --outdir "$x/check$i" > "$x/check$i.log"
+done
+cmp "$x"/check{1,2}/draft-fullres.png
+"$py" -B "$d/bundle.py" "$x/check1" "$x/$p/artwork.svg" --joined
+scripts/draw compare image.jpg "$x/check1/draft-fullres.png" --region 580,160,320,300 --zoom 2 -o "$x/05.png"
+trap - EXIT
+wait "$tests"

@@ -913,10 +913,14 @@ pose. The [broader return](evidence/2026-12-25-coil/README.md) clears
 nine poses with neighbouring section limits. Local radius alone fails
 six. Keep softcoil for the opening and longcoil for shape comparison.
 The teacher has separate cream and pink islands beside the cheek. Only
-cream appears in the new studies. [Matched material samples](evidence/2026-12-25-ear/README.md)
+cream appears in the curl studies. [Matched material samples](evidence/2026-12-25-ear/README.md)
 hit the front of the rear sheet. At 32/4 about half would slide outside
-the shared ear rim. Test attached ear shadow against softcoil, isolating
-the rim stroke. A moving reflection remains possible.
+the shared ear rim. [Attached ear shadow](evidence/2026-12-25-ear/README.md#ear-shadow-and-contact-stroke)
+restores a second island. Both local and both whole comparisons tied with
+and without the ear and its rim. Keep shade for the attachment. Stop ear
+edits. The near iris meets the outer lid where the teacher has a pale
+interval. Test the outer aperture separately from pigment placement,
+holding paired gaze fixed. Check lid closure across turns.
 The whole-figure gate remains open.
 Use draw check with --ref image.jpg --pane 1024 outside
 the isolated build for likeness reviews. A draft-only read can test legibility but not likeness.
