@@ -1,0 +1,12 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -1062,3 +1062,3 @@
+     # Sweep a separate layer from the turning vault across the finer
+-    # forelock. Its root tucks under the crown, its tip follows the orbit.
++    # forelock. Its root tucks under the crown, the free tip falls above the orbital centre.
+     root = skull_point(.54,-1.67,.80)
+@@ -1066,3 +1066,3 @@
+          (root, skull_point(.64,-1.18,.80), above_eye(-.23,-.68),
+-          above_eye(.28,-.39)), .18*radius, fringe_z-step/2, count=36)
++          above_eye(0.,-.30)), .18*radius, fringe_z-step/2, count=36)
+     def from_temple(dx,dy):

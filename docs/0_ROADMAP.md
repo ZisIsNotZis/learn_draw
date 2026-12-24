@@ -902,9 +902,15 @@ teacher while one shaded lock covers the same area in both drafts.
 [Raising the parting](evidence/2026-12-25-parting/README.md) exposed
 rear hair above the forehead and a trace of brim. One reader perceived
 a shape change from dye alone. Neither independent comparison pair
-established a clear winner. Keep shortloop. Test a separate swept
-lock rooted on the turning forehead over a second lock. Check the
-upper opening across yaw and roll before judging the whole character.
+established a clear winner. Keep shortloop. [A swept lock](evidence/2026-12-25-sweep/README.md)
+backs the opening without exposing the rear hair or brim in nine poses
+in browstack. The first three trials let hidden root strokes through.
+Space the inked layers farther apart than the pen tolerance. Retain
+browstack for hair, shortloop for the whole control. Expression remains
+unresolved. Both local readers flagged the near cheek curl. Turning its
+sections onto normals at full width reverses triangles at every tested
+pose. Try a broader turn with a taper at the return. Check the root,
+cheek and collar across turns.
 The whole-figure gate remains open.
 Use draw check with --ref image.jpg --pane 1024 outside
 the isolated build for likeness reviews. A draft-only read can test legibility but not likeness.

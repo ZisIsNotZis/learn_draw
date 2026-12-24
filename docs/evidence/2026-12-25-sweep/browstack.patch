@@ -1,0 +1,29 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -139,0 +140,6 @@
++# Four successive layers rise from the lash to the crown, beneath the
++# free temple curl. Equal depth steps keep each bank behind its neighbour.
++LASH_Z, CURL_Z = .380, .404
++BROW_STEP = (CURL_Z-LASH_Z)/5
++
++
+@@ -732 +738 @@
+-    bang = planar("A-hair-bangs", "the fringe: hair falling over the forehead in points", 0.396,
++    bang = planar("A-hair-bangs", "the fringe: hair falling over the forehead in points", LASH_Z+4*BROW_STEP,
+@@ -1052,3 +1058 @@
+-    # Two distinct layers in the gap from lashes to swept fringe.
+-    lash_z, fringe_z = .380, .396
+-    step = (fringe_z-lash_z)/3
++    # The fine tip lies between the lower fan and the swept lock.
+@@ -1057 +1061 @@
+-              (-.54,-.40),(-.14,-.22))), .151*radius, lash_z+step, count=36)
++              (-.54,-.40),(-.14,-.22))), .151*radius, LASH_Z+BROW_STEP, count=36)
+@@ -1061 +1065 @@
+-              (-.08,-.41),(.22,-.12))), .054*radius, fringe_z-step, count=36)
++              (-.08,-.41),(.22,-.12))), .054*radius, LASH_Z+2*BROW_STEP, count=36)
+@@ -1067 +1071 @@
+-          above_eye(.28,-.39)), .18*radius, fringe_z-step/2, count=36)
++          above_eye(.28,-.39)), .18*radius, LASH_Z+3*BROW_STEP, count=36)
+@@ -1154 +1158 @@
+-          from_temple(-.16,1.38)), .085*radius, .404)
++          from_temple(-.16,1.38)), .085*radius, CURL_Z)

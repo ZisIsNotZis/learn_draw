@@ -1,0 +1,16 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -1056,2 +1056,8 @@
+               (-.08,-.41),(.22,-.12))), .054*radius, fringe_z-step, count=36)
++    # Sweep a separate layer from the turning vault across the finer
++    # forelock. Its root tucks under the crown, its tip follows the orbit.
++    root = skull_point(.54,-1.67,.80)
++    lock("brow-sweep", "swept forelock crossing its fine neighbour",
++         (root, skull_point(.64,-1.18,.80), above_eye(-.23,-.68),
++          above_eye(.28,-.39)), .18*radius, fringe_z-step/2, count=36)
+     def from_temple(dx,dy):
+@@ -2130,3 +2136,3 @@
+     "hair-back": (["A-hair-back"], "the hair mass behind the head"),
+-    "hair-bangs": (["A-hair-bangs","A-hair-temple","A-hair-brow-fan","A-hair-brow-fine"], "forehead locks over the temple fall"),
++    "hair-bangs": (["A-hair-bangs","A-hair-temple","A-hair-brow-fan","A-hair-brow-fine","A-hair-brow-sweep"], "forehead locks over the temple fall"),
+     "hair-falls": (["A-hair-fall-left", "A-hair-fall-right",

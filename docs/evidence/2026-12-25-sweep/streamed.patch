@@ -1,0 +1,10 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -187,2 +187,7 @@
+         roots.append((x,lerp2(part,(x,y),(.42,.14,.83)[i])[1]))
++    # Let the broad outer blade end halfway down the fall so the moving
++    # underlayer carries the sweep to the brow. Preserve both partings.
++    run,base = comb(tips[1])
++    end = (base+max(roots[1][1],roots[2][1]))/2
++    tips = (tips[0],(run+drift(end),end),*tips[2:])
+     # The final parting opens directly onto the hanging temple lock.
