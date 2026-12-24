@@ -1,0 +1,5 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -370 +370 @@
+-    nod=9.,  # pitch about the local ear line
++    nod=12.,  # pitch about the local ear line

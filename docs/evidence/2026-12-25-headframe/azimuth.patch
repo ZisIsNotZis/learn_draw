@@ -1,0 +1,5 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -371 +371 @@
+-    head_turn=32.,  # the nose turns toward the far eye
++    head_turn=36.,  # the nose turns toward the far eye

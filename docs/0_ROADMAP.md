@@ -1008,9 +1008,15 @@ from far arm to facing reveals a shared turn with the train.
 Both local readers favour winglap for its longer teal return. Whole
 reads tie. Keep winglap for that junction and shortloop as whole
 control. Right-side crops retain a near-vertical torso in the teacher.
-All four draft readers saw a largely frontal face. Compare head
-direction with and without the surrounding hat and shoulder cues
-before adjusting body lean or individual features.
+All four draft readers saw a largely frontal face. In the
+[head windows](evidence/2026-12-25-headframe/README.md), both isolated
+faces read slightly left. Only the widest pair suggested a difference.
+A stronger turn and nod together won one whole read. The reverse
+order tied and the local reads did not corroborate it. Keep winglap.
+Exposed warm runs are similar just below the eyes but longer on
+the lower cheek. At y325 the near lock interrupts the face. At y345
+the face ends first. Separate jaw taper from side-lock sweep before
+changing head scale or reopening sleeve tips.
 The whole-figure gate remains open.
 Use draw check with --ref image.jpg --pane 1024 outside
 the isolated build for likeness reviews. A draft-only read can test legibility but not likeness.
