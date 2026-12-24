@@ -1,0 +1,24 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -162 +162,2 @@
+-    # Successive clefts open unevenly as the hair wraps around the brow.
++    # A broad lock descends over the bridge. Keep the first cleft
++    # shallow and open the next one over the near orbit.
+@@ -174 +175 @@
+-    tips = (brow(.18,.42),brow(1.04,.36),brow(1.38,.42),
++    tips = (brow(.18,.42),brow(.70,.36),brow(1.27,.42),
+@@ -185 +186 @@
+-        roots.append((x,lerp2(part,(x,y),(.42,.78,.83)[i])[1]))
++        roots.append((x,lerp2(part,(x,y),(.86,.39,.60)[i])[1]))
+@@ -435,0 +437,7 @@
++    # The brim shades the forehead down to the brow shelf.
++    # A hard cel boundary follows the eye line on the face material.
++    mid = lerp2(orbit(-1),orbit(1),.5)
++    roll = math.radians(LAYOUT["eye_roll"])
++    def above(rise):
++        distance = rise*LAYOUT["head_radius"]
++        return mid[0]+distance*math.sin(roll), mid[1]-distance*math.cos(roll)
+@@ -436,0 +445,3 @@
++        ("brow", "rose shade above the eyes under the hat",
++         ("A-face",), above(.8), above(0),
++         ((0,"#e2b7c9"),(.5,"#e2b7c9"),(.5,SKIN),(1,SKIN))),

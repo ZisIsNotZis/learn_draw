@@ -1,0 +1,5 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -359 +359 @@
+-    eye_roll=1.,    # the near eye is slightly lower in the portrait
++    eye_roll=-2.,   # lift the near orbit with the tilt of the head

@@ -698,9 +698,17 @@ poses. Three readers could not rank the head plates. Lifting a returning
 lock in front of the collar exposed garment between its banks on 58 of
 66 sampled sections, up from 11. Neither local reader distinguished those
 depths. Keep earlift for the curl and templelight for the simpler head.
-Next test the clefts between the brow locks. Identify what actually shows
-through them, especially skin versus rear hair above the near lashes.
-Keep the gaze and shoulder fixed before changing either.
+The [brow and gaze study](evidence/2026-12-24-brow/README.md) found
+exposed skin in the clefts. Redistributing the locks exposed more near
+brow but neither this nor a pink forehead shadow resolved the frontal read.
+The local eye maps add over five units to the vertical pupil difference.
+Using a shared offset from the narrower eye preserves orbital spacing in
+nine poses. Keep pairiris and its tilted variant pairroll alongside
+templelight. One single-image read of pairroll suggested a
+down-left gaze, with uncertainty. The paired readers disagreed.
+Next distinguish the slant of the eye opening from the line between
+pupils. Compare the inner and outer corners and the upper lash crest
+against the reference, keeping the iris placements and head pose fixed.
 Neither earlier rubric
 panel passed all sight checks. The largest connected mint field in
 cuffguide ends at x=717, y=383–385.

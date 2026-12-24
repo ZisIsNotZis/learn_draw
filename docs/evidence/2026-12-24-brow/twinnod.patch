@@ -1,0 +1,15 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -689,2 +689,8 @@
+-        # Averted gaze. Iris and glint share an eye-relative displacement.
+-        gx, gy = -.196, .108
++        # Project the same gaze vector at both orbital centres. Undo
++        # the lid shear and cheek lean before positioning the iris.
++        px = -.20*r*span
++        py = -.25*r*math.sin(math.radians(LAYOUT["nod"]))
++        focus = (px+outward*max(0.,py+.55*ry)*(.18-.14*outward*span))/rx
++        height = py/ry+.16*focus*outward
++        v = 2*height/(.91+math.sqrt(.91**2+.36*height))
++        gx, gy = focus+.695*span, v+.04
+@@ -697 +702,0 @@
+-        focus = gx - .695*span

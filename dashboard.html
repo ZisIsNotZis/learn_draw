@@ -12,7 +12,7 @@
 <h1>画出重量落在哪里</h1>
 <p>手提起壶，书页托住镜框。换个角度，谁在承重、谁挡住谁，还能一眼看清吗？</p>
 <p>我们从一幅动漫肖像学起，把画法写成可复用的 SVG 与 CSS。最终要合上参考，凭陌生题意独立作画，直至能组织星夜般复杂的光、节奏与空间。</p></div>
-<article><strong>人物关卡仍开放</strong><h2>鬓发分层了，为什么还像一整块？</h2><p>两层头发能够随人物转动，读者却很难分辨哪稿更像参考。下一步检查刘海分缝怎样露出眉眼。</p><a href="#temple">看耳旁的头发怎样绕过衣领 ↓</a></article></section>
+<article><strong>人物关卡仍开放</strong><h2>两只眼睛在看同一个方向吗？</h2><p>眼眶只差一点高度，瞳孔却一高一低。让双眼共用同一个偏移后，一位读者看出了向左下的目光，另外两位对哪稿更像仍有分歧。</p><a href="#brow">看眼形怎样改变视线 ↓</a></article></section>
 <section id="gallery"><small>01　/　已获小展认可</small><h2>三种支承</h2>
 <p>点图放大。三幅的主题都被读出，桶提梁具体如何扣住挂点仍不清楚。</p>
 <div class="gallery">
@@ -21,7 +21,17 @@
 <figure><a href='docs/evidence/2026-11-30-suspended/artwork.png'><img src='docs/evidence/2026-11-30-suspended/artwork.png' alt='挂钉承受空桶的重量'></a><figcaption><b>雨停以后</b>　挂钉承受空桶的重量</figcaption></figure>
 </div>
 <details><summary>如何复核这三幅画？</summary>隔离构建中，《暮前浇水》和《雨停以后》用 Python 3.11 通过复验。《借光》在 3.11 下 SVG 字节不同，按约定换用 3.14 后，两次独立构建的 SVG 与构造清单均逐字节吻合。<a href="docs/evidence/2026-11-30-r4-gallery/README.md">小展记录与复建入口</a></details></section>
-<section class="spread" id="temple"><div><small>02　/　额发与鬓角</small><h2>同一束卷发，衣领能从中间露出来吗？</h2>
+<section class="spread" id="brow"><div><small>02　/　眉眼与视线</small><h2>偏差从眼眶里产生</h2>
+<p>两眼的宽窄不同，眼角也向相反方向挑起。把瞳孔放在相同的局部位置，投影后它们反而靠得太近，右边还低了一截。</p>
+<p>现在从较窄的远眼量出偏移，再反推近眼里的位置。侧倾头部后，近眼略高，方向和参考一致。眼睛看起来仍偏圆，下一步检查眼角与上睫毛。</p>
+<a href="docs/evidence/2026-12-24-brow/README.md">查看分缝、肤色、视线与四个失败方案 ↗</a></div>
+<article><h3>近眼相对远眼的位置</h3>
+<table><thead><tr><th>画法</th><th>瞳孔横距</th><th>高低差</th></tr></thead><tbody>
+<tr><td>原稿</td><td>80.0</td><td>低 6.9</td></tr>
+<tr><td>共用偏移</td><td>92.4</td><td>低 1.6</td></tr>
+<tr><td>再侧倾头部</td><td>92.4</td><td>高 3.2</td></tr>
+</tbody></table><p>单位为画面单位。参考中绿色区域的重心相距约 96，近眼高约 2 至 4.5。色块重心只能帮助判断方向。</p></article></section>
+<section class="spread" id="temple"><div><small>前序研究　/　额发与鬓角</small><h2>同一束卷发，衣领能从中间露出来吗？</h2>
 <p>先让额发盖住鬓发。两稿各试了 99 组姿势，头发外轮廓都没变。三名读者看过局部对照，都选不出哪张更像。</p>
 <p>再让一束发丝从耳侧垂下，到肩头向上卷。发束留在领后，衣领会截断它。让它向前弯，两个发缘之间就能看见衣料。两位读者都分不清这两种走向，其中一人更喜欢没有新增回卷的版本。</p>
 <a href="docs/evidence/2026-12-24-temple/README.md">查看四稿对照和遮挡检查 ↗</a></div>
@@ -761,5 +771,5 @@
 </div>
 <section id="road"><small>03　/　路线与投入</small><h2>从临摹到独立创作</h2>
 <div class="gallery"><div><strong>当前 · 画清人物</strong><p>先看姿态、肩腕连接、服饰和表情能否读懂。保留旧稿，未过评审的试稿不展示。</p></div><div><b>下一步 · 改变姿势</b><p>换动作和视角后，接触点要跟着动，不能穿插，也要认得出同一个人。</p></div><div><b>终点 · 面对新题</b><p>凭意图完成原创插画。小品提供局部证据，封存题仍隔离，完整作品由本人评判。</p></div></div>
-<p>本轮四份新稿各通过 11 项测试。每稿测试耗时 约 163–174 秒。完成四次整图盲评和五次局部对照，未做整图评分。当前无需协助，封存题须另行释放。</p></section>
+<p>本轮六份新稿各通过 11 项测试，每稿测试耗时 约 188 至 200 秒。完成六次整图盲评、五次局部对照和两次单图读视线。四个眼内越界方案在渲染前淘汰。当前无需协助，封存题须另行释放。</p></section>
 </main><footer><a href="docs/project-status.md">证据索引</a><a href="docs/what-a-stranger-can-do.md">亲手改一次姿态</a><a href="#">返回顶部 ↑</a></footer></html>

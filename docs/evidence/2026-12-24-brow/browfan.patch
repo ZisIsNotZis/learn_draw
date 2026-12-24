@@ -1,0 +1,12 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -162 +162,2 @@
+-    # Successive clefts open unevenly as the hair wraps around the brow.
++    # A broad lock descends over the bridge. Keep the first cleft
++    # shallow and open the next one over the near orbit.
+@@ -174 +175 @@
+-    tips = (brow(.18,.42),brow(1.04,.36),brow(1.38,.42),
++    tips = (brow(.18,.42),brow(.70,.36),brow(1.27,.42),
+@@ -185 +186 @@
+-        roots.append((x,lerp2(part,(x,y),(.42,.78,.83)[i])[1]))
++        roots.append((x,lerp2(part,(x,y),(.86,.39,.60)[i])[1]))

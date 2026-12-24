@@ -1,0 +1,27 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -690,0 +691,14 @@
++        focus, v = gx-.695*span, gy-.04
++        # Share a gaze displacement in the rolled skull frame.
++        # The narrower far eye constrains the placement of the pair.
++        if outward < 0:
++            px = eye(focus,v)
++            dx,dy = px.u-cx,HEIGHT-px.v-cy
++            lateral = dx*math.cos(roll)+dy*math.sin(roll)
++            vertical = dy*math.cos(roll)-dx*math.sin(roll)
++        else:
++            # Invert the cheek lean and the curved vertical eye map.
++            focus = (lateral+max(0.,vertical+.55*ry)*(.18-.14*span))/rx
++            height = vertical/ry+.16*focus
++            v = 2*height/(.91+math.sqrt(.91**2+.36*height))
++            gx,gy = focus+.695*span,v+.04
+@@ -695,3 +708,0 @@
+-        # Both pupils look towards the turn. Keep their displacement
+-        # relative to the projected iris, including on the far side.
+-        focus = gx - .695*span
+@@ -699 +710 @@
+-              oval(focus,gy-.04,.14,.23), PUPIL_GREEN)
++              oval(focus,v,.14,.23), PUPIL_GREEN)
+@@ -701 +712 @@
+-              oval(focus,gy-.42,.105,.135), HIGHLIGHT)
++              oval(focus,v-.38,.105,.135), HIGHLIGHT)

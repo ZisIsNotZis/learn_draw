@@ -1,0 +1,19 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -695,3 +695,7 @@
+-        # Both pupils look towards the turn. Keep their displacement
+-        # relative to the projected iris, including on the far side.
+-        focus = gx - .695*span
++        # Both pupils share a gaze offset in the rolled skull frame.
++        # Invert the cheek lean and the lid shear only for the markings.
++        px = -.20*r*span
++        py = -.25*r*math.sin(math.radians(LAYOUT["nod"]))
++        focus = (px+outward*max(0.,py+.55*ry)*(.18-.14*outward*span))/rx
++        height = py/ry+.16*focus*outward
++        v = 2*height/(.91+math.sqrt(.91**2+.36*height))
+@@ -699 +703 @@
+-              oval(focus,gy-.04,.14,.23), PUPIL_GREEN)
++              oval(focus,v,.14,.23), PUPIL_GREEN)
+@@ -701 +705 @@
+-              oval(focus,gy-.42,.105,.135), HIGHLIGHT)
++              oval(focus,v-.38,.105,.135), HIGHLIGHT)
