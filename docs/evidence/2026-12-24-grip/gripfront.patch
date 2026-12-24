@@ -1,0 +1,14 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -1596 +1596 @@
+-    # The wrist slips behind the hanging cloth. Locate the
++    # The wrist bears on the front of the cloth. Locate the
+@@ -1604 +1604 @@
+-    wrist_z = edge_at(wy)[1]-.035
++    wrist_z = edge_at(wy)[1]+.035
+@@ -1620,2 +1620,3 @@
+-    # The fold runs beneath the knuckle arch one third of the way across.
+-    knuckles = row(edge_x+.86*r/3,ky,edge_z-.035,.86*r,.23)
++    # Keep the index base clear of the edge as the arch turns away.
++    span = .86*r
++    knuckles = row(edge_x+span+.18*r,ky,edge_z+.009,span,.23)

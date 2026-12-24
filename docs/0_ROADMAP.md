@@ -681,14 +681,24 @@ another remained uncertain. Keep longarc as an arm control and threadseat
 as the foreground strand control. The reference retains hair across the
 cuff. The [sleeve study](evidence/2026-12-24-sleevewind/README.md) kept the
 strand over the cuff while clearing the arm at eleven chest angles.
-Use cuffguide as the structural control. Readers still disagreed on the
+Keep cuffguide as the strand control. Readers still disagreed on the
 hand. Removing the arm and hand exposed no more cloth, whereas removing
 the skirt uncovered 450 square units of palm. The slip depth from the palm
-study conflicts with E4 and E6. Restore the wrist in front and curl the
-fingers behind the free edge, checking for transverse crossings as the
-hip moves. Keep the new strand fixed. Neither rubric panel passed all
-sight checks. The largest connected mint field ends at x=717, y=383–385.
-No exposed leg belongs here (B5).
+study conflicts with E4 and E6. The [grip study](evidence/2026-12-24-grip/README.md)
+restored palm over skirt and index around the edge in nine hip positions
+without transverse limb crossings. Two readers of pink finger variants saw
+a possible shoe. Both single-image readers of gripskin located the hand
+without identifying a shoe at the fingertips. Keep gripskin as the working
+control and gripfront to isolate finger colour. This does not settle pose
+or likeness. No exposed leg belongs below the hem (B5).
+
+Next inspect why five forehead locks still read as a solid cap. The fringe
+and the entire near temple fall share one plane and one perimeter. Test a
+separate, overlapping temple lock tied to the hat and cheek. Hold eyes,
+cuff and shoulder pose fixed. Verify separation from lashes, brim and
+sleeve through motion before judging identity. Neither earlier rubric
+panel passed all sight checks. The largest connected mint field in
+cuffguide ends at x=717, y=383–385.
 The whole-figure gate remains open.
 Use draw check with --ref image.jpg --pane 1024 outside
 the isolated build for likeness reviews. A draft-only read can test legibility but not likeness.

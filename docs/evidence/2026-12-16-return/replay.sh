@@ -36,7 +36,7 @@ case "$target" in
     flight) stop=slim ;;
     binding|creaseweight) stop=liningwidth; later=("edging/$target") ;;
     balance) stop=liningwidth; later=("${both[@]}") ;;
-    aperture|canthus|meridian|hinge|nod|nodaxis|cleft|ringlet|earseat|nape|yoke|dropwing|lapel|anchored|sailor|boundwing|rollarc|lowroll|turnsilk|bluefold|notch|sweepcuff|elbow|cuffshade|slip|drapehand|foldshade|cufflip|frontaxis|laploop|hang|bearing|kneepin|kneepull|kneeseat|kneelock|kneespan|loft|seatloft|threadseat|quiet|braid|wrap|quietwrap|zig|zigwrap|hipfork|coolbank|foldbank|leeward|backsweep|longarc|gust|cuffguide)
+    aperture|canthus|meridian|hinge|nod|nodaxis|cleft|ringlet|earseat|nape|yoke|dropwing|lapel|anchored|sailor|boundwing|rollarc|lowroll|turnsilk|bluefold|notch|sweepcuff|elbow|cuffshade|slip|drapehand|foldshade|cufflip|frontaxis|laploop|hang|bearing|kneepin|kneepull|kneeseat|kneelock|kneespan|loft|seatloft|threadseat|quiet|braid|wrap|quietwrap|zig|zigwrap|hipfork|coolbank|foldbank|leeward|backsweep|longarc|gust|cuffguide|gripfront|gripcurl|gripskin)
         stop=liningwidth
         later=("${both[@]}" "${through_swing[@]}")
         for edit in orbit/aperture orbit/canthus orbit/meridian orbit/hinge pitch/nod; do
@@ -65,11 +65,11 @@ case "$target" in
             slip) later+=(pitch/cleft ringlet/ringlet nape/nape nape/yoke wings/dropwing wings/sailor wings/boundwing roll/rollarc roll/turnsilk roll/bluefold tips/notch tips/sweepcuff tips/elbow tips/cuffshade palm/slip) ;;
             drapehand) later+=(pitch/cleft ringlet/ringlet nape/nape nape/yoke wings/dropwing wings/sailor wings/boundwing roll/rollarc roll/turnsilk roll/bluefold tips/notch tips/sweepcuff tips/elbow tips/cuffshade palm/slip palm/drapehand) ;;
             foldshade) later+=(pitch/cleft ringlet/ringlet nape/nape nape/yoke wings/dropwing wings/sailor wings/boundwing roll/rollarc roll/turnsilk roll/bluefold tips/notch tips/sweepcuff tips/elbow tips/cuffshade palm/slip palm/drapehand palm/foldshade) ;;
-            cufflip|frontaxis|laploop|hang|bearing|kneepin|kneepull|kneeseat|kneelock|kneespan|loft|seatloft|threadseat|quiet|braid|wrap|quietwrap|zig|zigwrap|hipfork|coolbank|foldbank|leeward|backsweep|longarc|gust|cuffguide) later+=(pitch/cleft ringlet/ringlet nape/nape nape/yoke wings/dropwing wings/sailor wings/boundwing roll/rollarc roll/turnsilk roll/bluefold tips/notch tips/sweepcuff tips/elbow tips/cuffshade palm/slip palm/drapehand palm/foldshade palm/cufflip)
+            cufflip|frontaxis|laploop|hang|bearing|kneepin|kneepull|kneeseat|kneelock|kneespan|loft|seatloft|threadseat|quiet|braid|wrap|quietwrap|zig|zigwrap|hipfork|coolbank|foldbank|leeward|backsweep|longarc|gust|cuffguide|gripfront|gripcurl|gripskin) later+=(pitch/cleft ringlet/ringlet nape/nape nape/yoke wings/dropwing wings/sailor wings/boundwing roll/rollarc roll/turnsilk roll/bluefold tips/notch tips/sweepcuff tips/elbow tips/cuffshade palm/slip palm/drapehand palm/foldshade palm/cufflip)
                 case "$target" in
                     loft) later+=(knee/loft knee/kneepull) ;;
                     seatloft) later+=(knee/loft knee/kneelock knee/kneepull) ;;
-                    threadseat|quiet|braid|wrap|quietwrap|zig|zigwrap|hipfork|coolbank|foldbank|leeward|backsweep|longarc|gust|cuffguide) later+=(knee/loft knee/kneelock knee/kneepull knee/threadseat)
+                    threadseat|quiet|braid|wrap|quietwrap|zig|zigwrap|hipfork|coolbank|foldbank|leeward|backsweep|longarc|gust|cuffguide|gripfront|gripcurl|gripskin) later+=(knee/loft knee/kneelock knee/kneepull knee/threadseat)
                         case "$target" in
                             braid|wrap|quietwrap|zigwrap) later+=(returnlight/braid) ;;
                         esac
@@ -84,6 +84,8 @@ case "$target" in
                             foldbank) later+=(train/fork train/bank) ;;
                             leeward|backsweep|longarc) later+=("lockdepth/$target") ;;
                             gust|cuffguide) later+=("sleevewind/$target") ;;
+                            gripfront|gripcurl) later+=(sleevewind/cuffguide "grip/$target") ;;
+                            gripskin) later+=(sleevewind/cuffguide grip/gripfront grip/gripskin) ;;
                         esac ;;
                     kneepin|kneepull|kneelock|kneespan) later+=("knee/$target") ;;
                     kneeseat) later+=(knee/kneepin knee/kneepull) ;;
