@@ -740,12 +740,15 @@ the hair. Keep dressed for the lower collar and shoulder overlap,
 droppedcollar as its narrow-lock control. Neither reverse-order reader
 could rank them. The gesture still permits suspension.
 
-Next test the inside of the bow at the new pin. Check the visible path
-from the knot through each loop and into both tails against the teacher.
-Separate actual gaps, a hidden turn and the impression of detached ends.
-Earlier notch and reverse-colour edits did not establish the turn.
-Inspect the convergence of folds at the knot and test the whole figure
-with the collar contacts fixed. Keep the two windblown banks distinct
+[Bow paths](evidence/2026-12-24-bowpath/README.md) keep tailwind
+as a working path with dressed as control. Both readers followed both
+tails even before the change. The teacher's blue fork extends below
+the cuff. Arching both turns adds visible blue to the descending tail
+without a consistent preference. All four gathering lines survive.
+
+Next check the convergence of folds at the knot independently of
+outlining the two fork cuts. Keep the collar and colours fixed. Read
+the turn across the cuff and retest the whole figure. Keep the two windblown banks distinct
 when revisiting hair. Do not widen the single front lock again.
 Neither earlier rubric
 panel passed all sight checks. The largest connected mint field in

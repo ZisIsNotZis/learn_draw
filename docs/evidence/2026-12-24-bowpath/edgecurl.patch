@@ -1,0 +1,8 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/ribbon.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/ribbon.py
+@@ -100,0 +101,5 @@
++            # A curled cross section presents its belly as the two
++            # edges pass each other. The fold dies into the flat ends.
++            camber = direction*s*s*(1-side*side)
++            x -= dy*camber
++            y += dx*camber

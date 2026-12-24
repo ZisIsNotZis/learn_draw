@@ -93,4 +93,7 @@ for scale in (.85, 1.15):
 assert all(getattr(obj, "name", None) == key for key, obj in parts.items())
 bang = f.fringe(f.LAYOUT['bangs_anchors'], teeth=f.LAYOUT['bang_teeth'],
                 depth=f.LAYOUT['bang_depth'])
+if 'A-hair-temple' in parts:
+    bang, temple = bang
+    assert parts['A-hair-temple'].outline == temple
 assert parts['A-hair-bangs'].outline == bang

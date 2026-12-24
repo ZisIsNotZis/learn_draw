@@ -1,0 +1,15 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/ribbon.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/ribbon.py
+@@ -92,0 +93,12 @@
++    # Open the long tail into the wind above the shoulder. Lift
++    # the crest more than the hanging pocket or the swallowtail.
++    if along < names.index("root"):
++        u = 1-along/names.index("root")
++        x -= PINCH*u
++        y -= PINCH*(u+1.6*math.sin(math.pi*u)**2)
++    # The descending tail trails behind the first, then drops past
++    # the cuff. Ease the pull in from zero at the knot.
++    if along > names.index("knot"):
++        u = (along-names.index("knot"))/(names.index("end")-names.index("knot"))
++        x -= REACH*u*u
++        y += 3*PINCH*u**3
