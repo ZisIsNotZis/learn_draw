@@ -668,9 +668,14 @@ with a leg and the skirt with trousers. The [foreground and binding comparison](
 kept all meshes fixed. Removing the rose light still left a seat-like
 dark panel. Binding the wide stroke to visible cloth stopped spill but
 left the same fraction of blue lining covered. Readers split on width.
-Keep threadseat. Check whether the deep skirt reads as a seat because
-the hip valley and its lip emerge separately under the apron. Hold the
-light and trim fixed and test whether the arm still reads as a leg.
+The [train study](evidence/2026-12-24-train/README.md) exposed the shared
+origin of the two hip marks in twelve support perturbations. Lighting the
+narrow banks affected 14% of the visible dark fabric. Neither cue reliably
+resolved the seat or leg readings. Keep threadseat. Stop tuning those marks.
+The forelock narrows to 1.3 units near the cuff and crosses the elbow.
+Earlier changes also altered its route and width. Isolate its depth relative
+to the arm, check for penetrations, then compare the full figure and the
+same shoulder-to-hand region before drawing conclusions about the wrist.
 No exposed leg belongs here (B5).
 The whole-figure gate remains open.
 Use draw check with --ref image.jpg --pane 1024 outside

@@ -1,0 +1,28 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -1357,0 +1358,20 @@
++class Train(SheetPart):
++    """Cold reflected light on the narrow rising side of each valley."""
++    def faces(self):
++        dye = bytes.fromhex(self.front_fill[1:])
++        sky = bytes.fromhex(PALE_BLUE[1:])
++        reflection = "#" + bytes(round(a+(b-a)*.16) for a,b in zip(dye,sky)).hex()
++        bend = len(self.grid)//2
++        faces = []
++        for n,(tri,colour,name) in enumerate(super().faces()):
++            i,j = divmod(n//2,TRAIN_COLS)
++            # Open the reflection along the material diagonal as the
++            # two-thread return rises from the flat lap into the fall.
++            for valley in TRAIN_VALLEYS:
++                d = j-valley
++                if 0<=d<2 and i-bend>=d+n%2:
++                    colour = reflection
++            faces.append((tri,colour,name))
++        return faces
++
++
+@@ -1423,2 +1443,2 @@
+-        "A-skirt-teal": lap_sheet("A-skirt-teal", "deep skirt carried over both knees",
+-                                 train_point, "#29546a", rows, TRAIN_COLS),
++        "A-skirt-teal": Train(**vars(lap_sheet("A-skirt-teal", "deep skirt with cool returns over both knees",
++                                              train_point, "#29546a", rows, TRAIN_COLS))),

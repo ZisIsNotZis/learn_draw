@@ -1,0 +1,8 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -1475 +1475,4 @@
+-    for label,origin in (("knee",(bend+release//2,knee)),("hip",(turn,hip))):
++    # The loaded hip holds tension beyond the outer turn. Release the
++    # two arms of the crease together, a quarter fall farther down.
++    hip_release = turn+release//4
++    for label,origin in (("knee",(bend+release//2,knee)),("hip",(hip_release,hip))):
