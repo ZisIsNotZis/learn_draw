@@ -1,0 +1,7 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -1003,0 +1004,4 @@
++            # Shed half the breadth toward the free end without moving the fork.
++            if label == "fall-right" and t>.25:
++                release = min(1.,(t-.25)*2)
++                width *= 1-.5*release**2*(3-2*release)

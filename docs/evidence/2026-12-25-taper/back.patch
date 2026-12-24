@@ -1,0 +1,9 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -1107,2 +1107,4 @@
+-        s = min(1.,t*6)
+-        return a[2]+(.405-a[2])*s*s*(3-2*s)
++        # The cuff guides the projected centre as before. This time
++        # the lock leaves the root away from us, behind the sleeve.
++        s = min(1.,t*2.4)
++        return a[2]-(.405-a[2])*s*s*(3-2*s)

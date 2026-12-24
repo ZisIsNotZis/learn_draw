@@ -1,0 +1,11 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -1003,0 +1004,8 @@
++            # Let the rear hair leave the fork before gravity turns
++            # the flying end down. Differentiate the displaced centreline.
++            if label == "fall-right" and t>.25:
++                run = (t-.25)/.75
++                fall = 1.5*radius*run**2
++                tilt = 2*1.5*radius*run/(.75*3)
++                x,y = x-fall,y+fall
++                dx,dy = dx-tilt,dy+tilt

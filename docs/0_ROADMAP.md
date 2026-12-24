@@ -954,9 +954,13 @@ remain in view across the knee and hip sweeps. The x450 opening survives.
 At x490 only the train covers y822–894, so extending the dye on the
 facing cannot close the knee. Local preferences split and both whole
 reads tie. Keep stitch for the turn, shortloop for the whole. Pause hem
-work. Separate the projected width of the rear hair from the depth of
-the cuff-guided lock in the hair, sleeve and arm junction before moving
-the arm.
+work. [Lowering the rear fall](evidence/2026-12-25-taper/README.md)
+overlaps the cuff throughout eleven chest turns. Narrowing the sheet
+instead widens the opening. Both enlarged depth reads prefer hidden
+for the exposed puff but it loses the broad blue shoulder overlap.
+Keep droop for the rear path and hidden for sleeve exposure. Test
+a fork in the front lock above the cuff, preserving the shared root,
+arm outline and unbroken shoulder mass before the tips separate.
 The whole-figure gate remains open.
 Use draw check with --ref image.jpg --pane 1024 outside
 the isolated build for likeness reviews. A draft-only read can test legibility but not likeness.
