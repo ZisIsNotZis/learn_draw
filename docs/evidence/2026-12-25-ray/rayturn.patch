@@ -1,0 +1,33 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -410,3 +410,3 @@
+     """Camera-plane lights cross in front of the lap, independent of the sitter."""
+-    def band(name,intent,curve,width,folds,palette):
++    def band(name,intent,curve,width,folds,palette,corner=False):
+         banks = ([],[])
+@@ -426,2 +426,8 @@
+                 bank.append((x+drift*ux-side*spread*uy,y+drift*uy+side*spread*ux))
++        if corner:
++            # Let the falling outer ray run one facet past the bend.
++            # Throw its point outward by one half-width before it returns.
++            outer = banks[1]
++            bend = min(range(len(outer)),key=lambda j:outer[j][0])
++            outer[bend+1] = (outer[bend+1][0]-width,outer[bend+1][1])
+         # Round each projected corner with a quadratic tangent to both edges.
+@@ -436,6 +442,8 @@
+
+-    rose = band("A-rose-stream","rose reflection curling left before turning amber",
++    def rose_ray(corner):
++        return band("A-rose-stream","rose reflection curling left before turning amber",
+                 ((.37,.65),(.17,.79),(.31,.91),(.62,1.07)),.062*WIDTH,5,
+                 ((0,"#da8075"),(.46,"#d94c4c"),(.66,"#d65b51"),
+-                 (.87,"#e6af56"),(1,"#efad4c")))
++                 (.87,"#e6af56"),(1,"#efad4c")),corner)
++    rose = rose_ray(True)
+     mint = band("A-mint-stream","the cooler return curling in from the other side",
+@@ -478,3 +486,4 @@
+     warm_head = rose["axis"][0]
+-    left = min(rose["rim"],key=lambda p:p[0])
++    # Keep the spectrum on the original ray as its outer facet opens.
++    left = min(rose_ray(False)["rim"],key=lambda p:p[0])
+     foot = max((p for p in rose["rim"] if p[1]<HEIGHT),key=lambda p:p[0])

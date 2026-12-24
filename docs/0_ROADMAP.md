@@ -891,9 +891,11 @@ high on the left and heavy below, with opposite shifts in adjacent
 quarters. [Separating the two banks](evidence/2026-12-25-petal/README.md#two-turns-around-the-dark-wedge)
 finds the train already fills 94% of the middle-left cell under the
 lights. The outer rose bank turns before the pale edge. Simple phase
-changes fail to bring the turns together. Test a distinct corner in
-the falling ray with the inner bank and cloth fixed. Recheck the whole
-gesture before changing seated supports. The high opening remains unexplained.
+changes fail to bring the turns together. [Extending the falling ray](evidence/2026-12-25-ray/README.md)
+brought the two turns together but both whole and both local comparisons
+tied. Keep shortloop. At y810 the cream facing occupies the teacher's
+entire dark opening before any light passes over it. Test an earlier
+release over the far knee with the lower return and supports fixed.
 The whole-figure gate remains open.
 Use draw check with --ref image.jpg --pane 1024 outside
 the isolated build for likeness reviews. A draft-only read can test legibility but not likeness.
