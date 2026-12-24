@@ -1,0 +1,25 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/ribbon.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/ribbon.py
+@@ -4 +4 @@
+-from ..parts.frames import SheetPart
++from ..parts.frames import SheetPart, two_sided_fill
+@@ -104,0 +105,16 @@
++class FacedRibbon(SheetPart):
++    """Blue facing sewn to the backs of both free ends, rose on the loops."""
++    def faces(self):
++        faces = super().faces()
++        names = [name for name,_ in sections()]
++        stride = STEPS * 2 * (len(self.grid[0])-1)
++        # Material boundaries follow the two ends of the tied section.
++        # Projected winding still decides which side the viewer sees.
++        for start,end in (("tip","root"),("knot","end")):
++            for i in range(names.index(start)*stride,names.index(end)*stride):
++                tri,_,owner = faces[i]
++                color = two_sided_fill(*tri,self.front_fill,"#516b9c")
++                faces[i] = tri,color,owner
++        return faces
++
++
+@@ -120 +136 @@
+-    cloth = SheetPart(name=OWNER, intent="a single strip returning through two solid wings into a falling tie",
++    cloth = FacedRibbon(name=OWNER, intent="a single strip returning through two solid wings into a falling tie",

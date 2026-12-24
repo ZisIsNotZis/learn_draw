@@ -629,11 +629,17 @@ The [wing study](evidence/2026-12-24-wings/README.md) exposed the whole
 left shoulder roll by lowering the loops at fixed span, but the right
 inner fold almost disappeared. Readers split on both bow height and
 binding. Keep yoke and dropwing for comparison and boundwing as the
-cloth-clipped line control. At the shoulder the sampled outline turns
-about 55 degrees where the dark band begins. Test a shared tangent there
-with the pin fixed before revisiting the fold or tail colours. The wings
-show opposite material faces, so a blue reverse would also recolour one
-wing. Check the tail turns separately.
+cloth-clipped line control.
+The [collar and tail study](evidence/2026-12-24-roll/README.md) joined
+the two collar curves with a common tangent. Two readers weakly preferred
+rollarc. Both free ends now turn over, keeping the whole centreline and
+tied section fixed. Bluefold faces the backs of the tails separately since
+the two wings show opposite faces. The first crop cut off the lowest tip.
+Both readers of the wider crop preferred bluefold but the blue section
+can read as a third tail. Keep bluefold as a control. Test a notched end
+cut on the actual ribbon and follow the edge across the turn. Then return
+to the larger pose question, especially the long lock crossing the sleeve
+and the apparent gap between the hand and lap.
 No exposed leg belongs here (B5).
 The whole-figure gate remains open.
 Use draw check with --ref image.jpg --pane 1024 outside

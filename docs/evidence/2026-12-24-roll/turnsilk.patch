@@ -1,0 +1,11 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/ribbon.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/ribbon.py
+@@ -92,0 +93,8 @@
++    # Wind turns the long tail at its crest. Gravity rolls the short
++    # one beyond its fall. Both half-turns leave the tied section fixed.
++    for station, direction in (("lift",-1),("fall",1)):
++        progress = min(1.,max(0.,.5+direction*(along-names.index(station))*.75))
++        if progress:
++            angle = math.pi*progress**2*(3-2*progress)
++            c,s = math.cos(angle),math.sin(angle)
++            dx,dy = c*dx-s*dy,s*dx+c*dy

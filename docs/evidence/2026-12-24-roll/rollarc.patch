@@ -1,0 +1,11 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -515,2 +515,6 @@
+-        roll = fam._bezier(neck, lerp2(neck, shoulder, .56), shoulder, tip)
+-        hem = fam._bezier(tip, (tip[0], seam[1]), lerp2(tip, seam, .72), seam)
++        # At the widest part of the collar, the edge falls vertically.
++        # Equal handles carry the shoulder roll into the lower binding.
++        reach = min(math.dist(neck,tip),math.dist(tip,seam))/3
++        above,below = ((tip[0],tip[1]+sign*reach) for sign in (-1,1))
++        roll = fam._bezier(neck, lerp2(neck, shoulder, .56), above, tip)
++        hem = fam._bezier(tip, below, lerp2(tip, seam, .72), seam)

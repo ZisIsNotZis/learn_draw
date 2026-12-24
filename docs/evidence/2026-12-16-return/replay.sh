@@ -36,7 +36,7 @@ case "$target" in
     flight) stop=slim ;;
     binding|creaseweight) stop=liningwidth; later=("edging/$target") ;;
     balance) stop=liningwidth; later=("${both[@]}") ;;
-    aperture|canthus|meridian|hinge|nod|nodaxis|cleft|ringlet|earseat|nape|yoke|dropwing|lapel|anchored|sailor|boundwing)
+    aperture|canthus|meridian|hinge|nod|nodaxis|cleft|ringlet|earseat|nape|yoke|dropwing|lapel|anchored|sailor|boundwing|rollarc|lowroll|turnsilk|bluefold)
         stop=liningwidth
         later=("${both[@]}" "${through_swing[@]}")
         for edit in orbit/aperture orbit/canthus orbit/meridian orbit/hinge pitch/nod; do
@@ -55,6 +55,10 @@ case "$target" in
             anchored) later+=(pitch/cleft ringlet/ringlet nape/nape nape/yoke wings/dropwing wings/lapel wings/anchored) ;;
             sailor) later+=(pitch/cleft ringlet/ringlet nape/nape nape/yoke wings/dropwing wings/sailor) ;;
             boundwing) later+=(pitch/cleft ringlet/ringlet nape/nape nape/yoke wings/dropwing wings/sailor wings/boundwing) ;;
+            rollarc) later+=(pitch/cleft ringlet/ringlet nape/nape nape/yoke wings/dropwing wings/sailor wings/boundwing roll/rollarc) ;;
+            turnsilk) later+=(pitch/cleft ringlet/ringlet nape/nape nape/yoke wings/dropwing wings/sailor wings/boundwing roll/rollarc roll/turnsilk) ;;
+            bluefold) later+=(pitch/cleft ringlet/ringlet nape/nape nape/yoke wings/dropwing wings/sailor wings/boundwing roll/rollarc roll/turnsilk roll/bluefold) ;;
+            lowroll) later+=(pitch/cleft ringlet/ringlet nape/nape nape/yoke wings/dropwing wings/sailor wings/boundwing roll/rollarc wings/lapel wings/anchored) ;;
         esac ;;
     inset|banks|wrapbelt|pool|glide|turnedge|rib|sternum|lean|swing|sash|hollow)
         stop=liningwidth
