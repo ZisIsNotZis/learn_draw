@@ -1,0 +1,17 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -1283 +1283,13 @@
+-        return px,py,depth*(1-u)+(.301+.008*v)*u+.033*math.cos(yaw)*arch
++        # A side fold takes in the diagonal pull from the sleeve.
++        # Carry part of the remaining run to the hip into the turn,
++        # then let the side descend more directly to the fixed belt.
++        along = max(0., (v-.75)*4)
++        bend = 13/16
++        rise = min(1.,max(0.,(u-.5)/(bend-.5)))
++        gather = rise*rise*(3-2*rise)*min(1.,(1-u)/(1-bend))
++        px -= (b[0]-x)*(1-bend)*.48*gather*along**2
++        # The cloth retreats along the diagonal from the side turn.
++        # Fade the valley before it meets the sleeve or the hanging front.
++        course = 16*u-24*v+11
++        valley = max(0.,1-abs(course))*rise*along
++        return px,py,depth*(1-u)+(.301+.008*v)*u+.033*math.cos(yaw)*arch-.004*valley

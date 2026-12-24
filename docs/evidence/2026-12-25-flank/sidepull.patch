@@ -1,0 +1,7 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -1301,0 +1302,4 @@
++    # Run the tension line up from the side bend toward the underarm,
++    # along the shared diagonals of the folded triangles.
++    lines.append(("A-blouse-flank",cloth.name,"fold_edge",
++                  tuple(cloth.grid[13-i][24-i] for i in range(5)),FOLD_INK))

@@ -851,12 +851,12 @@ of two allowed it in glintseat. No firm preference. Stop eye edits.
 keeps bankfront for its raised hems and continuous placket. Both
 native torso readers tied all three. Both enlarged reads confused
 the cloth with fingers. Do not retain the added pair of strokes.
-Next test the near side of the shirt. The gap below the sleeve
-tracks a sloping contour in both images until y650, then the
-teacher's edge turns nearly vertical above the belt. Check the
-return fold and sleeve pull against the lit opening, existing hip
-support and shoulder turns. Leave the global lean and waist centre
-alone while isolating this bend.
+[Turning the side into the belt](evidence/2026-12-25-flank/README.md)
+changed the side slope but neither native reader preferred it.
+Keep bankfront. Drop the inked crease. Check the opposite edge of
+the opening under the sleeve next. At y650 the teacher has three
+lit spans and the drafts have one. Identify material boundaries
+and foreground overlaps before attributing the difference to pose.
 The whole-figure gate remains open.
 Use draw check with --ref image.jpg --pane 1024 outside
 the isolated build for likeness reviews. A draft-only read can test legibility but not likeness.
