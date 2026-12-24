@@ -725,11 +725,20 @@ toward the wrist. The apron seam doubles back while the free facing
 hangs straight across the hollow. Keep bridgefold for this relation and
 carryloop for comparison. The readers split between these two. Seating
 is plausible but neither the seat nor the load on the hand is clear.
-Next trace the dark train from the two knee supports. Its hip crease
-runs diagonally beneath the apron while the reference has a nearly
-unbroken field there and a converging fan below the lifted knee.
-Locate the origins of those folds and the part hidden by foreground
-light before changing ink. Check the whole seated silhouette.
+
+[Two supported folds](evidence/2026-12-24-kneeroot/README.md) now meet
+below the moving knee. The facing used to conceal the knot. The far
+return jumped a row as knee spacing changed. Keep turnseat for its
+continuous attachment and the far arch preferred by both local readers.
+Fanfacing controls the near fold without the new arch. Stop hem edits.
+The single-image read still cannot settle sitting versus standing.
+
+Next check whole-figure scale and direction. Readers report shifts and
+opposite size errors even when the upper figure has not changed. Check
+the hat, cheek, eye line, chin, collar, shoulder ends, belt and wrist
+against the original at the same scale. Separate a displaced body axis
+from changed proportions and from hair masking the shoulder. Test the
+dominant explanation at figure scale before refining locks or washes.
 Neither earlier rubric
 panel passed all sight checks. The largest connected mint field in
 cuffguide ends at x=717, y=383–385.

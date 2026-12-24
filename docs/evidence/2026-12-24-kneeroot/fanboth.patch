@@ -1,0 +1,24 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -1361 +1361,3 @@
+-    u = apron_drop(s)+t*(.024+.13*math.cos(math.pi*s)**4+ease)
++    # Fold a third of the loose facing back into the knee seam.
++    # The return on the hanging side still opens to its full width.
++    u = apron_drop(s)+t*(.024+.13*math.cos(math.pi*s)**4+ease)*2/3
+@@ -1398,0 +1401,3 @@
++FAR_DROP = .5
++
++
+@@ -1405,2 +1410,2 @@
+-    bend = min(1.,abs(drop-.45)/.45)
+-    return .066 + (.264 if drop<.45 else .22)*bend**.76
++    bend = min(1.,abs(drop-FAR_DROP)/FAR_DROP)
++    return .035 + (.295 if drop<FAR_DROP else .251)*bend**.76
+@@ -1517 +1522,2 @@
+-    turn_row = round(.68*rows)
++    # Share the narrowest row between the flare and the rolled facing.
++    turn_row = min(range(rows+1),key=lambda i:far_turn(2*i/rows))
+@@ -1565 +1571,2 @@
+-    release = turn-bend
++    # Hold the hip crease length fixed as its origin follows the turn.
++    release = round(bend*4/11)

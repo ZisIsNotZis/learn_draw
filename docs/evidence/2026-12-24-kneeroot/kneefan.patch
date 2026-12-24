@@ -1,0 +1,52 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -1414,2 +1414 @@
+-# Each recessed valley has a narrow return toward the hip and a broad face
+-# toward the light. Column indices denote material lines, never cut points.
++# A pressed valley and its return are indexed across the hanging bolt.
+@@ -1417,0 +1417,12 @@
++
++
++TRAIN_BEND = 22
++KNEE_ROOT = TRAIN_BEND + 3
++KNEE_THREAD = TRAIN_COLS//2
++FALL = TRAIN_BEND*3//4
++
++
++def knee_grain(row):
++    # The lifted thread slips diagonally toward the far shin.
++    t = min(1.,max(0.,(row-KNEE_ROOT)/(FALL+TRAIN_BEND-KNEE_ROOT)))
++    return KNEE_THREAD + t*(TRAIN_VALLEYS[0]-KNEE_THREAD)
+@@ -1430,0 +1442,7 @@
++    # Pin the gathered crease directly under the moving near knee.
++    # Ease the displacement through the neighbours and lose it at the foot.
++    root_drop = (KNEE_ROOT-TRAIN_BEND)/TRAIN_BEND
++    pin = lap_point(1+root_drop, KNEE_THREAD/TRAIN_COLS-.19*root_drop)[0]
++    pull = LAYOUT["lap_supports"][1][0]-pin
++    influence = min(drop/root_drop,(1-drop)/(1-root_drop))
++    x += pull*influence*max(0.,1-abs(j-KNEE_THREAD)/5)
+@@ -1434 +1452 @@
+-    return x,y,z-.052*drop*sum(recess(k) for k in TRAIN_VALLEYS)
++    return x,y,z-.052*drop*(recess(knee_grain(u*TRAIN_BEND))+recess(TRAIN_VALLEYS[1]))
+@@ -1498 +1516 @@
+-    rows = 44
++    rows = 2*TRAIN_BEND
+@@ -1559,5 +1577,5 @@
+-    for label,origin in (("knee",(bend+release//2,knee)),("hip",(turn,hip))):
+-        i,j = origin
+-        # Pull down into the deep crease and out along the narrow return.
+-        for side,end in (("valley",(i+release,j)),("lip",(i+release//2,j+2))):
+-            # The recessed fold takes the weight of a contact line. Its lip stays fine.
++    def crease(label,origin,foot,lip):
++        # The valley carries weight. A narrow returning bank can catch light.
++        for side,end in (("valley",foot),("lip",lip)):
++            if end is None:
++                continue
+@@ -1566,0 +1585,4 @@
++    # The transverse pull itself is the second edge at the lifted knee.
++    lifted = (KNEE_ROOT,KNEE_THREAD)
++    crease("knee",lifted,(bend+FALL,knee),None)
++    crease("hip",(turn,hip),(turn+release,hip),(turn+release//2,hip+2))
+@@ -1568 +1590 @@
+-    tension = tuple(thread((turn,under),(bend+release//2,knee)))
++    tension = tuple(thread((turn,under),lifted))

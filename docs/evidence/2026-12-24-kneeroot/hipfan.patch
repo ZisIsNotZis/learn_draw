@@ -1,0 +1,34 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -1414,2 +1414 @@
+-# Each recessed valley has a narrow return toward the hip and a broad face
+-# toward the light. Column indices denote material lines, never cut points.
++# A pressed valley and its return are indexed across the hanging bolt.
+@@ -1431,2 +1430,2 @@
+-    def recess(centre):
+-        distance = j-centre
++    def recess(centre,hand=1):
++        distance = hand*(j-centre)
+@@ -1434 +1433 @@
+-    return x,y,z-.052*drop*sum(recess(k) for k in TRAIN_VALLEYS)
++    return x,y,z-.052*drop*(recess(TRAIN_VALLEYS[0])+recess(TRAIN_VALLEYS[1],-1))
+@@ -1559,5 +1558,5 @@
+-    for label,origin in (("knee",(bend+release//2,knee)),("hip",(turn,hip))):
+-        i,j = origin
+-        # Pull down into the deep crease and out along the narrow return.
+-        for side,end in (("valley",(i+release,j)),("lip",(i+release//2,j+2))):
+-            # The recessed fold takes the weight of a contact line. Its lip stays fine.
++    def crease(label,origin,foot,lip):
++        # The valley carries weight. A narrow returning bank can catch light.
++        for side,end in (("valley",foot),("lip",lip)):
++            if end is None:
++                continue
+@@ -1566,0 +1566,5 @@
++    lifted = (bend+release//2,knee)
++    crease("knee",lifted,(lifted[0]+release,knee),(lifted[0]+release//2,knee+2))
++    # Both banks of the hip fold drop toward the far shin below the loop.
++    tuck = turn+release//4
++    crease("hip",(tuck,hip),(tuck+release,hip),(tuck+release,hip-2))
+@@ -1568 +1572 @@
+-    tension = tuple(thread((turn,under),(bend+release//2,knee)))
++    tension = tuple(thread((turn,under),lifted))

@@ -1,0 +1,7 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -1361 +1361,3 @@
+-    u = apron_drop(s)+t*(.024+.13*math.cos(math.pi*s)**4+ease)
++    # Fold a third of the loose facing back into the knee seam.
++    # The return on the hanging side still opens to its full width.
++    u = apron_drop(s)+t*(.024+.13*math.cos(math.pi*s)**4+ease)*2/3

@@ -1,0 +1,27 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -1400,0 +1401,3 @@
++FAR_DROP = .5
++
++
+@@ -1407,2 +1410,7 @@
+-    bend = min(1.,abs(drop-.45)/.45)
+-    return .066 + (.264 if drop<.45 else .22)*bend**.76
++    bend = min(1.,abs(drop-FAR_DROP)/FAR_DROP)
++    # Measure the throat across the bolt. The upper arch opens over
++    # the dark knee and the lower return flares toward the shin.
++    throat = .05
++    if drop<FAR_DROP:
++        return throat + (.33-throat)*bend**2.5
++    return throat + (.286-throat)*bend**.76
+@@ -1519 +1527,2 @@
+-    turn_row = round(.68*rows)
++    # The reverse starts on the actual turn of the facing.
++    turn_row = min(range(rows+1),key=lambda i:far_turn(2*i/rows))
+@@ -1567 +1576,2 @@
+-    release = turn-bend
++    # The seat controls the hanging length independently of the far turn.
++    release = round(bend*4/11)
+@@ -1591 +1601 @@
+-    tuck = turn+release//4
++    tuck = bend+release+release//4

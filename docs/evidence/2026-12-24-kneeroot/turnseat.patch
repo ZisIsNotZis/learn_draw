@@ -1,0 +1,37 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -1403,0 +1404,18 @@
++def far_row():
++    # Keep one material station at the return, independent of pose.
++    return TRAIN_BEND + round(.4*TRAIN_BEND)
++
++
++def seat_turn(u):
++    # Redistribute the hanging rows on either side of the turn.
++    # Do not move either the knee ridge or the end of the bolt.
++    if u<=1:
++        return u
++    far,near,_ = LAYOUT["lap_supports"]
++    drop = FAR_DROP*(near[0]-far[0])/(HEIGHT+90-far[1])
++    knot = far_row()/TRAIN_BEND-1
++    if u-1<=knot:
++        return 1+(u-1)*drop/knot
++    return 2-(2-u)*(1-drop)/(1-knot)
++
++
+@@ -1442,0 +1461,3 @@
++    # The train shares the turn at the far edge. Fade the resampling
++    # across the shin before reaching the loaded thigh.
++    u += (seat_turn(u)-u)*max(0.,1-s/apron_span(0))**2
+@@ -1523 +1544 @@
+-        return far_facing(t*2,s)
++        return far_facing(seat_turn(t*2),s)
+@@ -1528 +1549 @@
+-    turn_row = min(range(rows+1),key=lambda i:far_turn(2*i/rows))
++    turn_row = far_row()
+@@ -1531 +1552 @@
+-        u = 2*(turn_row+round(t*(rows-turn_row)))/rows
++        u = seat_turn(2*(turn_row+round(t*(rows-turn_row)))/rows)
+@@ -1573 +1594 @@
+-    turn = min(range(len(far)),key=lambda i:far_turn(2*i/(len(far)-1)))
++    turn = far_row()
