@@ -17,6 +17,12 @@ for v in fanseat lapdip kneeroll saddleroll lipweave deepweave; do
     for test in support tilt overlap; do "$py" -B "$w/../2026-12-24-thigh/$test.py" > "$r/$v.$test"; done
     for test in roll cross selfcheck geometry; do "$py" -B "$w/$test.py" > "$r/$v.$test"; done
     "$py" -B "$w/../2026-12-24-grip/contact.py" >"$r/$v.contact"
+    case "$v" in
+      saddleroll|lipweave|deepweave)
+        "$py" -B "$w/motion.py" > "$r/$v.motion"
+        cmp "$r/saddleroll.motion" "$r/$v.motion" ;;
+    esac
+    if [[ $v == lipweave ]]; then "$py" -B "$w/exposure.py" > "$r/$v.exposure"; fi
     unset PYTHONPATH
     cd "$x"
     "$py" -B "$p/source/build_full.py" --out "$p/artwork.svg" --report "$p/build-report.json"
@@ -30,6 +36,7 @@ for v in fanseat lapdip kneeroll saddleroll lipweave deepweave; do
   png=$x/check1/draft-fullres.png
   "$py" -B "$w/trim.py" "$png"
   "$py" -B "$w/profile.py" "$x/$p/artwork.svg"
+  "$py" -B "$w/anatomy.py" "$x/$p/artwork.svg"
   sha256sum "$png" "$x/$p/artwork.svg"
   scripts/draw compare image.jpg "$png" --region 145,625,630,360 --zoom 1 -o "$x/saddle.png"
   case "$v" in saddleroll|lipweave|deepweave) scripts/draw compare image.jpg "$png" --region 355,712,255,177 --zoom 2 -o "$x/detail.png" ;; esac

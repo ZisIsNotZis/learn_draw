@@ -101,3 +101,85 @@ The lining turns back by design. Nine hip positions preserve arm
 contact results. The dye variants preserve geometry fingerprints.
 No tested transverse penetration or lining self-crossing in the
 nominal pose. Exact tangencies and other poses remain unproved.
+
+## Does the boundary follow the leg?
+
+Re-use the 15 poses from roll.py. In motion.py take the top intersection
+of each projected triangle with each vertical. The train and facing
+share some edges, so break height ties by camera depth. Taking the
+first triangle instead incorrectly returned teal at x500 and x520,
+where the nominal exported fills show cream at y772.0 and 759.6.
+Sample x390 to just below 551 every quarter unit and repeat at 1/16.
+All reported coordinates agree within a quarter unit between resolutions.
+The three binding variants give identical tables. Columns after dx, dy
+are crest x/y, hollow x/y, drop, left/right/centre of the crest within
+half a unit of the highest point, then first facing x.
+
+|Knee offset in image|Crest centre x|Highest x|Hollow x|Drop|
+|---|---:|---:|---:|---:|
+|−12,0|435.63|436.88|475.94|17.76|
+|0,0|441.53|445.19|485.69|17.86|
+|12,0|446.19|452.69|496.44|19.09|
+|12,8|445.19|439.13|495.94|19.08|
+
+One lining-to-facing transition every time, within one sample of the
+hollow. The hollow follows 20.5 of the 24 units of lateral knee travel
+at fixed height. The crest broadens. Lowering the rightmost knee makes
+the peak jump left 13.56 units, but the centre of its near-flat top
+shifts only one. The jump persists at finer resolution. A solitary
+highest vertex is a poor proxy for the load.
+
+In exposure.py follow station 13 of the one-row binding, at the free
+edge nearest the original x475 section. Test 40 equal intervals at
+their midpoints against all lower triangles and the actual cool rim.
+All 40 remain visible in every pose. With no lateral offset, 40, 37,
+then 15 lie inside the fixed light as the knee descends. This measures
+field coverage, not colour perception. The slanting thread crosses
+the light boundary even though the fixed x475 vertical is fully
+covered in the neutral pose. Neither a missing seam nor extra dye
+is needed to explain a change in blue width.
+
+Two fresh readers saw only the native saddleroll draft. Two others
+saw only the original. All were asked what the person was doing,
+where weight falls and what shapes support or limit the inference.
+Both pairs placed weight near the hips and saw sitting, with one
+draft reader allowing suspension. Neither pair identified the seat.
+Both original readers allowed possible hand support. The draft arm
+looked hanging. One original reader thought the hand cropped, which
+does not establish a frame crossing. Do not invent a chair or visible
+legs to resolve an ambiguity also present in the teacher.
+
+## Whole figure gate · saddleroll
+
+Bundle p938, native draft SHA-256
+`d38cd098d0eb0e776991704daa54dd5daa275062e460ecd281193044b32431eb`,
+teacher image.jpg and side-by-side.png. No new rendering. Recheck
+the seed with ../2026-12-24-axis/sample.py. The first dispatch failed
+the sight protocol. r946a did not locate the salmon return before
+scoring. r946b tested connectivity on the draft. Discard both vectors.
+
+Retain one observation from the failed dispatch. The first reader
+initially called x790–875, y625–910 a leg and withdrew that on
+inspection. anatomy.py locates the near arm at x794–932 y624–837,
+palm at x794–863 y834–878 and fingers ending by y902. In the neutral
+pose palm removal reveals 376.56 square units of cloth. Removing
+cloth reveals 137.96 of the index. This confirms overlap, not pressure.
+
+Two new readers independently reported the original RGB 127 204 191
+and x717 at both tolerances (115772 and 122053 pixels), a seated
+blue-haired figure turning left, and the pink sawtooth fold at roughly
+x202–414 y610–1000 and x205–430 y625–1024. Both used the same bundle.
+
+|Reader|Identity|Body|Silhouette|Features|Overlap|Style|
+|---|---:|---:|---:|---:|---:|---:|
+|r947a|3|5|5|3|5|3|
+|r947b|4|4|5|4|5|3|
+|Mean|3.5|4.5|5|3.5|5|3|
+
+No contested axis. The first reader would restore the downcast look
+and found the nose too faint. The second allowed the expression for
+identity but found the middle distance reduced, especially the skirt,
+ribbon tails and field turns. Both saw the hand overlap and an
+intentional silhouette. Different readers from pinroll and several
+intervening changes preclude attributing the score difference to the
+knee. Identity, features and style fall short. Keep the baseline.

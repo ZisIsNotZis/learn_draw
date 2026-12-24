@@ -12,7 +12,7 @@
 <h1>画出重量落在哪里</h1>
 <p>手提起壶，书页托住镜框。换个角度，谁在承重、谁挡住谁，还能一眼看清吗？</p>
 <p>我们从一幅动漫肖像学起，把画法写成可复用的 SVG 与 CSS。最终要合上参考，凭陌生题意独立作画，直至能组织星夜般复杂的光、节奏与空间。</p></div>
-<article><strong>人物关卡仍开放</strong><h2>膝盖托起了哪层布？</h2><p>翻起的衬里现在能越过远侧裙面，形成一段先升后降的轮廓。两位读者都看出了屈腿或坐姿，却都没能确定身体靠哪里支撑。</p><a href="#saddle-study">沿裙边看承重点 ↓</a></article></section>
+<article><strong>人物关卡仍开放</strong><h2>坐姿能看出来吗？</h2><p>分开看原画和试稿，四位读者都把重心放在臀部附近。原画里的手臂可能撑住身体，试稿里的手臂看起来只是垂下。</p><a href="#saddle-study">沿裙边看承重点 ↓</a></article></section>
 <section id="gallery"><small>01　/　已获小展认可</small><h2>三种支承</h2>
 <p>点图放大。三幅的主题都被读出，桶提梁具体如何扣住挂点仍不清楚。</p>
 <div class="gallery">
@@ -21,14 +21,27 @@
 <figure><a href='docs/evidence/2026-11-30-suspended/artwork.png'><img src='docs/evidence/2026-11-30-suspended/artwork.png' alt='挂钉承受空桶的重量'></a><figcaption><b>雨停以后</b>　挂钉承受空桶的重量</figcaption></figure>
 </div>
 <details><summary>如何复核这三幅画？</summary>隔离构建中，《暮前浇水》和《雨停以后》用 Python 3.11 通过复验。《借光》在 3.11 下 SVG 字节不同，按约定换用 3.14 后，两次独立构建的 SVG 与构造清单均逐字节吻合。<a href="docs/evidence/2026-11-30-r4-gallery/README.md">小展记录与复建入口</a></details></section>
-<section class="spread" id="saddle-study"><div><small>02　/　近膝与衬里</small><h2>沿着裙边，从膝头走向腰带</h2>
+<section class="spread" id="whole-saddle"><div><small>02　/　整幅复评</small><h2>坐姿读出来了，神情还差在哪里？</h2>
+<p>两位读者都看出了手压在裙面前方，也都觉得人物没有原画那样低头垂眼。一位建议先看眼神，另一位更在意裙褶、飘带和背景旋尾在画面中段的穿插。</p>
+<p>下一步先看眉骨、眼眶、鼻尖和下巴的朝向，再看瞳孔。局部修改眼睑的旧实验没有稳定传达低垂的视线。</p></div>
+<article><strong>两位独立读者的平均分</strong><p>每项须达到 4 分，满分 5 分。身份、五官与手、风格与构图仍未达标。</p>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:.8em"><b>身份　3.5</b><span>人体　4.5</span><span>轮廓　5</span><b>五官与手　3.5</b><span>遮挡　5</span><b>风格与构图　3</b></div>
+<p>两次评审的读者和画稿都不同，分数变化不能单独归功于膝部调整。</p><a href="docs/evidence/2026-12-24-saddle/README.md">查看原图核验和逐项评分</a></article></section>
+<section class="spread" id="saddle-study"><div><small>本轮研究　/　近膝与衬里</small><h2>沿着裙边，从膝头走向腰带</h2>
 <p>只让布面下沉，裙边几乎变平。只翻起衬里，弧顶又过高。把两者合起来，近膝衬里先露出来，随后远侧裙面接过轮廓。</p>
 <svg viewBox="0 0 360 125" role="img" aria-label="五处实测高度的连线示意。原方案一路上升，新方案在膝头和腰带之间下沉。">
 <path d="M22 66 L132 50 L228 44 L283 36 L338 16" stroke="#958d81" stroke-width="2" stroke-dasharray="4 4" fill="none"/>
 <path d="M22 58 L132 40 L228 70 L283 68 L338 44" stroke="#286579" stroke-width="3" fill="none"/>
 <g fill="#286579" font-size="12"><text x="110" y="27">近膝衬里</text><text x="200" y="90">低点附近</text><text x="288" y="88">远侧裙面</text><text x="20" y="115">虚线为上轮轮廓 · 五处取样，纵向放大</text></g></svg></div>
 <div><h3>蓝边为什么突然变浅？</h3><p>沿图向右走 45 个单位，冷光从完全避开蓝边变成覆盖整排染色的布面。再染一排会让别处显得过厚。两次放大对照给出了相反选择，暂时保留原来的细边。</p>
-<p>下一步移动膝盖，检查弧顶和低点会不会跟着走，再隔离冷光的影响。</p><a href="docs/evidence/2026-12-24-saddle/README.md">查看六组构造、光照范围与盲评</a></div></section>
+<p>保持膝盖高度，向右移动 24 个单位，裙边低点跟着走了 20.5 个单位。弧顶变宽，最高点偶尔跳向另一端。</p><a href="docs/evidence/2026-12-24-saddle/README.md">复核 15 种膝位与整图盲评</a></div></section>
+<section class="spread" id="thread-sample"><div><small>复核　/　光与布</small><h2>跟住同一根布线</h2><p>沿包边宽度取 40 个等距样点。膝盖降下去时，布线离开了冷光区。三个姿势里，裙面都没有遮住这根布线。</p></div>
+<article><strong>落在冷光里的样点</strong>
+<div style="display:grid;grid-template-columns:auto 1fr auto;gap:.8em;align-items:center;margin-top:1em">
+<span>抬高 8</span><meter style="width:100%" max="40" value="40">40</meter><b>40 / 40</b>
+<span>原位</span><meter style="width:100%" max="40" value="37">37</meter><b>37 / 40</b>
+<span>降低 8</span><meter style="width:100%" max="40" value="15">15</meter><b>15 / 40</b></div>
+<p>光区固定，布线随膝移动。这里只测覆盖范围，亮度和颜色还受底色影响。</p></article></section>
 <section class="spread" id="thigh-study"><div><small>前序研究　/　膝面与裙褶</small><h2>让布料落在展开后的位置</h2>
 <p>我让围裙上半部向另一侧膝盖铺开，固定腰带和滚边，再按布料实际落点计算高度。33 种膝位与髋位组合中，围裙都保持正面朝外，横褶和下垂褶也始终连在一起。</p>
 <p>两个局部对照都没能分出优劣。只看整幅画时，一位读者看出坐姿，另一位仍觉得可能悬空。下一步要找出膝上深蓝滚边如何托起浅色裙布。</p>
@@ -64,7 +77,7 @@
 <circle cx="285" cy="29" r="13" fill="#aa5037"/><text x="281" y="33" fill="white">5</text>
 <path d="M75 93H285" stroke="currentColor"/><text x="64" y="111">26°</text><text x="169" y="111">31°</text><text x="274" y="111">36°</text></svg>
 <p>每个绿点代表一个没有检出穿插的转角。检查只覆盖 11 个整数角度，不能保证中间每个姿态都安全。</p></article>
-<article style="grid-column:1/-1"><strong>整幅盲评　·　两位通过原图核验的读者</strong>
+<article style="grid-column:1/-1"><strong>前序整幅盲评　·　pinroll</strong>
 <h2>最难读懂的地方在裙面</h2><p>两位读者都看出了坐姿，也都看不清手和衣片怎样压过裙边。下一步固定裙子和手臂，分开检查左下粉色折带与淡蓝色光斑，看看它们怎样影响布料的层次。</p>
 <p>每项满分 5 分，均须达到 4 分。加粗的三项仍未达标。</p>
 <div style="display:flex;flex-wrap:wrap;gap:1em"><b>身份 3.5</b><span>人体 4.5</span><b>轮廓 3.5</b><span>五官与手 4</span><span>遮挡 4</span><b>风格与构图 2.5</b></div></article></section>
@@ -931,5 +944,5 @@
 </div>
 <section id="road"><small>03　/　路线与投入</small><h2>从临摹到独立创作</h2>
 <div class="gallery"><div><strong>当前 · 画清人物</strong><p>先看姿态、肩腕连接、服饰和表情能否读懂。保留旧稿，未过评审的试稿不展示。</p></div><div><b>下一步 · 改变姿势</b><p>换动作和视角后，接触点要跟着动，不能穿插，也要认得出同一个人。</p></div><div><b>终点 · 面对新题</b><p>凭意图完成原创插画。小品提供局部证据，封存题仍隔离，完整作品由本人评判。</p></div></div>
-<p>本轮五份新稿各通过 11 项测试，每次约 176 至 195 秒。完成五次整图盲评、六次局部对照和两次独立单图观察。当前无需协助，封存题须另行释放。</p></section>
+<p>膝部研究的五份新稿各通过 11 项测试，每次约 176 至 195 秒。完成五次整图盲评、六次局部对照和两次独立单图观察。随后复用三份模型，按两种间距检查 15 种姿势。另有四次分组单图观察。整图评分首组核验未通过，换两位读者重新评画。当前无需协助，封存题须另行释放。</p></section>
 </main><footer><a href="docs/project-status.md">证据索引</a><a href="docs/what-a-stranger-can-do.md">亲手改一次姿态</a><a href="#">返回顶部 ↑</a></footer></html>

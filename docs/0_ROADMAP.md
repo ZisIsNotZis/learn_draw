@@ -821,10 +821,21 @@ support. Retain fanseat as control. Dyeing one or two rows gave
 no consistent preference. At x475 the cool screen covers the
 entire single row.
 
-Next test whether the roll follows the knee as the leg moves.
-Compare the exposed crest and hollow against the moving support,
-including the handoff to the far facing. Separate the effect of
-the cool screen before inferring binding width from colour.
+Across 15 poses the hollow follows the load, within one sample
+of the change from lining to facing. The near-flat crest broadens.
+A fixed screen can cover 15 or all 40 samples of the same exposed
+thread as the knee rises. Stop binding edits. Separate pairs saw
+sitting or possible suspension in saddleroll and sitting in the
+teacher. Neither pair located a seat. The arm reads as hanging in
+the study, possibly bracing in the teacher.
+
+The [whole saddleroll review](evidence/2026-12-24-saddle/README.md)
+gives A3.5 B4.5 C5 D3.5 E5 F3, no contest. Both saw overlap.
+Next separate the head inclination from eye direction. Compare the
+projected brow, orbital, nose and chin axes with the teacher, including
+the neck and hat as independent landmarks. Check what survives when
+the eye interiors are withheld from the read before changing a lid.
+Keep the simplified middle distance open as a separate composition issue.
 The whole-figure gate remains open.
 Use draw check with --ref image.jpg --pane 1024 outside
 the isolated build for likeness reviews. A draft-only read can test legibility but not likeness.
