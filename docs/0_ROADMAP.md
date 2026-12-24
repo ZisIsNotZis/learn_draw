@@ -894,8 +894,13 @@ lights. The outer rose bank turns before the pale edge. Simple phase
 changes fail to bring the turns together. [Extending the falling ray](evidence/2026-12-25-ray/README.md)
 brought the two turns together but both whole and both local comparisons
 tied. Keep shortloop. At y810 the cream facing occupies the teacher's
-entire dark opening before any light passes over it. Test an earlier
-release over the far knee with the lower return and supports fixed.
+entire dark opening before any light passes over it. [Earlier release](evidence/2026-12-25-release/README.md)
+exposes the train higher but too broadly. One local preference and
+one tie, two whole ties. Keep early for the local study. Pause hem
+changes. At the near brow a dark interruption opens onto pink in the
+teacher while one shaded lock covers the same area in both drafts.
+Check the surface behind the parting across turns. Separate cleft
+height from hair dye with the tips, eyes and face fixed.
 The whole-figure gate remains open.
 Use draw check with --ref image.jpg --pane 1024 outside
 the isolated build for likeness reviews. A draft-only read can test legibility but not likeness.

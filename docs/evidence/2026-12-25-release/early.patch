@@ -1,0 +1,9 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -1658,3 +1658,5 @@
+     if drop<FAR_DROP:
+-        return throat + (.33-throat)*bend**2.5
++        # Take up the upper slack twice as quickly around the projecting
++        # kneecap. Hold the width at the ridge and the throat below.
++        return throat + (.33-throat)*(bend**2.5)**2
+     return throat + (.286-throat)*math.sqrt(bend)
