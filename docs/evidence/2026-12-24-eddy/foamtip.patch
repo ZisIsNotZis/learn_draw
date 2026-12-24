@@ -1,0 +1,20 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -565,0 +566,17 @@
++
++    # Two pale tongues of the eddy sweep up from under the lap.
++    # Their opposite curvatures lead into a common wind direction.
++    def tongue(name,base,tip,bend):
++        dx,dy = tip[0]-base[0],tip[1]-base[1]
++        def rim(side):
++            points = []
++            for i in range(49):
++                t = i/48
++                offset = (bend*4*t+side*.20)*(1-t)
++                points.append((base[0]+t*dx-dy*offset,base[1]+t*dy+dx*offset))
++            return tuple(points)
++        return layer(name,rim(-1)+rim(1)[-2::-1],"#eee7e6")
++    root = reach(far,-.16,.22)
++    fork = reach(knee,-.44,.24)
++    layers.append(tongue("A-field-spray",root,reach(root,.54,-1.18),-.08))
++    layers.append(tongue("A-field-spur",fork,reach(fork,.56,-1.25),.055))

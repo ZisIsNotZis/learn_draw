@@ -1,0 +1,30 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -566,0 +567,19 @@
++    # Two pale tongues of the eddy sweep up from under the lap.
++    # Their opposite curvatures lead into a common wind direction.
++    def tongue(name,base,tip,bend):
++        dx,dy = tip[0]-base[0],tip[1]-base[1]
++        def rim(side):
++            points = []
++            for i in range(49):
++                t = i/48
++                offset = (bend*4*t+side*.115)*(1-t)
++                points.append((base[0]+t*dx-dy*offset,base[1]+t*dy+dx*offset))
++            return tuple(points)
++        return layer(name,rim(-1)+rim(1)[-2::-1],"#eee7e6")
++    root = reach(far,-.16,.22)
++    # Carry the second arm back under the eddy. The taper starts
++    # beneath the knee, keeping the open tip tied to the wind.
++    fork = reach(knee,-.54,.72)
++    layers.append(tongue("A-field-spray",root,reach(root,.54,-1.18),-.08))
++    layers.append(tongue("A-field-spur",fork,reach(fork,.66,-1.73),.035))
++
+@@ -570 +589,3 @@
+-    throat = (knee[0],far[1]+.66*rise)
++    # The near current rises over the far knee before sinking
++    # behind the lap. Keep its turn by the hip fixed.
++    throat = (knee[0],far[1]+.30*rise)
+@@ -573 +594 @@
+-    bank = (arc(start,reach(start,.86,-.27),reach(throat,-.45,0),throat)
++    bank = (arc(start,reach(start,.64,-.52),reach(throat,-.45,0),throat)

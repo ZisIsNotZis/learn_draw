@@ -801,10 +801,17 @@ enlarged crossing preferred the cool point. Four-way reads disagreed.
 The broader warm turns exposed dark train too soon. The new lower
 window contains no boot or leg. No garment or hand geometry changed.
 
-Next trace the thin pale sweep crossing the two crests. Determine
-whether its borders continue behind the lap or across it. Compare
-field, facing and light explanations before adding a new shape.
-The seated read and the hand crossing remain open.
+[The pale sweeps](evidence/2026-12-24-eddy/README.md) keep tideline
+with bluecrest as control. Both readers found the extra background
+branches disruptive even after their exposed bases were tucked away.
+Two tideline readers still allow suspension. Stop adding pale tips.
+
+Next follow the upper garment boundary from the far knee toward the belt.
+Across x430–520 the draft cream edge rises by 21 units while the teacher's
+dark boundary drops about 14. Check ownership before changing the drape.
+The far edge passes above the near knee at x480. Separate the effect
+of compressing this rise from that of changing which panel turns over
+the knee. Preserve the hanging train, hip, wrist and transverse crease.
 The whole-figure gate remains open.
 Use draw check with --ref image.jpg --pane 1024 outside
 the isolated build for likeness reviews. A draft-only read can test legibility but not likeness.

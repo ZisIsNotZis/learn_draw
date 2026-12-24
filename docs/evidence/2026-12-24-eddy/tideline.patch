@@ -1,0 +1,10 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -570 +570,3 @@
+-    throat = (knee[0],far[1]+.66*rise)
++    # The near current rises over the far knee before sinking
++    # behind the lap. Keep its turn by the hip fixed.
++    throat = (knee[0],far[1]+.30*rise)
+@@ -573 +575 @@
+-    bank = (arc(start,reach(start,.86,-.27),reach(throat,-.45,0),throat)
++    bank = (arc(start,reach(start,.64,-.52),reach(throat,-.45,0),throat)
