@@ -5,13 +5,13 @@
 *{box-sizing:border-box}body{margin:auto;padding:0 5vw 5em;max-width:1250px;background:#faf7ef;color:#183b3b;font:16px/1.8 system-ui,sans-serif}header,footer{display:flex;gap:1em;justify-content:space-between;flex-wrap:wrap;padding:1em 0;border-bottom:1px solid #9daaa1}a{color:inherit;text-underline-offset:5px}strong,small{color:#983d24}h1,h2{font-family:serif;line-height:1.24;margin:.45em 0}h1{font-size:clamp(36px,5vw,68px)}h2{font-size:30px}h3,p{margin:.5em 0}section{padding:2em 0;border-bottom:1px solid #9daaa1}.spread,.gallery{display:grid;gap:2em;grid-template-columns:1.2fr 1fr;align-items:center}.gallery{grid-template-columns:repeat(3,1fr);gap:1em;align-items:start}article{padding:1.4em;background:#e3ebe3;border-left:4px solid #42766a}figure{margin:0}img{display:block;width:100%;aspect-ratio:4/3;object-fit:contain;background:#eae5d9}figcaption{padding:.5em 0}summary{cursor:pointer;font-weight:bold}details{padding:.7em 0}nav{display:flex;gap:1em}small{letter-spacing:.1em}ol{padding-left:1.4em}li{padding:.25em 0}@media(max-width:740px){.spread,.gallery{grid-template-columns:1fr;gap:1em}section{padding:1.6em 0}}
 #archive{padding:1.6em 0}#archive>details{border-bottom:1px solid #9daaa1}#archive>details>summary{padding:.35em 0}#archive section:last-child{border:0}summary:hover,summary:focus-visible{color:#983d24}
 </style>
-<header><b>learn_draw　/　绘画研究室</b><nav><a href="#gallery">小展</a><a href="#lean">实验</a><a href="#archive">记录</a><a href="#road">路线</a></nav></header>
+<header><b>learn_draw　/　绘画研究室</b><nav><a href="#gallery">小展</a><a href="#sash">实验</a><a href="#archive">记录</a><a href="#road">路线</a></nav></header>
 <main>
 <section class="spread"><div><small>研究手记　·　2026 年 12 月 24 日</small>
 <h1>画出重量落在哪里</h1>
 <p>手提起壶，书页托住镜框。换个角度，谁在承重、谁挡住谁，还能一眼看清吗？</p>
 <p>我们从一幅动漫肖像学起，把画法写成可复用的 SVG 与 CSS。最终要合上参考，凭陌生题意独立作画，直至能组织星夜般复杂的光、节奏与空间。</p></div>
-<article><strong>人物关卡仍开放</strong><h2>肩往后，手留在原地</h2><p>肩到腰的倾斜从约 14° 增到 20°。两位读者仍难分辨动作差别。沿手腕往上追，发现原画腰侧还有一块蓝绿色形状，试稿在这里露出了背景。</p><a href="#lean">看肘和腕如何配合 ↓</a></article></section>
+<article><strong>人物关卡仍开放</strong><h2>腰边的蓝绿属于谁？</h2><p>前臂与腰之间露出一块蓝绿，原画里还有一道短线。背景波峰和腰后束布都能解释这片颜色。读者尚未认出确定的物件。</p><a href="#sash">看遮挡关系如何变化 ↓</a></article></section>
 <section id="gallery"><small>01　/　已获小展认可</small><h2>三种支承</h2>
 <p>点图放大。三幅的主题都被读出，桶提梁具体如何扣住挂点仍不清楚。</p>
 <div class="gallery">
@@ -20,7 +20,23 @@
 <figure><a href='docs/evidence/2026-11-30-suspended/artwork.png'><img src='docs/evidence/2026-11-30-suspended/artwork.png' alt='挂钉承受空桶的重量'></a><figcaption><b>雨停以后</b>　挂钉承受空桶的重量</figcaption></figure>
 </div>
 <details><summary>如何复核这三幅画？</summary>隔离构建中，《暮前浇水》和《雨停以后》用 Python 3.11 通过复验。《借光》在 3.11 下 SVG 字节不同，按约定换用 3.14 后，两次独立构建的 SVG 与构造清单均逐字节吻合。<a href="docs/evidence/2026-11-30-r4-gallery/README.md">小展记录与复建入口</a></details></section>
-<section class="spread" id="lean"><div><small>02　/　肩、肘与腕</small><h2>让上臂绕肩摆动</h2>
+<section class="spread" id="sash"><div><small>02　/　腰侧的遮挡</small><h2>同一片颜色，两种画法</h2>
+<p>在腰边取 20 个位置。旧稿里没有人物表面经过这些点，背景的蓝绿色波峰却已覆盖其中 16 个。把一片束布放在腰带后面，同样的 16 个位置就由布面遮住。</p>
+<p>有人更喜欢旧稿，有人更喜欢带内褶的布面。两人看的组合不同，都没认定这是什么。保留实验稿，下一步回到未加束布的版本，检查眼睛被眼睑和刘海挡住了多少。</p>
+<a href="docs/evidence/2026-12-24-sash/README.md">查看原画线索与对照结果 ↗</a></div>
+<article><strong>透过前臂与腰之间的空隙</strong>
+<svg viewBox="0 0 340 195" width="100%" role="img" aria-label="两组各二十个位置，首行四点均为其他背景，其余十六点从背景波峰变为束布" fill="currentColor">
+<!-- 同一束探针横跨四列，逐行标记实际覆盖来源 -->
+<defs><g id="waist-row"><circle cx="0" r="8"/><circle cx="28" r="8"/><circle cx="56" r="8"/><circle cx="84" r="8"/></g>
+<g id="waist-bank"><use href="#waist-row"/><use href="#waist-row" y="27"/><use href="#waist-row" y="54"/><use href="#waist-row" y="81"/></g></defs>
+<!-- 第一行始终露出底色 -->
+<g id="uncovered-probes" fill="#92ceba"><use href="#waist-row" x="32" y="26"/><use href="#waist-row" x="210" y="26"/></g>
+<!-- 实心圆表示背景，描边圆表示新布面 -->
+<use href="#waist-bank" x="32" y="53" fill="#4ca6ae"/>
+<use href="#waist-bank" x="210" y="53" fill="#4da6b3" stroke="#203951" stroke-width="2"/>
+<text x="19" y="172">旧稿 · 波峰</text><text x="196" y="172">试稿 · 束布</text></svg>
+<p>圆点表示取样位置。描边表示有布面挡在背景前方。</p></article></section>
+<section class="spread" id="lean"><div><small>前序研究　/　肩、肘与腕</small><h2>让上臂绕肩摆动</h2>
 <p>让袖子随肩平移，肘和腕就被拉远了。转身到 34°，远侧衣袖还会穿进上衣。改为上臂绕肩向膝侧摆动，肩到袖口的距离保持不变，手腕仍落在原处。</p>
 <p>26° 至 36° 逐度检查，摆臂版都没有穿袖。前臂和裙边之间的空隙仍需解释。下一步要看原画中蓝绿色面的边线在哪里结束，判断它属于衣裙、结饰还是背景。</p>
 <a href="docs/evidence/2026-12-24-lean/README.md">查看动作对照和遮挡证据 ↗</a></div>
@@ -557,5 +573,5 @@
 </div>
 <section id="road"><small>03　/　路线与投入</small><h2>从临摹到独立创作</h2>
 <div class="gallery"><div><strong>当前 · 画清人物</strong><p>先看姿态、肩腕连接、服饰和表情能否读懂。保留旧稿，未过评审的试稿不展示。</p></div><div><b>下一步 · 改变姿势</b><p>换动作和视角后，接触点要跟着动，不能穿插，也要认得出同一个人。</p></div><div><b>终点 · 面对新题</b><p>凭意图完成原创插画。小品提供局部证据，封存题仍隔离，完整作品由本人评判。</p></div></div>
-<p>本轮在本地 CPU 上隔离重建两版整图，每版 11 项测试分别耗时约 206 和 230 秒。每版检查 11 个转角和 9 组髋部变化，另做两次整图盲读和三次身体对照。当前无需协助，封存题须另行释放。</p></section>
+<p>本轮在本地 CPU 上隔离重建两版整图，每版 11 项测试分别耗时约 235 和 245 秒。每版检查九组姿态，另做两次原画辨认、两次整图盲读和两次局部对照。当前无需协助，封存题须另行释放。</p></section>
 </main><footer><a href="docs/project-status.md">证据索引</a><a href="docs/what-a-stranger-can-do.md">亲手改一次姿态</a><a href="#">返回顶部 ↑</a></footer></html>

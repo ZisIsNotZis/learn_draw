@@ -605,10 +605,13 @@ eleven tested turns. The opening became more vertical and both readers still
 saw a frontal torso. The [shoulder study](evidence/2026-12-24-lean/README.md)
 increased the torso lean from 14° to 20°. Only swing kept the far sleeve
 clear over the tested turns. Neither paired reader could rank it above sternum.
-Keep both. Trace the bounded teal form between the waist and near forearm
-in the reference. Check its edge endings against the opposite side and the
-skirt before deciding what supports it. A gap between projected arm and
-skirt does not establish that background shows through.
+Keep both. The [waist study](evidence/2026-12-24-sash/README.md) found that
+the existing background bank already covers 16 of the 20 sampled positions.
+The reference has a separate edge and a short interior stroke. A gathered
+sash is plausible but unconfirmed. Retain those controls separately.
+Return to swing for the face. Check how much of each eye remains visible
+under the lids and fringe relative to the exposed cheek. Distinguish small
+orbits from occlusion before changing iris detail or expression.
 No exposed leg belongs here (B5).
 The whole-figure gate remains open.
 Use draw check with --ref image.jpg --pane 1024 outside

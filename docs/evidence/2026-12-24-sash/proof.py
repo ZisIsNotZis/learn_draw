@@ -1,0 +1,44 @@
+"""Check the waist seam, projection and depth of both wings as the sitter moves."""
+import math
+from unittest.mock import patch
+from itertools import product
+import numpy as np
+from source.full import figure as f, assemble_full
+from source.parts.frames import face_normal_z
+from source.lines import Occluders,visible_runs_of_mark
+
+def inspect():
+    scene=f.build()
+    sash=scene["parts"]["A-sash"]
+    a=sash.grid
+    for row,nextrow in zip(a,a[1:]):
+        for p,q,r,t in zip(row,row[1:],nextrow,nextrow[1:]):
+            assert face_normal_z(p,q,t)<0 and face_normal_z(p,t,r)<0
+    x,y=f.belt(.5,.5)
+    assert math.dist((x,f.HEIGHT-y),a[8][20][:2])<1e-9
+    faces=assemble_full.scene_faces(scene)
+    other=[t for t in faces if t[2]!=sash.name]
+    mesh=Occluders(other)
+    assert all(mesh.occluded(*row[20]) for row in a)
+    # Conservatively include triangles whose bounding boxes touch the sash.
+    verts=np.array([v for v,_,_ in other])
+    lo,hi=verts.min(axis=1),verts.max(axis=1)
+    points=np.array(a).reshape(-1,3)
+    overlap=((lo[:,:2]<=points.max(axis=0)[:2]) &
+             (hi[:,:2]>=points.min(axis=0)[:2])).all(axis=1)
+    margin=lo[overlap,2].min()-points[:,2].max()
+    assert margin>0,sorted(set(mesh.names[overlap & (lo[:,2]<=points[:,2].max())]))
+    counts=[]
+    for name,owner,_,line,_ in scene["sheet_marks"]:
+        if owner==sash.name:
+            runs=visible_runs_of_mark(line,mesh)
+            assert runs
+            counts.append(len(runs))
+    for col in (0,-1):
+        assert any(not mesh.occluded(*row[col]) for row in a)
+    return round(margin,5),counts
+
+far,knee,(x,y)=f.LAYOUT["lap_supports"]
+for turn,dx in product((26,31,36),(-8,0,8)):
+    with patch.dict(f.LAYOUT,turn=turn,lap_supports=(far,knee,(x+dx,y))):
+        print(turn,dx,inspect())

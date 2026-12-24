@@ -1,0 +1,11 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -959,0 +960,5 @@
++        # Press the upper return into the cloth. Its hollow fades before
++        # the outer turn and broadens as it leaves the cinched seam.
++        valley = max(0.,min(8*u,1.5-4*u))*math.sin(math.pi*spread)
++        z -= .014*valley
++        y += .07*r*valley
+@@ -966,0 +972,2 @@
++    # A single crease runs across the gathered seam between both turns.
++    marks.append(("A-sash-hollow",sash.name,"fold_edge",sash.grid[2][2:-2],CONTOUR_INK))

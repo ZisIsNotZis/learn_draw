@@ -1,0 +1,27 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -947 +947,21 @@
+-    return {band.name:band}, []
++    # A pair of gathered wings behind the waist. Both halves share the
++    # narrow central seam. The near wing opens toward the loaded hip.
++    _,r,yaw = chest()
++    root = belt(.5,.5)
++    def wing(u,v):
++        s = 2*v-1
++        spread = abs(s)
++        # The outer fold rolls inward at the top and bottom corners.
++        across = 1.45+.3*s*math.sin(yaw)
++        x = root[0]+s*r*across*(1-.12*(2*u-1)**4)
++        height = r*(.26+1.08*spread**.8)
++        y = root[1]+height*(u-.5)+r*.12*spread**2
++        z = .16-.023*s*s+.007*math.sin(math.pi*u)*spread
++        return x,HEIGHT-y,z
++    sash = cloth_sheet("A-sash","two flared wings gathered behind the belt",
++                       wing,"#4da6b3",16,40)
++    # The outer turn is continuous around both wings. Depth hides the roots.
++    edge = (sash.grid[0]+tuple(row[-1] for row in sash.grid[1:])+
++            sash.grid[-1][-2::-1]+tuple(row[0] for row in sash.grid[-2::-1]))
++    marks = [("A-sash-turn",sash.name,"free_edge",edge,CONTOUR_INK)]
++    return {band.name:band,sash.name:sash},marks
+@@ -1633,0 +1654 @@
++    "sash": (["A-sash"], "two loops of cloth carried behind the waist"),
