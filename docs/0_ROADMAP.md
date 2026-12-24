@@ -651,10 +651,15 @@ Both local readers leaned toward drapehand. Finger shading was inconclusive.
 The two cuff readers preferred the visible rear rim on cufflip. Keep those
 controls. A separate unprompted pose read still confused the arm with a
 leg and saw an upright or rightward torso. The reference reader saw a
-leftward turn above a seated base. Next compare the direction of the
-shoulder, chest opening and belt against the knee span at whole-frame
-scale. Distinguish a torso facing the wrong way from a skirt that hides
-the support. Hold hand and face design fixed during the comparison.
+leftward turn above a seated base.
+The [seated pose comparison](evidence/2026-12-24-bearing/README.md)
+crossed an earlier placket turn with a deeper hanging loop. Neither
+reader could rank the four crops. The combined figure still suggested
+sitting or kneeling and the arm still read as a leg. Keep cufflip as
+control. The binding crest projects 67 units left of the near knee.
+Removing lateral spread moves it 20 units right of the knee but also
+retracts the far edge by 94. Separate knee support from far-edge spread,
+then distinguish the contour from folds radiating out of the waist.
 No exposed leg belongs here (B5).
 The whole-figure gate remains open.
 Use draw check with --ref image.jpg --pane 1024 outside

@@ -1,0 +1,8 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -1074 +1074,4 @@
+-        return .5-math.sin(chest()[2])*(.29+.13*u)
++        # Carry the projected front meridian down the turned chest.
++        # The gathered waist stays on its original seam.
++        yaw = chest()[2]
++        return .5-math.sin(yaw)*(.5-.08*u**3)

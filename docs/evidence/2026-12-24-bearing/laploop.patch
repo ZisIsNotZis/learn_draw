@@ -1,0 +1,8 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -1235 +1235,4 @@
+-    return 1.11 + .33*loop - .14*knee - .39*hitch
++    # The loop beside the supported knee falls farther under gravity.
++    # Hold the hip corner and raised knee on their existing supports.
++    slack = math.sin(math.pi*(s-APRON_KNEE)/(1-APRON_KNEE))**2 if s>APRON_KNEE else 0.
++    return 1.11 + (.33+.18*slack)*loop - .14*knee - .39*hitch

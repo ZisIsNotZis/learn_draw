@@ -1,0 +1,8 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -1261 +1261,4 @@
+-    return suspended((x-(near[0]-far[0])/3*t*t*(3-2*t),y,z))
++    x,y,z = suspended((x-(near[0]-far[0])/3*t*t*(3-2*t),y,z))
++    # Let the free cloth below hip level fall half as far again.
++    # The facing shares this vertical stretch with the apron.
++    return x,y-.5*max(0.,HEIGHT-y-LAYOUT["lap_supports"][2][1]),z
