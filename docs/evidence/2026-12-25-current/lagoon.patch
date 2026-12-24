@@ -1,0 +1,5 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -532 +532 @@
+-         ((0,"#79cbbf"),(.48,"#85cfbc"),(1,"#b3dbb5"))),
++         ((0,"#6fc9c2"),(1,"#abd6b1"))),

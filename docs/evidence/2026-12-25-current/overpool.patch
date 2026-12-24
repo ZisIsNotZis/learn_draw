@@ -1,0 +1,12 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -578,0 +579,9 @@
++    # The shaded return rolls down from the lip toward the far knee.
++    # Its whole lower body recedes behind the near blue current.
++    root = reach(lip,0,-.72)
++    bend = (foot[0],foot[1]-rise*.28)
++    tail = (far[0],far[1])
++    shade = (arc(root,reach(root,.16,.10),reach(bend,-.09,-.59),bend)
++             +arc(bend,reach(bend,.12,.78),reach(tail,-.18,-.32),tail)
++             +(tail,(tail[0],bottom),(root[0],bottom)))
++    layers.append(layer("A-field-return",shade,"#80c5a0"))

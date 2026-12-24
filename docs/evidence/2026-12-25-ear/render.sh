@@ -9,6 +9,8 @@ py=$PWD/.venv/bin/python
 export CHROME_HEADLESS_SHELL=$(echo ~/.cache/ms-playwright/chromium-*/chrome-linux*/chrome)
 mkdir -p "$1"
 x=$(realpath "$1")/$2
+current=$2
+case $current in drift|lagoon|ebb|underpool|overpool) set -- "$1" fore ;; esac
 rim=
 case $2 in pointed|bowed|wrap|limbus|wrapink|fore) rim=$2; set -- "$1" arch ;; esac
 study=$2
@@ -58,6 +60,7 @@ case $study in arch|tuckline|quietarch)
   for change in settle "$study"; do patch -p1 -d "$x" <"docs/evidence/2026-12-25-lids/$change.patch"; done ;;
 esac
 if [[ -n $rim ]]; then bash docs/evidence/2026-12-25-rim/apply.sh "$x" "$rim"; fi
+case $current in drift|lagoon|ebb|underpool|overpool) patch -p1 -d "$x" <"docs/evidence/2026-12-25-current/$current.patch" ;; esac
 w=docs/evidence/2026-12-25-fork
 case $variant in fork|flaretip|whisper) patch -p1 -d "$x" <"$w/fork.patch" ;; esac
 case $variant in flaretip|whisper) patch -p1 -d "$x" <"$w/$variant.patch" ;; esac

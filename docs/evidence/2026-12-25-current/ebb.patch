@@ -1,0 +1,14 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -525,0 +526,6 @@
++    # Reflected warmth travels across the trailing lock toward the lower left.
++    dx, dy = (lo-tip for lo,tip in zip(WIND_LOW,WIND_TIP))
++    middle = (WIND_LOW[0]-dx/2, (WIND_LOW[1]+far[1])/2)
++    scale = (far[1]-WIND_LOW[1])/(2*(dx*dx+dy*dy)**.5)
++    cool = (middle[0]+dy*scale, middle[1]-dx*scale)
++    warm = (middle[0]-dy*scale, middle[1]+dx*scale)
+@@ -531,2 +537,2 @@
+-         ("A-field-swell",), WIND_LOW, (WIND_LOW[0],far[1]),
+-         ((0,"#79cbbf"),(.48,"#85cfbc"),(1,"#b3dbb5"))),
++         ("A-field-swell",), cool, warm,
++         ((0,"#6fc9c2"),(1,"#abd6b1"))),
