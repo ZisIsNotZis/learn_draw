@@ -1,0 +1,24 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -1167,3 +1167,3 @@
+     chin,_,_,cheek = head_ring()
+-    end = (chin[0]+.43*radius,chin[1]+.17*radius)
++    end = (chin[0]+.62*radius,chin[1]+.17*radius)
+     curl = []
+@@ -1172,8 +1172,11 @@
+         release = max(0.,(t-.41)/.59)
+-        bend = release*release*(3-2*release)
++        # Keep the temple tangent. Below the cheek let the first broad
++        # half turn carry the hair inward, then unwind beside the neck.
+         x = lerp2(root,cheek,.8*math.sin(math.pi*t))[0]
+-        x += radius*(.10*math.sin(math.pi*t)+(end[0]-cheek[0])/radius*bend)
+-        phase = math.pi*(4.5*release-.5)
+-        ease = min(1.,release*4)
+-        x += .17*radius*math.sin(phase)*ease**2*(3-2*ease)
++        x += .10*radius*math.sin(math.pi*t)
++        advance = math.sin(math.pi*release/2)
++        swing = radius*(.21-.09*release)
++        centre = end[0]+(cheek[0]-end[0])*(1-advance)
++        weight = min(1.,release*3)
++        x = x+(centre+swing*math.cos(3.5*math.pi*release)-x)*weight**2*(3-2*weight)
+         y = root[1]+(end[1]-root[1])*t

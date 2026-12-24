@@ -1,0 +1,30 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -1185,3 +1185,3 @@
+     # Limit their spread by the local radius so the inner bank can turn.
+-    curl = []
++    normals, widths = [], []
+     for i,b in enumerate(spine):
+@@ -1197,3 +1197,21 @@
+         angle = math.atan2(c[0]-a[0],c[1]-a[1])*blend
+-        dx,dy = half*math.cos(angle),half*math.sin(angle)
++        normals.append((math.cos(angle),math.sin(angle)))
++        widths.append(half)
++    # Each inner bank must turn before adjacent normals meet. Spread
++    # that narrowing up and down the strand, at most one in four.
++    def det(a,b):
++        return a[0]*b[1]-a[1]*b[0]
++    for i,(n,m) in enumerate(zip(normals,normals[1:])):
++        gap = (spine[i+1][0]-spine[i][0],spine[i][1]-spine[i+1][1])
++        if abs(det(n,m))>1e-9:
++            for j,other in ((i,m),(i+1,n)):
++                limit = abs(det(gap,other)/det(n,m))
++                widths[j] = min(widths[j],.8*limit)
++    for direction in (1,-1):
++        order = list(range(len(spine)))[::direction]
++        for i,j in zip(order,order[1:]):
++            widths[j] = min(widths[j],widths[i]+math.dist(spine[i],spine[j])/4)
++    curl = []
++    for b,n,half in zip(spine,normals,widths):
++        dx,dy = half*n[0],half*n[1]
+         curl.append(tuple((b[0]+k*dx,HEIGHT-b[1]+k*dy,.409) for k in (1,-1)))

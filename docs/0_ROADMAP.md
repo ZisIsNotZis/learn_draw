@@ -909,8 +909,12 @@ Space the inked layers farther apart than the pen tolerance. Retain
 browstack for hair, shortloop for the whole control. Expression remains
 unresolved. Both local readers flagged the near cheek curl. Turning its
 sections onto normals at full width reverses triangles at every tested
-pose. Try a broader turn with a taper at the return. Check the root,
-cheek and collar across turns.
+pose. The [broader return](evidence/2026-12-25-coil/README.md) clears
+nine poses with neighbouring section limits. Local radius alone fails
+six. Keep softcoil for the opening and longcoil for shape comparison.
+The teacher has separate cream and pink islands beside the cheek. Only
+cream appears in the new studies. Test ear versus shaded inner hair
+under the new curl with neutral ownership across turns before colour.
 The whole-figure gate remains open.
 Use draw check with --ref image.jpg --pane 1024 outside
 the isolated build for likeness reviews. A draft-only read can test legibility but not likeness.

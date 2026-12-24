@@ -1,0 +1,9 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -1216,3 +1216,5 @@
+         dx,dy = half*n[0],half*n[1]
+-        curl.append(tuple((b[0]+k*dx,HEIGHT-b[1]+k*dy,.409) for k in (1,-1)))
++        # The temple lock emerges from behind the swept crown. Keep it
++        # beside the brow sweep, clear of the cheek and under the fan.
++        curl.append(tuple((b[0]+k*dx,HEIGHT-b[1]+k*dy,LASH_Z+3*BROW_STEP) for k in (1,-1)))
+     plume("lock-right","the temple curl turning past the cheek to the neck",curl)

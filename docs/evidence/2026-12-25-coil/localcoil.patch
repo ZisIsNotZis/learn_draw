@@ -1,0 +1,30 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -1168,3 +1168,3 @@
+     end = (chin[0]+.62*radius,chin[1]+.17*radius)
+-    curl = []
++    spine = []
+     for i in range(73):
+@@ -1182,5 +1182,19 @@
+         y = root[1]+(end[1]-root[1])*t
+-        # Horizontal sections follow the fall, swelling at the turn.
+-        half = radius*(.016+.14*(1-t)+.049*math.sin(math.pi*release)**2)
+-        curl.append(((x+half,HEIGHT-y,.409),(x-half,HEIGHT-y,.409)))
++        spine.append((x,y))
++    # Fan the horizontal root into sections normal to the falling strand.
++    # Limit their spread by the local radius so the inner bank can turn.
++    curl = []
++    for i,b in enumerate(spine):
++        t = i/(len(spine)-1)
++        a,c = spine[max(0,i-1)],spine[min(len(spine)-1,i+1)]
++        chord = math.dist(a,c)
++        cross = abs((b[0]-a[0])*(c[1]-a[1])-(b[1]-a[1])*(c[0]-a[0]))
++        half = radius*(.016+.14*(1-t))
++        if cross:
++            turn = math.dist(a,b)*math.dist(b,c)*chord/(2*cross)
++            half = min(half,.62*turn)
++        blend = min(1.,t/.41)
++        angle = math.atan2(c[0]-a[0],c[1]-a[1])*blend
++        dx,dy = half*math.cos(angle),half*math.sin(angle)
++        curl.append(tuple((b[0]+k*dx,HEIGHT-b[1]+k*dy,.409) for k in (1,-1)))
+     plume("lock-right","the temple curl turning past the cheek to the neck",curl)
