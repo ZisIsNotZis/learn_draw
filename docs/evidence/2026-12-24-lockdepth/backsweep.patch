@@ -1,0 +1,11 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -867,3 +867,5 @@
+-        s = min(1.,t*6)
+-        return a[2]+(.405-a[2])*s*s*(3-2*s)
+-    lock("underlock", "a loose strand passing over the puff and cuff",
++        # Stay with the fan over the nape, then recede on the free length.
++        s = min(1.,max(0.,(t-.25)*6))
++        # Carry the same lift away from the viewer behind the sleeve.
++        return a[2]-(.405-a[2])*s*s*(3-2*s)
++    lock("underlock", "a loose strand blowing behind the puff and cuff",

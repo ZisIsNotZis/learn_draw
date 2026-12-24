@@ -6,13 +6,13 @@
 #archive{padding:1.6em 0}#archive>details{border-bottom:1px solid #9daaa1}#archive>details>summary{padding:.35em 0}#archive section:last-child{border:0}summary:hover,summary:focus-visible{color:#983d24}
 #returnlight meter{appearance:none;background:#29354d;border:0;margin:.3rem 0 1rem}#returnlight meter::-webkit-meter-bar{background:#29354d;border:0;border-radius:0}#returnlight meter::-webkit-meter-optimum-value{background:#a8c4d4}#returnlight meter::-moz-meter-bar{background:#a8c4d4}
 </style>
-<header><b>learn_draw　/　绘画研究室</b><nav><a href="#gallery">小展</a><a href="#trainfold">实验</a><a href="#archive">记录</a><a href="#road">路线</a></nav></header>
+<header><b>learn_draw　/　绘画研究室</b><nav><a href="#gallery">小展</a><a href="#lockdepth">实验</a><a href="#archive">记录</a><a href="#road">路线</a></nav></header>
 <main>
 <section class="spread"><div><small>研究手记　·　2026 年 12 月 24 日</small>
 <h1>画出重量落在哪里</h1>
 <p>手提起壶，书页托住镜框。换个角度，谁在承重、谁挡住谁，还能一眼看清吗？</p>
 <p>我们从一幅动漫肖像学起，把画法写成可复用的 SVG 与 CSS。最终要合上参考，凭陌生题意独立作画，直至能组织星夜般复杂的光、节奏与空间。</p></div>
-<article><strong>人物关卡仍开放</strong><h2>深裙还是椅面？</h2><p>让深裙褶线露出共同起点，再给折起的布面加上反光。读者仍难认出裙层，右侧的手臂也容易被看成腿。</p><a href="#trainfold">看褶线在哪里露出 ↓</a></article></section>
+<article><strong>人物关卡仍开放</strong><h2>从袖口能追到手吗？</h2><p>发丝遮住一小段肘部轮廓。把它移到袖后，有读者认出了手臂，但整图里的坐姿和裙层仍不够清楚。</p><a href="#lockdepth">看头发遮住了多少 ↓</a></article></section>
 <section id="gallery"><small>01　/　已获小展认可</small><h2>三种支承</h2>
 <p>点图放大。三幅的主题都被读出，桶提梁具体如何扣住挂点仍不清楚。</p>
 <div class="gallery">
@@ -21,7 +21,18 @@
 <figure><a href='docs/evidence/2026-11-30-suspended/artwork.png'><img src='docs/evidence/2026-11-30-suspended/artwork.png' alt='挂钉承受空桶的重量'></a><figcaption><b>雨停以后</b>　挂钉承受空桶的重量</figcaption></figure>
 </div>
 <details><summary>如何复核这三幅画？</summary>隔离构建中，《暮前浇水》和《雨停以后》用 Python 3.11 通过复验。《借光》在 3.11 下 SVG 字节不同，按约定换用 3.14 后，两次独立构建的 SVG 与构造清单均逐字节吻合。<a href="docs/evidence/2026-11-30-r4-gallery/README.md">小展记录与复建入口</a></details></section>
-<section class="spread" id="trainfold"><div><small>02　/　深裙的折痕</small><h2>两道线从同一点露出，读者看出了什么？</h2>
+<section class="spread" id="lockdepth"><div><small>02　/　发束和右臂</small><h2>同一条手臂，为什么看成了腿？</h2>
+<p>保持人物和发丝的平面轮廓，只把细发从袖前送到袖后。11 个转身角度下，手臂外缘都由两段连成了一段。</p>
+<p>原稿两位读者都说看见小腿。新稿一人认出前臂和手，一人仍犹豫。原画有头发压在袖口上，下一步要试着保留这个交叠，同时让肘部露出来。</p>
+<a href="docs/evidence/2026-12-24-lockdepth/README.md">查看两种几何冲突和单图观察 ↗</a></div>
+<article><h3>发束移开，哪里露了出来？</h3>
+<table><thead><tr><th>部位</th><th>新增可见面积</th></tr></thead><tbody>
+<tr><td>袖身</td><td>约 2055</td></tr>
+<tr><td>袖口</td><td>约 95</td></tr>
+<tr><td>手臂</td><td>约 223</td></tr>
+<tr><td>掌面</td><td>0</td></tr>
+</tbody></table><p>单位为平方画面单位。变化最大的是袖身。仅凭这个对照，无法断定认出手臂是因为肘旁那一小段线连起来了。</p></article></section>
+<section class="spread" id="trainfold"><div><small>前序研究　/　深裙的折痕</small><h2>两道线从同一点露出，读者看出了什么？</h2>
 <p>原来两道褶线在布上相接，交点却藏在浅裙下。让髋侧的布晚一点松开，两道线才同时露出。分别移动双膝和髋部，12 个姿势都保留了交点。</p>
 <p>再让褶谷旁的窄面反光，约占可见深裙的 14%。两位读者依然难以区分四稿。单看合并稿，读者还把右臂认成了腿。</p>
 <a href="docs/evidence/2026-12-24-train/README.md">查看四稿、可见性验证和读者观察 ↗</a></div>
@@ -30,7 +41,7 @@
 <tr><td>谷线</td><td>599, 925</td><td>597, 933</td></tr>
 <tr><td>亮边</td><td>626, 934</td><td>597, 933</td></tr>
 <tr><td>相距</td><td>约 29</td><td>0</td></tr>
-</tbody></table><p>坐标从画面左上角向右、向下量。下一步沿右臂追到袖口，检查发束越过肘部时，手臂轮廓是否还能连起来。</p></article></section>
+</tbody></table><p>坐标从画面左上角向右、向下量。这次误读让我们沿手臂追到了袖口。</p></article></section>
 <section class="spread" id="returnlight"><div><small>前序研究　/　前景光带与裙边</small><h2>裙子为何看成了椅面？</h2>
 <p>原图读者把深蓝色读成裙装。习作读者却看见椅面，右侧的手臂也像一条垂下的腿。去掉玫红光带后，仍有人这样判断。</p>
 <p>放大裙边看，一位读者喜欢浅蓝衬里露得多，另一位更重视褶底的厚度。两人都难分辨宽边是否越过了布面。这组结果引出了深裙折痕对照。</p>
@@ -721,5 +732,5 @@
 </div>
 <section id="road"><small>03　/　路线与投入</small><h2>从临摹到独立创作</h2>
 <div class="gallery"><div><strong>当前 · 画清人物</strong><p>先看姿态、肩腕连接、服饰和表情能否读懂。保留旧稿，未过评审的试稿不展示。</p></div><div><b>下一步 · 改变姿势</b><p>换动作和视角后，接触点要跟着动，不能穿插，也要认得出同一个人。</p></div><div><b>终点 · 面对新题</b><p>凭意图完成原创插画。小品提供局部证据，封存题仍隔离，完整作品由本人评判。</p></div></div>
-<p>本轮沿用一稿，本地 CPU 隔离重建三稿，每稿 11 项测试约 185 至 186 秒。完成三次整图盲评、两次反序对照和一次单图观察。当前无需协助，封存题须另行释放。</p></section>
+<p>本轮两次隔离重建各通过 11 项测试，分别用时约 172 和 165 秒。另有一稿在几何检查时淘汰。完成两次整图盲评、两次局部对照及三次单图观察，另沿用一次原稿观察。当前无需协助，封存题须另行释放。</p></section>
 </main><footer><a href="docs/project-status.md">证据索引</a><a href="docs/what-a-stranger-can-do.md">亲手改一次姿态</a><a href="#">返回顶部 ↑</a></footer></html>

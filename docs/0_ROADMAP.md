@@ -672,10 +672,15 @@ The [train study](evidence/2026-12-24-train/README.md) exposed the shared
 origin of the two hip marks in twelve support perturbations. Lighting the
 narrow banks affected 14% of the visible dark fabric. Neither cue reliably
 resolved the seat or leg readings. Keep threadseat. Stop tuning those marks.
-The forelock narrows to 1.3 units near the cuff and crosses the elbow.
-Earlier changes also altered its route and width. Isolate its depth relative
-to the arm, check for penetrations, then compare the full figure and the
-same shoulder-to-hand region before drawing conclusions about the wrist.
+The [strand depth comparison](evidence/2026-12-24-lockdepth/README.md)
+held all projected vertices fixed. A delayed retreat overlapped the parent
+over a finite area despite passing the transverse crossing check. A gradual
+retreat cleared both tests and restored one continuous outer arm stroke
+in eleven turns. One single-image reader recognized the forearm and hand,
+another remained uncertain. Keep longarc as an arm control and threadseat
+as the foreground strand control. The reference retains hair across the
+cuff. Test whether a swept strand can keep the overlap at the puff while
+clearing the elbow. Check the attachment, coplanar area and full pose.
 No exposed leg belongs here (B5).
 The whole-figure gate remains open.
 Use draw check with --ref image.jpg --pane 1024 outside

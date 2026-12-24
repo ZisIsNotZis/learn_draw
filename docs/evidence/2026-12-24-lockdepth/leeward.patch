@@ -1,0 +1,8 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -868,2 +868,3 @@
+-        return a[2]+(.405-a[2])*s*s*(3-2*s)
+-    lock("underlock", "a loose strand passing over the puff and cuff",
++        # Carry the same lift away from the viewer behind the sleeve.
++        return a[2]-(.405-a[2])*s*s*(3-2*s)
++    lock("underlock", "a loose strand blowing behind the puff and cuff",
