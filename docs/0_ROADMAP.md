@@ -999,8 +999,13 @@ do not give a whole-frame preference. Keep seaglass for the hand.
 Both teacher-only readers followed the shoulder down toward the far
 waist. Both draft-only readers followed the left curl instead. At
 the far waist blue ribbon gives way to a sustained teal interval
-in the teacher. The interval is absent in the draft. Separate the
-ribbon width from the missing teal return before moving the torso.
+in the teacher. The interval is absent in the draft. [The far wing](evidence/2026-12-25-farwing/README.md)
+restores teal at y680 but the pale facing covers it too early near
+the lap. Opening the falling bow covers more arm and adds blue high
+on the strip. Whole reads tie. Retain waistwing as a study and
+seaglass as control. Trace the cream edge from the waist onto the
+lap. Check whether it is the same material edge across the turn
+before changing the folded surface or the shoulder.
 The whole-figure gate remains open.
 Use draw check with --ref image.jpg --pane 1024 outside
 the isolated build for likeness reviews. A draft-only read can test legibility but not likeness.

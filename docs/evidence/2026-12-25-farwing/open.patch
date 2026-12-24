@@ -1,0 +1,6 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/ribbon.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/ribbon.py
+@@ -106,0 +107,3 @@
++        # Let the loose tail open as it leaves the pinched knot.
++        opening = 1 + .6*math.sin(math.pi*u*u)**2
++        dx,dy = dx*opening,dy*opening

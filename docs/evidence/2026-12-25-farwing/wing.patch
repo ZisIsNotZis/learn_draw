@@ -1,0 +1,24 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -1389 +1389,17 @@
+-    return {band.name:band}, []
++    # The far end of the waist tie opens behind the descending bow.
++    # Keep its gathered root on the projected centre of the belt.
++    _,r,yaw = chest()
++    root = belt(.5,.5)
++    def wing(u,v):
++        spread = 1-v
++        reach = r*(1.45-.3*math.sin(yaw))
++        x = root[0]-spread*reach*(1-.12*(2*u-1)**4)
++        height = r*(.26+1.08*spread**.8)
++        y = root[1]+height*(u-.5)+r*.12*spread**2
++        z = .16-.023*spread**2+.007*math.sin(math.pi*u)*spread
++        return x,HEIGHT-y,z
++    tie = cloth_sheet("A-waist-wing","far wing gathered behind the belt",
++                      wing,"#4da6b3",16,20)
++    # One turn from the upper seam around the free end to the lower seam.
++    edge = (tie.grid[0][::-1]+tuple(row[0] for row in tie.grid[1:])+tie.grid[-1][1:])
++    return {band.name:band,tie.name:tie},[("A-wing-edge",tie.name,"free_edge",edge,CONTOUR_INK)]
+@@ -2410 +2426 @@
+-    "waist": (["A-waist-band"], "the gathered band at the waist, laid over the blouse"),
++    "waist": (["A-waist-band","A-waist-wing"], "the gathered band at the waist, laid over the blouse"),
