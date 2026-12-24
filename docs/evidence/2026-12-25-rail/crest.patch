@@ -1,0 +1,5 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -1613 +1613 @@
+-    side = (q**4*(1-q))/(.8**4*.2)
++    side = q**6*(1-q)**2/(.75**6*.25**2)

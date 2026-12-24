@@ -931,9 +931,14 @@ the teacher starts at 755. [Raising the binding](evidence/2026-12-25-hitch/READM
 brings visible blue to y771 in tuck, but narrows the upper gap and
 leaves a second opening near the wrist. Both whole comparisons tie.
 Two pinned profiles reverse apron triangles before half the intended
-rise in the most restrictive pose. Redirect the panel rows into an
-interior crest with the outer edge still on the thigh. Keep recede
-for the side contour, tuck for the rise and shortloop for the whole.
+rise in the most restrictive pose. [The raised panel](evidence/2026-12-25-rail/README.md)
+crossed its own binding twice at the outer tuck bank. Moving the division
+inside the gather and triangulating the rim preserves the side contour
+and raises the lining without reversals in nine hip poses. Both local
+reads favour the new pair. Whole reads give one weak crest preference
+and one tie. Keep crest for construction and shortloop for the whole.
+Test whether shirt overlap and the main diagonal gather explain the
+upright reading at fixed body landmarks before changing the torso axis.
 The whole-figure gate remains open.
 Use draw check with --ref image.jpg --pane 1024 outside
 the isolated build for likeness reviews. A draft-only read can test legibility but not likeness.

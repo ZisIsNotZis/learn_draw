@@ -11,7 +11,7 @@ mkdir -p "$1"
 x=$(realpath "$1")/$2
 bash "$d/replay.sh" "$x" softcoil --prepare-only >"$x.log"
 case $2 in
-  rim|shade|reach|bank|both|azure|azurewide|recede|saddle|tuck|flare) patch -p1 -d "$x" <"$j/ear.patch" ;;
+  rim|shade|reach|bank|both|azure|azurewide|recede|saddle|tuck|flare|insert|crest) patch -p1 -d "$x" <"$j/ear.patch" ;;
   softcoil) ;;
   *) exit 1 ;;
 esac
@@ -21,11 +21,13 @@ if [[ $2 != rim && $2 != softcoil ]]; then
   ! grep -q 'ear rim against' "$x/$p/source/full/figure.py"
 fi
 c=docs/evidence/2026-12-25-canthus
-case $2 in azure|azurewide|recede|saddle|tuck|flare) patch -p1 -d "$x" <docs/evidence/2026-12-25-azure/azure.patch ;; esac
-case $2 in reach|both|azurewide|recede|saddle|tuck|flare) patch -p1 -d "$x" <"$c/reach.patch" ;; esac
+case $2 in azure|azurewide|recede|saddle|tuck|flare|insert|crest) patch -p1 -d "$x" <docs/evidence/2026-12-25-azure/azure.patch ;; esac
+case $2 in reach|both|azurewide|recede|saddle|tuck|flare|insert|crest) patch -p1 -d "$x" <"$c/reach.patch" ;; esac
 case $2 in bank|both) patch -p1 -d "$x" <"$c/bank.patch" ;; esac
-case $2 in recede|saddle|tuck|flare) patch -p1 -d "$x" <docs/evidence/2026-12-25-azure/recede.patch ;; esac
+case $2 in recede|saddle|tuck|flare|insert|crest) patch -p1 -d "$x" <docs/evidence/2026-12-25-azure/recede.patch ;; esac
 case $2 in saddle|tuck|flare) patch -p1 -d "$x" <"docs/evidence/2026-12-25-hitch/$2.patch" ;; esac
+case $2 in insert|crest) patch -p1 -d "$x" <docs/evidence/2026-12-25-rail/insert.patch ;; esac
+if [[ $2 == crest ]]; then patch -p1 -d "$x" <docs/evidence/2026-12-25-rail/crest.patch; fi
 (
  cd "$x"
  test ! -e image.jpg

@@ -1,0 +1,22 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -1865,0 +1866,19 @@
++    # Let the interior of the lifted panel relax between its four rails:
++    # belt, side, binding and the bank beside the last tuck.
++    start = TUCKS[-1][2]+1
++    across = 0.125
++    field = [[list(p) for p in row] for row in grid]
++    for sweep in range(360):
++        motion = 0.
++        for i in range(1,rows):
++            for j in range(start+1,cols):
++                point = field[i][j]
++                for k in range(2):
++                    target = ((field[i-1][j][k]+field[i+1][j][k])+
++                              across*(field[i][j-1][k]+field[i][j+1][k]))/(2+2*across)
++                    shift = 1.65*(target-point[k])
++                    point[k] += shift
++                    motion = max(motion,abs(shift))
++        if motion<1e-6:
++            break
++    grid = [tuple(map(tuple,row)) for row in field]

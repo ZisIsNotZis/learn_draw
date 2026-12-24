@@ -1,0 +1,19 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -1834,0 +1835,2 @@
++            if i >= TUCKS[-1][3] and j >= TUCKS[-1][2]+1:
++                continue
+@@ -1836,0 +1839,10 @@
++        # Cut the raised panel between the last pleat bank and the side.
++        # Follow every attachment in order, including the concave binding.
++        from scripts.articulated_construction import triangulate_polygon
++        left = TUCKS[-1][2]+1
++        panel = self.grid[TUCKS[-1][3]:]
++        rim = (tuple(row[left] for row in panel) + panel[-1][left+1:]
++               + tuple(row[-1] for row in panel[-2::-1]) + panel[0][-2:left:-1])
++        points = {(x,y): (x,y,z) for x,y,z in rim}
++        for tri in triangulate_polygon(tuple(Point(x,y) for x,y,z in rim)):
++            result.append((tuple(points[p.u,p.v] for p in tri),self.front_fill,self.name))
+@@ -1860 +1872 @@
+-            x,y,z = spread_over_knees(apron_point(i/rows,s),s)
++            x,y,z = spread_over_knees(apron_point(i/rows,s),s if i==rows else 0.)

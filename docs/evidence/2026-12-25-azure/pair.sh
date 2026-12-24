@@ -6,6 +6,7 @@ shifted=${3:-azure}
 case "$shifted" in
   azure) pairs=(azurewide:1040 recede:1044) ;;
   hitch) pairs=(recede:1044 saddle:1047 tuck:1048 flare:1049) ;;
+  rail) pairs=(recede:1044 tuck:1048 insert:1052 crest:1053) ;;
   *) exit 1 ;;
 esac
 for pair in "${pairs[@]}"; do

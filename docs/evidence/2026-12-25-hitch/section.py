@@ -19,7 +19,7 @@ def sample(im):
                   for gap in (15,20,30,40)])
 print('teacher')
 sample(Image.open('image.jpg').convert('RGB'))
-for name in ('recede','saddle','tuck','flare'):
+for name in sys.argv[2:] or ('recede','saddle','tuck','flare'):
     root=Path(sys.argv[1])/name
     print(name)
     im=Image.open(root/'check1/draft-fullres.png').convert('RGB')

@@ -1,0 +1,12 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -1860,0 +1861,9 @@
++            if s>APRON_LOOP and 0<i<rows:
++                # Fan the rise back toward the belt from the raised seam.
++                # Straighten the raised columns while preserving the side rail.
++                a,b,_ = spread_over_knees(apron_point(0,s),s)
++                c,d,_ = spread_over_knees(apron_point(1,s),s)
++                u = (s-APRON_LOOP)/(1-APRON_LOOP)
++                blend = u**4*(1-u)/(.8**4*.2)
++                x += blend*(a+(c-a)*i/rows-x)
++                y += blend*(b+(d-b)*i/rows-y)

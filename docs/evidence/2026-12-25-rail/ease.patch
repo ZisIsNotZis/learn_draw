@@ -1,0 +1,8 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -1860,0 +1861,5 @@
++            if s>APRON_LOOP and 0<i<rows:
++                # Fan the rise back toward the belt from the raised seam.
++                x0,y0,_ = spread_over_knees(apron_point(i/rows,s),0.)
++                _,end,_ = spread_over_knees(apron_point(1,s),0.)
++                y = y0 + (i/rows)**2*rising_edge(x0,end,s)

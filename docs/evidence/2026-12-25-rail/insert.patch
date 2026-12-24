@@ -1,0 +1,44 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -1602 +1602,16 @@
+-def spread_over_knees(point):
++def rising_edge(x,y,s):
++    # Lift the binding up the flank. Below the hip the hanging loop
++    # keeps its full length. Weight the rise toward the side of the lap.
++    _,_,hip = LAYOUT["lap_supports"]
++    top = belt(1,1)[1]
++    t = (HEIGHT-y-top)/(hip[1]-top)
++    if not 0<t<1:
++        return 0.
++    # The side seam stays on the thigh. Gather the last third
++    # of the rising branch between the low loop and this fixed edge.
++    q = min(1.,max(0.,(s-APRON_LOOP)/(1-APRON_LOOP)))
++    side = (q**4*(1-q))/(.8**4*.2)
++    return (hip[1]-top)*.30*side*(27/4)*t*t*(1-t)
++
++
++def spread_over_knees(point,s):
+@@ -1620 +1635,2 @@
+-    return settle((x+drift,y,z))
++    x,y,z = settle((x+drift,y,z))
++    return x,y+rising_edge(x,y,s),z
+@@ -1683 +1699 @@
+-        x,y,z = spread_over_knees((x+gain*allowance[j],y,z))
++        x,y,z = spread_over_knees((x+gain*allowance[j],y,z),j/64)
+@@ -1818,0 +1835,2 @@
++            if i >= TUCKS[-1][3] and j >= TUCKS[-1][2]-2:
++                continue
+@@ -1820,0 +1839,10 @@
++        # Cut the raised panel between the last pleat root and the side.
++        # Follow every attachment in order, including the concave binding.
++        from scripts.articulated_construction import triangulate_polygon
++        left = TUCKS[-1][2]-2
++        panel = self.grid[TUCKS[-1][3]:]
++        rim = (tuple(row[left] for row in panel) + panel[-1][left+1:]
++               + tuple(row[-1] for row in panel[-2::-1]) + panel[0][-2:left:-1])
++        points = {(x,y): (x,y,z) for x,y,z in rim}
++        for tri in triangulate_polygon(tuple(Point(x,y) for x,y,z in rim)):
++            result.append((tuple(points[p.u,p.v] for p in tri),self.front_fill,self.name))
+@@ -1844 +1872 @@
+-            x,y,z = spread_over_knees(apron_point(i/rows,s))
++            x,y,z = spread_over_knees(apron_point(i/rows,s),s if i==rows else 0.)
