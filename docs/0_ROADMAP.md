@@ -636,10 +636,18 @@ rollarc. Both free ends now turn over, keeping the whole centreline and
 tied section fixed. Bluefold faces the backs of the tails separately since
 the two wings show opposite faces. The first crop cut off the lowest tip.
 Both readers of the wider crop preferred bluefold but the blue section
-can read as a third tail. Keep bluefold as a control. Test a notched end
-cut on the actual ribbon and follow the edge across the turn. Then return
-to the larger pose question, especially the long lock crossing the sleeve
-and the apparent gap between the hand and lap.
+can read as a third tail. Keep bluefold as a control.
+The [tail and arm study](evidence/2026-12-24-tips/README.md) cut two
+notches in the cloth. Readers still disagreed on the blue return.
+The new lock crosses the sleeve and interrupts the outer elbow line.
+Removing that strand restores the line in nine hip poses. Wrist, palm
+and little finger stay connected. Readers repeatedly called the lower
+turn an elbow even though it is the wrist. Shortening the projected
+upper arm and adding cuff shadow did not establish a clear read. Keep
+notch, sweepcuff, elbow and cuffshade as controls. Next trace the
+outline from wrist to knuckles against the skirt edge. Test whether
+exposing the whole palm makes it look like another limb segment. Keep
+wrist contact and distinguish a covered hand from a missing hand.
 No exposed leg belongs here (B5).
 The whole-figure gate remains open.
 Use draw check with --ref image.jpg --pane 1024 outside

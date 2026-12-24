@@ -1,0 +1,7 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -970,0 +971,4 @@
++        # The near upper arm points toward the viewer as the shoulder
++        # turns. Project its reach before swinging the sleeve forward.
++        if sign > 0:
++            length *= math.cos(yaw)

@@ -1,0 +1,18 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -1502,0 +1503,11 @@
++class BentArm(SheetPart):
++    """The sleeve shades the upper arm until it turns into the light."""
++    def faces(self):
++        # The third cross section is the elbow. Keep the surface intact
++        # and change only the dye on the two intervals under the puff.
++        elbow = 2
++        end = elbow*2*(len(self.grid[0])-1)
++        return [(tri,"#d6aec2" if i<end else fill,owner)
++                for i,(tri,fill,owner) in enumerate(super().faces())]
++
++
+@@ -1524 +1535,2 @@
+-        result[name] = SheetPart(name=name, intent=intent, grid=tuple(grid),
++        surface = BentArm if name=="A-arm" else SheetPart
++        result[name] = surface(name=name, intent=intent, grid=tuple(grid),

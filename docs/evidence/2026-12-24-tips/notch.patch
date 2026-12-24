@@ -1,0 +1,21 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/ribbon.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/ribbon.py
+@@ -133,0 +134,18 @@
++    # Shear the free ends into swallowtails. Each tip keeps both corners.
++    # Carry the notch inward along the normal to the terminal cross-section
++    # and ease the offset away before the cloth begins to twist.
++    for tip,step in ((0,1),(len(grid)-1,-1)):
++        a,b = grid[tip][0],grid[tip][-1]
++        nx,ny = b[1]-a[1],a[0]-b[0]
++        mid = grid[tip][HALF_COLS]
++        inner = grid[tip+step][HALF_COLS]
++        if nx*(inner[0]-mid[0])+ny*(inner[1]-mid[1]) < 0:
++            nx,ny = -nx,-ny
++        count = STEPS//3
++        for i in range(count):
++            k = tip+step*i
++            depth = .32*(1-i/count)
++            def cut(j,p):
++                amount = depth*(1-abs(j/HALF_COLS-1))
++                return p[0]+amount*nx,p[1]+amount*ny,p[2]
++            grid[k] = tuple(cut(j,p) for j,p in enumerate(grid[k]))

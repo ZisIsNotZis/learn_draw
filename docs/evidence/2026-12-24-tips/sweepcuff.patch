@@ -1,0 +1,28 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -817,0 +818,4 @@
++            if label == "underlock":
++                # The narrow waist is a projection of the turning hair.
++                width = radius*(.04 + .96*abs(math.cos(math.pi*t))**2)
++                width *= min(1.,(1-t)*7+.02)
+@@ -854,6 +858,14 @@
+-    # A narrow underlock falls along the arm before turning away in the
+-    # wind. Start inside the fan, then recede behind its lit surface.
+-    x,y,z = near_fan[len(near_fan)//4][1]
+-    lock("underlock", "the fine inner lock drifting out beyond the elbow",
+-         ((x,HEIGHT-y),(866,457),(907,720),(1050,799)),
+-         13,lambda t: z-.038*t, count=40)
++    # A forelock peels off the near fan along its shaded seam. The
++    # strand turns edge-on at the cuff, then opens into the wind.
++    start = near_fan[len(near_fan)//4][1:]
++    a,b = start
++    base = ((a[0]+b[0])/2, HEIGHT-(a[1]+b[1])/2)
++    width = math.dist(a,b)/2
++    def sweep(u,v):
++        return base[0]+u*radius,base[1]+v*radius
++    def lift(t):
++        s = min(1.,t*6)
++        return a[2]+(.405-a[2])*s*s*(3-2*s)
++    lock("underlock", "a loose strand passing over the puff and cuff",
++         (base,sweep(.46,2.25),sweep(.93,4.86),sweep(3.18,5.93)),
++         width,lift,count=48,root=start)
