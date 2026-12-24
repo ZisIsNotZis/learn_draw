@@ -1,0 +1,9 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -184,3 +184,5 @@
+         x,y = lerp2(comb(a),comb(b),.28)
+-        roots.append((x,lerp2(part,(x,y),(.42,.78,.83)[i])[1]))
++        # Split the swept pair close to the part so the narrow opening
++        # widens along the fall without shifting either brow tip.
++        roots.append((x,lerp2(part,(x,y),(.42,.14,.83)[i])[1]))
+     # The final parting opens directly onto the hanging temple lock.

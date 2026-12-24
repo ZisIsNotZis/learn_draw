@@ -899,8 +899,12 @@ exposes the train higher but too broadly. One local preference and
 one tie, two whole ties. Keep early for the local study. Pause hem
 changes. At the near brow a dark interruption opens onto pink in the
 teacher while one shaded lock covers the same area in both drafts.
-Check the surface behind the parting across turns. Separate cleft
-height from hair dye with the tips, eyes and face fixed.
+[Raising the parting](evidence/2026-12-25-parting/README.md) exposed
+rear hair above the forehead and a trace of brim. One reader perceived
+a shape change from dye alone. Neither independent comparison pair
+established a clear winner. Keep shortloop. Test a separate swept
+lock rooted on the turning forehead over a second lock. Check the
+upper opening across yaw and roll before judging the whole character.
 The whole-figure gate remains open.
 Use draw check with --ref image.jpg --pane 1024 outside
 the isolated build for likeness reviews. A draft-only read can test legibility but not likeness.

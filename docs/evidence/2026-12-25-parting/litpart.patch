@@ -1,0 +1,8 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -726,3 +726,4 @@
+                   edge, rows=[("hair_edge", edge, "the fringe's edge")],
+-                  fill=HAIR_SHADE,
++                  # The front fan catches the same light as the temple.
++                  fill=HAIR_LIT,
+                   authored=tuple((f"bang_{i}", a) for i, a in enumerate(anchors)))
