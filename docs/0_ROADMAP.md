@@ -746,10 +746,17 @@ tails even before the change. The teacher's blue fork extends below
 the cuff. Arching both turns adds visible blue to the descending tail
 without a consistent preference. All four gathering lines survive.
 
-Next check the convergence of folds at the knot independently of
-outlining the two fork cuts. Keep the collar and colours fixed. Read
-the turn across the cuff and retest the whole figure. Keep the two windblown banks distinct
-when revisiting hair. Do not widen the single front lock again.
+[Gathering the pleats](evidence/2026-12-24-bowpath/README.md#do-the-lines-explain-the-knot)
+reduced the visible gaps at the cinch without a clear preference.
+Two readers still saw regular rays instead of compression. Ink on the
+two fork cuts did not settle the turn. Keep tailwind. Stop bow edits.
+
+Next follow the two windblown banks from their common root behind
+the temple to the cuff and out of frame. Identify where the rear
+fan, its shadow and the lifted strand read as one mass. Test the
+rear silhouette separately from strand separation. Preserve the
+continuous visible arm edge across turns and the cuff overlap.
+Do not widen the single front lock again.
 Neither earlier rubric
 panel passed all sight checks. The largest connected mint field in
 cuffguide ends at x=717, y=383–385.

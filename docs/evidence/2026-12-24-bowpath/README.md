@@ -78,3 +78,44 @@ The ribbon check now compares the two returned hair outlines separately
 when the temple exists. The old single-outline comparison failed even
 on the control. The original single-outline branch remains available.
 The local pairs were verified against both source crops at nearest 2×.
+
+## Do the lines explain the knot?
+
+Hold tailwind fixed. A pull starts at the centre of each returning
+wing's throat and fans toward the old outer endpoints. Split at every
+row, column and diagonal in material space. At three scales the ribbon
+proof checks that both ends of each segment belong to one triangle of
+that wing. Separately, connect the two selvedges at each notched cut.
+The cloth itself determines visibility in both experiments.
+
+| version | pull | cuts | F1 / distance | PNG SHA256 prefix |
+|---|---|---|---|---|
+| tailwind | no | no | .308 / 42.9 | 6d076ab28ed5 |
+| forkink | no | yes | .309 / 42.9 | 3d115f0d3918 |
+| pleatpull | yes | no | .308 / 42.9 | d495a898c573 |
+| pleatink | yes | yes | .309 / 42.9 | 318162479d38 |
+
+Of 231 original paths only four changed. Two cut paths were added.
+Canonical SVG after removing those six IDs is identical. The left
+visible pair formerly ended at (685,492) and (683,513), now at
+(684,498) and (682,506). The right separation drops from about 26
+to 10. The shared roots hide under the wrap. Both cut lines survive
+from corner to corner. The three check regions have the same coordinates
+and owners as in the path study.
+
+Three new whole-frame readers still saw broad hair, simplified arms
+and lost skirt layering. The reported raised arm in the first region
+cannot be located there. It contains only skirt under the foreground.
+Two local readers saw the four pairs in opposite orders. Both described
+a regular centre with long rays where the original has shorter asymmetric
+creases. Neither could choose a better pinch or a convincing turn over
+the cuff. One saw more jagged ends in pleatink than forkink, yet both
+tip crops match byte for byte between those two. The knot crops also
+match across the two cut treatments for each pull setting. See ink.py.
+
+Keep tailwind for the next whole study. Archive these line treatments.
+A smaller visible gap alone does not establish compression. Reopen
+the bow when the wrap itself can bend asymmetrically. No promotion.
+
+Each of the three line studies passed 11 tests (190–195 seconds) and
+two identical check renders. The replay script includes both studies.

@@ -26,6 +26,23 @@ def check(left, right):
             wing, edge = name.split("-")[-2:]
             end = cuts[wing]+r.STEPS
             col = r.HALF_COLS+(1 if edge=="high" else -1)
+            if hasattr(r, "gather"):
+                # Both endpoints of each segment must share a supporting
+                # triangle on this return, including diagonal crossings.
+                import numpy as np
+                span = 2*(len(rows[0])-1)
+                faces = cloth.faces()[(end-r.STEPS)*span:end*span]
+                def inside(tri, point):
+                    a,b,c = np.asarray(tri)
+                    uv = np.column_stack((b-a,c-a))
+                    u,v = np.linalg.lstsq(uv,point-a,rcond=None)[0]
+                    return (min(u,v,1-u-v)>-1e-8 and
+                            math.dist(point,a+uv@[u,v])<1e-9)
+                assert line[0] == rows[end][r.HALF_COLS]
+                assert line[-1] in [row[col] for row in rows[end-r.STEPS:end]]
+                for a,b in zip(line,line[1:]):
+                    assert any(inside(t,a) and inside(t,b) for t,_,_ in faces)
+                continue
             assert 2 <= len(line) <= r.STEPS
             assert line == tuple(row[col] for row in rows[end+1-len(line):end+1])
         else:

@@ -9,7 +9,7 @@ mkdir -p .tmp
 r=$(mktemp -d "$PWD/.tmp/bowpath.XXXXXX")
 echo "$r"
 export CHROME_HEADLESS_SHELL=$(echo ~/.cache/ms-playwright/chromium-*/chrome-linux*/chrome)
-for v in dressed tailwind edgecurl windcurl; do
+for v in dressed tailwind edgecurl windcurl forkink pleatpull pleatink; do
   x=$r/${v}24
   bash "$d/replay.sh" "$x" "$v" --prepare-only
   (
@@ -35,3 +35,4 @@ for v in dressed tailwind edgecurl windcurl; do
   scripts/draw compare image.jpg "$png" --region 400,400,410,300 --zoom 2 -o "$x/bow.png"
 done
 "$py" -B "$w/facing.py" image.jpg
+"$py" -B "$w/ink.py" "$r"

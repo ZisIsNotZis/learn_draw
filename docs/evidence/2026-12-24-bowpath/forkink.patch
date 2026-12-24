@@ -1,0 +1,6 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/ribbon.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/ribbon.py
+@@ -188,0 +189,3 @@
++    # The cut edge joins both selvedges through the recessed notch.
++    for label in ("tip", "end"):
++        marks.append((f"A-bow-{label}-cut", OWNER, "free_edge", grid[stations[label]], ink))
