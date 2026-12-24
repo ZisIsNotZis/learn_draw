@@ -1,0 +1,6 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -932,0 +933,3 @@
++    # The rib cage stays over the belt at full lean even when the
++    # collar opening reaches forward to meet the neck.
++    neck = (neck[0]+LAYOUT["shoulder_shift"]*.5,neck[1])

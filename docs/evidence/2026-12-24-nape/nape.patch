@@ -1,0 +1,11 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -367,0 +368,2 @@
++    # Let the collar opening follow the head halfway as shoulders recede.
++    # Outer shoulder and sleeve keep the full lean about the belt.
+@@ -369,2 +371,3 @@
+-            **{key:tuple((x+dx,y) for x,y in layout[key])
+-                        for key in ("collar_left","collar_right")}}
++            **{key:tuple((x+dx*(.5 if i in (0,3) else 1.),y)
++                         for i,(x,y) in enumerate(layout[key]))
++               for key in ("collar_left","collar_right")}}

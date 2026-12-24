@@ -618,10 +618,15 @@ Readers split on both comparisons. Keep nod and cleft as controls.
 In the [temple curl study](evidence/2026-12-24-ringlet/README.md), one reader
 preferred ringlet over cleft. Both readers comparing the ear variant with
 ringlet saw the S turn but could not distinguish the two versions. Keep
-ringlet as a working control. Leave the ear attribution open. Next check
-the width of the neck between jaw and collar and the course of the long
-lock behind the curl. Separate the exposure of the nape from the width of
-its support before changing skin colour. Recheck the whole silhouette.
+ringlet as a working control. Leave the ear attribution open.
+The [collar study](evidence/2026-12-24-nape/README.md) found that the short
+curl and collar leaves hid neck samples, with no contribution from the long
+hair in ten sections. The lower opening was displaced toward the right.
+Both trials bring the opening forward. Nape also moved the chest, failing
+the fixed shoulder check. Yoke preserved the shoulder and arm construction.
+Readers split, so use yoke for isolation and keep ringlet as the comparison.
+Next follow the collar edges under the bow wings. Check whether the folds
+or the width of the wings interrupt the line from shoulder to placket.
 No exposed leg belongs here (B5).
 The whole-figure gate remains open.
 Use draw check with --ref image.jpg --pane 1024 outside
