@@ -1,0 +1,7 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -1749,2 +1749,4 @@
+     bias = min(1., (1-s)/(1-APRON_LOOP))
++    # Let the lining hang straighter as the thigh turns to the side.
++    bias = bias**2
+     edge = (x+2*width*t*outward*bias, y-width*t, z-.006*t)

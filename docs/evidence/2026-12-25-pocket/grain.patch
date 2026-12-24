@@ -1,0 +1,18 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -1789,3 +1789,3 @@
+             return start<=k<stop or (bridge<=j<low and 7<=i<10)
+-        # Where both leaves lie over the same projected quad, share
++        # From the low loop to the hip, pair material rows and share
+         # its diagonal too. Reverse the winding on the returning leaf.
+@@ -1795,9 +1795,5 @@
+         for i in range(turn,len(self.grid)-1):
+-            for j in range(cols):
++            for j in range(low,cols):
+                 a,b = self.grid[i][j:j+2]
+                 c,d = self.grid[i+1][j:j+2]
+-                paired = (*self.grid[2*turn-i][j:j+2],
+-                          *self.grid[2*turn-i-1][j:j+2])
+-                if any(p[:2]!=q[:2] for p,q in zip((a,b,c,d),paired)):
+-                    continue
+                 k = i*stride+2*j

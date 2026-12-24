@@ -9,6 +9,10 @@ py=$PWD/.venv/bin/python
 export CHROME_HEADLESS_SHELL=$(echo ~/.cache/ms-playwright/chromium-*/chrome-linux*/chrome)
 mkdir -p "$1"
 x=$(realpath "$1")/$2
+hipgrain=
+if [[ $2 == hipgrain ]]; then hipgrain=1; set -- "$1" boundleaf; fi
+pocket=
+case $2 in sharedfold|shortleaf|drawleaf|boundleaf) pocket=$2; set -- "$1" roundpad ;; esac
 laprise=
 case $2 in kneeweave|hipweave|wrapweave) laprise=$2; set -- "$1" roundpad ;; esac
 wriststudy=
@@ -93,6 +97,10 @@ case $wriststudy in heel|cupped) patch -p1 -d "$x" <docs/evidence/2026-12-25-wri
 case $wriststudy in roundpad|cupped) patch -p1 -d "$x" <docs/evidence/2026-12-25-wrist/roundpad.patch ;; esac
 if [[ -n $laprise ]]; then patch -p1 -d "$x" <docs/evidence/2026-12-25-laprise/weave.patch; fi
 case $laprise in kneeweave|hipweave) patch -p1 -d "$x" <docs/evidence/2026-12-25-laprise/$laprise.patch ;; esac
+pocketdir=docs/evidence/2026-12-25-pocket
+if [[ -n $pocket ]]; then patch -p1 -d "$x" <"$pocketdir/match.patch"; fi
+case $pocket in shortleaf|drawleaf|boundleaf) patch -p1 -d "$x" <"$pocketdir/$pocket.patch" ;; esac
+if [[ -n $hipgrain ]]; then patch -p1 -d "$x" <"$pocketdir/grain.patch"; fi
 w=docs/evidence/2026-12-25-fork
 case $variant in fork|flaretip|whisper) patch -p1 -d "$x" <"$w/fork.patch" ;; esac
 case $variant in flaretip|whisper) patch -p1 -d "$x" <"$w/$variant.patch" ;; esac

@@ -1,0 +1,23 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -1783,0 +1784,17 @@
++        # Where both leaves lie over the same projected quad, share
++        # its diagonal too. Reverse the winding on the returning leaf.
++        faces = super().faces()
++        from ..parts.frames import two_sided_fill
++        turn = (len(self.grid)+1)//2
++        for i in range(turn,len(self.grid)-1):
++            for j in range(cols):
++                a,b = self.grid[i][j:j+2]
++                c,d = self.grid[i+1][j:j+2]
++                paired = (*self.grid[2*turn-i][j:j+2],
++                          *self.grid[2*turn-i-1][j:j+2])
++                if any(p[:2]!=q[:2] for p,q in zip((a,b,c,d),paired)):
++                    continue
++                k = i*stride+2*j
++                for idx,tri in enumerate(((a,c,b),(c,d,b))):
++                    fill = two_sided_fill(*tri,self.front_fill,self.back_fill)
++                    faces[k+idx] = (tri,fill,self.name)
+@@ -1785 +1802 @@
+-                for k,(tri,fill,name) in enumerate(super().faces())]
++                for k,(tri,fill,name) in enumerate(faces)]

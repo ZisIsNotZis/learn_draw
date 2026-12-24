@@ -1031,8 +1031,16 @@ prioritise the dark lap. [Separating navy from teal](evidence/2026-12-25-laprise
 identifies the y780 spans as trim-like. Continuing the dye around
 the hip joins two separated crossings into a dark loop at x730.
 Keep roundpad. The teal return still begins farther to the right
-at y820. Check the pocket between the two leaves above the hip,
-keeping the blue opening at x730 and the wrist fixed.
+at y820. [The pocket beside the wrist](evidence/2026-12-25-pocket/README.md)
+opens when the facing loses extra drop and retains blue when the
+lateral spread subsides. Pair diagonals across the fold to prevent
+intermediate poses cutting through the facing. Carry hipgrain for
+the fold and roundpad as whole control. Hipgrain scores A4 B4 C4.5
+D2.5 E4 F3.5. Neither reviewer reads the hand or skirt crossing
+clearly. Stop hem changes. The pale palm spreads before the fingers
+separate. Test palm rotation and thumb opposition at fixed cuff,
+checking the connected hand against a continuous taper into the
+skirt. Preserve depth and individual finger attachments.
 The whole-figure gate remains open.
 Use draw check with --ref image.jpg --pane 1024 outside
 the isolated build for likeness reviews. A draft-only read can test legibility but not likeness.
