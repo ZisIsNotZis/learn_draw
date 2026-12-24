@@ -12,7 +12,7 @@
 <h1>画出重量落在哪里</h1>
 <p>手提起壶，书页托住镜框。换个角度，谁在承重、谁挡住谁，还能一眼看清吗？</p>
 <p>我们从一幅动漫肖像学起，把画法写成可复用的 SVG 与 CSS。最终要合上参考，凭陌生题意独立作画，直至能组织星夜般复杂的光、节奏与空间。</p></div>
-<article><strong>人物关卡仍开放</strong><h2>同一条裙子，为什么有人嫌大，有人嫌小？</h2><p>三位评审都觉得坐姿缺少层次。把画面分层看，左边上段的深色偏少，到了底边反而偏多。整条裙子一起缩放，可能顾此失彼。</p><a href="#petal">查看分区证据 ↓</a></article></section>
+<article><strong>人物关卡仍开放</strong><h2>同一条裙子，为什么有人嫌大，有人嫌小？</h2><p>三位评审都觉得坐姿缺少层次。把画面分层看，左边上段的深色偏少，到了底边反而偏多。拆开布和光后，发现粉色光带比裙边更早转弯。</p><a href="#banks">查看转折对照 ↓</a></article></section>
 <section id="gallery"><small>01　/　已获小展认可</small><h2>三种支承</h2>
 <p>点图放大。三幅的主题都被读出，桶提梁具体如何扣住挂点仍不清楚。</p>
 <div class="gallery">
@@ -24,12 +24,16 @@
 <section class="spread" id="petal"><div><small>02　/　整幅复核</small>
 <h2>先分清膝上的布和落地的布</h2>
 <p>收短翻边，露出了先前被盖住的约三分之一深色裙面。两组整幅对照都偏爱新稿。在单图里，收短版的两位读者都提到可能坐着，进一步卷回的版本无人确认坐姿。</p>
-<p>收短版仍未过关。人物身份 3.5、风格与构图 3，均低于 4 分。先保留翻边，查清上段哪些布被遮住、底边哪些深色来自裙摆，再决定怎么改坐姿。</p>
+<p>收短版仍未过关。人物身份 3.5、风格与构图 3，均低于 4 分。分开检查布和光后，发现左中区域有 94% 铺着深色裙布，其中 58 个百分点又被彩光照亮。</p>
 <a href="docs/evidence/2026-12-25-petal/README.md">查看三份评分与分区测量 ↗</a></div>
 <article><strong>画面左半边 · 深色占比</strong>
 <svg viewBox="0 0 340 171" role="img" aria-label="左侧两个分区分别显示试稿比原画多或少的深色面积百分比。中段最左侧多十五个百分点，相邻区域少十二个百分点。">
 <g fill="currentColor" font-size="12" text-anchor="middle"><text x="137" y="18">最左四分之一</text><text x="269" y="18">左中四分之一</text><text x="33" y="56">上段</text><rect x="76" y="30" width="122" height="40" rx="5" fill="#b5e6d9"/><text x="137" y="55" fill="#183e42">-6</text><rect x="208" y="30" width="122" height="40" rx="5" fill="#b5e6d9"/><text x="269" y="55" fill="#183e42">-9</text><text x="33" y="103">中段</text><rect x="76" y="77" width="122" height="40" rx="5" fill="#29465d"/><text x="137" y="102" fill="white">+15</text><rect x="208" y="77" width="122" height="40" rx="5" fill="#b5e6d9"/><text x="269" y="102" fill="#183e42">-12</text><text x="33" y="150">底边</text><rect x="76" y="124" width="122" height="40" rx="5" fill="#29465d"/><text x="137" y="149" fill="white">+4</text><rect x="208" y="124" width="122" height="40" rx="5" fill="#29465d"/><text x="269" y="149" fill="white">+6</text></g></svg>
 <p>试稿减原画，单位为百分点。取底部 240 像素，每行高 80 像素。深色按亮度低于 100 统计，包含头发和彩光的影响，不能直接当作裙子面积。</p></article></section>
+<section class="spread" id="banks"><div><small>分区复核　/　裙布和彩光</small><h2>粉色光带先转了弯</h2>
+<p>原画里，浅色裙边和粉色光带几乎同时转向右下方。试稿中光带提前转弯，两者之间露出更宽的深色三角。在第 890 行，多出的 67 像素里，59 来自光带一侧。</p>
+<p>试过改变光带的宽窄节奏、间距和弯曲方向，转折仍偏早。下一步保留裙布，单独画出光带外缘的折角，再让新评审看整幅坐姿。</p></div>
+<article><strong>两条边之间露出的深色裙面</strong><svg viewBox="0 0 346 166" role="img" aria-label="原画两条边在相近高度向左折回，收短版右侧粉色边更早折回。"><g transform="translate(0 0)"><text x="80" y="17" fill="currentColor" text-anchor="middle" font-size="13">原画</text><!-- 两侧采样边界围出未被光带覆盖的深色裙面。 --><polygon id="wedge-0" points="66.0,34 53.0,54 44.5,74 28.0,94 51.0,114 64.5,134 75.5,154 145.0,154 135.0,134 115.0,114 103.0,94 106.5,74 111.5,54 117.0,34" fill="#29546a"/><!-- 光带左缘显示折回的高度。 --><polyline id="rose-bank-0" points="117.0,34 111.5,54 106.5,74 103.0,94 115.0,114 135.0,134 145.0,154" fill="none" stroke="#e98691" stroke-width="5" stroke-linejoin="round"/></g><g transform="translate(176 0)"><text x="80" y="17" fill="currentColor" text-anchor="middle" font-size="13">收短版</text><!-- 两侧采样边界围出未被光带覆盖的深色裙面。 --><polygon id="wedge-1" points="71.5,34 49.0,54 34.0,74 24.0,94 42.5,114 57.0,134 67.0,154 147.0,154 143.5,134 140.5,114 132.5,94 122.5,74 113.0,54 114.0,34" fill="#29546a"/><!-- 光带左缘显示折回的高度。 --><polyline id="rose-bank-1" points="114.0,34 113.0,54 122.5,74 132.5,94 140.5,114 143.5,134 147.0,154" fill="none" stroke="#e98691" stroke-width="5" stroke-linejoin="round"/></g></svg><p>取第 830 至 950 行，每隔 20 像素测一次。横向压缩一半，粉线标出光带边界。图中为测量示意。</p></article></section>
 <section class="spread" id="pleat"><div><small>前序研究　/　膝下的三层布</small>
 <h2>先让布挡住自己的褶线</h2>
 <p>把深色裙布折回，原来一笔到底的褶线就会在布后消失，再从下方露出来。移动膝盖，检查了 15 种姿势。每种姿势抽查的 20 处都能沿视线找到三层布。</p>

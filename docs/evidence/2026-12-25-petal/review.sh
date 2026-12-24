@@ -37,3 +37,6 @@ export PYTHONPATH=$x/$p:$x
 "$py" -B "$w/../2026-12-25-petal/isolate.py" "$r"/{openloop,shortloop,petalloop}24/"$p/source/full/figure.py"
 "$py" -B "$w/../2026-12-25-petal/crop.py" "$r"/{shortloop,petalloop}24/"$p/artwork.svg"
 "$py" "$w/../2026-12-25-petal/bands.py" image.jpg "$r/shortloop24/check1/draft-fullres.png"
+"$py" -B "$w/../2026-12-25-petal/owners.py" "$r/shortloop24/$p/artwork.svg" "$r/shortloop24/check1/draft-fullres.png"
+export PYTHONPATH=$r/shortloop24/$p:$r/shortloop24
+"$py" -B "$w/../2026-12-25-petal/phase.py"

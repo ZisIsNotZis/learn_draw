@@ -99,3 +99,71 @@ including overlays and hair. It cannot identify a physical skirt edge.
 Freeze the facing. Separate the high lap boundary and panel overlap from
 the sweep on the floor by checking material ownership across these strips
 before changing the seated supports. Avoid scaling the whole skirt.
+
+## Two turns around the dark wedge
+
+Run the last three lines of review.sh with r set to the saved run directory,
+p and py as defined above in the script. owners.py samples at pixel centres,
+using the same even-odd cloth and nonzero light spans as the screens study.
+The columns below give percent of each 256 × 80 cell. Lit train is a subset
+of train. Dark is the observed L < 100 across all materials.
+
+|top|left|train|lit train|dark|other main surfaces|
+|---:|---:|---:|---:|---:|---|
+|784|0|29.67|6.02|25.25|cream 41, field 29|
+|784|256|31.93|9.14|22.90|underskirt 58, cream 9|
+|864|0|67.25|0.62|67.42|cream 31|
+|864|256|93.94|58.06|36.39|underskirt 6|
+|944|0|33.54|0|33.98|cream 34, far reverse 33|
+|944|256|100|63.73|36.16|none|
+
+No sampled train centre within a light is dark. At most 0.46 percentage
+points per cell of train outside the lights are light-valued and at most
+1.66 points are dark off the train. These small residuals include ink and
+edge sampling. The two middle cells diagnose different causes. On the left
+the pale return leaves a large wedge exposed. In the next cell the dark
+cloth already fills almost all of the projection beneath the lights.
+
+To distinguish the two edges, take the first dark run at least 12 pixels
+long on each station in the left half. Six pixels beyond each end, the
+teacher shows mint or cool blue on the left and salmon on the right.
+The draft shows mint and pink. At L < 130 each recorded end changes by
+at most one pixel. Endpoints below are inclusive.
+
+|y|teacher|999|
+|---:|---:|---:|
+|810|170–232|absent|
+|830|132–234|143–228|
+|850|106–223|98–226|
+|870|89–213|68–245|
+|890|56–206|48–265|
+|910|102–230|85–281|
+|930|129–270|114–287|
+|950|151–290|134–294|
+|970|172–298|154–321|
+|990|193–307|175–367|
+|1010|209–316|198–390|
+
+Both teacher banks reach their leftmost sampled position near y890. In
+999 the pale edge turns there but the rose has already turned. At y890
+the dark opening gains 8 pixels at the pale side and 59 at the pink side.
+This is evidence against starting with a wider skirt. It does not explain
+the missing high opening or prove a change of light will improve the pose.
+
+### Generator probes without the teacher
+
+phase.py evaluates five geometries in memory without rendering. All keep
+the other four lights identical. The current rounded rose bank reaches
+its leftmost vertex below the entry at y843. Reversing alternate flares
+on the outside alone moves that vertex to y791, reversing longitudinal
+drift to y852 and reversing both to y783. Putting the second cubic handle
+directly below the first moves it to y825. No proper segment crossings.
+The sampled centre of a rounded facet need not be its extreme. These
+probes test the direction of a construction change, without judging art.
+
+Next give the outer bank a distinct corner between the falling and
+outgoing rays. Compare against 999 with cloth, inner bank and other
+lights held fixed. Keep the camera light independent of knee motion.
+Check whether the opening reads as a layered lap in the whole frame
+and whether the dark fold still appears to cut the rose. No new drawing,
+score, or baseline in this diagnostic.

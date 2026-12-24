@@ -888,8 +888,12 @@ new pair to lappleat. Carry shortloop for pose and petalloop as a
 stable reverse control. Shortloop A–F 3.5 / 4.5 / 4 / 4 / 4.5 / 3
 (C by checklist). Readers disagree on lap size. Dark values are sparse
 high on the left and heavy below, with opposite shifts in adjacent
-quarters. Freeze the facing. Check which surfaces own these bands and
-separate upper lap overlap from floor spread before changing supports.
+quarters. [Separating the two banks](evidence/2026-12-25-petal/README.md#two-turns-around-the-dark-wedge)
+finds the train already fills 94% of the middle-left cell under the
+lights. The outer rose bank turns before the pale edge. Simple phase
+changes fail to bring the turns together. Test a distinct corner in
+the falling ray with the inner bank and cloth fixed. Recheck the whole
+gesture before changing seated supports. The high opening remains unexplained.
 The whole-figure gate remains open.
 Use draw check with --ref image.jpg --pane 1024 outside
 the isolated build for likeness reviews. A draft-only read can test legibility but not likeness.
