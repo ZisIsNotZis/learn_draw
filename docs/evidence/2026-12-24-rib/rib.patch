@@ -1,0 +1,10 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -955 +955,6 @@
+-        return px,py,depth*(1-u)+(.301+.008*v)*u
++        # The rib cage carries the cloth forward below the hollow collar.
++        # Project its rounded front toward the far side as the torso turns.
++        yaw = chest()[2]
++        arch = (fullness*span)**2
++        px -= (right[0]-left[0])*.22*math.sin(yaw)*arch
++        return px,py,depth*(1-u)+(.301+.008*v)*u+.033*math.cos(yaw)*arch

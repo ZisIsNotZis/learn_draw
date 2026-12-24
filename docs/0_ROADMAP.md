@@ -599,9 +599,12 @@ and wrapbelt as controls. The [loose fronts](evidence/2026-12-24-blousing/README
 clear the belt, yet their heavy rims read as loops and thin rims leave the
 attachment unclear. Keep glide and turnedge as ink controls. At three turns
 the blouse middle still recedes behind its side chord halfway down the chest.
-Separate the hollow at the collar from the cloth turning over the rib cage.
-Hold side seams and belt fixed, project the opening with the chest, and check
-sleeve, ribbon and loose-front contacts before judging the whole figure.
+The [rib cage study](evidence/2026-12-24-rib/README.md) separated the hollow
+collar from the convex chest. Keep sternum for its sleeve clearance over the
+eleven tested turns. The opening became more vertical and both readers still
+saw a frontal torso. Test the shoulder-to-pelvis offset next. Keep the lap
+supports fixed, carry the sleeves and neck with the shoulder line, and verify
+wrist contact and head attachment before comparing the whole gesture.
 No exposed leg belongs here (B5).
 The whole-figure gate remains open.
 Use draw check with --ref image.jpg --pane 1024 outside
