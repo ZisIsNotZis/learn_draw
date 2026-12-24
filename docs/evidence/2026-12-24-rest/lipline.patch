@@ -1,0 +1,9 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -810,2 +810,4 @@
+-    parts["A-mouth"] = planar("A-mouth", "small resting mouth below the turned nose",
+-                              .35, ellipse(*mouth, 6.8, 1.45, 8), fill="#674247")
++    # The lips meet in a short tapered dash. Carry the slight
++    # downward slant with the skull and foreshorten it in yaw.
++    parts["A-mouth"] = planar("A-mouth", "fine seam of the closed lips",
++                              .35, ellipse(*mouth, .06*r*math.cos(yaw), .009*r, 10+math.degrees(roll)), fill="#674247")

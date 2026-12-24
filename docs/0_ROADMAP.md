@@ -778,12 +778,17 @@ Two separate readers per image suggested sitting for both gripedge
 and the teacher. Neither image established a precise support point.
 Stop hand edits. There is no evidence for adding a seat or a leg.
 
-Next compare the resting mouth against the teacher. Both unprompted
-gripedge readers saw surprise and a slightly open mouth. Both teacher
-readers saw a calm, flat or closed mouth. The current filled ellipse
-has radii 6.8 and 1.45. Check the nose, mouth and chin together, then
-isolate the lip line from placement with eyes and head fixed. Verify
-expression on whole images. Do not infer gaze from mouth shape.
+[Resting expression](evidence/2026-12-24-rest/README.md) keeps tipplane
+with lipboth as control. Two solitary readers per draft now saw quiet
+expressions. One local reader favoured shorter lips, another tied all.
+The pale projected nose slope preserves the lower-face anchor. Neither
+nose comparison established an emotional advantage. Gaze remains uncertain.
+
+Next test the repeated impression of a rigid torso. Compare teacher and
+tipplane shoulder, collar, waist and implied hip axes before changing
+pose. Distinguish an upright trunk from front-facing clothing cues
+by holding one fixed while testing the other. Preserve the head turn,
+hand attachment and seated read. Do not invent a support point.
 Neither earlier rubric
 panel passed all sight checks. The largest connected mint field in
 cuffguide ends at x=717, y=383–385.

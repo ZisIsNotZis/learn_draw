@@ -1,0 +1,13 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -700,2 +700,4 @@
+-    # The lit bridge disappears. Only the lower turn needs a stroke.
+-    _,(x,y),_,r,_ = facial_axis()
++    # Trace the forward slope above the nose base. Keep the base
++    # as a separate lower-face landmark for the lip seam.
++    turn = tuple(skull_point(0,down,forward)
++                 for down,forward in ((.35,.98),(.39,1.),(.41,1.03)))
+@@ -703,2 +705 @@
+-            flat_mark(catmull(((x+.04*r,y-.07*r),(x,y),(x+.02*r,y+.04*r)),
+-                              steps=8,closed=False),.345),NOSE_SHADE)
++            flat_mark(catmull(turn,steps=8,closed=False),.345),NOSE_SHADE)
