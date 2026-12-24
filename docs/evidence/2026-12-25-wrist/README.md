@@ -108,6 +108,8 @@ At y820 only one of three remains. At y900 the right spans already
 agree closely (757–844 and 763–845). These observations survive
 both channel limits in lap.py. Light and folds interrupt such runs.
 
+**Later check.** The [colour separation](../2026-12-25-laprise/README.md) identifies the two dark spans at y780 as navy like the trim. The depth query below still describes what lies behind them.
+
 At y780 the bound facing owns both missing spans. Omit it in the
 depth query alone. The right span reveals dark train, but the left
 reveals the cream fold. At y820 the dark train already lies beneath

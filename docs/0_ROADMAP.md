@@ -1027,10 +1027,12 @@ for the thumb and winglap as control. Both local readers preferred
 the rounded pair. Moving the wrist loses palm coverage and joins
 thumb ink to the skirt. Whole reads tie. Roundpad scores A4 B4 C4
 D3.5 E4.5 F4 with no contested axis. Pause hand changes. Both readers
-prioritise the dark lap. At y780 its missing right span lies behind
-the bound facing, the left behind both facing and cream fold.
-Test exposure of the upper train at fixed hand and lower silhouette
-before moving the whole lap.
+prioritise the dark lap. [Separating navy from teal](evidence/2026-12-25-laprise/README.md)
+identifies the y780 spans as trim-like. Continuing the dye around
+the hip joins two separated crossings into a dark loop at x730.
+Keep roundpad. The teal return still begins farther to the right
+at y820. Check the pocket between the two leaves above the hip,
+keeping the blue opening at x730 and the wrist fixed.
 The whole-figure gate remains open.
 Use draw check with --ref image.jpg --pane 1024 outside
 the isolated build for likeness reviews. A draft-only read can test legibility but not likeness.

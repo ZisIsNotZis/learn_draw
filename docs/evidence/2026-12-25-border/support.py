@@ -1,6 +1,7 @@
 """Verify the coloured pieces tile each original triangle on the same depth plane."""
 from itertools import product
 from unittest.mock import patch
+import sys
 import numpy as np
 from source.full import figure as f
 
@@ -50,8 +51,11 @@ for joint,moves in [('knee',product((-12,-6,0,6,12),(-8,0,8))),('hip',product((-
             parts=f.lower_parts()
             train,lip=parts['A-skirt-teal'],parts['A-underskirt']
             assert lip.grid[0]==parts['A-skirt-front'].grid[-1]
-            assert [t for t,_,_ in lip.faces()]==[t for t,_,_ in f.SheetPart.faces(lip)]
-            count=check(train)
+            if '--facing' in sys.argv:
+                count=check(lip)
+            else:
+                assert [t for t,_,_ in lip.faces()]==[t for t,_,_ in f.SheetPart.faces(lip)]
+                count=check(train)
             # Follow homologous material stations, including the stripe root.
             def xy(p): return round(p[0],2),round(f.HEIGHT-p[1],2)
             print(joint,dx,dy,count,xy(train.grid[f.KNEE_ROOT][f.KNEE_THREAD]),
