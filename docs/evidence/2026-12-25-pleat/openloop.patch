@@ -1,0 +1,12 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -1611,2 +1611,9 @@
+         curl = rise*rise*math.exp(-along*along*2)
++        # Unroll the lining below the lifted knee. Feed the extra
++        # cloth out towards the shin, leaving both ends and seam fixed.
++        run = (j/64-APRON_KNEE)/(APRON_LOOP-APRON_KNEE)
++        fullness = math.sin(math.pi*run)**2 if 0 < run < 1 else 0.
++        slack = span*.28*fullness*min(1.,i/steps)
++        x -= slack
++        y -= slack*.47
+         return x-.075*span*curl,y+.16*span*curl,z+.05*rise*math.exp(-along*along)

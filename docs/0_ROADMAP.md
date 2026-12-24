@@ -874,11 +874,15 @@ seated to either draft-only reader. Keep bankfront.
 leaves the hand and forearm clear in all four conditions. Both
 single-image readers allowed sitting in bankfront and the teacher.
 Removing all lights did not clarify the pose. Keep both groups.
-Check the broad turn from the pale lap to the dark train next.
-Test an actual overlapping return of the dark cloth at the knee
-against the existing single projected sheet. Follow the edges
-from the waist and preserve the grip. Avoid tuning the narrow
-valley marks or inventing a seat absent from the teacher.
+
+[The returning knee fold](evidence/2026-12-25-pleat/README.md)
+hides its own valley at all 15 knee positions. Keep lappleat for
+the overlap. Drop the extra lip line. Openloop won both local
+comparisons but covers about 8% of the visible dark train and lost
+both whole comparisons to lappleat. Rolling the entire free edge
+back exposed too much blue. Next let the facing taper to a short
+turn under the knee before it reaches the hanging loop. Check how
+much dark cloth stays exposed and whether the whole gesture holds.
 The whole-figure gate remains open.
 Use draw check with --ref image.jpg --pane 1024 outside
 the isolated build for likeness reviews. A draft-only read can test legibility but not likeness.

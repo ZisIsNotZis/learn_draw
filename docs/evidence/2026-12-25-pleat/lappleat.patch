@@ -1,0 +1,20 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -1700 +1700,16 @@
+-    return x,y,z-.052*drop*(recess(knee_grain(u*TRAIN_BEND))+recess(TRAIN_VALLEYS[1],-1))
++    depth = z-.052*drop*(recess(knee_grain(u*TRAIN_BEND))+recess(TRAIN_VALLEYS[1],-1))
++    # The near knee throws a knife pleat into the hanging train.
++    # Gather two adjacent threads below the pinned root. The far bank
++    # rolls forward and the near one recedes behind it before release.
++    distance = u*TRAIN_BEND-KNEE_ROOT
++    width = j-KNEE_THREAD
++    if 0 < distance < FALL and -2 <= width <= 1:
++        load = math.sin(math.pi*distance/FALL)
++        pitch = (LAYOUT["lap_supports"][-1][0]-LAYOUT["lap_supports"][0][0])/TRAIN_COLS
++        if width in (-1,0):
++            x -= (2*width+1)*1.45*pitch*load
++        # Transfer the old slanting valley to the two returning banks.
++        # Keep the relief until the cloth has fully opened again.
++        blend = min(1.,2*load)
++        depth = (1-blend)*depth + blend*(z+(.004 if width < 0 else -.023))
++    return x,y,depth

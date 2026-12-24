@@ -1,0 +1,10 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -1863,2 +1863,7 @@
+     lifted = (KNEE_ROOT,KNEE_THREAD)
++    # The fold lip owns its silhouette. Let the old valley disappear
++    # behind it by depth, keeping its continuation on the same thread.
++    falls.append(("A-skirt-knee-lip","A-skirt-teal","fold_edge",
++                  tuple(row[KNEE_THREAD-1] for row in train[KNEE_ROOT:KNEE_ROOT+FALL+1]),
++                  valley_ink))
+     crease("knee",lifted,(bend+FALL,knee),None)

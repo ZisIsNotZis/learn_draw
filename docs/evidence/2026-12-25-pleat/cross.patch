@@ -1,0 +1,10 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -1710,6 +1710,3 @@
+             x -= (2*width+1)*1.45*pitch*load
+-        # Transfer the old slanting valley to the two returning banks.
+-        # Keep the relief until the cloth has fully opened again.
+-        blend = min(1.,2*load)
+-        depth = (1-blend)*depth + blend*(z+(.004 if width < 0 else -.023))
++        depth += load*(.014 if width < 0 else -.014)
+     return x,y,depth
