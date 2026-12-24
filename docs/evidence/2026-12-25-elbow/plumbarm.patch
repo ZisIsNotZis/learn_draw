@@ -1,0 +1,16 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -1959,3 +1959,7 @@
+     x,y,r = cuff("right")
+-    ex,ey = x+1.35*r, y+2.8*r
++    # Let the humerus leave the cuff perpendicular to its free rim.
++    # Preserve its projected length while bringing the elbow under the band.
++    dx,dy = c[0]-d[0], d[1]-c[1]
++    length = math.hypot(1.35,2.8)*r/math.hypot(dx,dy)
++    ex,ey = x-dy*length, y+dx*length
+     wx,wy = hip[0]-1.55*r, hip[1]+.74*r
+@@ -1972,3 +1976,3 @@
+     # Cross sections rotate at the elbow. Recede in open space on the way to the hip.
+-    arm = [row(x,y,.3,r,-.24), row(x+.87*r,y+1.75*r,.294,1.04*r,-.29),
++    arm = [row(x,y,.3,r,-.24), row(*lerp2((x,y),(ex,ey),.625),.294,1.04*r,dy/dx),
+            row(ex,ey,.286,1.14*r,-.04)]

@@ -6,13 +6,13 @@
 #archive{padding:1.6em 0}#archive>details{border-bottom:1px solid #9daaa1}#archive>details>summary{padding:.35em 0}#archive section:last-child{border:0}summary:hover,summary:focus-visible{color:#983d24}
 #returnlight meter{appearance:none;background:#29354d;border:0;margin:.3rem 0 1rem}#returnlight meter::-webkit-meter-bar{background:#29354d;border:0;border-radius:0}#returnlight meter::-webkit-meter-optimum-value{background:#a8c4d4}#returnlight meter::-moz-meter-bar{background:#a8c4d4}
 </style>
-<header><b>learn_draw　/　绘画研究室</b><nav><a href="#gallery">小展</a><a href="#fronts">实验</a><a href="#archive">记录</a><a href="#road">路线</a></nav></header>
+<header><b>learn_draw　/　绘画研究室</b><nav><a href="#gallery">小展</a><a href="#elbow">实验</a><a href="#archive">记录</a><a href="#road">路线</a></nav></header>
 <main>
 <section class="spread"><div><small>研究手记　·　2026 年 12 月 25 日</small>
 <h1>画出重量落在哪里</h1>
 <p>手提起壶，书页托住镜框。换个角度，谁在承重、谁挡住谁，还能一眼看清吗？</p>
 <p>我们从一幅动漫肖像学起，把画法写成可复用的 SVG 与 CSS。最终要合上参考，凭陌生题意独立作画，直至能组织星夜般复杂的光、节奏与空间。</p></div>
-<article><strong>人物关卡仍开放</strong><h2>衣服有了褶，身体转过来了吗？</h2><p>腰侧的斜边在腰带上方转得更陡。看整个上身，两位读者都分不出哪版姿势更接近原画。</p><a href="#fronts">沿袖口往腰侧看 ↓</a></article></section>
+<article><strong>人物关卡仍开放</strong><h2>为什么手臂看起来太长？</h2><p>固定握住裙边的手，让肘部向内收。两位整图读者仍觉得手臂过长。袖口露出了多少手臂，值得单独查。</p><a href="#elbow">从袖口追到手腕 ↓</a></article></section>
 <section id="gallery"><small>01　/　已获小展认可</small><h2>三种支承</h2>
 <p>点图放大。三幅的主题都被读出，桶提梁具体如何扣住挂点仍不清楚。</p>
 <div class="gallery">
@@ -21,11 +21,31 @@
 <figure><a href='docs/evidence/2026-11-30-suspended/artwork.png'><img src='docs/evidence/2026-11-30-suspended/artwork.png' alt='挂钉承受空桶的重量'></a><figcaption><b>雨停以后</b>　挂钉承受空桶的重量</figcaption></figure>
 </div>
 <details><summary>如何复核这三幅画？</summary>隔离构建中，《暮前浇水》和《雨停以后》用 Python 3.11 通过复验。《借光》在 3.11 下 SVG 字节不同，按约定换用 3.14 后，两次独立构建的 SVG 与构造清单均逐字节吻合。<a href="docs/evidence/2026-11-30-r4-gallery/README.md">小展记录与复建入口</a></details></section>
-<section class="spread" id="fronts"><div><small>02　/　从衣襟到腰侧</small>
+<section class="spread" id="elbow"><div><small>02　/　手臂的转折</small>
+<h2>同一个手腕，三种弯法</h2>
+<p>固定袖口和手腕，让上臂垂直于袖口下缘伸出，肘部便向腰侧靠近。再把肘窝提起、肘尖压低，前臂也随之转动。两位看放大图的读者各自偏好一种新画法。</p>
+<p>有人觉得旧稿手指更贴裙边。核对后发现，三稿的指尖和裙边在这里完全相同。我们暂留旧稿作对照，下一步拆开看袖口翻边和袖子位置。</p>
+<a href="docs/evidence/2026-12-25-elbow/README.md">查看关节、遮挡和盲评论据 ↗</a></div>
+<article><strong>沿手臂中线看肘部怎样转向</strong>
+<svg viewBox="0 0 360 265" role="img" aria-label="三图的袖口与手腕相同，中图肘部内收，右图肘窝高于肘尖。">
+<g transform="translate(10 26)"><text x="51" y="-10" text-anchor="middle" fill="currentColor" font-size="13">原姿势</text>
+<g transform="scale(.74 .96) translate(-794 -607)" stroke-linecap="round">
+<path aria-label="袖口至手腕的两段轴线" d="M886 618L911 670L808 836" stroke="#28736c" stroke-width="5" fill="none"/>
+<path aria-label="肘部横截面" d="M890 671L932 669" stroke="#b85843" stroke-width="6"/>
+<g fill="currentColor"><circle cx="886" cy="618" r="6"/><circle cx="808" cy="836" r="6"/></g></g></g><g transform="translate(130 26)"><text x="51" y="-10" text-anchor="middle" fill="currentColor" font-size="13">顺袖口</text>
+<g transform="scale(.74 .96) translate(-794 -607)" stroke-linecap="round">
+<path aria-label="袖口至手腕的两段轴线" d="M886 618L899 674L808 836" stroke="#28736c" stroke-width="5" fill="none"/>
+<path aria-label="肘部横截面" d="M878 675L920 673" stroke="#b85843" stroke-width="6"/>
+<g fill="currentColor"><circle cx="886" cy="618" r="6"/><circle cx="808" cy="836" r="6"/></g></g></g><g transform="translate(250 26)"><text x="51" y="-10" text-anchor="middle" fill="currentColor" font-size="13">肘尖下沉</text>
+<g transform="scale(.74 .96) translate(-794 -607)" stroke-linecap="round">
+<path aria-label="袖口至手腕的两段轴线" d="M886 618L899 674L808 836" stroke="#28736c" stroke-width="5" fill="none"/>
+<path aria-label="肘部横截面" d="M877 666L922 682" stroke="#b85843" stroke-width="6"/>
+<g fill="currentColor"><circle cx="886" cy="618" r="6"/><circle cx="808" cy="836" r="6"/></g></g></g></svg><p>绿线连接袖口、肘和腕，橙线横穿肘部。三组采用相同的横纵缩放，纵向略拉长以便看清转折。袖口内衬在三稿中都止于第 643 行，原画到第 655 行仍见深边。</p></article></section>
+<section class="spread" id="fronts"><div><small>前序研究　/　从衣襟到腰侧</small>
 <h2>袖口下面，衣身在哪里转弯？</h2>
 <p>在门襟两旁堆起布料，近侧下摆随之抬高约 8 个单位。转身时，深蓝门襟一直连通。局部读者把衣片看成了手指，也没有证据表明加两条短线能改善读图。我们暂留起褶的轮廓，放下这两笔。</p>
 <p>这次固定肩和腰带，只收进靠手臂的一侧。两位读者看整个上身都觉得三版难分高下。再添一道从腰侧拉向袖口的线，放大后有一人觉得它割裂了衣料。暂留原来的衣身。</p>
-<p>再看空隙另一边。第 650 行，原画的亮色分成三段，三版试稿却都连成一片。下一步沿着袖口和前臂，查清哪些东西挡住了光。</p>
+<p>再看空隙另一边。第 650 行，原画的亮色分成三段，三版试稿却都连成一片。沿深线追踪后发现，两处断点属于同一块蓝绿色面的上缘。再往右才是袖口。</p>
 <a href="docs/evidence/2026-12-25-flank/README.md">查看腰侧实验与盲评 ↗</a>　<a href="docs/evidence/2026-12-25-dart/README.md">前次衣襟实验 ↗</a></div>
 <article><strong>从袖下向腰带追踪蓝绿色边界</strong>
 <svg viewBox="0 0 330 214" role="img" aria-label="第650到680行，边界向左移动的距离依次为5、13、8。">
@@ -988,5 +1008,5 @@
 </div>
 <section id="road"><small>03　/　路线与投入</small><h2>从临摹到独立创作</h2>
 <div class="gallery"><div><strong>当前 · 画清人物</strong><p>先看姿态、肩腕连接、服饰和表情能否读懂。保留旧稿，未过评审的试稿不展示。</p></div><div><b>下一步 · 改变姿势</b><p>换动作和视角后，接触点要跟着动，不能穿插，也要认得出同一个人。</p></div><div><b>终点 · 面对新题</b><p>凭意图完成原创插画。小品提供局部证据，封存题仍隔离，完整作品由本人评判。</p></div></div>
-<p>腰侧两份试稿各通过 11 项测试，分别耗时约 178 和 181 秒。检查了 11 个转角，完成两次整图盲评和四次局部对照。</p><p>衣身研究新增两份试稿，各通过 11 项测试，耗时约 184 至 186 秒。完成两次整图盲评和四次局部对照。</p><p>眼睑研究的四份新稿各通过 11 项测试，每次约 168 至 206 秒。共完成四份整图检查、六次局部对照和六次独立单图观察。两份眼角漏色的构造在渲染前淘汰。</p><p>头部研究复建了十份构造，五份在结构检查时淘汰。四份新稿各通过 11 项测试，每次约 174 至 203 秒。完成五次整图观察和八次局部对照。</p><p>膝部研究的五份新稿各通过 11 项测试，每次约 176 至 195 秒。完成五次整图盲评、六次局部对照和两次独立单图观察。随后复用三份模型，按两种间距检查 15 种姿势。另有四次分组单图观察。整图评分首组核验未通过，换两位读者重新评画。当前无需协助，封存题须另行释放。</p></section>
+<p>手臂两稿各通过 11 项测试，耗时约 186 和 184 秒。三种构造各查 19 种姿势，完成两次整图盲评与四次局部对照，其中一次可能混看了放大图。</p><p>腰侧两份试稿各通过 11 项测试，分别耗时约 178 和 181 秒。检查了 11 个转角，完成两次整图盲评和四次局部对照。</p><p>衣身研究新增两份试稿，各通过 11 项测试，耗时约 184 至 186 秒。完成两次整图盲评和四次局部对照。</p><p>眼睑研究的四份新稿各通过 11 项测试，每次约 168 至 206 秒。共完成四份整图检查、六次局部对照和六次独立单图观察。两份眼角漏色的构造在渲染前淘汰。</p><p>头部研究复建了十份构造，五份在结构检查时淘汰。四份新稿各通过 11 项测试，每次约 174 至 203 秒。完成五次整图观察和八次局部对照。</p><p>膝部研究的五份新稿各通过 11 项测试，每次约 176 至 195 秒。完成五次整图盲评、六次局部对照和两次独立单图观察。随后复用三份模型，按两种间距检查 15 种姿势。另有四次分组单图观察。整图评分首组核验未通过，换两位读者重新评画。当前无需协助，封存题须另行释放。</p></section>
 </main><footer><a href="docs/project-status.md">证据索引</a><a href="docs/what-a-stranger-can-do.md">亲手改一次姿态</a><a href="#">返回顶部 ↑</a></footer></html>

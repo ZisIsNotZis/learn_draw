@@ -1,0 +1,16 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -1976,4 +1976,7 @@
+     # Cross sections rotate at the elbow. Recede in open space on the way to the hip.
++    # Turn the cross section toward the wrist before the forearm descends.
++    # The inner crook arrives first. The point of the elbow hangs lower.
++    crook = .62*(ex-wx)/(wy-ey)
+     arm = [row(x,y,.3,r,-.24), row(*lerp2((x,y),(ex,ey),.625),.294,1.04*r,dy/dx),
+-           row(ex,ey,.286,1.14*r,-.04)]
++           row(ex,ey,.286,1.30*r,crook)]
+     for i in range(1,10):
+@@ -1983,3 +1986,3 @@
+         arm.append(row(u-.34*r*arc,v,.286+(wrist_z-.286)*(1-(1-t)**3),
+-                       r*(1.14-.35*t+.13*arc),.1+.56*arc))
++                       r*(1.30-.51*t+.10*arc),.1+.4*arc+(crook-.1)*(1-t)**3))
+     flesh("A-arm","near elbow bending back toward the seated hip",arm+[wrist])
