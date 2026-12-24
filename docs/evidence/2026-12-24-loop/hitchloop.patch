@@ -1,0 +1,18 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -1299 +1299 @@
+-    return 1.11 + .33*loop - .14*knee - .39*hitch
++    return 1.11 + .33*loop - .14*knee - .64*hitch
+@@ -1314 +1314,5 @@
+-    return x+width*(.15*knee_turn-.25*side_turn),y,z
++    # Fan out the side of the apron from the belt over the loaded
++    # thigh. Keep the near knee pinned and carry the whole return.
++    q = min(1.,max(0.,(s-APRON_KNEE)/(APRON_LOOP-APRON_KNEE)))
++    carry = q*q*(3-2*q)*min(1.,u/apron_drop(s))/6
++    return x+width*(.15*knee_turn-.25*side_turn+carry),y,z
+@@ -1350 +1354,4 @@
+-    edge = (x+2*width*t*outward, y-width*t, z-.006*t)
++    # Past the low point gravity draws the facing down alongside
++    # the hip. Let the bias run out at the side seam.
++    bias = min(1., (1-s)/(1-APRON_LOOP))
++    edge = (x+2*width*t*outward*bias, y-width*t, z-.006*t)

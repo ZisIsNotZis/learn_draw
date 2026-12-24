@@ -1,0 +1,32 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -1314 +1314,5 @@
+-    return x+width*(.15*knee_turn-.25*side_turn),y,z
++    # Fan out the side of the apron from the belt over the loaded
++    # thigh. Keep the near knee pinned and carry the whole return.
++    q = min(1.,max(0.,(s-APRON_KNEE)/(APRON_LOOP-APRON_KNEE)))
++    carry = q*q*(3-2*q)*min(1.,u/apron_drop(s))/6
++    return x+width*(.15*knee_turn-.25*side_turn+carry),y,z
+@@ -1350 +1354,4 @@
+-    edge = (x+2*width*t*outward, y-width*t, z-.006*t)
++    # Past the low point gravity draws the facing down alongside
++    # the hip. Let the bias run out at the side seam.
++    bias = min(1., (1-s)/(1-APRON_LOOP))
++    edge = (x+2*width*t*outward*bias, y-width*t, z-.006*t)
+@@ -1373 +1380,15 @@
+-    rows = tuple(tuple(spread_over_knees(point(i,j)) for j in range(65)) for i in range(2*steps-1))
++    # The free folded edge hangs from the high side past the hollow.
++    # It cannot follow the seam back into the nip. Ease the extra width
++    # out to the fold on both leaves, keeping the seam and trim pinned.
++    low = round(64*APRON_LOOP)
++    allowance = [0.] * 65
++    reach = point(steps,low)[0]
++    for j in range(low,65):
++        edge = point(steps,j)[0]
++        reach = max(reach,edge)
++        allowance[j] = reach-edge
++    def drape(i,j):
++        x,y,z = point(i,j)
++        gain = max(0.,1-abs(i-steps)/(steps-2))
++        return spread_over_knees((x+gain*allowance[j],y,z))
++    rows = tuple(tuple(drape(i,j) for j in range(65)) for i in range(2*steps-1))

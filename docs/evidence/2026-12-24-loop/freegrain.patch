@@ -1,0 +1,13 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -1303 +1303 @@
+-    """Pull the two shoulders of the hanging loop toward one another."""
++    """Gather at the knee and let the hip side descend on its own grain."""
+@@ -1307,2 +1307 @@
+-    # The side that passes over the knee curls early. The opposite
+-    # side returns at hip height, then opens into the hanging loop.
++    # Only the fabric over the knee curls early.
+@@ -1313,2 +1312 @@
+-    side_turn = pleat(hip[0]-.12*width,hip[1])
+-    return x+width*(.15*knee_turn-.25*side_turn),y,z
++    return x+width*.15*knee_turn,y,z

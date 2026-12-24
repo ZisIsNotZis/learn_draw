@@ -12,7 +12,7 @@
 <h1>画出重量落在哪里</h1>
 <p>手提起壶，书页托住镜框。换个角度，谁在承重、谁挡住谁，还能一眼看清吗？</p>
 <p>我们从一幅动漫肖像学起，把画法写成可复用的 SVG 与 CSS。最终要合上参考，凭陌生题意独立作画，直至能组织星夜般复杂的光、节奏与空间。</p></div>
-<article><strong>人物关卡仍开放</strong><h2>她的手撑住身体了吗？</h2><p>看参考图，两位读者都提到手臂像在支撑身体。看现稿，有人甚至把向左铺开的裙摆认成了尾巴。</p><a href="#gesture">看肘和掌的对照实验 ↓</a></article></section>
+<article><strong>人物关卡仍开放</strong><h2>一条裙边，为什么穿过同一列三次？</h2><p>裙边在髋侧折了回来。放开这道折，浅色裙面连起来了，原画里露出的蓝色衬里却也跟着消失了。</p><a href="#loop">看两层布怎样分开走 ↓</a></article></section>
 <section id="gallery"><small>01　/　已获小展认可</small><h2>三种支承</h2>
 <p>点图放大。三幅的主题都被读出，桶提梁具体如何扣住挂点仍不清楚。</p>
 <div class="gallery">
@@ -21,7 +21,18 @@
 <figure><a href='docs/evidence/2026-11-30-suspended/artwork.png'><img src='docs/evidence/2026-11-30-suspended/artwork.png' alt='挂钉承受空桶的重量'></a><figcaption><b>雨停以后</b>　挂钉承受空桶的重量</figcaption></figure>
 </div>
 <details><summary>如何复核这三幅画？</summary>隔离构建中，《暮前浇水》和《雨停以后》用 Python 3.11 通过复验。《借光》在 3.11 下 SVG 字节不同，按约定换用 3.14 后，两次独立构建的 SVG 与构造清单均逐字节吻合。<a href="docs/evidence/2026-11-30-r4-gallery/README.md">小展记录与复建入口</a></details></section>
-<section class="spread" id="gesture"><div><small>02　/　坐姿与支撑</small><h2>移了肘，收了掌，重心仍难辨</h2>
+<section class="spread" id="loop"><div><small>02　/　膝与髋之间</small><h2>缝线向里拐，衬里向下垂</h2>
+<p>参考图里，靠近手腕才露出蓝色衬里。旧稿过早向内收，蓝色切进了裙面中央。把这道折随大腿向外展开，衬里又跟着缝线缩进去，露出了后面的深裙。</p>
+<p>这次让衬里多留一点布，垂下来盖住凹口。两位读者都偏好向外展开的轮廓，是否多留这块布，两人的选择不同。保留衬里连通的版本继续研究。</p>
+<a href="docs/evidence/2026-12-24-loop/README.md">查看八份试稿的几何检查和盲评 ↗</a></div>
+<article><h3>从腰向下，哪层布在最前面？</h3><p>沿靠近手腕的一列读，横向表示从上到下的距离。这里仅比较布面，暂时去掉描线和前景。</p>
+<svg viewBox="0 0 330 110" role="img" aria-label="横坐标750，原先两段衬里被深裙分隔，放宽后衬里连续覆盖">
+<g fill="currentColor" font-size="13"><text x="0" y="26">跟着缝线</text><text x="0" y="64">留出余量</text><text x="67" y="96">730</text><text x="273" y="96">940</text></g>
+<g fill="#29546a"><rect x="75" y="10" width="210" height="22"/><rect x="75" y="48" width="210" height="22"/></g>
+<g fill="#cbdfd3"><rect x="75" y="10" width="61" height="22"/><rect x="75" y="48" width="61" height="22"/></g>
+<g fill="#88bdce"><rect x="136" y="10" width="42" height="22"/><rect x="224" y="10" width="42" height="22"/><rect x="136" y="48" width="130" height="22"/></g></svg>
+<p>浅绿是裙面，浅蓝是衬里，深蓝是后面的裙子。加回滚边后，蓝色中仍有一道多余的深线。整图里还看不清双腿如何承托裙子。</p></article></section>
+<section class="spread" id="gesture"><div><small>前序研究　/　坐姿与支撑</small><h2>移了肘，收了掌，重心仍难辨</h2>
 <p>只看到腰带时，参考和现稿的上身都显得近乎直立。把手和膝盖纳入画面，读者才说出支撑感的区别。</p>
 <p>固定肩、腕和裙子，让上臂更接近竖直，或把手掌侧过来，也试了两者一起改。两位读者按相反顺序看四版，都分不出哪一版更接近参考。</p>
 <a href="docs/evidence/2026-12-24-gesture/README.md">查看盲评和几何核对 ↗</a></div>
@@ -31,7 +42,7 @@
 <g fill="currentColor" font-size="13"><text x="0" y="30">参考</text><text x="0" y="68">现稿</text><text x="48" y="96">760</text><text x="282" y="96">920</text></g>
 <g fill="#cde0d7"><rect x="55" y="15" width="240" height="20"/><rect x="55" y="53" width="240" height="20"/></g>
 <g fill="#29354d"><rect x="70" y="15" width="3" height="20"/><rect x="64" y="53" width="3" height="20"/><rect x="124" y="53" width="6" height="20"/><rect x="194.5" y="53" width="9" height="20"/><rect x="293" y="53" width="2" height="20"/></g></svg>
-<p>现稿有两段衬里露在裙面前。接下来沿布料追查，区分裙摆回折、衬里翻面与描线的影响。单列测量还不能确定成因。</p></article></section>
+<p>当时有两段衬里露在裙面前。后来沿布料追查，发现四道线里有三道来自同一根滚边。</p></article></section>
 <section class="spread" id="lash"><div><small>前序研究　/　眼睑与发丝</small><h2>一根头发，填色和描线为什么分开了？</h2>
 <p>笔画就画在自己的表面上。为了避免被自己遮住，只有明显靠前的表面才会遮住它。原来几束刘海离得太近，发根的颜色被挡住了，线还在。</p>
 <p>把两束发均匀放在刘海和睫毛之间，发根的描线就藏住了。发梢盖住部分睫毛，瞳孔和反光仍然露出。</p>
@@ -790,5 +801,5 @@
 </div>
 <section id="road"><small>03　/　路线与投入</small><h2>从临摹到独立创作</h2>
 <div class="gallery"><div><strong>当前 · 画清人物</strong><p>先看姿态、肩腕连接、服饰和表情能否读懂。保留旧稿，未过评审的试稿不展示。</p></div><div><b>下一步 · 改变姿势</b><p>换动作和视角后，接触点要跟着动，不能穿插，也要认得出同一个人。</p></div><div><b>终点 · 面对新题</b><p>凭意图完成原创插画。小品提供局部证据，封存题仍隔离，完整作品由本人评判。</p></div></div>
-<p>本轮三份新稿各通过 11 项测试，每稿测试耗时约 213 至 218 秒。完成三次整图盲评、十一次单图姿态观察和两次四版对照。两份拇指翻折的方案在建模检查时淘汰。当前无需协助，封存题须另行释放。</p></section>
+<p>本轮八份新稿各通过 11 项常规测试，每稿测试耗时约 185 至 233 秒。另做九组髋位检查，淘汰两份布料穿过手臂或手掌的方案。完成八次整图盲评、两次局部对照和两次单图姿态观察。当前无需协助，封存题须另行释放。</p></section>
 </main><footer><a href="docs/project-status.md">证据索引</a><a href="docs/what-a-stranger-can-do.md">亲手改一次姿态</a><a href="#">返回顶部 ↑</a></footer></html>

@@ -718,11 +718,18 @@ rank the variants and the eyes still read too open. Stop local eye edits.
 difference below the belt. The reference suggests a bracing arm. The
 study can suggest a floating tail. Bringing the elbow under the sleeve
 and narrowing the hand, separately and together, did not make the
-support legible. Keep lashdepth. Next trace the two visible runs of
-facing across the hip at x=680 back to their material stations. Separate
-a doubled projection of the hanging loop from a turned lining or an ink
-edge. Preserve the blue return near x=450 and x=750. Test the lap as a
-whole before deciding whether the hand needs a different support.
+support legible.
+
+[The hip return](evidence/2026-12-24-loop/README.md) belongs farther
+toward the wrist. The apron seam doubles back while the free facing
+hangs straight across the hollow. Keep bridgefold for this relation and
+carryloop for comparison. The readers split between these two. Seating
+is plausible but neither the seat nor the load on the hand is clear.
+Next trace the dark train from the two knee supports. Its hip crease
+runs diagonally beneath the apron while the reference has a nearly
+unbroken field there and a converging fan below the lifted knee.
+Locate the origins of those folds and the part hidden by foreground
+light before changing ink. Check the whole seated silhouette.
 Neither earlier rubric
 panel passed all sight checks. The largest connected mint field in
 cuffguide ends at x=717, y=383–385.
