@@ -1,0 +1,6 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -908,0 +909,3 @@
++        # Climb toward the forehead apex, narrowing with the skull vault.
++        apex = head_ring()[2]
++        brow = tuple(full(*lerp2((p.u,HEIGHT-p.v),apex,.20)) for p in brow)

@@ -6,6 +6,7 @@ dir=$(realpath "$2")
 case ${3:-canthus} in
   canthus) pairs=(shade:1029 reach:1033 bank:1034 both:1035) ;;
   azure) pairs=(shade:1029 reach:1033 azure:1039 azurewide:1040) ;;
+  lids) pairs=(swing:1097 incline:1106 settle:1107 bothsoft:1108 arch:1112 tuckline:1113 quietarch:1114) ;;
   *) exit 1 ;;
 esac
 mkdir -p "$dir"

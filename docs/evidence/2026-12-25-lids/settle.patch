@@ -1,0 +1,9 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -888,0 +889,3 @@
++            # Let both lashes settle over the iris, retaining the canthi.
++            rest = .14*arc**2
++            drop += rest
+@@ -893 +896 @@
+-            crease.append(aperture(u*.86, v-.49))
++            crease.append(aperture(u*.86, v-.49+.5*rest))

@@ -1,0 +1,9 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -896 +896,2 @@
+-            crease.append(aperture(u*.86, v-.49+.5*rest))
++            # The short fold follows the raised lash ridge across the globe.
++            crease.append(aperture(u*(1+width*.42),v+drop-width-.20))
+@@ -907 +908 @@
+-                      flat_mark(crease[3:-3], .38), EYE_DARK))
++                      flat_mark(crease[5:-5], .38), EYE_DARK))

@@ -971,10 +971,14 @@ placket segment to the rose front. Both new viable paths clear it locally
 but hide more sleeve. Both local readers prefer swing. Whole reads split.
 Keep gravity for the unchanged tie and the open blue reverse. Pause bow work.
 Swing scores A4 B4 C4 D3.5 E4 F3 with no contested axis. Both readers
-name expression first. Test whether the level gaze persists when the
-surrounding head and hat cues are removed, with matched teacher and draft
-crops at native scale. Separate head attitude from lid aperture before
-any more iris edits. Composition also remains below the gate.
+name expression first. The [lid and brow study](evidence/2026-12-25-lids/README.md)
+finds no stable gaze difference in neutral reads at eye, head or whole
+scale. More pitch and lower lashes do not settle expression. Closing
+from above moves the fixed pupil higher within the opening. Keep arch
+for the separated brow and settle for comparison. Both whole readers
+still see round eyes. Check whether exposed sclera extends past the lash
+ends and how the lower rim turns into each corner. Preserve the observed
+pale intervals. Composition also remains below the gate.
 The whole-figure gate remains open.
 Use draw check with --ref image.jpg --pane 1024 outside
 the isolated build for likeness reviews. A draft-only read can test legibility but not likeness.

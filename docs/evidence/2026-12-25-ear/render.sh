@@ -9,9 +9,11 @@ py=$PWD/.venv/bin/python
 export CHROME_HEADLESS_SHELL=$(echo ~/.cache/ms-playwright/chromium-*/chrome-linux*/chrome)
 mkdir -p "$1"
 x=$(realpath "$1")/$2
+study=$2
 bash "$d/replay.sh" "$x" softcoil --prepare-only >"$x.log"
 # All cuff studies inherit the same seated figure.
 variant=$2
+case $variant in incline|settle|bothsoft|arch|tuckline|quietarch) variant=swing ;; esac
 case $variant in fine|back|droop|sliver|hidden|fork|flaretip|whisper|pendant|crosscut|swing|gravity) set -- "$1" stitch ;; esac
 case $2 in
   rim|shade|reach|bank|both|azure|azurewide|recede|saddle|tuck|flare|insert|crest|bias|spill|confluence|wedge|lipband|trainband|twobands|seatband|pairedge|rewind|fall|stitch) patch -p1 -d "$x" <"$j/ear.patch" ;;
@@ -49,6 +51,10 @@ case $variant in fine) patch -p1 -d "$x" <"$t/fine.patch" ;; esac
 if [[ $variant == sliver ]]; then patch -p1 -d "$x" <"$t/sliver.patch"; fi
 case $variant in back|hidden) patch -p1 -d "$x" <"$t/back.patch" ;; esac
 case $variant in pendant|crosscut|swing|gravity) patch -p1 -d "$x" <"docs/evidence/2026-12-25-tails/$variant.patch" ;; esac
+case $study in incline|settle|bothsoft) patch -p1 -d "$x" <"docs/evidence/2026-12-25-lids/$study.patch" ;; esac
+case $study in arch|tuckline|quietarch)
+  for change in settle "$study"; do patch -p1 -d "$x" <"docs/evidence/2026-12-25-lids/$change.patch"; done ;;
+esac
 w=docs/evidence/2026-12-25-fork
 case $variant in fork|flaretip|whisper) patch -p1 -d "$x" <"$w/fork.patch" ;; esac
 case $variant in flaretip|whisper) patch -p1 -d "$x" <"$w/$variant.patch" ;; esac
