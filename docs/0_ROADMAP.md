@@ -1043,9 +1043,14 @@ prefer hipgrain and both whole reads tie. Omitting interior ink
 restores visible gaps without a consistent preference. Retain
 roundpad as whole control. Stop finger and thumb changes.
 Two native readers also misplace the teacher mouth near the chin.
-Test whether the marks contribute to recognition by withholding
-one at a time at fixed scale, including an intact teacher control.
-Keep the projected slope and avoid repeating the nose colour trial.
+[Withholding each mark](evidence/2026-12-26-read/README.md)
+elicits false positives even at twice native scale. Both enlarged
+readers recognize the teacher mouth but each also reports one
+on a mouthless draft. Keep the two marks. The recurrent third
+window at (320,960) follows the projected rose light over the
+skirt. Its outer bank turns away early and its inner bank jumps
+outward. Separate the lower tangent from the last fold's spread,
+keeping the upper crossing and garment fixed.
 The whole-figure gate remains open.
 Use draw check with --ref image.jpg --pane 1024 outside
 the isolated build for likeness reviews. A draft-only read can test legibility but not likeness.
