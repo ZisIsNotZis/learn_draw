@@ -9,6 +9,12 @@ py=$PWD/.venv/bin/python
 export CHROME_HEADLESS_SHELL=$(echo ~/.cache/ms-playwright/chromium-*/chrome-linux*/chrome)
 mkdir -p "$1"
 x=$(realpath "$1")/$2
+softgrip=
+if [[ $2 == softgrip ]]; then softgrip=1; set -- "$1" thenar; fi
+thenar=
+if [[ $2 == thenar ]]; then thenar=1; set -- "$1" cuppalm; fi
+palmstudy=
+case $2 in rollpalm|foldthumb|cuppalm) palmstudy=$2; set -- "$1" hipgrain ;; esac
 hipgrain=
 if [[ $2 == hipgrain ]]; then hipgrain=1; set -- "$1" boundleaf; fi
 pocket=
@@ -101,6 +107,10 @@ pocketdir=docs/evidence/2026-12-25-pocket
 if [[ -n $pocket ]]; then patch -p1 -d "$x" <"$pocketdir/match.patch"; fi
 case $pocket in shortleaf|drawleaf|boundleaf) patch -p1 -d "$x" <"$pocketdir/$pocket.patch" ;; esac
 if [[ -n $hipgrain ]]; then patch -p1 -d "$x" <"$pocketdir/grain.patch"; fi
+case $palmstudy in rollpalm|cuppalm) patch -p1 -d "$x" <docs/evidence/2026-12-25-palm/rollpalm.patch ;; esac
+case $palmstudy in foldthumb|cuppalm) patch -p1 -d "$x" <docs/evidence/2026-12-25-palm/foldthumb.patch ;; esac
+if [[ -n $thenar ]]; then patch -p1 -d "$x" <docs/evidence/2026-12-25-palm/thenar.patch; fi
+if [[ -n $softgrip ]]; then patch -p1 -d "$x" <docs/evidence/2026-12-25-palm/softgrip.patch; fi
 w=docs/evidence/2026-12-25-fork
 case $variant in fork|flaretip|whisper) patch -p1 -d "$x" <"$w/fork.patch" ;; esac
 case $variant in flaretip|whisper) patch -p1 -d "$x" <"$w/$variant.patch" ;; esac

@@ -1,0 +1,15 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -2323,5 +2323,9 @@
+     # The thumb branches off the inner palm, sharing its first edge.
+-    thumb = [(wrist[0],palm[1][0]),
+-             row(wx-.75*r,wy+1.64*r,wrist_z-.012,.32*r,.1)[::4],
+-             row(wx-.20*r,wy+2.34*r,wrist_z-.018,.14*r,-.85)[::4]]
++    # Draw the thumb toward the index along the heel of the palm.
++    # Its outside bank runs clear of the shared root up to the bend.
++    heel,web = wrist[0],palm[1][0]
++    def tuck(t,width,reach):
++        x,y = lerp2(web,knuckles[0],t)
++        return row(x-reach*r,HEIGHT-y+.55*r,wrist_z-.015*t,width*r,-.7)[::4]
++    thumb = [(heel,web),tuck(.12,.24,.44),tuck(.70,.10,.32)]
+     # Round the thumb around the cloth. Both banks leave their

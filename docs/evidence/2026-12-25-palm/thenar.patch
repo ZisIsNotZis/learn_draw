@@ -1,0 +1,36 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -2303,3 +2303,3 @@
+     # Rotate the hand away from the viewer around the index bank.
+-    # The turn grows from zero at the wrist to a full roll at the arch.
++    # Interpolate from the fixed wrist to a rolled knuckle arch.
+     roll = math.radians(60)
+@@ -2311,4 +2311,7 @@
+     knuckles = turn(knuckles,roll)
+-    middle = row(wx+.65*r,wy+1.03*r,wrist_z-.009,.94*r,-.36)
+-    palm = [wrist,turn(middle,roll/2),knuckles]
++    # With the thumb adducted, the palm follows one continuous
++    # diagonal between the wrist and index, broadening over the pad.
++    middle = tuple(tuple((a+b)/2 for a,b in zip(u,v))
++                   for u,v in zip(wrist,knuckles))
++    palm = [wrist,middle,knuckles]
+     flesh("A-hand","palm turning along the hip",palm,sides=(-1,))
+@@ -2333,9 +2336,11 @@
+     # The thumb branches off the inner palm, sharing its first edge.
+-    # Draw the thumb toward the index along the heel of the palm.
+-    # Its outside bank runs clear of the shared root up to the bend.
+-    heel,web = wrist[0],palm[1][0]
+-    def tuck(t,width,reach):
+-        x,y = lerp2(web,knuckles[0],t)
+-        return row(x-reach*r,HEIGHT-y+.55*r,wrist_z-.015*t,width*r,-.7)[::4]
+-    thumb = [(heel,web),tuck(.12,.24,.44),tuck(.70,.10,.32)]
++    # The thumb rests along the index bank. Grow its pad outward
++    # from the heel and turn its tip back toward the knuckle.
++    heel,index = wrist[0],knuckles[0]
++    def pad(t,reach):
++        x,y,z = (a+t*(b-a) for a,b in zip(heel,index))
++        return (x+reach*(index[1]-heel[1]),y-reach*(index[0]-heel[0]),
++                z+.01*reach)
++    thumb = [(heel,middle[0]),(pad(.48,.18),pad(.73,.025)),
++             (pad(.94,.09),pad(.97,.035))]
+     # Round the thumb around the cloth. Both banks leave their

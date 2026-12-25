@@ -1,0 +1,9 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -2334,3 +2334,5 @@
+         flesh(f"A-finger-{i+1}", "relaxed finger extending from the knuckle arc",
+-              digit, tip=True)
++              # Ink the two outside banks of the resting group. The cloth
++              # visible between fingers supplies the interior separation.
++              digit, sides=(0,) if i==0 else (-1,) if i==3 else (), tip=True)
+     # The thumb branches off the inner palm, sharing its first edge.

@@ -1,0 +1,22 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -2302,3 +2302,13 @@
+     knuckles = row(edge_x+span+.18*r,ky,edge_z+.009,span,.23)
+-    palm = [wrist,row(wx+.65*r,wy+1.03*r,wrist_z-.009,.94*r,-.36),knuckles]
++    # Rotate the hand away from the viewer around the index bank.
++    # The turn grows from zero at the wrist to a full roll at the arch.
++    roll = math.radians(60)
++    def turn(rail,angle):
++        x0,y0,_ = rail[0]
++        c = math.cos(angle)
++        return tuple((x0+(u-x0)*c,y0+(v-y0)*c,
++                      z-.012*(u-x0)/r*math.sin(angle)) for u,v,z in rail)
++    knuckles = turn(knuckles,roll)
++    middle = row(wx+.65*r,wy+1.03*r,wrist_z-.009,.94*r,-.36)
++    palm = [wrist,turn(middle,roll/2),knuckles]
+     flesh("A-hand","palm turning along the hip",palm,sides=(-1,))
+@@ -2318,3 +2328,3 @@
+             digit.append(tuple((a[0]+(b[0]-a[0])*s+dx,
+-                                a[1]+(b[1]-a[1])*s-dy, a[2]-.042*t)
++                                a[1]+(b[1]-a[1])*s-dy, a[2]+(b[2]-a[2])*s-.042*t)
+                                for s in ((1-width)/2,(1+width)/2)))

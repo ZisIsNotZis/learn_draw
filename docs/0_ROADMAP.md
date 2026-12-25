@@ -1037,10 +1037,15 @@ lateral spread subsides. Pair diagonals across the fold to prevent
 intermediate poses cutting through the facing. Carry hipgrain for
 the fold and roundpad as whole control. Hipgrain scores A4 B4 C4.5
 D2.5 E4 F3.5. Neither reviewer reads the hand or skirt crossing
-clearly. Stop hem changes. The pale palm spreads before the fingers
-separate. Test palm rotation and thumb opposition at fixed cuff,
-checking the connected hand against a continuous taper into the
-skirt. Preserve depth and individual finger attachments.
+clearly. Stop hem changes. [Turning the palm](evidence/2026-12-25-palm/README.md)
+narrows the taper but crowds the fingers. Both local readers
+prefer hipgrain and both whole reads tie. Omitting interior ink
+restores visible gaps without a consistent preference. Retain
+roundpad as whole control. Stop finger and thumb changes.
+Two native readers also misplace the teacher mouth near the chin.
+Test whether the marks contribute to recognition by withholding
+one at a time at fixed scale, including an intact teacher control.
+Keep the projected slope and avoid repeating the nose colour trial.
 The whole-figure gate remains open.
 Use draw check with --ref image.jpg --pane 1024 outside
 the isolated build for likeness reviews. A draft-only read can test legibility but not likeness.
