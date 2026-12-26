@@ -458,14 +458,15 @@ drawing iterations are not repaired.
 
 ## Current state
 
-26 December · R1c open. [Unpin](evidence/2026-12-26-unpin/README.md)
-removes the bow, foreground light or both from
-[drape](evidence/2026-12-26-drape/README.md). Removing the bow more
-than doubles far-arm chain exposure. Neither paired reader found a
-clearer action. Keep the bow and [vault](evidence/2026-12-26-vault/README.md)
-as whole control. Study a hanging versus braced reach on one seated
-support, coupling the hidden wrist, elbow and loaded folds. Require
-unprompted action discrimination before a full finish.
+26 December · R1c open. [Plant](evidence/2026-12-26-plant/README.md)
+separates a hanging hand from contact with the rolled binding with
+and without foreground light. Readers saw resting, not bracing.
+Retain the contact study for variants. The exposed palm departs from
+the teacher. Keep [vault](evidence/2026-12-26-vault/README.md) as
+whole control. For imitation restore the far wrist behind the lap.
+Resolve seated weight through pelvis, thigh and cloth together.
+Test the direction of the elbow into the overlap. Do not rely on
+[exposure alone](evidence/2026-12-26-unpin/README.md).
 
 ## Historical studies in chronological order
 
