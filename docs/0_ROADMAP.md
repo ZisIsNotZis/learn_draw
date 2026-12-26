@@ -458,14 +458,14 @@ drawing iterations are not repaired.
 
 ## Current state
 
-26 December · R1c open. [Fork](evidence/2026-12-26-fork/README.md)
-89 carries an open fork through ink below the cuff. Both variants
-and the control scored 4/3.5/5/3.5/4/2.5. Keep vault as whole
-control, facing 82 for lap and seat 17 for motion. Study the
-sleeve cap on the rib cage with the upper hair mass. At y470
-the sleeve and front lock hide the entire main rear bank. Preserve
-cuff guidance and verify pose, bow, far arm, face and whole read.
-No promotion.
+26 December · R1c open. [Yoke](evidence/2026-12-26-yoke/README.md)
+Both sleeve recuts reveal rear hair but lose separation in ink.
+All three 4.5/4.5/5/3.5/4.5/3. No promotion. Retain vault as
+whole control, fork 89 for the shoulder and seat 17 for motion.
+Repeated local edits leave the same frontal, compressed read.
+Compare the whole light and dark masses across bow, torso, waist
+and skirt, distinguishing support geometry from the grouping
+introduced by ink and light. Test the whole gesture and expression.
 
 ## Historical studies in chronological order
 

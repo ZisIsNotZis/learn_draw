@@ -1,0 +1,9 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -1587 +1587,5 @@
+-            spec.update(cuff_radius=.30*r,band_depth=.41*r,underarm_ease=.40*r)
++            # The cap rolls under the shoulder. Pull the loose volume
++            # toward the ribs while the binding stays on the upper arm.
++            spec.update(cuff_radius=.30*r,band_depth=.41*r,underarm_ease=.32*r,
++                        shoulder_radius=.18*r,cap_height=.25*r,
++                        fullness=.10*r,skew=-.36*r*math.sin(yaw))
