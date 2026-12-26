@@ -458,15 +458,15 @@ drawing iterations are not repaired.
 
 ## Current state
 
-26 December · R1c open. [Plant](evidence/2026-12-26-plant/README.md)
-separates a hanging hand from contact with the rolled binding with
-and without foreground light. Readers saw resting, not bracing.
-Retain the contact study for variants. The exposed palm departs from
-the teacher. Keep [vault](evidence/2026-12-26-vault/README.md) as
-whole control. For imitation restore the far wrist behind the lap.
-Resolve seated weight through pelvis, thigh and cloth together.
-Test the direction of the elbow into the overlap. Do not rely on
-[exposure alone](evidence/2026-12-26-unpin/README.md).
+26 December · R1c open. [Sling](evidence/2026-12-26-sling/README.md)
+ties drape and vault at 3.5/4/3/2.5/4/4. Reject common drift of the
+two turns. Preserve separate knee and hip supports. Keep
+[vault](evidence/2026-12-26-vault/README.md) as whole control.
+No more isolated hem or arm exposure sweeps. Rebuild the gesture
+from the head, shoulders and pelvis as one pose, with the near
+forearm terminating on a visible supporting edge. Compare whole
+action and expression before transferring finish. Keep the
+[exposed palm](evidence/2026-12-26-plant/README.md) for variants.
 
 ## Historical studies in chronological order
 

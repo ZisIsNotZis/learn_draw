@@ -1,0 +1,148 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -1982,0 +1983,16 @@
++# Cut only in material space. Every new point stays on its parent plane.
++def divide_dye(poly,level):
++    low,high = [],[]
++    for (a,u),(b,v) in zip(poly,poly[1:]+poly[:1]):
++        if u<=level: low.append((a,u))
++        if u>=level: high.append((a,u))
++        if min(u,v)<level<max(u,v):
++            left,right = (a,b) if u<v else (b,a)
++            t = (level-min(u,v))/abs(v-u)
++            knot = tuple(x+(y-x)*t for x,y in zip(left,right))
++            low.append((knot,level))
++            high.append((knot,level))
++    return low,high
++
++
++
+@@ -1992,14 +2007,0 @@
+-        # Cut only in material space. Every new point stays on its parent plane.
+-        def divide(poly,level):
+-            low,high = [],[]
+-            for (a,u),(b,v) in zip(poly,poly[1:]+poly[:1]):
+-                if u<=level: low.append((a,u))
+-                if u>=level: high.append((a,u))
+-                if min(u,v)<level<max(u,v):
+-                    left,right = (a,b) if u<v else (b,a)
+-                    t = (level-min(u,v))/abs(v-u)
+-                    knot = tuple(x+(y-x)*t for x,y in zip(left,right))
+-                    low.append((knot,level))
+-                    high.append((knot,level))
+-            return low,high
+-
+@@ -2015,2 +2017,2 @@
+-            top,rest = divide(poly,-.75)
+-            stripe,bottom = divide(rest,.75)
++            top,rest = divide_dye(poly,-.75)
++            stripe,bottom = divide_dye(rest,.75)
+@@ -2201 +2203,18 @@
+-                result.append(face)
++                # A broad plane turns away from the light next to the
++                # long gathered tuck. Its shadow tapers into the thigh.
++                # Split only dye, retaining each source triangle plane.
++                _,_,root,stop = TUCKS[0]
++                if j<root-1 and i<stop:
++                    tri,dye,owner = face
++                    corners = [(i,j),(i+1,j),(i+1,j+1),(i,j+1)]
++                    del corners[1 if index%2 else 3]
++                    def distance(u,v):
++                        t = u/stop
++                        return v-(root-1)+root*.39*(1-t)*(1+.65*t)
++                    poly = [(pt,distance(*uv)) for pt,uv in zip(tri,corners)]
++                    plain,shade = divide_dye(poly,0.)
++                    for ring,colour in ((plain,dye),(shade,PALE_BLUE)):
++                        for m in range(1,len(ring)-1):
++                            result.append(((ring[0][0],ring[m][0],ring[m+1][0]),colour,owner))
++                else:
++                    result.append(face)
+@@ -2251,0 +2271,5 @@
++# Under the seated pelvis the loose apron follows the thigh towards
++# the raised knee. The train hangs independently behind this loop.
++SLING = .20
++
++
+@@ -2286 +2310 @@
+-    return {
++    cloth = {
+@@ -2299,0 +2324,15 @@
++    # The belt and upper plane stay pinned. Below the knee, a bias
++    # cut carries the apron towards the shin while gravity opens it.
++    _,knee,hip = LAYOUT["lap_supports"]
++    def hang(p):
++        x,y,z = p
++        length = max(0.,HEIGHT-y-knee[1])
++        bias = SLING*length*(hip[0]-knee[0])/math.dist(hip,knee)
++        return x-bias,y-bias*.54,z
++    for name in ("A-skirt-front","A-underskirt",*(t[0] for t in TUCKS)):
++        part = cloth[name]
++        cloth[name] = dataclasses.replace(part,grid=tuple(
++            tuple(map(hang,row)) for row in part.grid))
++    return cloth
++
++
+@@ -2395,3 +2434,7 @@
+-    # Reserve the broad navy stripe for the placket. Give the folded lining a narrow trim.
+-    # The free edge at the hip passes behind the palm and over
+-    # the curling fingers. Let the depth test lift the pen.
++    # Distinguish the crosswise crease over the raised thigh from
++    # the diagonal pull of the suspended binding. Stay within the
++    # regular panel, before the triangulated hip return.
++    rows,cols = len(apron)-1,len(apron[0])-1
++    crown = round(APRON_KNEE*cols)
++    low = round(APRON_LOOP*cols)
++    gather = TUCKS[0][2]
+@@ -2399,5 +2442,4 @@
+-    for label, column, stop, bow in (("knee", round(APRON_KNEE*64/2)+1, 13, 5),
+-                                     ("hip", 24, 9, -4)):
+-        start = (8., 2.*column)
+-        end = (4.*stop-1., 2.*column)
+-        control = ((start[0]+end[0])/2, start[1]+bow)
++    for label,start,control,end in (
++        ("level",(rows*.59,crown-3),(rows*.91,gather*.64),(rows*.81,gather-6)),
++        ("bias",(rows,low-15),(rows*.87,gather-5),(rows*.70,low)),
++        ("hip",(rows*.16,low+7),(rows*.42,low+6),(rows*.69,low+3))):
+@@ -2408 +2450 @@
+-            ("A-skirt-hem-trim", "A-underskirt", "trim", parts["A-underskirt"].grid[-1], CUFF_NAVY),
++            ("A-skirt-hem-trim", "A-underskirt", "trim", parts["A-underskirt"].grid[-1], BORDER_BLUE),
+@@ -2488 +2530 @@
+-    ex = x + .48*r*math.cos(math.radians(upper.axis_angle_deg))
++    ex = x - 1.18*r
+@@ -2490 +2532,3 @@
+-    wx,wy = lerp2(knee,waist,.55)[0],knee[1]
++    # Turn the wrist back toward the seat after the elbow clears
++    # the falling ribbon. The wrist disappears behind the thigh.
++    wx,wy = lerp2(knee,waist,.68)[0],knee[1]+.55*r
+@@ -2494 +2538 @@
+-           row(ex,ey,.243,r,.10)]
++           row(ex,ey,.243,r,.22)]
+@@ -2501 +2545 @@
+-                       r*(1-.37*t+.10*fullness),.1+(slope-.1)*t))
++                       r*(1-.37*t+.10*fullness),.22+(slope-.22)*t))
+@@ -2710,0 +2755,16 @@
++    # The binding is seen broadside around the cap and hanging
++    # loop but almost edge-on as it climbs the inside of the hip.
++    # Vary projected pen width along the sewn lip, not across rows
++    # where the two facing leaves can coincide in projection.
++    lip = parts["A-underskirt"].grid[-1]
++    offsets = []
++    for i,p in enumerate(lip):
++        s = i/(len(lip)-1)
++        a,b = lip[max(0,i-1)],lip[min(len(lip)-1,i+1)]
++        side = (s-APRON_LOOP)/(1-APRON_LOOP)
++        twist = math.exp(-((side-.42)/.16)**2)
++        start = min(1.,s/APRON_KNEE)
++        half = chest()[1]*.068*(1-.81*twist)*start
++        scale = min(half,.44*math.dist(a[:2],b[:2]))/math.dist(a[:2],b[:2])
++        offsets.append(((a[1]-b[1])*scale,(b[0]-a[0])*scale))
++    pressure["A-skirt-hem-trim"] = tuple(offsets)
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/assemble_full.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/assemble_full.py
+@@ -165 +165 @@
+-            out.append("<!-- Tapered line follows the narrowing sheet section. -->")
++            out.append("<!-- Pen pressure follows the material stations. -->")
+@@ -170,0 +171,3 @@
++        # The whole navy piping belongs on the folded lining.
++        # A palm in front must occlude even the outer bank of the pen.
++        bound = bound or name == "A-skirt-hem-trim"
