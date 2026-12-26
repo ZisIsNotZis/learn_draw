@@ -40,9 +40,10 @@ def inspect():
 
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'2026-12-26-facing'))
 import clearance
-for angle in (3,6,9):
-    with patch.dict(f.LAYOUT, f.flex(f.poise(1.),angle)):
-        hits,*points=inspect()
-        print(angle,hits,points,flush=True)
-        assert not hits
-        assert clearance.test(tuple(f.lower_parts())+('A-bodice-upper',))
+if __name__ == "__main__":
+    for angle in (3,6,9):
+        with patch.dict(f.LAYOUT, f.flex(f.poise(1.),angle)):
+            hits,*points=inspect()
+            print(angle,hits,points,flush=True)
+            assert not hits
+            assert clearance.test(tuple(f.lower_parts())+('A-bodice-upper',))

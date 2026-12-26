@@ -1,0 +1,11 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -1758 +1758,7 @@
+-            return x,y+hem*(low-high)*.5,z
++            # Spread both loose fronts across the belt. The inner
++            # corners reach the skirt first, leaving a sloping hem.
++            direction = 1 if side=="near" else -1
++            length = (1.5 if side=="near" else 1.25)-.38*away
++            fall = length*(belt(.5,1)[1]-belt(.5,0)[1])
++            return (x+direction*hem*fall*(.08+.31*away),
++                    y+hem*((low-high)*.5-fall),z)

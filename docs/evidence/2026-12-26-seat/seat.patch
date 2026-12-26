@@ -1,0 +1,25 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -475 +475 @@
+-def flex(layout, angle):
++def flex(layout, angle, far_angle=0.):
+@@ -479 +479 @@
+-    return dict(layout, lap_supports=(_rot(*far,*pivot,angle),
++    return dict(layout, lap_supports=(_rot(*far,*pivot,far_angle),
+@@ -1596 +1596,3 @@
+-    _,knee,hip = LAYOUT["lap_supports"]
++    # Size the belt from the resting thigh. The seat carries it
++    # even when the two knees move independently.
++    _,knee,hip = REST["lap_supports"]
+@@ -1598 +1600,3 @@
+-    pivot = lerp2(pelvis_back(),knee,.44)
++    back = pelvis_back()
++    span = hip[0]+REST["seat_depth"]-knee[0]
++    pivot = back[0]-.44*span, back[1]-.44*(hip[1]-knee[1])
+@@ -2227 +2231,5 @@
+-    return on_lap(u, s*far_turn(u), .015)
++    # As the near thigh rises past the far one, press the facing
++    # closer to the train under the crossing apron.
++    far,near,_ = LAYOUT["lap_supports"]
++    pitch = max(0.,(far[1]-near[1])/(near[0]-far[0]))
++    return on_lap(u, s*far_turn(u), .015-min(.008,.06*pitch))
