@@ -9,6 +9,8 @@ py=$PWD/.venv/bin/python
 export CHROME_HEADLESS_SHELL=$(echo ~/.cache/ms-playwright/chromium-*/chrome-linux*/chrome)
 mkdir -p "$1"
 x=$(realpath "$1")/$2
+kneestudy=
+case $2 in drawknee|looseturn|kneesweep) kneestudy=$2; set -- "$1" boundhem ;; esac
 hemstudy=
 case $2 in gatherhem|doublehem|boundhem) hemstudy=$2; set -- "$1" lipbank ;; esac
 bankstudy=
@@ -139,6 +141,13 @@ if [[ -n $hemstudy ]]; then
     patch -p1 -d "$x" <"docs/evidence/2026-12-26-turn/$hem.patch"
     if [[ $hem == "$hemstudy" ]]; then break; fi
   done
+fi
+if [[ -n $kneestudy ]]; then
+  patch -p1 -d "$x" <docs/evidence/2026-12-26-knee/knee.patch
+  case $kneestudy in
+    drawknee) sed -i "s/crown, throat = .14, .08/crown, throat = .14, .05/" "$x/$p/source/full/figure.py" ;;
+    looseturn) sed -i "s/crown, throat = .14, .08/crown, throat = .33, .08/" "$x/$p/source/full/figure.py" ;;
+  esac
 fi
 if [[ $glint == twolights ]]; then
   patch -p1 -d "$x" <docs/evidence/2026-12-26-glint/twolights.patch

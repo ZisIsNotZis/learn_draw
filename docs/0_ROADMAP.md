@@ -1077,9 +1077,15 @@ whole reader sees a clear change in pose. The hand touches the train
 on the opposite side. Pause bottom-edge changes. Between x75 and
 225 the first sustained teal rises 94 rows in the teacher and 49
 in all four drafts. Both ends map inside the existing hanging bolt.
-Test a narrower facing over the kneecap with a less pinched throat,
-holding the outer edge, train and hip in place. Check both the upper
-sweep and the survival of the lower rib before judging pose.
+[Drawing the facing in over the knee](evidence/2026-12-26-knee/README.md)
+retains the left tip and the lower rib. Opening the throat pushes
+the tip 26 units right. Both local readers prefer the two original
+tip positions together. Both whole reads tie. Keep drawknee for
+the upper arch, boundhem as control and pause facing changes.
+At y755 only the underlock remains. The rear fall tapers out by
+y742 where the teacher still has a broad fork closing at the frame.
+Distinguish its path from the breadth of the underlock below the
+cuff. Keep the upper sleeve crossing fixed in this test.
 The whole-figure gate remains open.
 Use draw check with --ref image.jpg --pane 1024 outside
 the isolated build for likeness reviews. A draft-only read can test legibility but not likeness.

@@ -1,0 +1,14 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -1974,4 +1974,9 @@
+-    throat = .05
++    # The facing draws in over the kneecap. Recover its full breadth
++    # toward the waist over the same material run as the hanging turn.
++    crown, throat = .14, .08
++    if drop<0:
++        release = min(1.,-drop/FAR_DROP)
++        return crown + (.33-crown)*release**2*(3-2*release)
+     if drop<FAR_DROP:
+-        return throat + (.33-throat)*bend**2.5
++        return throat + (crown-throat)*bend**2.5
+     return throat + (.286-throat)*math.sqrt(bend)
