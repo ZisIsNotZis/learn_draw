@@ -9,6 +9,8 @@ py=$PWD/.venv/bin/python
 export CHROME_HEADLESS_SHELL=$(echo ~/.cache/ms-playwright/chromium-*/chrome-linux*/chrome)
 mkdir -p "$1"
 x=$(realpath "$1")/$2
+streamstudy=
+case $2 in freerim|liftrim|earlyrim) streamstudy=$2; set -- "$1" drawknee ;; esac
 windstudy=
 case $2 in leetail|fanend|windjoin|gust|windbow) windstudy=$2; set -- "$1" drawknee ;; esac
 kneestudy=
@@ -154,6 +156,11 @@ fi
 case $windstudy in leetail|windjoin|gust|windbow) patch -p1 -d "$x" <docs/evidence/2026-12-26-wind/lee.patch ;; esac
 case $windstudy in fanend|windjoin|gust) patch -p1 -d "$x" <docs/evidence/2026-12-26-wind/fan.patch ;; esac
 case $windstudy in gust|windbow) patch -p1 -d "$x" <docs/evidence/2026-12-26-wind/gust.patch ;; esac
+if [[ -n $streamstudy ]]; then
+  patch -p1 -d "$x" <docs/evidence/2026-12-26-stream/stream.patch
+  case $streamstudy in liftrim|earlyrim) patch -p1 -d "$x" <docs/evidence/2026-12-26-stream/lift.patch ;; esac
+  if [[ $streamstudy == earlyrim ]]; then sed -i "s/launch = last$/launch = last-1/" "$x/$p/source/full/figure.py"; fi
+fi
 if [[ $glint == twolights ]]; then
   patch -p1 -d "$x" <docs/evidence/2026-12-26-glint/twolights.patch
 elif [[ -n $glint ]]; then

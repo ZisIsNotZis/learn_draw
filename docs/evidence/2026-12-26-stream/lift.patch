@@ -1,0 +1,25 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -1160,3 +1160,3 @@
+             # The sheet runs right and down in the picture. Integrate a
+-            # constant turn from its tangent to a nearly horizontal tip.
++            # turn from its tangent to a nearly horizontal tip.
+             turn = angle*.86
+@@ -1164,7 +1164,12 @@
+             rim = rim[:launch+1]
+-            for i in range(1,count-last+1):
+-                t = i/(count-last)
+-                theta = angle-turn*t
+-                x = cx+reach*(math.sin(angle)-math.sin(theta))/turn
+-                y = cy-reach*(math.cos(theta)-math.cos(angle))/turn
++            # A gust turns the tip earlier. Integrate the tangent at
++            # each interval midpoint, keeping arc length per step.
++            x,y = cx,cy
++            steps = 3*(count-launch)
++            for i in range(1,steps+1):
++                t = i/steps
++                mid = angle-turn*(1-(1-t+.5/steps)**3)
++                x += reach*math.cos(mid)/steps
++                y -= reach*math.sin(mid)/steps
++                theta = angle-turn*(1-(1-t)**3)
+                 wide = half*(1-t**3*.97)*(1+.65*math.sin(math.pi*t))

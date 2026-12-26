@@ -1091,9 +1091,15 @@ prefer drawknee and whole comparisons are weak. Keep drawknee.
 The apparent stray line on the lap has a stronger counterpart in
 the teacher. Preserve the light and tension line. The archived
 shoulder fork ends above y556 and leaves the lower arc identical
-in all eleven turns. Test the rear parting instead. Can its outer
-bank continue on the wind while the other turns down behind
-the cuff? Keep the arm clear through the chest turns.
+in all eleven turns. [Freeing the outer strand](evidence/2026-12-26-stream/README.md)
+opens a second interval beside the sleeve. Keep liftrim for the
+strand and drawknee as whole control. Four-way whole reads tie.
+At y640 teacher mint reaches x966. In liftrim the background
+swell ends at x944 and the rear sheet covers it from x929.
+Cross a later descent of the swell with an outward, narrower
+rear sheet. Preserve the forelock guide and the arm clearance.
+Check both mint and pale gaps, including where the upper rim
+leaves the right edge. Stop changing just the free tip.
 The whole-figure gate remains open.
 Use draw check with --ref image.jpg --pane 1024 outside
 the isolated build for likeness reviews. A draft-only read can test legibility but not likeness.
