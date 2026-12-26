@@ -1,0 +1,18 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -622,2 +622,7 @@
+     end = (toe[0],hip[1]+1.68*rise)
++    # Under the far knee the blue current curls back on itself.
++    # Follow the knee spacing into a narrow lip at the incoming bank.
++    toe_in = (far[0]*.08,start[1]+.12*rise)
++    shelf = (far[0],far[1]+.12*rise)
++    deep = (knee[0],bottom)
+     bank = (arc(start,reach(start,.64,-.52),reach(throat,-.45,0),throat)
+@@ -625,3 +630,6 @@
+             +arc(peak,reach(peak,.34,0),reach(end,-.92,-1.87),end)
+-            +(end,(end[0],bottom),(start[0],bottom)))
++            +(end,(end[0],bottom))
++            +arc(deep,reach(deep,-.52,-.58),reach(shelf,.28,.12),shelf)
++            +arc(shelf,reach(shelf,-.22,-.08),reach(toe_in,.12,.13),toe_in)
++            +arc(toe_in,reach(toe_in,-.08,-.04),reach(start,.08,.01),start))
+     layers.append(layer("A-field-bank",bank,"#4ca6ae"))

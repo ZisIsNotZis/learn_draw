@@ -1066,11 +1066,13 @@ wider arch carries both lid returns. Veillash keeps the old curl
 (A4 B3.5 C4.5 D3.5 E4 F4.5). Tuckcurl releases it only by the eye
 (A4 B4.5 C4.5 D3 E4 F3.5). Neither clears the gate. Pause face
 changes. All four whole readers prioritise pose and lap. The palm
-interrupts the selvedge, yet three miss the crossing. At the left
-margin the blue bank fills a gap between the upper return and the
-skirt. It continues below the frame at x25 where the teacher blue
-ends by y753. Test the bank's lower return separately from where
-the far cream fold enters the frame. Keep the hand and hip fixed.
+interrupts the selvedge, yet three miss the crossing. [Separate the background turn from the far fold](evidence/2026-12-26-bank/README.md).
+Returning the blue bank shortens its run at x60 from 106 rows to 33
+(teacher 26). Both local readers include the return alone among
+their first choices. Spreading the far knee adds no consistent benefit.
+Keep lipbank as a study control. Identify the pale cloth turns at the
+lower left and trace where the reverse and facing exchange visibility
+under the ribbon before changing the far support again.
 The whole-figure gate remains open.
 Use draw check with --ref image.jpg --pane 1024 outside
 the isolated build for likeness reviews. A draft-only read can test legibility but not likeness.

@@ -9,6 +9,8 @@ py=$PWD/.venv/bin/python
 export CHROME_HEADLESS_SHELL=$(echo ~/.cache/ms-playwright/chromium-*/chrome-linux*/chrome)
 mkdir -p "$1"
 x=$(realpath "$1")/$2
+bankstudy=
+case $2 in lipbank|widefold|widebank) bankstudy=$2; set -- "$1" veillash ;; esac
 tuckcurl=
 if [[ $2 == tuckcurl ]]; then tuckcurl=1; set -- "$1" turnlash; fi
 lashstudy=
@@ -128,6 +130,8 @@ case $temple in archbone|earspace) patch -p1 -d "$x" <docs/evidence/2026-12-26-t
 case $temple in earcurl|earspace) patch -p1 -d "$x" <docs/evidence/2026-12-26-temple/earcurl.patch ;; esac
 if [[ -n $lashstudy ]]; then patch -p1 -d "$x" <docs/evidence/2026-12-26-temple/turnlash.patch; fi
 if [[ -n $tuckcurl ]]; then patch -p1 -d "$x" <docs/evidence/2026-12-26-temple/tuckcurl.patch; fi
+case $bankstudy in lipbank|widebank) patch -p1 -d "$x" <docs/evidence/2026-12-26-bank/lipbank.patch ;; esac
+case $bankstudy in widefold|widebank) patch -p1 -d "$x" <docs/evidence/2026-12-26-bank/widefold.patch ;; esac
 if [[ $glint == twolights ]]; then
   patch -p1 -d "$x" <docs/evidence/2026-12-26-glint/twolights.patch
 elif [[ -n $glint ]]; then

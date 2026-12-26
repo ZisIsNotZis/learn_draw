@@ -1,0 +1,10 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -1608,3 +1608,6 @@
+         support = side*(1-release**2*(3-2*release))
+-        px += support*(x-1.5*radius*math.sin(angle)-px)
++        # A longer outer sweep opens over the far knee. Ease into
++        # the extra reach so the top tangent still meets the waist fan.
++        turn_out = math.sin(angle)
++        px += support*(x-radius*turn_out*(1.5+.55*turn_out)-px)
+         py -= support*radius*(angle-1+math.cos(angle))
