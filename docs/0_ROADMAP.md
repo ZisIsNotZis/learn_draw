@@ -458,15 +458,15 @@ drawing iterations are not repaired.
 
 ## Current state
 
-26 December · R1c open. [Sling](evidence/2026-12-26-sling/README.md)
-ties drape and vault at 3.5/4/3/2.5/4/4. Reject common drift of the
-two turns. Preserve separate knee and hip supports. Keep
-[vault](evidence/2026-12-26-vault/README.md) as whole control.
-No more isolated hem or arm exposure sweeps. Rebuild the gesture
-from the head, shoulders and pelvis as one pose, with the near
-forearm terminating on a visible supporting edge. Compare whole
-action and expression before transferring finish. Keep the
-[exposed palm](evidence/2026-12-26-plant/README.md) for variants.
+26 December · R1c open. [Poise](evidence/2026-12-26-poise/README.md)
+preserves projected arm lengths with a cloth-relative wrist. Both
+readers found 46 more downcast. All three plates score 4/4/3/3.5/4.5/3.5.
+Keep 46 for transfer and [vault](evidence/2026-12-26-vault/README.md)
+as whole control. The cheek curl covers most of the hidden near lash,
+the brow locks obscure the eyebrow and the eye opening is already
+exposed. Reconstruct the curl-to-shoulder silhouette and expression
+together with readable sleeve attachments. Keep knee and hip supports
+independent. No promotion.
 
 ## Historical studies in chronological order
 

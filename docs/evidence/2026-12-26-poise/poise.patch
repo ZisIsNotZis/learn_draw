@@ -1,0 +1,72 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -441 +441,24 @@
+-LAYOUT = turn_opening(drape_collar(lean(LAYOUT,.25)))
++REST = LAYOUT
++
++
++def poise(weight):
++    """Turn away from the raised knee while bringing the chin back toward it."""
++    far,knee,hip = REST["lap_supports"]
++    # A change of balance about the seated pelvis drives the rib cage.
++    # Counterpose the upper neck so the face stays over the near thigh.
++    span = hip[0]+REST["seat_depth"]-knee[0]
++    left,right = (REST["collar_"+side][0] for side in ("left","right"))
++    excursion = weight*span/24
++    torso = lean(REST,.25+excursion/(right[0]-left[0]))
++    dx,dy = -excursion*.60,excursion*.32
++    def follow(p):
++        return p[0]+dx,p[1]+dy
++    return dict(turn_opening(drape_collar(torso)),
++                skull=follow(REST["skull"]),hat_center=follow(REST["hat_center"]),
++                bangs_anchors=tuple(map(follow,REST["bangs_anchors"])),
++                bang_depth=tuple(y+dy for y in REST["bang_depth"]),
++                head_turn=32.+3*weight,nod=9.+3*weight,eye_roll=-2.+3*max(0.,weight),
++                lid_closure=.43+.06*weight,gaze_drop=.30)
++
++
++LAYOUT = poise(1.)
+@@ -1466,0 +1490,21 @@
++def arm_chain():
++    """Solve the near elbow outside the chest, in the drawing plane."""
++    centre,r,yaw = chest()
++    shoulder = centre[0]+r*math.cos(yaw),centre[1]-r*.22*math.sin(yaw)
++    # The wrist wraps round the hanging edge. Use the same two stations
++    # that the hand uses after the skirt has been triangulated.
++    a,b = (settle(train_point(t,1.)) for t in (.5,1.))
++    wy = pelvis_back()[1]+.74*r/6
++    t = (wy-HEIGHT+a[1])/(a[1]-b[1])
++    wrist = a[0]+t*(b[0]-a[0])+.26*r/6,wy
++    upper,lower = 2.15*r,1.77*r
++    distance = math.dist(shoulder,wrist)
++    if not abs(upper-lower)<distance<upper+lower:
++        raise ValueError("wrist outside projected reach")
++    along = (upper**2-lower**2+distance**2)/(2*distance)
++    normal = math.sqrt(upper**2-along**2)
++    u,v = ((b-a)/distance for a,b in zip(shoulder,wrist))
++    elbow = (shoulder[0]+along*u+normal*v,shoulder[1]+along*v-normal*u)
++    return shoulder,elbow,wrist
++
++
+@@ -1487,0 +1532,3 @@
++        if sign>0:
++            shoulder,elbow,_ = arm_chain()
++            cuff = lerp2(shoulder,elbow,.63)
+@@ -2458 +2505 @@
+-    ex,ey = x+1.35*r, y+2.8*r
++    _,(ex,ey),target = arm_chain()
+@@ -2470,0 +2518,2 @@
++    if math.dist((wx,wy),target)>1e-7:
++        raise ValueError("cloth and wrist disagree")
+@@ -2474,2 +2523,6 @@
+-    arm = [row(x,y,.3,r,-.24), row(x+.87*r,y+1.75*r,.294,1.04*r,-.29),
+-           row(ex,ey,.286,1.14*r,-.04)]
++    # Keep each upper section normal to the sleeve axis. Ease into
++    # the forearm across the angular bisector at the elbow.
++    tilt = (x-ex)/(ey-y)
++    bend = math.tan((math.atan(tilt)+math.atan2(ex-wx,wy-ey))/2)
++    arm = [row(x,y,.3,r,tilt),row(*lerp2((x,y),(ex,ey),.54),.294,1.04*r,tilt),
++           row(ex,ey,.286,1.14*r,bend)]
+@@ -2481 +2534 @@
+-                       r*(1.14-.35*t+.13*arc),.1+.56*arc))
++                       r*(1.14-.35*t+.13*arc),bend*(1-t)+.1*t+.52*arc))
