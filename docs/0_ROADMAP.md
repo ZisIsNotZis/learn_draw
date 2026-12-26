@@ -458,6 +458,17 @@ drawing iterations are not repaired.
 
 ## Current state
 
+26 December · R1c open. [Joint field and hair study](evidence/2026-12-26-air/README.md)
+ties across four plates, D3.5. Keep liftrim as matched control. Stop serial
+fringe and field trials. Evaluate gesture through the whole chain from gaze
+to shoulder, wrist, contact and seated folds, with a separate light pass.
+Check visible digit order under pose changes before committing to a full
+comparison. Keep the original standard despite ambiguous teacher hands.
+
+## Historical studies in chronological order
+
+Directions below record decisions at the time. The current entry above supersedes them.
+
 16 December 2026 · Continue internal figure studies under the owner's delegation. The
 [seated study](../.scratch/3966-figure/README.md) reproduced from code alone, including SVG and
 PNG under CPython 3.14. A new reader still questioned the pose. The [wrist study](evidence/2026-12-16-wrist/README.md)
@@ -1096,10 +1107,7 @@ opens a second interval beside the sleeve. Keep liftrim for the
 strand and drawknee as whole control. Four-way whole reads tie.
 At y640 teacher mint reaches x966. In liftrim the background
 swell ends at x944 and the rear sheet covers it from x929.
-Cross a later descent of the swell with an outward, narrower
-rear sheet. Preserve the forelock guide and the arm clearance.
-Check both mint and pale gaps, including where the upper rim
-leaves the right edge. Stop changing just the free tip.
+The [joint test](evidence/2026-12-26-air/README.md) closes this question.
 The whole-figure gate remains open.
 Use draw check with --ref image.jpg --pane 1024 outside
 the isolated build for likeness reviews. A draft-only read can test legibility but not likeness.

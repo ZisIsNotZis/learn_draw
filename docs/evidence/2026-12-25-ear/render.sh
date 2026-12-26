@@ -9,6 +9,8 @@ py=$PWD/.venv/bin/python
 export CHROME_HEADLESS_SHELL=$(echo ~/.cache/ms-playwright/chromium-*/chrome-linux*/chrome)
 mkdir -p "$1"
 x=$(realpath "$1")/$2
+airstudy=
+case $2 in broadbank|windward|openair) airstudy=$2; set -- "$1" liftrim ;; esac
 streamstudy=
 case $2 in freerim|liftrim|earlyrim) streamstudy=$2; set -- "$1" drawknee ;; esac
 windstudy=
@@ -161,6 +163,8 @@ if [[ -n $streamstudy ]]; then
   case $streamstudy in liftrim|earlyrim) patch -p1 -d "$x" <docs/evidence/2026-12-26-stream/lift.patch ;; esac
   if [[ $streamstudy == earlyrim ]]; then sed -i "s/launch = last$/launch = last-1/" "$x/$p/source/full/figure.py"; fi
 fi
+case $airstudy in broadbank|openair) patch -p1 -d "$x" <docs/evidence/2026-12-26-air/swell.patch ;; esac
+case $airstudy in windward|openair) patch -p1 -d "$x" <docs/evidence/2026-12-26-air/swing.patch ;; esac
 if [[ $glint == twolights ]]; then
   patch -p1 -d "$x" <docs/evidence/2026-12-26-glint/twolights.patch
 elif [[ -n $glint ]]; then

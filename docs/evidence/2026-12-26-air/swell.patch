@@ -1,0 +1,9 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -589,3 +589,5 @@
+              +arc(low,reach(low,.35,0),reach(top,-.35,0),top)
+-             +arc(top,reach(top,.41,0),reach(toe,-.52,-1.88),toe)
++             # The swell carries farther right before descending to
++             # the same foot. Retain its horizontal crest tangent.
++             +arc(top,reach(top,.41,0),reach(toe,-.37,-1.88),toe)
+              +(toe,(toe[0],bottom),(left[0],bottom)))

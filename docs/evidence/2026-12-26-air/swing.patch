@@ -1,0 +1,14 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -1130,2 +1130,11 @@
+             banks = (-1,.38,1) if shaded else (-1,1)
++            # The rear sheet swings away from the arm and turns
++            # edge-on at the cuff. Project its breadth about the
++            # outer rail, then open it below the fast turn.
++            if label == "fall-right" and t>.55:
++                gust = min(1.,(t-.55)/.25)
++                x += .47*radius*gust**2*(3-2*gust)
++                phase = (t-.55)/.45
++                breadth = 1-.68*math.sin(math.pi*phase)**2
++                banks = tuple(-1+(k+1)*breadth for k in banks)
+             if label == "underlock" and t < .5:

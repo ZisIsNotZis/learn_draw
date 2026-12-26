@@ -173,3 +173,22 @@ How to run the instrument, and its reference values, belong to `9_IMPLEMENTATION
 **Never** tune a drawing to raise a rubric number or the similarity score. The rubric is a *reading*,
 like the pixel metrics, and invariant 4 applies in full: a drawing changed to move a score, rather than
 for a stated drawing reason, is the same regression one level up (`P25`).
+
+## Owner's acceptance standard · 26 December 2026
+
+Deliver teachable drawing skill through reproducible finished work. Recognise the sitter,
+expression, pose and framing at native scale. Require all six portrait axes at four or above
+and both primary criticisms confined to craft before asking the owner. Preserve the best.
+Demonstrate closed-reference reconstruction, a clothed upper body acting on a prop with
+credible fingers, meaningful variations and hard controls, identity and responsive cloth
+and hair across poses, and a justified two-view composition. Protect author permissions
+and sealed briefs. A finite frozen set must show unseen imitation, substantial transformation
+or transfer, independent composition from a short unfamiliar intent and a complete work
+with Starry Night-level light, rhythm and space. Reuse accepted evidence.
+
+For each work verify gesture and structure, contact and depth, completeness of visible
+objects and artistic unity independently. Focal hierarchy, emotion, line, colour, rhythm,
+space and detail must carry the intent. Core excellence and no serious weakness elsewhere
+are both required. Include rebuildable sources, reusable methods and limits. The owner's
+judgement of the works and transfer decides acceptance. Exhaustion of a route calls for a
+different route. Stop short only on evidence of fundamental infeasibility within scope.

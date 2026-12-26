@@ -90,8 +90,8 @@ must not override the spatial architecture or the milestone gates.
    replay of a previous result is **not** a second opinion: the review is dispatched again, and the
    log says so.
 4. **Agreement rule.** Axes differing by ≥2 between the two reviewers are **contested**, and a
-   contested axis can pass or fail no milestone until it is settled — by measurement or by a third
-   review. Axes differing by ≤1 are recorded as the mean and stand.
+   contested axis can pass or fail no milestone until it is settled by location verification and a fresh third
+   review (median of three). Axes differing by ≤1 are recorded as the mean and stand.
 5. The vector is recorded in the exercise's log together with the bundle it was scored from.
 
 ## What a reviewer is given
@@ -170,3 +170,14 @@ whether a dispatch can do anything at all.
 - **The run that carries a repair neither awards the art verdict itself nor lowers a threshold to
   make the repair pass.** A defect with no honest mechanical signature is reported upward as a
   contract problem, not met with a weakened test.
+
+## Integrated review cycle
+
+Collect all reads and recompute anchors from item observations with
+`scripts/portrait_scores.py` before interpreting a round. Keep raw discrepancies.
+Compare failures, controls, cost and historical counterexamples across the whole work.
+Choose distinct hypotheses and their discriminating predictions. Reserve cheap probes
+for consequential uncertainty. Resolve known high-value issues together or explain
+deferral with evidence. Check geometry, slices, smoke builds and evidence collection
+before formal work. Finish the planned batch before intervening. Preserve adverse
+results and update the roadmap and offline dashboard with each delivery.
