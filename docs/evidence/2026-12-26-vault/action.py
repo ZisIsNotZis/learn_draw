@@ -35,7 +35,7 @@ def inspect():
     assert not any(crosses(e,g) for e in edges(shade) for g in edges(face))
     for name in ('A-brow-shade','A-hair-bangs'):
         assert not any(crosses(e,g) for e,g in combinations(edges(parts[name].outline),2)),name
-    down = f.LAYOUT['gaze_drop']
+    down = min(.22, f.LAYOUT["gaze_drop"])
     open_lid = f.LAYOUT['lid_closure']
     base, lower, turn, joint = (snapshot(a,b) for a,b in
                                 product((open_lid,.52),(down,.30)))

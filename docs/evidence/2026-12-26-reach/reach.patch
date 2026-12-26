@@ -1,0 +1,82 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -394 +394 @@
+-    lid_closure=.33, gaze_drop=.22,
++    lid_closure=.49, gaze_drop=.30,
+@@ -1486,0 +1487,6 @@
++        if sign<0:
++            # Reach away from the turning rib cage. The far shoulder
++            # lifts, foreshortening the puff as the elbow moves forward.
++            angle += .25*math.sin(yaw)
++            c,s = math.cos(angle),math.sin(angle)
++            length *= math.cos(.8*yaw)
+@@ -1495,0 +1502,4 @@
++        else:
++            # The turned band wraps a narrower upper arm. Keep enough
++            # fabric above it for a puff as the sleeve foreshortens.
++            spec.update(cuff_radius=.15*r,band_depth=.22*r,fullness=.19*r)
+@@ -1723,0 +1734,3 @@
++ELBOW_EASE = .06  # Share of the waist-to-knee rise released under the elbow.
++
++
+@@ -1737,0 +1751,9 @@
++    # Fabric drops below the reaching elbow as it leaves the belt.
++    # Advect all layers together, pinning the knee and the waist seam.
++    anchor = belt(0,.58)
++    knee = LAYOUT["lap_supports"][1]
++    travel = (anchor[0]-x)/(anchor[0]-knee[0])
++    rise = (HEIGHT-y-anchor[1])/(knee[1]-anchor[1])
++    if 0<travel<1 and 0<rise<1:
++        bias = 6.75*travel*(1-travel)**2
++        y -= ELBOW_EASE*(knee[1]-anchor[1])*bias*math.sin(math.pi*rise)**2
+@@ -2418 +2440 @@
+-        surface = BentArm if name=="A-arm" else SheetPart
++        surface = BentArm if name in ("A-arm","A-far-arm") else SheetPart
+@@ -2421 +2443 @@
+-        tone = SKIN if name == "A-far-arm" else "#d9dfcd"
++        tone = "#d9dfcd"
+@@ -2431,6 +2453,22 @@
+-    # Start on the far shoulder depth behind the projecting cuff.
+-    # The forearm recedes from that rotating support to the resting wrist.
+-    shoulder_z = parts["A-left-sleeve"].frame.z0
+-    flesh("A-far-arm", "far arm descending from its sleeve behind the skirt",
+-          [row(x-2.5*r*t,y+15*r*t,shoulder_z*(1-t)+.186*t,r*(1-.31*t),.16)
+-           for t in (i/12 for i in range(13))])
++    # The near knee supports the cloth in front of the reaching arm.
++    # The wrist aims between the knee and the far end of the belt.
++    # Keep the elbow outboard of the blouse and let the forearm
++    # turn into the lap behind the rising cloth.
++    _,knee,_ = LAYOUT["lap_supports"]
++    waist = belt(0,.58)
++    upper = parts["A-left-sleeve"].frame
++    ex = x + .48*r*math.cos(math.radians(upper.axis_angle_deg))
++    ey = y + 2.8*r
++    wx,wy = lerp2(knee,waist,.55)[0],knee[1]
++    slope = (ex-wx)/(wy-ey)
++    far = [row(x,y,upper.z0,r,.39),
++           row(*lerp2((x,y),(ex,ey),.55),.254,1.06*r,.16),
++           row(ex,ey,.243,r,.10)]
++    for i in range(1,11):
++        t = i/10
++        u,v = lerp2((ex,ey),(wx,wy),t)
++        # A slight outward swell at the elbow, tapering into the wrist.
++        fullness = math.sin(math.pi*t)
++        far.append(row(u+.28*r*fullness,v,.243-.057*t,
++                       r*(1-.37*t+.10*fullness),.1+(slope-.1)*t))
++    flesh("A-far-arm","shaded far elbow turning in behind the knee",far)
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/ribbon.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/ribbon.py
+@@ -104,3 +104,10 @@
+-        # Catch the wind at the throat, then let the free end hang.
+-        x -= REACH*(u*u + 1.85*u*u*(1-u) - .32*u**4)
+-        y += 3*PINCH*u**3
++        # Wind catches the falling strip above the cuff. A smooth
++        # surge pushes the cloth sideways before the end turns down.
++        drift = u*u*(3-2*u)
++        x = -PINCH/2 - REACH*(1.69*drift + .22*math.sin(math.pi*u)**2)
++        y += PINCH*(4*u**3-.75*math.sin(math.pi*u)**2)
++        # The broad blue reverse faces us below the fold. Rotate
++        # its end with gravity so the inner corner hangs lower.
++        width = math.hypot(dx,dy)*(1+.18*math.sin(math.pi*u)**2)
++        tilt = .15 + .54*math.sin(math.pi*u) + .28*u
++        dx,dy = width*math.cos(tilt),width*math.sin(tilt)

@@ -458,14 +458,13 @@ drawing iterations are not repaired.
 
 ## Current state
 
-26 December · R1c open. [Vault](evidence/2026-12-26-vault/README.md)
-separates gaze from eyelid motion. Keep the earlier downcast expression
-from [gesture](evidence/2026-12-26-gesture/README.md) as control. Both
-score D2.5 F3 in the same panel. Three body readers miss the far arm.
-Bow conceals most of the far sleeve while the lap conceals the lower
-forearm. Reconstruct their common gesture through shoulder, cuff, wrist
-and knee with ribbon and cloth responding together. Preserve the near
-grip, the two independent eye actions and a complete mid-frame.
+26 December · R1c open. [Reach](evidence/2026-12-26-reach/README.md)
+exposes more far sleeve, cuff and forearm but still interrupts the arm
+at the ribbon. D3. Both readers credit fingers at the hanging blouse
+panels. Keep [vault](evidence/2026-12-26-vault/README.md) as control.
+Preserve the articulated far elbow as a study. Reassess material grouping
+from blouse to belt to seated folds and the visible hand turning round
+the skirt. Require both spontaneous gesture recognition and whole review.
 
 ## Historical studies in chronological order
 
