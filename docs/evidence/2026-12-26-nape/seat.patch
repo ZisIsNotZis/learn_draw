@@ -1,0 +1,7 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -453 +453,3 @@
+-    dx,dy = -excursion*.60,excursion*.32
++    # Let the ear follow the raised nape while pitch carries the
++    # chin down. Keep the brim and fringe in the same skull frame.
++    dx,dy = excursion*.32,-excursion*.08

@@ -458,16 +458,15 @@ drawing iterations are not repaired.
 
 ## Current state
 
-26 December · R1c open. [Rake](evidence/2026-12-26-rake/README.md)
-94 opens the far shoulder over the unchanged lap. Marginal pose
-preference only. 65, 94 and 32 tie 4/5/4/4/4/2.5. Both readers
-traced the far arm to shirt fabric. Keep 94 for shoulder studies and
-[vault](evidence/2026-12-26-vault/README.md) as whole control.
-Nose, mouth and chin project left and low together. Test a common
-facial frame relative to neck and hat with the eye construction held
-fixed, then distinguish lash and temple framing from head placement.
-Check the seated gesture and both arm endpoints independently.
-No promotion.
+26 December · R1c open. [Nape](evidence/2026-12-26-nape/README.md)
+26 carries the head up with the shoulder. Lower-face landmarks move
+together but the far eye drifts right. 79 adds a stronger lash and
+reads more alert to one reader. Both tie 58 at 4/4.5/4.5/2.5/5/3.
+Keep 58 (rake 94) for expression and vault as whole control.
+Widening the orbits breaks far-lash containment. Test a smaller yaw
+and reversed roll about a neck support, checking the nose, far temple
+and shared gaze. Preserve the loaded lap, separate the ribbon from
+the far cuff and verify both arm endpoints. No promotion.
 
 ## Historical studies in chronological order
 

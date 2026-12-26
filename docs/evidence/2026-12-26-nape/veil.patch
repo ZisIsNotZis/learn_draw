@@ -1,0 +1,91 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -905 +905 @@
+-                 for down,forward in ((.35,.98),(.39,1.),(.41,1.03)))
++                 for down,forward in ((.33,.97),(.39,1.),(.42,1.035)))
+@@ -1070 +1070,2 @@
+-            width = .08 + .29*math.sin(math.pi*.79*t)
++            # Fine nasal root, weighted outer third and a crisp tip.
++            width = .062 + .34*math.sin(math.pi*.71*t)**1.85
+@@ -1081,0 +1083,7 @@
++        # Paired lash flicks grow from the outer ridge, leaving the
++        # return at a shallower angle toward the temple.
++        for index,scale in ((16,.11),(19,.125)):
++            root = ridge[index]
++            end = Point(root.u+outward*rx*scale,root.v+ry*scale*.52)
++            lines.append((f"A-lash-flick-{side}-{index}","A-lash-"+side,
++                          "hair_edge",flat_mark((root,end),.38),EYE_DARK))
+@@ -1084,3 +1092,3 @@
+-        # A fine tuft just outside the iris and a second shorter
+-        # touch toward the cheek. Both grow from the real lower rim.
+-        for station, size in ((5,.11),(7,.065)):
++        # Three diminishing tufts outside the iris reach toward the
++        # cheek. All grow from the real lower rim.
++        for station, size in ((5,.13),(7,.089),(9,.052)):
+@@ -1113 +1121 @@
+-                              .35, ellipse(*mouth, .06*r*math.cos(yaw), .009*r, 10+math.degrees(roll)), fill="#674247")
++                              .35, ellipse(*mouth, .073*r*math.cos(yaw), .011*r, 10+math.degrees(roll)), fill="#674247")
+@@ -1157 +1165 @@
+-def hair_parts(opening,cuff):
++def hair_parts(opening,cuff,outer_lash):
+@@ -1311 +1319 @@
+-              (-.54,-.48),(-.14,-.29))), .151*radius, LASH_Z+BROW_STEP, count=36)
++              (-.59,-.49),(-.24,-.35))), .11*radius, LASH_Z+BROW_STEP, count=36)
+@@ -1315 +1323 @@
+-              (-.08,-.48),(.22,-.20))), .054*radius, LASH_Z+2*BROW_STEP, count=36)
++              (-.04,-.53),(.26,-.26))), .038*radius, LASH_Z+2*BROW_STEP, count=36)
+@@ -1320,2 +1328,2 @@
+-         (root, skull_point(.64,-1.18,.80), above_eye(-.23,-.68),
+-          above_eye(.28,-.39)), .18*radius, LASH_Z+3*BROW_STEP, count=36)
++         (root, skull_point(.64,-1.18,.80), above_eye(-.14,-.76),
++          above_eye(.35,-.45)), .14*radius, LASH_Z+3*BROW_STEP, count=36)
+@@ -1324 +1332 @@
+-    # Keep this continuous temple fan in front of the whole eye, including the lid.
++    # Narrow the temple fan as it falls beside the foreshortened eye.
+@@ -1327 +1335 @@
+-                from_temple(.02,1.89)), .20*radius, LASH_Z+BROW_STEP, True)
++                from_temple(.02,1.89)), .152*radius, LASH_Z+BROW_STEP, True)
+@@ -1419,0 +1428,8 @@
++    # The root falls behind the outer canthus in projection before
++    # the first cheek turn. Use a smooth approach and return to the
++    # cheek, preserving the jaw-side recoil as the head nods.
++    level = (HEIGHT-outer_lash.v-root[1])/(end[1]-root[1])
++    release_at = (level+.67)/2
++    guide = outer_lash.u+.062*radius
++    def ease(t):
++        return t*t*(3-2*t)
+@@ -1423 +1439 @@
+-        release = max(0.,(t-.41)/.59)
++        release = max(0.,(t-release_at)/(1-release_at))
+@@ -1426,2 +1442,3 @@
+-        x = lerp2(root,cheek,.8*math.sin(math.pi*t))[0]
+-        x += .10*radius*math.sin(math.pi*t)
++        arrival = ease(min(1.,t/level))
++        x = root[0]+(guide-root[0])*arrival
++        x += (cheek[0]-guide)*ease(max(0.,min(1.,(t-level)/(.68-level))))
+@@ -1429 +1446 @@
+-        swing = radius*(.21-.09*release)
++        swing = radius*(.18-.092*release)
+@@ -1431 +1448 @@
+-        weight = min(1.,release*3)
++        weight = min(1.,release*3.6)
+@@ -1443 +1460,3 @@
+-        half = radius*(.016+.14*(1-t))
++        # Roll edge-on opposite the eye and re-open below the temple.
++        twist = math.exp(-((t-level)/.17)**2)
++        half = radius*(.005+.144*(1-t))*(1-.36*twist)
+@@ -2685 +2704,2 @@
+-    hair, hair_marks = hair_parts(headwear["A-hat-brim-under"].grid[0],parts["A-right-cuff"])
++    hair, hair_marks = hair_parts(headwear["A-hat-brim-under"].grid[0],parts["A-right-cuff"],
++                                 parts["A-lash-right"].outline[25])
+@@ -2694,0 +2715,6 @@
++    # Release each lash to a point as it leaves its lid.
++    for key,owner,weight,points,_ in lash_marks:
++        if key.startswith(("A-lash-flick-","A-cheek-lash-")):
++            a,b = points
++            scale = LINE_POLICY[weight][1]/(2*math.dist(a[:2],b[:2]))
++            pressure[key] = (((a[1]-b[1])*scale,(b[0]-a[0])*scale),(0.,0.))
+@@ -2701 +2727,2 @@
+-    for key in ("A-hair-wisp", "A-hair-loop","A-hair-brow-fan","A-hair-brow-fine"):
++    for key in ("A-hair-wisp", "A-hair-loop","A-hair-brow-fan","A-hair-brow-fine",
++                "A-hair-lock-right","A-hair-brow-sweep"):
