@@ -458,15 +458,13 @@ drawing iterations are not repaired.
 
 ## Current state
 
-26 December · R1c open. [Flow](evidence/2026-12-26-flow/README.md)
-93 keeps the same grip through nine hip offsets with a fuller elbow
-and parted locks. 4/5/5/4/4.5/3 after D adjudication. Two spontaneous
-reads saw a hanging arm. Neither saw the grip. Keep 93 as contact
-study and vault as whole control. Address the compressed lap through
-the folded facing and the material course of its binding together.
-At y780 the return hides the hip stripe while no stripe passes under
-the knee interval. Check the whole seated gesture, folds, face and
-grip together. No promotion.
+26 December · R1c open. [Facing](evidence/2026-12-26-facing/README.md)
+82 restores both dark turns but reads as floating. 4/4.5/4/3/4/2.5.
+No reliable whole gain. Retain vault as whole control, flow 93
+for contact and 82 for the binding. Recompose the shoulder, waist
+and raised knee as one seated diagonal with weight on the hip.
+Keep the grip chain attached. Check spontaneous seat and action,
+far arm, face, locks and whole composition together. No promotion.
 
 ## Historical studies in chronological order
 

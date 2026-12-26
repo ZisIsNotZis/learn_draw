@@ -1,0 +1,21 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -1946,0 +1947,10 @@
++    # Let the apron drop down the front of the raised knee before
++    # fanning toward the hip. Carry the facing through the same bend.
++    # The upper gathering and the side seam remain on their supports.
++    span = near[0]-far[0]
++    fall = max(0.,min(1.,(HEIGHT-y-near[1])/(.24*span)))
++    offset = abs(x-near[0])/span
++    runout = .29 if x<near[0] else .19
++    release = min(1.,max(0.,(offset-.13)/runout))
++    arch = 1-release**2*(3-2*release)
++    x -= .14*span*fall**2*(3-2*fall)*arch
+@@ -2102 +2112,3 @@
+-        curl = rise*rise*math.exp(-along*along*2)
++        # Roll the crown further toward the shin and ease out
++        # above the knee rather than pinching the free lip.
++        curl = rise*rise*math.exp(-along*along*1.6)
+@@ -2120 +2132 @@
+-        return x-.075*span*curl,y+.16*span*curl,z+.05*rise*math.exp(-along*along)
++        return x-.12*span*curl,y+.116*span*curl,z+.05*rise*math.exp(-along*along)

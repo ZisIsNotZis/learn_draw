@@ -1,0 +1,104 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -2003,0 +2004,14 @@
++def divide_dye(poly,level):
++    low,high = [],[]
++    for (a,u),(b,v) in zip(poly,poly[1:]+poly[:1]):
++        if u<=level: low.append((a,u))
++        if u>=level: high.append((a,u))
++        if min(u,v)<level<max(u,v):
++            left,right = (a,b) if u<v else (b,a)
++            t = (level-min(u,v))/abs(v-u)
++            knot = tuple(x+(y-x)*t for x,y in zip(left,right))
++            low.append((knot,level))
++            high.append((knot,level))
++    return low,high
++
++
+@@ -2005 +2019,20 @@
+-    """Carry a stripe on the seated leaf between the seam allowance and the turn."""
++    """Carry the stripe over the turn and onto the free lip."""
++    def material_faces(self):
++        cols = len(self.grid[0])-1
++        stride = 2*cols
++        low = round(APRON_LOOP*cols)
++        # From the low loop to the hip, pair material rows and share
++        # its diagonal too. Reverse the winding on the returning leaf.
++        faces = super().faces()
++        from ..parts.frames import two_sided_fill
++        turn = (len(self.grid)+1)//2
++        for i in range(turn,len(self.grid)-1):
++            for j in range(low,cols):
++                a,b = self.grid[i][j:j+2]
++                c,d = self.grid[i+1][j:j+2]
++                k = i*stride+2*j
++                for idx,tri in enumerate(((a,c,b),(c,d,b))):
++                    fill = two_sided_fill(*tri,self.front_fill,self.back_fill)
++                    faces[k+idx] = (tri,fill,self.name)
++        return faces
++
+@@ -2022,15 +2055,30 @@
+-        # From the low loop to the hip, pair material rows and share
+-        # its diagonal too. Reverse the winding on the returning leaf.
+-        faces = super().faces()
+-        from ..parts.frames import two_sided_fill
+-        turn = (len(self.grid)+1)//2
+-        for i in range(turn,len(self.grid)-1):
+-            for j in range(low,cols):
+-                a,b = self.grid[i][j:j+2]
+-                c,d = self.grid[i+1][j:j+2]
+-                k = i*stride+2*j
+-                for idx,tri in enumerate(((a,c,b),(c,d,b))):
+-                    fill = two_sided_fill(*tri,self.front_fill,self.back_fill)
+-                    faces[k+idx] = (tri,fill,self.name)
+-        return [(tri,BORDER_BLUE if woven(k) else fill,name)
+-                for k,(tri,fill,name) in enumerate(faces)]
++        faces = self.material_faces()
++        # The bias climbs onto the free lip at each lifted corner.
++        # Use a steeper diagonal on the knee and let the stripe reach
++        # the edge in the hollow before it wraps the hip.
++        def course(j):
++            if j<bridge:
++                return 8.5+1.1*max(0.,knee+3-j)
++            middle = (cols+low)/2
++            phase = min(1.,max(0.,(j-low)/(middle-low)))
++            climb = phase*phase*(3-2*phase)
++            return 8.5+6.6*climb-3.1*max(0.,(j-middle)/(cols-middle))**.5
++
++        # Index by the actual triangle corners. The rising side has
++        # the opposite diagonal. Subdivision preserves its plane.
++        thread = {point:i-course(j) for i,row in enumerate(self.grid)
++                  for j,point in enumerate(row)}
++        out = []
++        for k,(tri,fill,name) in enumerate(faces):
++            i,j = divmod(k//2,cols)
++            if woven(k):
++                out.append((tri,BORDER_BLUE,name))
++            elif i<7 or bridge<=j<low:
++                out.append((tri,fill,name))
++            else:
++                above,rest = divide_dye([(p,thread[p]) for p in tri],-1.5)
++                stripe,below = divide_dye(rest,1.5)
++                for ring,dye in ((above,fill),(stripe,BORDER_BLUE),(below,fill)):
++                    for n in range(1,len(ring)-1):
++                        out.append(((ring[0][0],ring[n][0],ring[n+1][0]),dye,name))
++        return out
+@@ -2049,13 +2096,0 @@
+-        def divide(poly,level):
+-            low,high = [],[]
+-            for (a,u),(b,v) in zip(poly,poly[1:]+poly[:1]):
+-                if u<=level: low.append((a,u))
+-                if u>=level: high.append((a,u))
+-                if min(u,v)<level<max(u,v):
+-                    left,right = (a,b) if u<v else (b,a)
+-                    t = (level-min(u,v))/abs(v-u)
+-                    knot = tuple(x+(y-x)*t for x,y in zip(left,right))
+-                    low.append((knot,level))
+-                    high.append((knot,level))
+-            return low,high
+-
+@@ -2071,2 +2106,2 @@
+-            top,rest = divide(poly,-.75)
+-            stripe,bottom = divide(rest,.75)
++            top,rest = divide_dye(poly,-.75)
++            stripe,bottom = divide_dye(rest,.75)
