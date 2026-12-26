@@ -8,6 +8,9 @@ py=$PWD/.venv/bin/python
 export CHROME_HEADLESS_SHELL=$(echo ~/.cache/ms-playwright/chromium-*/chrome-linux*/chrome)
 bash "$m/stage.sh" "$1"
 z=$(realpath "$1")
+if [[ $# -eq 2 ]]; then
+    patch --fuzz=0 -p1 -d "$z" <"$2"
+fi
 (
     export PYTHONPATH="$z/$p:$z"
     "$py" -B "$m/smoke.py"

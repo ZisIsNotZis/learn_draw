@@ -1,0 +1,204 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -45,4 +45,4 @@
+ HAIR_INK = "#233c60"
+-SKIN = "#f2e3d3"
+-SKIN_SHADE = "#e3c9bd"
++SKIN = "#f5ead9"
++SKIN_SHADE = "#dfaabd"
+ CREAM = "#e2ebe0"
+@@ -54,4 +54,4 @@
+ COLLAR_BLUE = "#a8c9d7"
+-EYE_WHITE = "#fbf6ee"
+-NOSE_SHADE = "#e0b9a4"
++EYE_WHITE = "#f8f3fd"
++NOSE_SHADE = "#975f56"
+ PUPIL_GREEN = "#6f9c86"
+@@ -66,3 +66,3 @@
+ CUFF_NAVY = "#29354d"
+-EYE_DARK = "#2c2436"
++EYE_DARK = "#1e1428"
+ IRIS = "#dd7f9b"
+@@ -179,4 +179,5 @@
+         return (bridge[0]+run*math.cos(roll),bridge[1]+run*math.sin(roll)-rise*radius)
+-    # Let the centre fan fall with the lowered gaze. Retain the outer tip.
+-    tips = (brow(.18,.36),brow(1.04,.31),brow(1.38,.36),
++    # Keep the two brow crossings above the lifted lid. Their small rise is
++    # measured in head radii, while the near temple tip keeps its old fall.
++    tips = (brow(.18,.46),brow(1.04,.41),brow(1.38,.46),
+             (lerp2(apex,right,.79)[0],shallow))
+@@ -190,6 +191,8 @@
+     for i,(a,b) in enumerate(zip(tips,tips[1:])):
+-        x,y = lerp2(comb(a),comb(b),.28)
+-        # Split the swept pair close to the part so the narrow opening
+-        # widens along the fall without shifting either brow tip.
+-        roots.append((x,lerp2(part,(x,y),(.42,.14,.83)[i])[1]))
++        ca, cb = comb(a), comb(b)
++        x,y = lerp2(ca,cb,.36)
++        # The clefts sit a little higher and farther apart than the old
++        # tight comb rhythm, leaving rounded wedges of the warm temple.
++        fraction = (.43,.30,.68)[i]
++        roots.append((x,lerp2(part,(x,y),fraction)[1]))
+     # Let the broad outer blade end halfway down the fall so the moving
+@@ -201,10 +204,25 @@
+     # Its inner bank ends at the last brow tip, not at a second cleft.
++    # Walk each lock as a soft cubic, easing into a fine tip and opening
++    # back out toward the next skin notch. Sampling is uniform per curve;
++    # no hand-placed vertices or visibility cuts are introduced.
++    def lock_bank(start,end,tip_side):
++        dx,dy = end[0]-start[0],end[1]-start[1]
++        bow = .16*abs(dx)
++        if tip_side:
++            controls = (start,
++                        (start[0]+.30*dx-bow,start[1]+.28*dy),
++                        (end[0]-.12*dx-bow,end[1]-.08*dy),end)
++        else:
++            controls = (start,
++                        (start[0]+.12*dx+bow,start[1]+.08*dy),
++                        (end[0]-.30*dx+bow,end[1]-.28*dy),end)
++        return fam._bezier(*controls, 12)
++
+     for i,tip in enumerate(tips):
+-        banks = [(roots[i],comb(tip))]
++        point = comb(tip)
++        left_bank = lock_bank(roots[i],point,True)
++        lower.extend((x+drift(y),y) for x,y in left_bank[1:])
+         if i+1 < len(roots):
+-            banks.append((comb(tip),roots[i+1]))
+-        for start,end in banks:
+-            for k in range(1,15):
+-                x,y = lerp2(start,end,k/14)
+-                lower.append((x+drift(y),y))
++            right_bank = lock_bank(point,roots[i+1],False)
++            lower.extend((x+drift(y),y) for x,y in right_bank[1:])
+     # Continue the crown over the near temple. A broad bank bends
+@@ -373,2 +391,5 @@
+     eye_roll=-2.,   # lift the near orbit with the tilt of the head
++    # Independent eye actions, in local globe radii. Larger closure
++    # covers more iris. Downward gaze carries both globes together.
++    lid_closure=.33, gaze_drop=.22,
+     bangs_anchors=((552.0, 212.0), (662.0, 116.0), (812.0, 220.0), (669., 263.)),
+@@ -791,2 +812,13 @@
+                   fill=SKIN, authored=tuple((f"face_{i}", p) for i, p in enumerate((chin,far_temple,skull_top,near_cheek))))
++    # The brim shades the forehead. Carry the same cool rose as
++    # the nape over the vault. Its arc is on the face behind both
++    # sockets. Only the partings between locks admit this colour.
++    far,near = vault[4],vault[-6]
++    run = near.u-far.u
++    def shade_arc(t):
++        return Point(near.u-run*t,near.v+(far.v-near.v)*t+
++                     .09*run*math.sin(math.pi*t))
++    shade = planar("A-brow-shade","cool reflected rose under the brim",.31,
++                   vault[4:-5]+tuple(shade_arc(i/24) for i in range(1,24)),
++                   fill=SKIN_SHADE)
+     # Follow the near half of the actual jaw, from just beside the chin to
+@@ -833,3 +865,3 @@
+                    fill=HAIR_LIT)
+-    return {"A-hair-temple": under, "A-face": face, "A-near-ear": ear, "A-neck": neck,
++    return {"A-hair-temple": under, "A-face": face, "A-brow-shade": shade, "A-near-ear": ear, "A-neck": neck,
+             "A-hair-bangs": bang, **collar_out}
+@@ -960,3 +992,3 @@
+         if outward < 0:
+-            lowered = eye(focus,v+.30)
++            lowered = eye(focus,v+LAYOUT["gaze_drop"])
+             look = lowered.u-px.u,lowered.v-px.v
+@@ -1003,11 +1035,9 @@
+             u, v = -outward*math.cos(a), -math.sin(a)
+-            # Lower the raised middle while retaining the turned corners.
+-            # The odd term shifts the near lid crest toward the nose.
++            # Open from the central vault, preserving both canthi.
++            # The temporal half turns down with the near cheek. Keep
++            # this term independent of gaze and of the central lift.
+             arc = math.sin(math.pi*t)
+-            drop = .52*arc**2
++            drop = LAYOUT["lid_closure"]*arc**2
+             if outward > 0:
+-                drop = .52*arc**2 + .36*u*arc
+-            # Let both lashes settle over the iris, retaining the canthi.
+-            rest = .14*arc**2
+-            drop += rest
++                drop += .24*u*arc
+             lid.append(aperture(u, v+drop))
+@@ -1016,3 +1046,3 @@
+             ridge.append(aperture(u*(1+width*.42), v+drop-width))
+-            crease.append(aperture(u*.86, v-.49+.5*rest))
++            crease.append(aperture(u*.86, v-.49+.20*drop))
+         # Turn the last tuft under the thick outer edge.
+@@ -1028,3 +1058,19 @@
+                       flat_mark(crease[3:-3], .38), EYE_DARK))
+-        brow = tuple(eye(outward*u, -1.51+.17*u*u+.045*u) for u in (-.86,-.5,0,.5,.86))
++        # A fine tuft just outside the iris and a second shorter
++        # touch toward the cheek. Both grow from the real lower rim.
++        for station, size in ((5,.11),(7,.065)):
++            i = station if outward>0 else 36-station
++            root = opening[i]
++            end = Point(root.u+outward*rx*size,root.v-ry*size*.7)
++            lines.append((f"A-cheek-lash-{side}-{station}","A-lower-lid-"+side,
++                          "fold_edge",flat_mark((root,end),.377), EYE_DARK))
++        # The brow turns over the orbit. The arch tapers toward
++        # both temples and the bridge, with its weight near the nose.
++        def brow_point(i, side_of_arch):
++            t = i/20
++            u = 1.72*(t-.5)
++            weight = math.sin(math.pi*t)*(.045-.018*u)
++            return eye(outward*u,-1.51+.17*u*u+.045*u+side_of_arch*weight)
++        brow = tuple(brow_point(i,-1) for i in range(21))+tuple(
++            brow_point(i,1) for i in range(19,0,-1))
+         # Climb toward the forehead apex, narrowing with the skull vault.
+@@ -1235,6 +1281,7 @@
+                 cy+radius*(run*math.sin(roll)+drop*math.cos(roll)))
+-    # The fine tip lies between the lower fan and the swept lock.
++    # Raise the free ends with the arch of the open eye. The two
++    # narrow tips still overlap the lash and frame the central iris.
+     lock("brow-fan", "lower fringe crossing the inner lash",
+          tuple(above_eye(*q) for q in ((-.76,-1.27),(-.72,-.79),
+-              (-.54,-.40),(-.14,-.22))), .151*radius, LASH_Z+BROW_STEP, count=36)
++              (-.54,-.48),(-.14,-.29))), .151*radius, LASH_Z+BROW_STEP, count=36)
+     # A fine separate tip bends toward the outer bank of the iris.
+@@ -1242,3 +1289,3 @@
+          tuple(above_eye(*q) for q in ((-.41,-1.12),(-.38,-.73),
+-              (-.08,-.41),(.22,-.12))), .054*radius, LASH_Z+2*BROW_STEP, count=36)
++              (-.08,-.48),(.22,-.20))), .054*radius, LASH_Z+2*BROW_STEP, count=36)
+     # Sweep a separate layer from the turning vault across the finer
+@@ -2464,6 +2511,9 @@
+             # A shared base fans into rounded tips. No ring across a knuckle.
+-            width = (1-.2*t)*math.sqrt(1-max(0,(t-.87)/.13)**2*.99)
++            width = (1-.09*t)*math.sqrt(1-max(0,(t-.87)/.13)**2*.99)
+             # The index hooks over the fold first. The others separate
+             # from their neighbour by a fraction of one knuckle span.
+-            fan = i*math.dist(a[:2],b[:2])*.40*t*(2-t)
++            # The middle pair acts together. The index wraps first
++            # and the short finger peels away from the bundle.
++            spread = .18*i+.12*(i==3)
++            fan = spread*math.dist(a[:2],b[:2])*t*(2-t)
+             dx = r*length*t*(slope-1.43*t)+fan
+@@ -2476,2 +2526,8 @@
+               digit, sides=(0,) if i==0 else (-1,) if i==3 else (), tip=True)
++        if i in (1,2):
++            # Start on the web and release along the inner bank.
++            # Ink only the first bend. The free intervals below it
++            # belong to the actual gaps between the fingers.
++            marks.append((f"A-digit-web-{i}",f"A-finger-{i+1}","fold_edge",
++                          (digit[0][0],digit[1][0]),FOLD_INK))
+     # The thumb pad grows normal to the thenar rail, then curls back
+@@ -2483,4 +2539,4 @@
+                 y-reach*(index[0]-heel[0]), z+.01*reach)
+-    thumb = [(heel,middle[0]),(pad(.48,.18),pad(.73,.025)),
+-             (pad(.94,.09),pad(.97,.035))]
++    thumb = [(heel,middle[0]),(pad(.48,.235),pad(.73,.045)),
++             (pad(.90,.14),pad(.96,.058))]
+     # Round the thumb around the cloth. Both banks leave their
+@@ -2571,2 +2627,8 @@
+     pressure = {}
++    # Lift the pen as the two web accents leave the palm.
++    for key,owner,weight,points,_ in arm_marks:
++        if key.startswith("A-digit-web-"):
++            a,b = points
++            scale = LINE_POLICY[weight][1]/(2*math.dist(a[:2],b[:2]))
++            pressure[key] = (((a[1]-b[1])*scale,(b[0]-a[0])*scale),(0.,0.))
+     for key in ("A-hair-wisp", "A-hair-loop","A-hair-brow-fan","A-hair-brow-fine"):
+@@ -2599,3 +2661,3 @@
+     "hair-curl": (["A-hair-curl-left"], "the curl the shorter fall ends in"),
+-    "face": (["A-face"], "the face field"),
++    "face": (["A-face","A-brow-shade"], "the face field and reflected brim shadow"),
+     "neck": (["A-neck"], "one neck from the near jaw to the placket"),

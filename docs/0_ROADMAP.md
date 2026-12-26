@@ -458,16 +458,14 @@ drawing iterations are not repaired.
 
 ## Current state
 
-26 December · R1c open. [Gesture](evidence/2026-12-26-gesture/README.md)
-combines gaze, fringe, hip grip, garment tension and foreground light.
-C3.5 and D3. The grip survives nine hip positions with steadier overlap
-than thenar. Whole pairs still tie or favour liftrim. Use the new source
-overlay for further construction and keep liftrim for matched comparisons.
-The [joint hair study](evidence/2026-12-26-air/README.md) ruled out adopting
-the displaced outer lock. Both eyes need an alert opening independent
-of gaze direction. Test that distinction within a coherent redesign of
-eye, hair framing and action readability. Preserve intentional wrapping
-of fingers and light across the lap. Require visible whole benefit.
+26 December · R1c open. [Vault](evidence/2026-12-26-vault/README.md)
+separates gaze from eyelid motion. Keep the earlier downcast expression
+from [gesture](evidence/2026-12-26-gesture/README.md) as control. Both
+score D2.5 F3 in the same panel. Three body readers miss the far arm.
+Bow conceals most of the far sleeve while the lap conceals the lower
+forearm. Reconstruct their common gesture through shoulder, cuff, wrist
+and knee with ribbon and cloth responding together. Preserve the near
+grip, the two independent eye actions and a complete mid-frame.
 
 ## Historical studies in chronological order
 

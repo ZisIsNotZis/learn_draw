@@ -76,8 +76,8 @@ must not override the spatial architecture or the milestone gates.
 2. **Sight is proven before the verdict counts** (the retired ledger's D18, still indexed in
    `.scratch/history/status-before-spatial-model.md`). The reviewer's first output is **three**
    checkable facts, each compared against a measurement already in the repo: the colour of the large
-   field shape left of centre and roughly where its right edge stops (mint `#7dccc1`, right edge ≈
-   x718); where the subject sits in the frame (seated, right of centre, head upper-right); and one
+   field shape left of centre and roughly where its right edge stops (mint `#7fccbf` at the sample below, inclusive right edge
+   x717); where the subject sits in the frame (seated, right of centre, head upper-right); and one
    named shape in the target's lower half (the salmon shard at ≈ x250–400, y700–950). A reviewer that
    cannot answer is not sighted, and its verdict is **void, not low** — the review is recorded as *not
    run*.
