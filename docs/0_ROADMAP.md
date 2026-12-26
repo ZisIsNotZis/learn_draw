@@ -1084,8 +1084,16 @@ tip positions together. Both whole reads tie. Keep drawknee for
 the upper arch, boundhem as control and pause facing changes.
 At y755 only the underlock remains. The rear fall tapers out by
 y742 where the teacher still has a broad fork closing at the frame.
-Distinguish its path from the breadth of the underlock below the
-cuff. Keep the upper sleeve crossing fixed in this test.
+[Opening the hair below the cuff](evidence/2026-12-26-wind/README.md)
+delays overlap from y703 in windjoin to y737 in gust. The two
+sheets still crowd each other near the cuff. Four local readers
+prefer drawknee and whole comparisons are weak. Keep drawknee.
+The apparent stray line on the lap has a stronger counterpart in
+the teacher. Preserve the light and tension line. The archived
+shoulder fork ends above y556 and leaves the lower arc identical
+in all eleven turns. Test the rear parting instead. Can its outer
+bank continue on the wind while the other turns down behind
+the cuff? Keep the arm clear through the chest turns.
 The whole-figure gate remains open.
 Use draw check with --ref image.jpg --pane 1024 outside
 the isolated build for likeness reviews. A draft-only read can test legibility but not likeness.

@@ -1,0 +1,17 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -1115,7 +1115,11 @@
+                 sail = math.sin(math.pi*phase)**2
+-                x += .48*radius*sail
++                # Carry the rear tip out on the gust, easing the drift
++                # in at the fork and out again along the falling tip.
++                drift = phase**2*(3-2*phase)
++                x += radius*(.68*sail+.28*drift)
+                 y += 1.7*radius*phase**2
+-                dx += .48*radius*math.pi*math.sin(2*math.pi*phase)*4/3
++                dx += radius*(.68*math.pi*math.sin(2*math.pi*phase)
++                             +.28*6*phase*(1-phase))*4/3
+                 dy += 3.4*radius*phase*4/3
+-                width += .22*radius*sail
++                width += .12*radius*sail
+             # Ease the rear sheet behind the sleeve lining after the branch.

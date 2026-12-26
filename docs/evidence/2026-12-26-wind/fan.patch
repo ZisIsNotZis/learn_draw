@@ -1,0 +1,10 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -1123,2 +1123,7 @@
+                 width *= min(1.,(1-t)*7+.02)
++                # Below the cuff the twisting ribbon opens broadside.
++                # Keep the waist and tip, spreading along the local normal.
++                if t>.5:
++                    spread = math.sin(2*math.pi*(t-.5))**2
++                    width *= 1+1.65*spread
+             if label == "fall-left":
