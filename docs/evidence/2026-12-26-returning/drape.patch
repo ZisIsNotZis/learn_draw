@@ -1,0 +1,40 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -1579 +1579,3 @@
+-            cuff = lerp2((x,y),waist,.58)
++            # The far elbow opens beyond the waist before the arm
++            # returns to the lap. Shorten the projected humerus.
++            cuff = lerp2((x,y),(waist[0]-.23*r,waist[1]),.55)
+@@ -2561 +2563 @@
+-        surface = BentArm if name=="A-arm" else SheetPart
++        surface = BentArm if name in ("A-arm", "A-far-arm") else SheetPart
+@@ -2564 +2566,3 @@
+-        tone = SKIN if name == "A-far-arm" else "#d9dfcd"
++        # Both arms fall under the same cool bounce. On the far
++        # side the upper arm stays in the shadow of the sleeve.
++        tone = "#d9dfcd"
+@@ -2578 +2582 @@
+-          [row(x-2.5*r*t,y+15*r*t,shoulder_z*(1-t)+.186*t,r*(1-.31*t),.16)
++          [row(x-1.6*r*t,y+15*r*t,shoulder_z*(1-t)+.186*t,r*(1-.31*t),.11)
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/ribbon.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/ribbon.py
+@@ -104,6 +104,13 @@
+-        # Catch the wind at the throat, then let the free end hang.
+-        x -= REACH*(u*u + 1.85*u*u*(1-u) - .32*u**4)
+-        y += 3*PINCH*u**3
+-    # Wind turns the long tail at its crest. Gravity rolls the short
+-    # one beyond its fall. Both half-turns leave the tied section fixed.
+-    for station, direction in (("lift",-1),("fall",1)):
++        # Two gusts meet at the cuff. The silk falls first, then
++        # swings across the arm and hangs below its own turnover.
++        drift = u*u*(3-2*u) + 1.6*u*u*(1-u)**2
++        x = -PINCH/2 - REACH*1.69*drift
++        y = PINCH + u*(DROP+2.1*PINCH)
++        # Roll early, presenting the broad reverse to the viewer.
++        # Ease the turn at each end to keep the notch on one face.
++        roll = min(1.,max(0.,(u-.42)/.26))
++        angle = .15+.48*u-math.pi*roll**2*(3-2*roll)
++        width = PINCH*(.64+.62*math.sin(math.pi*u)+.74*u)
++        dx,dy = width*math.cos(angle),width*math.sin(angle)
++    # The long tail rolls independently at its crest.
++    for station, direction in (("lift",-1),):

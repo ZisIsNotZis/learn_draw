@@ -458,14 +458,14 @@ drawing iterations are not repaired.
 
 ## Current state
 
-26 December · R1c open. [Masses](evidence/2026-12-26-masses/README.md)
-The cool hip turn separates the arm at five scales. Both plates
-4.5/3.5/5/2.5/4.5/3.5 after third C. No promotion. Retain vault
-as whole control, fork 89 for shoulder and seat 17 for motion.
-Trace the sleeve, distant arm, bow tails and shirt fronts together
-from their roots past the waist. Distinguish a missing overlap
-from a misplaced attachment before changing the seated silhouette.
-Require independent recognition of both arms and a whole pose gain.
+26 December · R1c open. [Returning](evidence/2026-12-26-returning/README.md)
+The far arm survives beside the turning bow. Both 4/4/5/3.5/4.5/4.5.
+Two readers passed C while tracing to the placket. No promotion.
+Keep vault as whole control, fork 89 for shoulder and seat 17 for motion.
+Check how far independent readers trace the distant arm on the teacher
+before interpreting the same error in drafts. Compare orientation of
+head, collar, shoulder line and pelvis together, including gaze direction.
+Require whole pose and expression gains before advancing.
 
 ## Historical studies in chronological order
 
