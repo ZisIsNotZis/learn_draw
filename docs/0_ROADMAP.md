@@ -458,13 +458,14 @@ drawing iterations are not repaired.
 
 ## Current state
 
-26 December · R1c open. [Drape](evidence/2026-12-26-drape/README.md)
-and [reach](evidence/2026-12-26-reach/README.md) tie at 3.5/3/3/3/4.5/4.
-All three miss the far arm. The pale folds can suggest fingers even
-in the teacher. Keep [vault](evidence/2026-12-26-vault/README.md)
-as whole control. Separate anatomy from obscuration by testing the
-same seated action with and without the bow and streamers before
-finishing. Check spontaneous recognition of arms and weight bearing.
+26 December · R1c open. [Unpin](evidence/2026-12-26-unpin/README.md)
+removes the bow, foreground light or both from
+[drape](evidence/2026-12-26-drape/README.md). Removing the bow more
+than doubles far-arm chain exposure. Neither paired reader found a
+clearer action. Keep the bow and [vault](evidence/2026-12-26-vault/README.md)
+as whole control. Study a hanging versus braced reach on one seated
+support, coupling the hidden wrist, elbow and loaded folds. Require
+unprompted action discrimination before a full finish.
 
 ## Historical studies in chronological order
 
