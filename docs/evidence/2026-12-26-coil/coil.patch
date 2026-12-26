@@ -1,0 +1,7 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -452 +452,3 @@
+-    torso = lean(REST,.25+excursion/(right[0]-left[0]))
++    # Fold forward over the front of the belt as the far knee rises.
++    # Let the sailor collar, chest and both sleeve seats turn together.
++    torso = lean(dict(REST, turn=REST["turn"]+5*weight), .25-excursion/(right[0]-left[0]))

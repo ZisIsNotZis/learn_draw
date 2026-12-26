@@ -458,15 +458,15 @@ drawing iterations are not repaired.
 
 ## Current state
 
-26 December · R1c open. [Facing](evidence/2026-12-26-facing/README.md)
-82 restores both dark turns but reads as floating. 4/4.5/4/3/4/2.5.
-No reliable whole gain. Retain vault as whole control, flow 93
-for contact and 82 for the binding. Recompose the shoulder, waist
-and raised knee as one seated diagonal with weight on the hip.
-[Flex](evidence/2026-12-26-flex/README.md) clears six projected
-thigh angles through 15° by limiting side lift to cloth slack.
-Keep the grip chain attached. Check spontaneous seat and action,
-far arm, face, locks and whole composition together. No promotion.
+26 December · R1c open. [Coil](evidence/2026-12-26-coil/README.md)
+Both knees raised advances the far train turn and lifts the belt.
+The forward shoulder still reads upright. All three 5/4.5/4.5/3.5/4.5/5
+in one panel, with a large panel effect on the unchanged control.
+Keep vault as whole control and facing 82 for binding. Retain
+[flex](evidence/2026-12-26-flex/README.md) for thigh motion.
+Separate the near knee from the far knee and belt. Recover the
+trunk diagonal and test shirt overlap, false hand, contact and
+unprompted whole gesture. No promotion.
 
 ## Historical studies in chronological order
 
