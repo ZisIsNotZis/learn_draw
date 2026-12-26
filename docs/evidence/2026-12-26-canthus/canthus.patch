@@ -1,0 +1,78 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -903 +903 @@
+-                 for down,forward in ((.35,.98),(.39,1.),(.41,1.03)))
++                 for down,forward in ((.33,.97),(.39,1.),(.42,1.035)))
+@@ -1068 +1068,2 @@
+-            width = .08 + .29*math.sin(math.pi*.79*t)
++            # Fine nasal root, weighted outer third and a crisp tip.
++            width = .058 + .245*math.sin(math.pi*.76*t)**1.6
+@@ -1079,0 +1081,7 @@
++        # Paired lash flicks grow from the outer ridge, leaving the
++        # return at a shallower angle toward the temple.
++        for index,scale in ((17,.13),(20,.19)):
++            root = ridge[index]
++            end = Point(root.u+outward*rx*scale,root.v+ry*scale*.52)
++            lines.append((f"A-lash-flick-{side}-{index}","A-lash-"+side,
++                          "hair_edge",flat_mark((root,end),.38),EYE_DARK))
+@@ -1111 +1119 @@
+-                              .35, ellipse(*mouth, .06*r*math.cos(yaw), .009*r, 10+math.degrees(roll)), fill="#674247")
++                              .35, ellipse(*mouth, .073*r*math.cos(yaw), .011*r, 10+math.degrees(roll)), fill="#674247")
+@@ -1155 +1163 @@
+-def hair_parts(opening,cuff):
++def hair_parts(opening,cuff,outer_lash):
+@@ -1309 +1317 @@
+-              (-.54,-.48),(-.14,-.29))), .151*radius, LASH_Z+BROW_STEP, count=36)
++              (-.59,-.49),(-.24,-.35))), .11*radius, LASH_Z+BROW_STEP, count=36)
+@@ -1313 +1321 @@
+-              (-.08,-.48),(.22,-.20))), .054*radius, LASH_Z+2*BROW_STEP, count=36)
++              (-.04,-.53),(.26,-.26))), .038*radius, LASH_Z+2*BROW_STEP, count=36)
+@@ -1318,2 +1326,2 @@
+-         (root, skull_point(.64,-1.18,.80), above_eye(-.23,-.68),
+-          above_eye(.28,-.39)), .18*radius, LASH_Z+3*BROW_STEP, count=36)
++         (root, skull_point(.64,-1.18,.80), above_eye(-.14,-.76),
++          above_eye(.35,-.45)), .14*radius, LASH_Z+3*BROW_STEP, count=36)
+@@ -1417,0 +1426,8 @@
++    # The root falls behind the outer canthus in projection before
++    # the first cheek turn. Use a smooth approach and return to the
++    # cheek, preserving the jaw-side recoil as the head nods.
++    level = (HEIGHT-outer_lash.v-root[1])/(end[1]-root[1])
++    release_at = (level+.67)/2
++    guide = outer_lash.u+.062*radius
++    def ease(t):
++        return t*t*(3-2*t)
+@@ -1421 +1437 @@
+-        release = max(0.,(t-.41)/.59)
++        release = max(0.,(t-release_at)/(1-release_at))
+@@ -1424,2 +1440,3 @@
+-        x = lerp2(root,cheek,.8*math.sin(math.pi*t))[0]
+-        x += .10*radius*math.sin(math.pi*t)
++        arrival = ease(min(1.,t/level))
++        x = root[0]+(guide-root[0])*arrival
++        x += (cheek[0]-guide)*ease(max(0.,min(1.,(t-level)/(.68-level))))
+@@ -1427 +1444 @@
+-        swing = radius*(.21-.09*release)
++        swing = radius*(.18-.092*release)
+@@ -1429 +1446 @@
+-        weight = min(1.,release*3)
++        weight = min(1.,release*3.6)
+@@ -1441 +1458,3 @@
+-        half = radius*(.016+.14*(1-t))
++        # Roll edge-on opposite the eye and re-open below the temple.
++        twist = math.exp(-((t-level)/.17)**2)
++        half = radius*(.005+.144*(1-t))*(1-.36*twist)
+@@ -2671 +2690,2 @@
+-    hair, hair_marks = hair_parts(headwear["A-hat-brim-under"].grid[0],parts["A-right-cuff"])
++    hair, hair_marks = hair_parts(headwear["A-hat-brim-under"].grid[0],parts["A-right-cuff"],
++                                 parts["A-lash-right"].outline[25])
+@@ -2680,0 +2701,6 @@
++    # Release each upper lash to a point as it leaves the ridge.
++    for key,owner,weight,points,_ in lash_marks:
++        if key.startswith("A-lash-flick-"):
++            a,b = points
++            scale = LINE_POLICY[weight][1]/(2*math.dist(a[:2],b[:2]))
++            pressure[key] = (((a[1]-b[1])*scale,(b[0]-a[0])*scale),(0.,0.))
+@@ -2687 +2713,2 @@
+-    for key in ("A-hair-wisp", "A-hair-loop","A-hair-brow-fan","A-hair-brow-fine"):
++    for key in ("A-hair-wisp", "A-hair-loop","A-hair-brow-fan","A-hair-brow-fine",
++                "A-hair-lock-right","A-hair-brow-sweep"):
