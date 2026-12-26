@@ -1,0 +1,10 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -868,3 +868,6 @@
+             extension = .50*span*max(0.,u)**2 if outward>0 else 0.
+-            return eye(u+extension,v)
++            # Follow the temple out and down, carrying the eyelids and
++            # lash together. The iris stays on the original globe.
++            arc = min(1.,max(0.,u))**2 if outward>0 else 0.
++            return eye(u+extension+.32*arc,v+.23*arc)
+         # Span the globe between the nasal and temporal ends of the lash.

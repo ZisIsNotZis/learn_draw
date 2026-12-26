@@ -1060,9 +1060,17 @@ and splitting it at fixed area leaves no consistent difference in
 gaze at native head scale. Both whole reads tie. Keep forklight
 unchanged. At the near outer corner the front lock already covers
 the lash tip. The teacher's dark turn extends beyond the current
-face support. Separate temple breadth and lock clearance before
-turning the canthus. Check the jaw and ear, upper cheek exposure,
-lash containment, eye-white intervals and both eyes at nine poses.
+face support. [Supporting the outer corner](evidence/2026-12-26-temple/README.md)
+shows that the new lash leaves the old face in nine poses. The
+wider arch carries both lid returns. Veillash keeps the old curl
+(A4 B3.5 C4.5 D3.5 E4 F4.5). Tuckcurl releases it only by the eye
+(A4 B4.5 C4.5 D3 E4 F3.5). Neither clears the gate. Pause face
+changes. All four whole readers prioritise pose and lap. The palm
+interrupts the selvedge, yet three miss the crossing. At the left
+margin the blue bank fills a gap between the upper return and the
+skirt. It continues below the frame at x25 where the teacher blue
+ends by y753. Test the bank's lower return separately from where
+the far cream fold enters the frame. Keep the hand and hip fixed.
 The whole-figure gate remains open.
 Use draw check with --ref image.jpg --pane 1024 outside
 the isolated build for likeness reviews. A draft-only read can test legibility but not likeness.

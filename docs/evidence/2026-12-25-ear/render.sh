@@ -9,6 +9,12 @@ py=$PWD/.venv/bin/python
 export CHROME_HEADLESS_SHELL=$(echo ~/.cache/ms-playwright/chromium-*/chrome-linux*/chrome)
 mkdir -p "$1"
 x=$(realpath "$1")/$2
+tuckcurl=
+if [[ $2 == tuckcurl ]]; then tuckcurl=1; set -- "$1" turnlash; fi
+lashstudy=
+case $2 in turnlash) lashstudy=1; set -- "$1" earspace ;; veillash) lashstudy=1; set -- "$1" archbone ;; esac
+temple=
+case $2 in archbone|earcurl|earspace) temple=$2; set -- "$1" forklight ;; esac
 glint=
 case $2 in lowlight|sidelight|lowrim|twolights) glint=$2; set -- "$1" forklight ;; esac
 forklight=
@@ -118,6 +124,10 @@ case $palmstudy in foldthumb|cuppalm) patch -p1 -d "$x" <docs/evidence/2026-12-2
 if [[ -n $thenar ]]; then patch -p1 -d "$x" <docs/evidence/2026-12-25-palm/thenar.patch; fi
 if [[ -n $softgrip ]]; then patch -p1 -d "$x" <docs/evidence/2026-12-25-palm/softgrip.patch; fi
 if [[ -n $forklight ]]; then patch -p1 -d "$x" <docs/evidence/2026-12-26-rose/forklight.patch; fi
+case $temple in archbone|earspace) patch -p1 -d "$x" <docs/evidence/2026-12-26-temple/archbone.patch ;; esac
+case $temple in earcurl|earspace) patch -p1 -d "$x" <docs/evidence/2026-12-26-temple/earcurl.patch ;; esac
+if [[ -n $lashstudy ]]; then patch -p1 -d "$x" <docs/evidence/2026-12-26-temple/turnlash.patch; fi
+if [[ -n $tuckcurl ]]; then patch -p1 -d "$x" <docs/evidence/2026-12-26-temple/tuckcurl.patch; fi
 if [[ $glint == twolights ]]; then
   patch -p1 -d "$x" <docs/evidence/2026-12-26-glint/twolights.patch
 elif [[ -n $glint ]]; then

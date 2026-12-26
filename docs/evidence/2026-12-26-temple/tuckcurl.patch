@@ -1,0 +1,14 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -1298,7 +1298,8 @@
+         x = x+(centre+swing*math.cos(3.5*math.pi*release)-x)*weight**2*(3-2*weight)
+         y = root[1]+(end[1]-root[1])*t
+-        # Carry the curl over the ear, returning to the same root
+-        # and tip with zero lateral velocity at both anchors.
+-        x += .18*radius*math.sin(math.pi*t)**2
++        # Open around the temple and settle back against the cheek
++        # by the first inward turn, keeping both endpoint tangents.
++        fold = .41+.59/3.5
++        x += .18*radius*math.sin(math.pi*min(1.,t/fold))**2
+         spine.append((x,y))
+     # Fan the horizontal root into sections normal to the falling strand.

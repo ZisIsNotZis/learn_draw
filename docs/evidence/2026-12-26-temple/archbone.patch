@@ -1,0 +1,22 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -718,2 +718,8 @@
+     chin, far_temple, skull_top, near_cheek = head_ring()
++    # The near zygomatic arch projects beyond the round skull.
++    # Keep the hair on its skull guide and carry the ear with the arch.
++    skull_side = near_cheek
++    reach = L["head_radius"]*.16
++    angle = math.radians(L["eye_roll"])
++    near_cheek = (skull_side[0]+reach*math.cos(angle),skull_side[1]+reach*math.sin(angle))
+     # The far jaw stays almost straight under the foreshortened orbit.
+@@ -726,2 +732,5 @@
+         angle = (cheek[0]+dx*(.26 if far else .33),cheek[1]+height*(.66 if far else .74))
++        # The arch dies into the original jaw angle above the throat.
++        if not far:
++            angle = (skull_side[0]+.33*(chin[0]-skull_side[0]),lerp2(skull_side,chin,.74)[1])
+         lead = (cheek[0],cheek[1]+height*.37)
+@@ -745,3 +754,3 @@
+                   ring, rows=[("silhouette", ring, "the face's outer boundary")],
+-                  fill=SKIN, authored=tuple((f"face_{i}", p) for i, p in enumerate(head_ring())))
++                  fill=SKIN, authored=tuple((f"face_{i}", p) for i, p in enumerate((chin,far_temple,skull_top,near_cheek))))
+     # Follow the near half of the actual jaw, from just beside the chin to

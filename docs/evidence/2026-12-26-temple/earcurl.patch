@@ -1,0 +1,8 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -1287,2 +1287,5 @@
+         y = root[1]+(end[1]-root[1])*t
++        # Carry the curl over the ear, returning to the same root
++        # and tip with zero lateral velocity at both anchors.
++        x += .18*radius*math.sin(math.pi*t)**2
+         spine.append((x,y))
