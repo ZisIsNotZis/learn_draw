@@ -1,0 +1,152 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -63,0 +64,4 @@
++# The lap is a separate cel group: pale mint over a blue-leaning train.
++SKIRT_APRON = "#d7e6db"
++SKIRT_TRAIN = "#274c5d"
++SKIRT_RETURN = "#a8c4d4"
+@@ -79,5 +83,5 @@
+-    "silhouette": (CONTOUR_INK, 2.4),
+-    "free_edge": (CONTOUR_INK, 1.9),
+-    "closure": (CONTOUR_INK, 1.6),
+-    "contact": (FOLD_INK, 1.35),
+-    "fold_edge": (FOLD_INK, 0.95),
++    "silhouette": (CONTOUR_INK, 1.55),
++    "free_edge": (CONTOUR_INK, 1.25),
++    "closure": (CONTOUR_INK, 1.05),
++    "contact": (FOLD_INK, 0.9),
++    "fold_edge": (FOLD_INK, 0.72),
+@@ -85,2 +89,2 @@
+-    "hair_edge": (HAIR_INK, 2.1),
+-    "hat_edge": (HAT_UNDER, 2.7),
++    "hair_edge": (HAIR_INK, 1.15),
++    "hat_edge": (HAT_UNDER, 1.7),
+@@ -1631,2 +1635,2 @@
+-    for side,start,end,sag in (("far",centre-4,centre-1,.16),
+-                               ("near",centre+2,centre+7,.38)):
++    for side,start,end,sag in (("far",centre-5,centre-1,.16),
++                               ("near",centre+2,centre+10,.38)):
+@@ -1634,0 +1639,4 @@
++        # The weight gathers beside the facing and eases towards the side seam.
++        def drop(u):
++            away = u if side=="near" else 1-u
++            return sag*math.sin(math.pi*u)*(1.25-away)
+@@ -1646 +1654 @@
+-            bx,by = belt(.02+.96*col/24,.1+sag*wave)
++            bx,by = belt(.02+.96*col/24,.1+drop(w))
+@@ -1670 +1678 @@
+-                x += toward*width*load*(.14*bank-.06*math.sin(2*math.pi*t)**4)
++                x += toward*width*load*5/(end-start)*(.14*bank-.06*math.sin(2*math.pi*t)**4)
+@@ -1673 +1681 @@
+-            _,low = belt(.02+.96*col/24,.1+sag*math.sin(math.pi*u))
++            _,low = belt(.02+.96*col/24,.1+drop(u))
+@@ -1680,4 +1688,9 @@
+-        # A thin contact separates cream cloth from its lining and the belt.
+-        rim = tuple(row[0] for row in flap.grid)+flap.grid[-1][1:]+tuple(
+-            row[-1] for row in flap.grid[-2::-1])
+-        lines.append((flap.name+"-rim",flap.name,"contact",rim,FOLD_INK))
++        # Carry ink down the opening and along the weighted hem.
++        # Leave the outside return lost against the same cream lining.
++        inside = 0 if side=="near" else -1
++        hem = flap.grid[-1][::1 if side=="near" else -1]
++        lines.append((flap.name+"-rim",flap.name,"contact",
++                      tuple(row[inside] for row in flap.grid)+hem[1:],FOLD_INK))
++        # The valley runs out diagonally between the two raised banks.
++        lines.append((flap.name+"-valley",flap.name,"fold_edge",
++                      flap.grid[4][::1 if side=="near" else -1],FOLD_INK))
+@@ -2230 +2243 @@
+-                  grid=grid,front_fill=MINT,back_fill=MINT)
++                  grid=grid,front_fill=SKIRT_APRON,back_fill=SKIRT_APRON)
+@@ -2275 +2288 @@
+-                                 train_point, "#29546a", rows, TRAIN_COLS),
++                                 train_point, SKIRT_TRAIN, rows, TRAIN_COLS),
+@@ -2278 +2291 @@
+-                                  facing, MINT, rows, 12),
++                                  facing, SKIRT_APRON, rows, 12),
+@@ -2281 +2294 @@
+-                                    inner,PALE_BLUE,run-nip,8),
++                                    inner,SKIRT_RETURN,run-nip,8),
+@@ -2283 +2296 @@
+-                                      reverse,PALE_BLUE,rows-turn_row,8),
++                                      reverse,SKIRT_RETURN,rows-turn_row,8),
+@@ -2294 +2307 @@
+-    def thread(start, end):
++    def thread(grid, start, end):
+@@ -2305 +2318 @@
+-            i,j = min(int(u),len(train)-2),min(int(v),len(train[0])-2)
++            i,j = min(int(u),len(grid)-2),min(int(v),len(grid[0])-2)
+@@ -2307,2 +2320,2 @@
+-            p,q = train[i][j:j+2]
+-            r,s = train[i+1][j:j+2]
++            p,q = grid[i][j:j+2]
++            r,s = grid[i+1][j:j+2]
+@@ -2311,0 +2325,13 @@
++    def curved_thread(grid, start, control, end, steps=16):
++        # Bow a material-space pull from its loaded support into a soft release.
++        samples = []
++        for k in range(steps+1):
++            t = k/steps
++            samples.append(tuple((1-t)**2*a+2*(1-t)*t*b+t*t*c
++                                 for a,b,c in zip(start,control,end)))
++        points = []
++        for a,b in zip(samples,samples[1:]):
++            segment = tuple(thread(grid,a,b))
++            points.extend(segment if not points else segment[1:])
++        return tuple(points)
++
+@@ -2327 +2353 @@
+-    return_ink = tint(PALE_BLUE, .24)
++    return_ink = tint(SKIRT_RETURN, .24)
+@@ -2337 +2363 @@
+-                          tuple(thread(origin,end)),valley_ink if side=="valley" else return_ink))
++                          tuple(thread(train,origin,end)),valley_ink if side=="valley" else return_ink))
+@@ -2368 +2394 @@
+-    tension = tuple(thread((turn,under),lifted))
++    tension = tuple(thread(train,(turn,under),lifted))
+@@ -2371,0 +2398,8 @@
++    apron_pulls = []
++    for label, column, stop, bow in (("knee", round(APRON_KNEE*64/2)+1, 13, 5),
++                                     ("hip", 24, 9, -4)):
++        start = (8., 2.*column)
++        end = (4.*stop-1., 2.*column)
++        control = ((start[0]+end[0])/2, start[1]+bow)
++        apron_pulls.append((f"A-skirt-pull-{label}", "A-skirt-front", "fold_edge",
++                            curved_thread(apron,start,control,end), FOLD_INK))
+@@ -2394,8 +2428 @@
+-             tension,tension_ink)] + [
+-        (f"A-skirt-pull-{j}", "A-skirt-front", "fold_edge",
+-         tuple(row[2*j] for row in apron[8:4*stop]), FOLD_INK)
+-        # Keep the pull on the first paired thread on the hip side
+-        # of the lifted station. Leave the crown itself unmarked.
+-        for j, stop in ((round(APRON_KNEE*(len(apron[-1])-1)/2)+1, 13),
+-                        (24, 9))
+-    ] + falls + [
++             tension,tension_ink)] + apron_pulls + falls + [
+@@ -2439 +2466 @@
+-    def flesh(name, intent, grid, sides=(0,-1), tip=False):
++    def flesh(name, intent, grid, sides=(0,-1), tip=False, bounce=0):
+@@ -2443 +2470,2 @@
+-        tone = "#d9dfcd"
++        # Outer digits fan away from the blue cloth into the rose return.
++        tone = ("#d9dfcd","#e3c9c3","#e5b6bc")[bounce]
+@@ -2564 +2592 @@
+-              digit, sides=(0,) if i==0 else (-1,) if i==3 else (), tip=True)
++              digit, sides=(0,) if i==0 else (-1,) if i==3 else (), tip=True, bounce=max(0,i-1))
+@@ -2665,0 +2694,17 @@
++    # Pay out ink by distance along the fabric. A new grid knot
++    # must not change pressure. Load the dark valleys more than the lips.
++    for key,owner,weight,points,_ in marks:
++        if key.endswith("-valley") or key.startswith(("A-skirt-pull-","A-skirt-valley-","A-skirt-lip-")):
++            arc = [0.]
++            for a,b in zip(points,points[1:]):
++                arc.append(arc[-1]+math.dist(a[:2],b[:2]))
++            offsets = []
++            for i,station in enumerate(arc):
++                a,b = points[max(i-1,0)],points[min(i+1,len(points)-1)]
++                t = station/arc[-1]
++                load = (1-t)*(1+2*t)
++                if key.startswith("A-skirt-valley-"):
++                    load *= 2
++                scale = load*LINE_POLICY[weight][1]/(2*math.dist(a[:2],b[:2]))
++                offsets.append(((a[1]-b[1])*scale,(b[0]-a[0])*scale))
++            pressure[key] = tuple(offsets)

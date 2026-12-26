@@ -78,7 +78,7 @@ B confirmed corresponding frame crossings but withheld the intentional
 contour bonus. Both credited fingers, including a reported hand on
 the blouse near x659–695, y660–701. These are hanging chest panels.
 The actual far arm ends no farther right than x607. The near hand
-is at x794–857, y834–897. Do not treat B5 as secure anatomical
+is at x794–857, y834–897. Do not treat B3 as secure anatomical
 recognition. One reader weakly preferred the control for gesture,
 the other noticed the extra pink but no whole improvement.
 
