@@ -15,13 +15,13 @@ def bounds(t):
 def bins(box):
     return product(*(range(int(a//24),int(b//24)+1) for a,b in box[:2]))
 
-def test():
+def test(targets=None):
     scene=f.build()
     parts=scene['parts']
     assert parts['A-skirt-front'].grid[-1]==parts['A-underskirt'].grid[0]
     buckets=defaultdict(list)
     faces=assemble_full.scene_faces(scene)
-    targets=('A-skirt-front','A-underskirt',*(t[0] for t in f.TUCKS))
+    if targets is None: targets=('A-skirt-front','A-underskirt',*(t[0] for t in f.TUCKS))
     pairs=Counter()
     for i,(tri,_,key) in enumerate(faces):
         rect=bounds(tri)
@@ -42,8 +42,9 @@ def test():
     print(dict(pairs),flush=True)
     return not pairs
 
-far,knee,(x,y)=f.LAYOUT['lap_supports']
-for dx,dy in ([(0,0)] if '--one' in sys.argv else product((0,-8,8),repeat=2)):
-    with patch.dict(f.LAYOUT,lap_supports=(far,knee,(x+dx,y+dy)),seat_depth=f.LAYOUT['seat_depth']-dx):
-        print(dx,dy,flush=True)
-        assert test()
+if __name__ == "__main__":
+    far,knee,(x,y)=f.LAYOUT['lap_supports']
+    for dx,dy in ([(0,0)] if '--one' in sys.argv else product((0,-8,8),repeat=2)):
+        with patch.dict(f.LAYOUT,lap_supports=(far,knee,(x+dx,y+dy)),seat_depth=f.LAYOUT['seat_depth']-dx):
+            print(dx,dy,flush=True)
+            assert test()

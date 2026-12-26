@@ -463,6 +463,8 @@ drawing iterations are not repaired.
 No reliable whole gain. Retain vault as whole control, flow 93
 for contact and 82 for the binding. Recompose the shoulder, waist
 and raised knee as one seated diagonal with weight on the hip.
+[Flex](evidence/2026-12-26-flex/README.md) clears six projected
+thigh angles through 15° by limiting side lift to cloth slack.
 Keep the grip chain attached. Check spontaneous seat and action,
 far arm, face, locks and whole composition together. No promotion.
 

@@ -1,0 +1,20 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -475 +475,9 @@
+-LAYOUT = poise(1.)
++def flex(layout, angle):
++    """Lift the thighs around the loaded seat, retaining projected lengths."""
++    far, knee, hip = layout["lap_supports"]
++    pivot = hip[0]+layout["seat_depth"], hip[1]
++    return dict(layout, lap_supports=(_rot(*far,*pivot,angle),
++                                      _rot(*knee,*pivot,angle),hip))
++
++
++LAYOUT = flex(poise(1.), 6.)
+@@ -1925 +1933,5 @@
+-    return (hip[1]-top)*.30*side*(27/4)*t*t*(1-t)
++    # A higher thigh takes up the slack that would otherwise let
++    # the binding climb. Keep its rise inside the remaining fall.
++    knee = LAYOUT["lap_supports"][1]
++    slack = max(0.,knee[1]-top)
++    return min((hip[1]-top)*.30,slack*.54)*side*(27/4)*t*t*(1-t)
