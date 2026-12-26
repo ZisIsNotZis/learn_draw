@@ -1049,8 +1049,17 @@ readers recognize the teacher mouth but each also reports one
 on a mouthless draft. Keep the two marks. The recurrent third
 window at (320,960) follows the projected rose light over the
 skirt. Its outer bank turns away early and its inner bank jumps
-outward. Separate the lower tangent from the last fold's spread,
-keeping the upper crossing and garment fixed.
+outward. [One light, two exits](evidence/2026-12-26-rose/README.md)
+shows that changing fall and spread preserves one interval.
+The teacher has two, joined briefly above the bottom cleft.
+Keep forklight for that crossing, roundpad as whole control.
+No reliable whole preference. A4.5 B4.5 C4 D3 E5 F4, D2/4
+adjudicated by a third read of 3. Both primary readers prioritise
+expression. Two of three find the hand unclear. Bright islands
+at both lower iris boundaries survive a stricter threshold in the
+teacher. Test upper versus lower reflected light with gaze, hair
+and apertures fixed. Check the boundary against sclera and seek
+neutral reads before drawing conclusions about expression.
 The whole-figure gate remains open.
 Use draw check with --ref image.jpg --pane 1024 outside
 the isolated build for likeness reviews. A draft-only read can test legibility but not likeness.

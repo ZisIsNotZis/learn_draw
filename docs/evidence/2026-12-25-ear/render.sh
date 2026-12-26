@@ -9,6 +9,10 @@ py=$PWD/.venv/bin/python
 export CHROME_HEADLESS_SHELL=$(echo ~/.cache/ms-playwright/chromium-*/chrome-linux*/chrome)
 mkdir -p "$1"
 x=$(realpath "$1")/$2
+forklight=
+if [[ $2 == forklight ]]; then forklight=1; set -- "$1" hipgrain; fi
+rose=
+case $2 in plunge|pinch|cascade) rose=$2; set -- "$1" hipgrain ;; esac
 softgrip=
 if [[ $2 == softgrip ]]; then softgrip=1; set -- "$1" thenar; fi
 thenar=
@@ -111,6 +115,14 @@ case $palmstudy in rollpalm|cuppalm) patch -p1 -d "$x" <docs/evidence/2026-12-25
 case $palmstudy in foldthumb|cuppalm) patch -p1 -d "$x" <docs/evidence/2026-12-25-palm/foldthumb.patch ;; esac
 if [[ -n $thenar ]]; then patch -p1 -d "$x" <docs/evidence/2026-12-25-palm/thenar.patch; fi
 if [[ -n $softgrip ]]; then patch -p1 -d "$x" <docs/evidence/2026-12-25-palm/softgrip.patch; fi
+if [[ -n $forklight ]]; then patch -p1 -d "$x" <docs/evidence/2026-12-26-rose/forklight.patch; fi
+if [[ -n $rose ]]; then
+  patch -p1 -d "$x" <docs/evidence/2026-12-26-rose/exit.patch
+  case $rose in
+    pinch) sed -i "s/fall, gather = 1., 0./fall, gather = 0., .5/" "$x/$p/source/full/figure.py" ;;
+    cascade) sed -i "s/fall, gather = 1., 0./fall, gather = 1., .5/" "$x/$p/source/full/figure.py" ;;
+  esac
+fi
 w=docs/evidence/2026-12-25-fork
 case $variant in fork|flaretip|whisper) patch -p1 -d "$x" <"$w/fork.patch" ;; esac
 case $variant in flaretip|whisper) patch -p1 -d "$x" <"$w/$variant.patch" ;; esac

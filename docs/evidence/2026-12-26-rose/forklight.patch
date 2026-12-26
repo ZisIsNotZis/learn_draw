@@ -1,0 +1,38 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -423,2 +423,4 @@
+     """Camera-plane lights cross in front of the lap, independent of the sitter."""
++    # Keep the old light axis while changing only the last pair of facets.
++    split = {}
+     def band(name,intent,curve,width,folds,palette):
+@@ -439,4 +441,21 @@
+                 bank.append((x+drift*ux-side*spread*uy,y+drift*uy+side*spread*ux))
++        if name=="A-rose-stream":
++            inside,outside = banks
++            root,crest,foot = inside[-4:-1]
++            prev,hip = outside[-6:-4]
++            # Carry the outer bank down its own tangent to a narrow rose point.
++            drop = 1.25*width
++            tip = (hip[0]+drop*(hip[0]-prev[0])/(hip[1]-prev[1]),hip[1]+drop)
++            # A single light forks. The cleft rises between the points,
++            # and the inner fold opens again towards the amber shoulder.
++            notch = (lerp2(tip,foot,.30)[0],hip[1]+.30*width)
++            toe = (notch[0]+width,tip[1])
++            valley = (root[0],notch[1]-.25*width)
++            peak = (lerp2(crest,foot,.25)[0],crest[1])
++            split[name] = inside[:-4]+[root,valley,peak,foot,toe,notch,tip]+outside[-5::-1]
++        rim = banks[0]+banks[1][::-1]
++        return dict(name=name,intent=intent,rim=round_bank(rim),axis=(a,d),stops=palette)
++
++    def round_bank(rim):
+         # Round each projected corner with a quadratic tangent to both edges.
+-        rim = banks[0]+banks[1][::-1]
+         smooth = []
+@@ -447,2 +466,2 @@
+                 smooth.append(lerp2(lerp2(left,point,u),lerp2(point,right,u),u))
+-        return dict(name=name,intent=intent,rim=smooth,axis=(a,d),stops=palette)
++        return smooth
+@@ -494,2 +513,3 @@
+     rose["axis"] = left,foot
++    rose["rim"] = round_bank(split[rose["name"]])
+     # The turquoise current cools the wrist and turns green below it,

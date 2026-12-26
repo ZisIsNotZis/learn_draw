@@ -1,0 +1,39 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -423,2 +423,4 @@
+     """Camera-plane lights cross in front of the lap, independent of the sitter."""
++    # The last valley before the broad exit locates the hinge of the light.
++    turns = {}
+     def band(name,intent,curve,width,folds,palette):
+@@ -439,2 +441,3 @@
+                 bank.append((x+drift*ux-side*spread*uy,y+drift*uy+side*spread*ux))
++        turns[name] = banks[0][-4][1]
+         # Round each projected corner with a quadratic tangent to both edges.
+@@ -494,2 +497,27 @@
+     rose["axis"] = left,foot
++    # Keep the illumination fixed in camera space while the last facet
++    # falls more steeply or folds inward about its own horizontal centre.
++    fall, gather = 1., 0.
++    hinge = turns[rose["name"]]
++    rim = rose["rim"]
++    def sections(y):
++        return sorted(x+(u-x)*(y-v)/(w-v) for (x,v),(u,w) in
++                      zip(rim,rim[1:]+rim[:1]) if min(v,w)<=y<max(v,w))
++    def exit_point(x,y):
++        if y<=hinge:
++            return x,y
++        t = min(1.,(y-hinge)/(HEIGHT-hinge))
++        span = sections(min(y,HEIGHT))
++        centre = (span[0]+span[-1])/2
++        return x-fall*(y-hinge)-gather*t*(x-centre),y
++    # Sample the bend on both banks, including its two exact break levels.
++    def bend():
++        for (x,y),(u,v) in zip(rim,rim[1:]+rim[:1]):
++            yield exit_point(x,y)
++            if max(y,v)>hinge and v!=y:
++                levels = [hinge+(HEIGHT-hinge)*i/24 for i in range(25)]
++                for h in sorted(levels,reverse=v<y):
++                    if min(y,v)<h<max(y,v):
++                        yield exit_point(x+(u-x)*(h-y)/(v-y),h)
++    rose["rim"] = list(bend())
+     # The turquoise current cools the wrist and turns green below it,
