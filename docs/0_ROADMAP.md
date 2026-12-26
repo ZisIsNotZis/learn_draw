@@ -458,15 +458,15 @@ drawing iterations are not repaired.
 
 ## Current state
 
-26 December · R1c open. [Nape](evidence/2026-12-26-nape/README.md)
-26 carries the head up with the shoulder. Lower-face landmarks move
-together but the far eye drifts right. 79 adds a stronger lash and
-reads more alert to one reader. Both tie 58 at 4/4.5/4.5/2.5/5/3.
-Keep 58 (rake 94) for expression and vault as whole control.
-Widening the orbits breaks far-lash containment. Test a smaller yaw
-and reversed roll about a neck support, checking the nose, far temple
-and shared gaze. Preserve the loaded lap, separate the ribbon from
-the far cuff and verify both arm endpoints. No promotion.
+26 December · R1c open. [Pivot](evidence/2026-12-26-pivot/README.md)
+87 turns about the collar. 31 clears the cuff but covers the puff.
+Both tie unchanged rake 94 at 4/4.5/5/4.5/4.5/4.5. Major pose and
+gesture objections remain. Neither reader identified the identical
+face pair. Do not infer progress from a new panel. Keep 87 for neck
+motion and vault as whole control. Rework lock separation over the
+brow and near cuff as a connected hair design. Check the elbow and
+forearm swell below the cuff against the cloth-relative wrist.
+Test whether the hand reads without an imaginary rod. No promotion.
 
 ## Historical studies in chronological order
 

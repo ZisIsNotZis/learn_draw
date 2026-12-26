@@ -1,0 +1,18 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/ribbon.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/ribbon.py
+@@ -104,3 +104,12 @@
+-        # Catch the wind at the throat, then let the free end hang.
+-        x -= REACH*(u*u + 1.85*u*u*(1-u) - .32*u**4)
+-        y += 3*PINCH*u**3
++        # The free tail catches the gust while it is still high.
++        # A broad arc leaves the knot vertically and runs out of
++        # sideways travel as gravity straightens the hanging end.
++        drift = 1-(1-u)**4*(1+4*u)
++        x = -PINCH/2 - REACH*1.83*drift
++        # The same gust briefly supports the strip before it falls.
++        y += PINCH*(3.6*u**3 - 1.55*math.sin(math.pi*u)**2)
++        # Turn the cut across the returning tangent, easing from the
++        # narrow throat to a wider face as the cloth unfurls.
++        width = math.hypot(dx,dy)
++        tilt = .15 + .77*math.sin(math.pi*u) + .25*u
++        dx,dy = width*math.cos(tilt),width*math.sin(tilt)

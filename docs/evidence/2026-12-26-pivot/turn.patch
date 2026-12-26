@@ -1,0 +1,19 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -453 +453,12 @@
+-    dx,dy = -excursion*.60,excursion*.32
++    # The ear follows the collar stand on a fixed neck radius.
++    # As the shoulder retreats, swing the neck toward the knee.
++    # The head turns back toward the viewer above that joint.
++    rest = lean(REST,.25)
++    def pivot(layout):
++        return lerp2(layout["collar_left"][0],layout["collar_right"][0],.5)
++    ox,oy = pivot(rest)
++    x,y = pivot(torso)
++    a,b = REST["skull"][0]-ox,REST["skull"][1]-oy
++    angle = -math.atan2(.75*excursion,math.hypot(a,b))
++    c,s = math.cos(angle),math.sin(angle)
++    dx,dy = x-ox+a*(c-1)-b*s,y-oy+a*s+b*(c-1)
+@@ -460 +471 @@
+-                head_turn=32.+3*weight,nod=9.+3*weight,eye_roll=-2.+3*max(0.,weight),
++                head_turn=32.-3*weight,nod=9.+3*weight,eye_roll=-2.,
