@@ -1,0 +1,23 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -1218,0 +1219,11 @@
++            # Past the split the rear lock catches the wind first.
++            # Open the shoulder of the bend before feeding its tip
++            # down behind the forelock. Carry the tangent with it.
++            if label == "fall-right" and t>.75:
++                u = 4*t-3
++                bow = u*u*(1-u)**2
++                x += radius*(-.04*u*u*(3-2*u)+10.5*bow)
++                y += radius*1.82*u*u
++                dx += radius*4/3*u*(1-u)*(-.24+21*(1-2*u))
++                dy += radius*4/3*3.64*u
++                width += radius*1.45*bow
+@@ -1266 +1277 @@
+-                    return (p[0]+radius*.51*opening,p[1]+radius*.28*opening,p[2])
++                    return (p[0]+radius*.24*opening,p[1]+radius*.28*opening,p[2])
+@@ -1268 +1279 @@
+-                body.append((across(.22+.47*opening),b))
++                body.append((across(.22+.26*opening),b))
+@@ -1279 +1290 @@
+-            turn = angle*.68
++            turn = angle*.79

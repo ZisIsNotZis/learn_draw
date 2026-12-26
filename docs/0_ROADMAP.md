@@ -458,13 +458,13 @@ drawing iterations are not repaired.
 
 ## Current state
 
-26 December · R1c open. [Arc](evidence/2026-12-26-arc/README.md)
-The lifted head and revised eye framing both scored D3 against
-D4 on the unchanged control. All three readers missed the
-downcast expression. Keep vault as whole control, facing 82
-for lap and seat 17 for motion. Study the pointed hair crossing
-at the cuff and the cheek-to-shoulder silhouette of the turn.
-Verify final ink, arm readability, expression and whole pose.
+26 December · R1c open. [Fork](evidence/2026-12-26-fork/README.md)
+89 carries an open fork through ink below the cuff. Both variants
+and the control scored 4/3.5/5/3.5/4/2.5. Keep vault as whole
+control, facing 82 for lap and seat 17 for motion. Study the
+sleeve cap on the rib cage with the upper hair mass. At y470
+the sleeve and front lock hide the entire main rear bank. Preserve
+cuff guidance and verify pose, bow, far arm, face and whole read.
 No promotion.
 
 ## Historical studies in chronological order

@@ -1,0 +1,10 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -1247,0 +1248,4 @@
++                # Roll the narrow cuff section broadside on the descent.
++                # The tapered free end passes in front of the rear lock.
++                if t>.5:
++                    width += radius*.97*math.sin(math.pi*(2*t-1))**2
+@@ -1380 +1384 @@
+-    first,tip = sweep(.46,2.1),sweep(3.56,5.10)
++    first,tip = sweep(1.08,2.1),sweep(2.98,6.02)
