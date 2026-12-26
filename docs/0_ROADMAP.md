@@ -1070,9 +1070,16 @@ interrupts the selvedge, yet three miss the crossing. [Separate the background t
 Returning the blue bank shortens its run at x60 from 106 rows to 33
 (teacher 26). Both local readers include the return alone among
 their first choices. Spreading the far knee adds no consistent benefit.
-Keep lipbank as a study control. Identify the pale cloth turns at the
-lower left and trace where the reverse and facing exchange visibility
-under the ribbon before changing the far support again.
+[The second return](evidence/2026-12-26-turn/README.md) leaves a pale rib
+between two cool intervals below the knee. Keep boundhem for that
+construction and lipbank as control. Local readers split and neither
+whole reader sees a clear change in pose. The hand touches the train
+on the opposite side. Pause bottom-edge changes. Between x75 and
+225 the first sustained teal rises 94 rows in the teacher and 49
+in all four drafts. Both ends map inside the existing hanging bolt.
+Test a narrower facing over the kneecap with a less pinched throat,
+holding the outer edge, train and hip in place. Check both the upper
+sweep and the survival of the lower rib before judging pose.
 The whole-figure gate remains open.
 Use draw check with --ref image.jpg --pane 1024 outside
 the isolated build for likeness reviews. A draft-only read can test legibility but not likeness.

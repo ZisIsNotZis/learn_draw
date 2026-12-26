@@ -1,0 +1,15 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -2119,2 +2119,7 @@
+     turn_row = far_row()
++    # Gather the outer return toward its own selvedge. The bolt
++    # opens sooner under load and leaves a standing pale rib.
++    def pleat_width(t):
++        return .04+.48*math.sin(math.pi*t)**1.45
++
+     def reverse(t,s):
+@@ -2122,3 +2127,3 @@
+         u = seat_turn(2*(turn_row+round(t*(rows-turn_row)))/rows)
+-        width = far_turn(u)*(.04+.77*math.sin(math.pi*t)**2)
++        width = far_turn(u)*pleat_width(t)
+         return on_lap(u,s*width,.021)

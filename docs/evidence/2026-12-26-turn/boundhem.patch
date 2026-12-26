@@ -1,0 +1,14 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -2163,2 +2163,3 @@
+     roll = parts["A-far-reverse"].grid
++    inner = parts["A-inner-return"].grid
+     train = parts["A-skirt-teal"].grid
+@@ -2245,2 +2246,7 @@
+              tuple(r[-1] for r in far),CONTOUR_INK),
++            # A contact at the rib and a lighter edge on the open turn.
++            ("A-skirt-inner-contact","A-inner-return","contact",
++             tuple(r[0] for r in inner),CONTOUR_INK),
++            ("A-skirt-inner-lip","A-inner-return","fold_edge",
++             tuple(r[-1] for r in inner),FOLD_INK),
+             ("A-skirt-far-return","A-far-reverse","contact",

@@ -1,0 +1,28 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -2131,1 +2131,15 @@
++    # The second pleat starts farther down the same bolt. Carry the
++    # grain around the tuck and fan out as the hanging cloth opens.
++    run = rows-turn_row
++    nip = round(run/3)
++    def inner(t,s):
++        step = nip+round(t*(run-nip))
++        u = seat_turn(2*(turn_row+step)/rows)
++        opening = math.sin(math.pi*t)**.7
++        outer = pleat_width(step/run)
++        rib = (1-opening)*.32+.025
++        inner_edge = outer+rib
++        width = (.94-inner_edge)*(.04+.96*opening)
++        return on_lap(u,far_turn(u)*(inner_edge+s*width),.021)
++
+     return {
+@@ -2137,2 +2151,4 @@
+         "A-underskirt": turned_band(),
++        "A-inner-return": lap_sheet("A-inner-return","blue underside of the second hem pleat",
++                                    inner,PALE_BLUE,run-nip,8),
+         "A-far-reverse": lap_sheet("A-far-reverse","cool underside of the outer hem",
+@@ -2517,3 +2533,3 @@
+     "underskirt": (["A-underskirt"], "the cool reverse under the bound edge"),
+-    "far-return": (["A-far-reverse"],"the outer hem rolling back below the far knee"),
++    "far-return": (["A-far-reverse","A-inner-return"],"the outer hem rolling back below the far knee"),
+ }

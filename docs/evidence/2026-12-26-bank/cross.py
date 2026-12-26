@@ -27,7 +27,7 @@ for dx,dy in product(range(-8,9,4),repeat=2):
             left,right,low,high,back,front,key,t=rec
             live=[p for p in live if p[1]>left]
             for _,_,lo,hi,z,w,name,q in live:
-                if not {"A-fold-cream","A-skirt-teal","A-far-reverse"}.intersection((key,name)): continue
+                if not {"A-fold-cream","A-skirt-teal","A-far-reverse","A-inner-return"}.intersection((key,name)): continue
                 if high<=lo or hi<=low or back>w or front<z: continue
                 plane=depth_plane(q)
                 if plane and intersect(t,q,plane): hits[tuple(sorted((key,name)))]+=1
