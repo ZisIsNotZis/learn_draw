@@ -1,0 +1,27 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -1511 +1511,3 @@
+-    upper,lower = 2.15*r,1.77*r
++    # The forearm comes toward the viewer as the palm turns over
++    # the edge. Its projected reach is shorter than in the open pose.
++    upper,lower = 2.17*r,1.63*r
+@@ -2550,4 +2552,7 @@
+-    arm = [row(x,y,.3,r,tilt),row(*lerp2((x,y),(ex,ey),.54),.294,1.04*r,tilt),
+-           row(ex,ey,.286,1.14*r,bend)]
+-    for i in range(1,10):
+-        t = i/10
++    # Keep the upper segment narrow as it emerges from the cuff.
++    # The flexor mass is fullest just beyond the bend, flattening
++    # towards the wrist. Turn each section with the changing tangent.
++    arm = [row(x,y,.3,r,tilt),row(*lerp2((x,y),(ex,ey),.54),.294,.97*r,tilt),
++           row(ex,ey,.286,1.08*r,bend)]
++    for i in range(1,17):
++        t = i/17
+@@ -2556,2 +2561,5 @@
+-        arm.append(row(u-.34*r*arc,v,.286+(wrist_z-.286)*(1-(1-t)**3),
+-                       r*(1.14-.35*t+.13*arc),bend*(1-t)+.1*t+.52*arc))
++        swell = 256/27*t*(1-t)**3
++        breadth = 1.08-.29*t+.225*swell+.045*arc
++        section_slope = bend*(1-t)+.1*t+.47*arc
++        arm.append(row(u-.47*r*arc**2,v,.286+(wrist_z-.286)*(1-(1-t)**3),
++                       r*breadth,section_slope))

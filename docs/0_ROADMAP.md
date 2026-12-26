@@ -458,15 +458,15 @@ drawing iterations are not repaired.
 
 ## Current state
 
-26 December · R1c open. [Pivot](evidence/2026-12-26-pivot/README.md)
-87 turns about the collar. 31 clears the cuff but covers the puff.
-Both tie unchanged rake 94 at 4/4.5/5/4.5/4.5/4.5. Major pose and
-gesture objections remain. Neither reader identified the identical
-face pair. Do not infer progress from a new panel. Keep 87 for neck
-motion and vault as whole control. Rework lock separation over the
-brow and near cuff as a connected hair design. Check the elbow and
-forearm swell below the cuff against the cloth-relative wrist.
-Test whether the hand reads without an imaginary rod. No promotion.
+26 December · R1c open. [Flow](evidence/2026-12-26-flow/README.md)
+93 keeps the same grip through nine hip offsets with a fuller elbow
+and parted locks. 4/5/5/4/4.5/3 after D adjudication. Two spontaneous
+reads saw a hanging arm. Neither saw the grip. Keep 93 as contact
+study and vault as whole control. Address the compressed lap through
+the folded facing and the material course of its binding together.
+At y780 the return hides the hip stripe while no stripe passes under
+the knee interval. Check the whole seated gesture, folds, face and
+grip together. No promotion.
 
 ## Historical studies in chronological order
 
