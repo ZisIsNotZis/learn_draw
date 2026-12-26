@@ -458,14 +458,14 @@ drawing iterations are not repaired.
 
 ## Current state
 
-26 December · R1c open. [Returning](evidence/2026-12-26-returning/README.md)
-The far arm survives beside the turning bow. Both 4/4/5/3.5/4.5/4.5.
-Two readers passed C while tracing to the placket. No promotion.
-Keep vault as whole control, fork 89 for shoulder and seat 17 for motion.
-Check how far independent readers trace the distant arm on the teacher
-before interpreting the same error in drafts. Compare orientation of
-head, collar, shoulder line and pelvis together, including gaze direction.
-Require whole pose and expression gains before advancing.
+26 December · R1c open. [Shelter](evidence/2026-12-26-shelter/README.md)
+Teacher readers also disagree about the distant hand and gaze elevation.
+A fuller fringe and clearer lash corner split preferences. Both plates
+3.5/4.5/5/3.5/3.5/3. No promotion. Keep vault as whole control,
+fork 89 for shoulder and seat 17 for motion. Five transverse axes
+lie within six degrees. Compare the visible shoulder, waist and lap
+seams to the teacher, then test weight shift through the whole clothed
+figure and counterturn of the head. Keep the arm and expression gates.
 
 ## Historical studies in chronological order
 

@@ -1,0 +1,56 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -180,4 +180,4 @@
+-    # Keep the two brow crossings above the lifted lid. Their small rise is
+-    # measured in head radii, while the near temple tip keeps its old fall.
+-    tips = (brow(.13,.48),brow(.96,.43),brow(1.34,.49),
+-            (lerp2(apex,right,.79)[0],shallow))
++    # The central blade dips over the lifted lash. Measure its rise
++    # in head radii and open the outer bank toward the temple.
++    tips = (brow(.13,.48),brow(.89,.29),brow(1.34,.39),
++            (lerp2(apex,right,.89)[0],shallow))
+@@ -194,3 +194,3 @@
+-        # The clefts sit a little higher and farther apart than the old
+-        # tight comb rhythm, leaving rounded wedges of the warm temple.
+-        fraction = (.26,.22,.56)[i]
++        # Lower the partings under the crown, leaving shorter wedges
++        # of warm skin above the lash.
++        fraction = (.42,.51,.62)[i]
+@@ -198,5 +198,2 @@
+-    # Let the broad outer blade end halfway down the fall so the moving
+-    # underlayer carries the sweep to the brow. Preserve both partings.
+-    run,base = comb(tips[1])
+-    end = (base+max(roots[1][1],roots[2][1]))/2
+-    tips = (tips[0],(run+drift(end),end),*tips[2:])
++    # Keep the broad blade whole down to the inner lash. The
++    # lighter flyaway crosses below it. Its root hides in the fan.
+@@ -461,0 +459,3 @@
++    # Extend the nape above the collar before swinging the skull.
++    extension = .08*REST["head_radius"]
++    b -= extension
+@@ -464 +464 @@
+-    dx,dy = x-ox+a*(c-1)-b*s,y-oy+a*s+b*(c-1)
++    dx,dy = x-ox+a*(c-1)-b*s,y-oy+a*s+b*(c-1)-extension
+@@ -974 +974 @@
+-            return eye(u+extension+.32*arc,v+.23*arc)
++            return eye(u+extension+.32*arc,v+.09*arc)
+@@ -1076 +1076 @@
+-                drop += .24*u*arc
++                drop += .10*u*arc
+@@ -1079 +1079,2 @@
+-            width = .08 + .29*math.sin(math.pi*.79*t)
++            width = (.06 + .34*math.sin(math.pi*.70*t)**1.5 if outward > 0
++                     else .08 + .29*math.sin(math.pi*.79*t))
+@@ -1344 +1345 @@
+-              (-.64,-.52),(-.28,-.32))), .091*radius, LASH_Z+BROW_STEP, count=36)
++              (-.56,-.45),(-.11,-.20))), .115*radius, LASH_Z+BROW_STEP, count=36)
+@@ -1348 +1349 @@
+-              (-.13,-.53),(.16,-.21))), .036*radius, LASH_Z+2*BROW_STEP, count=36)
++              (-.11,-.39),(.11,-.16))), .029*radius, LASH_Z+2*BROW_STEP, count=36)
+@@ -1354 +1355 @@
+-          above_eye(.39,-.40)), .125*radius, LASH_Z+3*BROW_STEP, count=36)
++          above_eye(.56,-.33)), .16*radius, LASH_Z+3*BROW_STEP, count=36)
+@@ -1460,0 +1462,3 @@
++        # Bow around the raised temple corner before the cheek turn.
++        # Keep both the root and release tangent unchanged.
++        x += .12*radius*math.sin(math.pi*min(1.,t/.53))**2
