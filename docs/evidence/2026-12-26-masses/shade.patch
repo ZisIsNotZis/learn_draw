@@ -1,0 +1,22 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -2320 +2320,18 @@
+-        return result
++        # Cool reflected light pools under the waistband. The long
++        # gather carries the shadow farther down the loaded thigh.
++        long,short = TUCKS
++        def shade(i,j):
++            reach = long[3]*(.30+.24*math.exp(-((j-long[2])/14)**2))
++            # The outer leaf turns away from the sky beside the hip.
++            # Let the shadow flare from the short gather to the free lip.
++            turn = (j-short[2])/(cols-short[2])
++            return i-reach-max(0.,turn)*len(self.grid)
++        field = {p:shade(i,j) for i,row in enumerate(self.grid)
++                 for j,p in enumerate(row)}
++        lit = []
++        for tri,fill,name in result:
++            cool,open_sky = divide_dye([(p,field[p]) for p in tri],0.)
++            for ring,tone in ((cool,PALE_BLUE),(open_sky,fill)):
++                for k in range(1,len(ring)-1):
++                    lit.append(((ring[0][0],ring[k][0],ring[k+1][0]),tone,name))
++        return lit

@@ -458,14 +458,14 @@ drawing iterations are not repaired.
 
 ## Current state
 
-26 December · R1c open. [Yoke](evidence/2026-12-26-yoke/README.md)
-Both sleeve recuts reveal rear hair but lose separation in ink.
-All three 4.5/4.5/5/3.5/4.5/3. No promotion. Retain vault as
-whole control, fork 89 for the shoulder and seat 17 for motion.
-Repeated local edits leave the same frontal, compressed read.
-Compare the whole light and dark masses across bow, torso, waist
-and skirt, distinguishing support geometry from the grouping
-introduced by ink and light. Test the whole gesture and expression.
+26 December · R1c open. [Masses](evidence/2026-12-26-masses/README.md)
+The cool hip turn separates the arm at five scales. Both plates
+4.5/3.5/5/2.5/4.5/3.5 after third C. No promotion. Retain vault
+as whole control, fork 89 for shoulder and seat 17 for motion.
+Trace the sleeve, distant arm, bow tails and shirt fronts together
+from their roots past the waist. Distinguish a missing overlap
+from a misplaced attachment before changing the seated silhouette.
+Require independent recognition of both arms and a whole pose gain.
 
 ## Historical studies in chronological order
 
