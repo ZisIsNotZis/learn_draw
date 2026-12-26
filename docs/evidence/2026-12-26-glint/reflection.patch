@@ -1,0 +1,17 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -933,4 +933,12 @@
+               gaze(oval(focus,v,.14,.23)), PUPIL_GREEN)
++        # Carry the same reflection to a new point on the curved globe.
++        # The projected footprint stays fixed as its centre follows the cheek.
++        below, offset = True, .16
++        high = eye(focus,v-.38)
++        source = eye(focus,v+.38) if below else high
++        # Mirror the height in projection so the cheek tilt cannot amplify the drop.
++        du = source.u-high.u-offset*rx
++        dv = 2*(eye(focus,v).v-high.v) if below else 0.
++        reflected = tuple(Point(p.u+du,p.v+dv) for p in oval(focus,v-.38,.105,.135))
+         layer("glint", "reflected light on the cornea", .375,
+-              # Keep a narrow interval above the pupil on the blue bank.
+-              gaze(oval(focus,v-.38,.105,.135)), HIGHLIGHT)
++              gaze(reflected), HIGHLIGHT)

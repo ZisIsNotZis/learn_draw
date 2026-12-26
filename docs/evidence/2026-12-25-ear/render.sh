@@ -9,6 +9,8 @@ py=$PWD/.venv/bin/python
 export CHROME_HEADLESS_SHELL=$(echo ~/.cache/ms-playwright/chromium-*/chrome-linux*/chrome)
 mkdir -p "$1"
 x=$(realpath "$1")/$2
+glint=
+case $2 in lowlight|sidelight|lowrim|twolights) glint=$2; set -- "$1" forklight ;; esac
 forklight=
 if [[ $2 == forklight ]]; then forklight=1; set -- "$1" hipgrain; fi
 rose=
@@ -116,6 +118,15 @@ case $palmstudy in foldthumb|cuppalm) patch -p1 -d "$x" <docs/evidence/2026-12-2
 if [[ -n $thenar ]]; then patch -p1 -d "$x" <docs/evidence/2026-12-25-palm/thenar.patch; fi
 if [[ -n $softgrip ]]; then patch -p1 -d "$x" <docs/evidence/2026-12-25-palm/softgrip.patch; fi
 if [[ -n $forklight ]]; then patch -p1 -d "$x" <docs/evidence/2026-12-26-rose/forklight.patch; fi
+if [[ $glint == twolights ]]; then
+  patch -p1 -d "$x" <docs/evidence/2026-12-26-glint/twolights.patch
+elif [[ -n $glint ]]; then
+  patch -p1 -d "$x" <docs/evidence/2026-12-26-glint/reflection.patch
+  case $glint in
+    lowlight) sed -i "s/below, offset = True, .16/below, offset = True, 0./" "$x/$p/source/full/figure.py" ;;
+    sidelight) sed -i "s/below, offset = True, .16/below, offset = False, .16/" "$x/$p/source/full/figure.py" ;;
+  esac
+fi
 if [[ -n $rose ]]; then
   patch -p1 -d "$x" <docs/evidence/2026-12-26-rose/exit.patch
   case $rose in

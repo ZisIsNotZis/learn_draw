@@ -1055,11 +1055,14 @@ The teacher has two, joined briefly above the bottom cleft.
 Keep forklight for that crossing, roundpad as whole control.
 No reliable whole preference. A4.5 B4.5 C4 D3 E5 F4, D2/4
 adjudicated by a third read of 3. Both primary readers prioritise
-expression. Two of three find the hand unclear. Bright islands
-at both lower iris boundaries survive a stricter threshold in the
-teacher. Test upper versus lower reflected light with gaze, hair
-and apertures fixed. Check the boundary against sclera and seek
-neutral reads before drawing conclusions about expression.
+expression. Two of three find the hand unclear. [Relocating the reflection](evidence/2026-12-26-glint/README.md)
+and splitting it at fixed area leaves no consistent difference in
+gaze at native head scale. Both whole reads tie. Keep forklight
+unchanged. At the near outer corner the front lock already covers
+the lash tip. The teacher's dark turn extends beyond the current
+face support. Separate temple breadth and lock clearance before
+turning the canthus. Check the jaw and ear, upper cheek exposure,
+lash containment, eye-white intervals and both eyes at nine poses.
 The whole-figure gate remains open.
 Use draw check with --ref image.jpg --pane 1024 outside
 the isolated build for likeness reviews. A draft-only read can test legibility but not likeness.

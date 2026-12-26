@@ -1,0 +1,38 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -931,9 +931,18 @@
+               gaze(oval(gx,gy+.29,.575,.45)), IRIS)
+         layer("pupil", "pupil turned toward the far cheek", .372,
+               gaze(oval(focus,v,.14,.23)), PUPIL_GREEN)
+-        layer("glint", "reflected light on the cornea", .375,
+-              # Keep a narrow interval above the pupil on the blue bank.
+-              gaze(oval(focus,v-.38,.105,.135)), HIGHLIGHT)
++        # Divide the projected catchlight area between a high source
++        # and a smaller return on the rose side of the cornea.
++        high,low = eye(focus,v-.38),eye(focus,v+.38)
++        drop = 2*(eye(focus,v).v-high.v)
++        def reflection(scale,du=0.,dv=0.):
++            return gaze(Point(high.u+scale*(p.u-high.u)+du,
++                              high.v+scale*(p.v-high.v)+dv)
++                        for p in oval(focus,v-.38,.105,.135))
++        layer("glint", "upper reflection in the blue iris", .375,
++              reflection(4/5), HIGHLIGHT)
++        layer("return", "light from below reflected across the cornea", .375,
++              reflection(3/5,low.u-high.u-.16*rx,drop), HIGHLIGHT)
+-
++
+         # The dark limbal ring belongs to the blue pigment. Its ends
+         # disappear under the lids and behind the returning rose light.
+@@ -2461,10 +2470,10 @@
+     "face": (["A-face"], "the face field"),
+     "neck": (["A-neck"], "one neck from the near jaw to the placket"),
+     "eye-left": (["A-eye-left", "A-iris-left", "A-iris-deep-left", "A-pupil-left",
+-                  "A-glint-left"],
++                  "A-glint-left", "A-return-left"],
+                  "the left eye: sclera, iris, its shade, pupil, catchlight, lash and lid"),
+     "eye-right": (["A-eye-right", "A-iris-right", "A-iris-deep-right", "A-pupil-right",
+-                   "A-glint-right"],
++                   "A-glint-right", "A-return-right"],
+                   "the right eye: sclera, iris, its shade, pupil, catchlight, lash and lid"),
+     "sockets": (["A-socket-left", "A-socket-right"], "skin around the upper globe"),
+     "lower-lids": (["A-lower-lid-left", "A-lower-lid-right"], "skin resting against the lower globe"),
