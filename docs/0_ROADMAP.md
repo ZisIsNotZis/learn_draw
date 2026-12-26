@@ -458,12 +458,16 @@ drawing iterations are not repaired.
 
 ## Current state
 
-26 December · R1c open. [Joint field and hair study](evidence/2026-12-26-air/README.md)
-ties across four plates, D3.5. Keep liftrim as matched control. Stop serial
-fringe and field trials. Evaluate gesture through the whole chain from gaze
-to shoulder, wrist, contact and seated folds, with a separate light pass.
-Check visible digit order under pose changes before committing to a full
-comparison. Keep the original standard despite ambiguous teacher hands.
+26 December · R1c open. [Gesture](evidence/2026-12-26-gesture/README.md)
+combines gaze, fringe, hip grip, garment tension and foreground light.
+C3.5 and D3. The grip survives nine hip positions with steadier overlap
+than thenar. Whole pairs still tie or favour liftrim. Use the new source
+overlay for further construction and keep liftrim for matched comparisons.
+The [joint hair study](evidence/2026-12-26-air/README.md) ruled out adopting
+the displaced outer lock. Both eyes need an alert opening independent
+of gaze direction. Test that distinction within a coherent redesign of
+eye, hair framing and action readability. Preserve intentional wrapping
+of fingers and light across the lap. Require visible whole benefit.
 
 ## Historical studies in chronological order
 
