@@ -458,16 +458,16 @@ drawing iterations are not repaired.
 
 ## Current state
 
-26 December · R1c open. [Canthus](evidence/2026-12-26-canthus/README.md)
-clears the near lash and extends the far arm. Both changes tie the
-unchanged [poise](evidence/2026-12-26-poise/README.md) 46 in one panel,
-4/5/5/3.5/4.5/5. Neither reader sees the shy gaze. Both lose the far
-arm before its actual end. Keep poise for projected reach and
+26 December · R1c open. [Rake](evidence/2026-12-26-rake/README.md)
+94 opens the far shoulder over the unchanged lap. Marginal pose
+preference only. 65, 94 and 32 tie 4/5/4/4/4/2.5. Both readers
+traced the far arm to shirt fabric. Keep 94 for shoulder studies and
 [vault](evidence/2026-12-26-vault/README.md) as whole control.
-Readers disagree on tilt direction. Establish the projected rib cage,
-pelvis and lap overlap from the teacher before changing torso lean.
-Test how the skirt planes and chest tabs shape the seated gesture and
-the false central hand. No promotion.
+Nose, mouth and chin project left and low together. Test a common
+facial frame relative to neck and hat with the eye construction held
+fixed, then distinguish lash and temple framing from head placement.
+Check the seated gesture and both arm endpoints independently.
+No promotion.
 
 ## Historical studies in chronological order
 

@@ -1,0 +1,28 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -1576,0 +1577,4 @@
++    # The top rim is held taut by the shirt, the lower rim still
++    # rounds over the lap. Stop the pull at the skirt attachment.
++    tension = max(0.,1-drop/.58)
++    y -= .14*r*fullness*tension
+@@ -1673,0 +1678 @@
++    # The broad far front falls from beneath the bow to the taut rim.
+@@ -1676 +1681 @@
+-    centre = 24*front(.875)
++    centre = 24*front(.8125)
+@@ -1680,2 +1685,2 @@
+-    for side,start,end,sag in (("far",centre-4,centre-1,.16),
+-                               ("near",centre+2,centre+7,.38)):
++    for side,start,end,sag in (("far",centre-7,centre-1,.12),
++                               ("near",centre+1.5,centre+6,.26)):
+@@ -1688,2 +1693,2 @@
+-                return on_shirt(.75,col/24)
+-            x,y,z = on_shirt(.875,col/24)
++                return on_shirt(.625,col/24)
++            x,y,z = on_shirt(.8125,col/24)
+@@ -1692 +1697 @@
+-                a = on_shirt(.75,col/24)
++                a = on_shirt(.625,col/24)
+@@ -1717 +1722 @@
+-                width = math.dist(on_shirt(.75,start/24),on_shirt(.75,end/24))
++                width = math.dist(on_shirt(.625,start/24),on_shirt(.625,end/24))

@@ -1,0 +1,19 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -1534,0 +1535,8 @@
++        else:
++            # The far clavicle opens from the neck, while the near
++            # shoulder bears weight. Lift the far cap to the yoke and
++            # let the upper arm hang toward the far end of the belt.
++            x -= r*.55*math.sin(yaw)
++            y -= r*.45*math.sin(yaw)
++            waist = belt(0,.42)
++            cuff = lerp2((x,y),waist,.58)
+@@ -1542,0 +1551,4 @@
++        else:
++            # Keep air in the puff as its inside edge turns over the shirt.
++            spec.update(z=.305-.009*math.sin(yaw),shoulder_radius=.28*r,
++                        fullness=.14*r,cuff_radius=.145*r,band_depth=.20*r)
+@@ -1643 +1655 @@
+-        return .5-math.sin(chest()[2])*(.29+.13*u)
++        return .5-math.sin(chest()[2])*(.19+.16*u)
