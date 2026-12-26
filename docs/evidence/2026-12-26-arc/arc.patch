@@ -1,0 +1,23 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -969,0 +970,3 @@
++        # Carry the iris equator toward the pupil on the averted side.
++        # Keep the paired gaze and the light on their globe supports.
++        gx = focus + .38*span
+@@ -1077 +1080,3 @@
+-            drop = LAYOUT["lid_closure"]*arc**2
++            # Span the iris with one arch. Ease the temporal fall so
++            # the inner end stops looking like a second high point.
++            drop = LAYOUT["lid_closure"]*.78*arc
+@@ -1079 +1084 @@
+-                drop += .24*u*arc
++                drop += .15*u*arc
+@@ -1082 +1087 @@
+-            width = .08 + .29*math.sin(math.pi*.79*t)
++            width = .055 + .34*math.sin(math.pi*.72*t)**1.6
+@@ -1332 +1337 @@
+-              (-.64,-.52),(-.28,-.32))), .091*radius, LASH_Z+BROW_STEP, count=36)
++              (-.61,-.54),(-.26,-.36))), .074*radius, LASH_Z+BROW_STEP, count=36)
+@@ -1336 +1341 @@
+-              (-.13,-.53),(.16,-.21))), .036*radius, LASH_Z+2*BROW_STEP, count=36)
++              (-.07,-.49),(.22,-.27))), .031*radius, LASH_Z+2*BROW_STEP, count=36)

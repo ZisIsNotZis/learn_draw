@@ -1,0 +1,9 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -461,0 +462,3 @@
++    # Extend the nape above the collar before swinging the skull.
++    extension = .08*REST["head_radius"]
++    b -= extension
+@@ -464 +467 @@
+-    dx,dy = x-ox+a*(c-1)-b*s,y-oy+a*s+b*(c-1)
++    dx,dy = x-ox+a*(c-1)-b*s,y-oy+a*s+b*(c-1)-extension

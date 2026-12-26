@@ -458,14 +458,14 @@ drawing iterations are not repaired.
 
 ## Current state
 
-26 December · R1c open. [Seat](evidence/2026-12-26-seat/README.md)
-Independent knees preserve the far turn. Long shirt fronts split
-preference. All 4.5/4.5/5/3.5/5/4.5. Two teacher-only readers
-could not name a definite grip. Retain physical checks, visible
-fingers and the separate action studies. Keep vault as whole
-control, facing 82 for lap and seat 17 for motion. Address gaze
-through lash, iris, cheek and fringe together. Preserve arm,
-hand and lap clarity in the whole read. No promotion.
+26 December · R1c open. [Arc](evidence/2026-12-26-arc/README.md)
+The lifted head and revised eye framing both scored D3 against
+D4 on the unchanged control. All three readers missed the
+downcast expression. Keep vault as whole control, facing 82
+for lap and seat 17 for motion. Study the pointed hair crossing
+at the cuff and the cheek-to-shoulder silhouette of the turn.
+Verify final ink, arm readability, expression and whole pose.
+No promotion.
 
 ## Historical studies in chronological order
 
