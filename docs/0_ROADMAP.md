@@ -458,16 +458,14 @@ drawing iterations are not repaired.
 
 ## Current state
 
-27 December · R1c open. [Orbit](evidence/2026-12-27-orbit/README.md)
-24 ties fan 57 at 4/4.5/5/3.5/4/4 after F review. 82 reaches 4
-on features with a smile that changes the intent. Both principal
-objections are structural. No promotion. Retain fan 57. Isolated
-orbital refinements have not shifted the whole read. Investigate
-the seated turn as a single relationship from shoulder slope and
-rib cage through the waistband to the raised knee. Compare the
-negative spaces on both sides and the crossings at the waist
-against the teacher before changing global scale. Preserve the
-loaded hand and expressive variation.
+27 December · R1c open. [Seat](evidence/2026-12-27-seat/README.md)
+and its Fan control tie at 4/4/5/4/3.5/4 after F review. No promotion.
+[Orbit](evidence/2026-12-27-orbit/README.md) did not resolve expression.
+Changing puff distribution and waist light closed the inner sleeve slit
+without changing the action. Preserve Fan. Investigate why the knee
+fails to anchor the spreading skirt against the airborne ribbons.
+Trace support, contrast and fold paths across the lap before changing
+the rig. Require unaided location of weight and a whole read.
 
 ## Historical studies in chronological order
 

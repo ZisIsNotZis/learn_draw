@@ -1,0 +1,62 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -1328,0 +1329,8 @@
++                # The leading bank comes over the near sleeve before
++                # turning edge-on at the cuff. Preserve the fork,
++                # the tangent there and the entire released section.
++                if t<.5:
++                    phase = 2*t
++                    sweep = L["head_radius"]*.205
++                    x -= sweep*math.sin(math.pi*phase)**2
++                    dx -= sweep*2*math.pi/3*math.sin(2*math.pi*phase)
+@@ -1356 +1364 @@
+-                banks = (-1-1.5*math.sin(2*math.pi*t)**2,1)
++                banks = (-1-2.65*math.sin(2*math.pi*t)**2,1)
+@@ -1744 +1752,2 @@
+-            spec.update(cuff_radius=.285*r,band_depth=.41*r,underarm_ease=.27*r,
++            spec.update(cuff_radius=.285*r,band_depth=.41*r,underarm_ease=.29*r,
++                        fall=.207*r,cap_height=.23*r,
+@@ -1749,2 +1758,2 @@
+-            spec.update(z=.305-.009*math.sin(yaw),shoulder_radius=.19*r,
+-                        fullness=.10*r,cuff_radius=.13*r,band_depth=.20*r)
++            spec.update(z=.305-.009*math.sin(yaw),shoulder_radius=.17*r,
++                        gather=.139*r,fullness=.044*r,cuff_radius=.13*r,band_depth=.20*r)
+@@ -1870 +1879,3 @@
+-        mid = .5-math.sin(chest()[2])*(.19+.25*u)
++        # The facing stays closer to the placket
++        # as the cloth releases at the waist.
++        mid = .5-math.sin(chest()[2])*(.19+.23*u)
+@@ -1927 +1938 @@
+-    for side,start,end,sag in (("far",3,7,.18),("near",9,14,.52)):
++    for side,start,end,sag in (("far",3,7,.12),("near",9,14,.34)):
+@@ -2548,2 +2559,3 @@
+-    # A single pool of cool light falls across both planes of the lap.
+-    # The belt casts toward the far knee, widest beneath its hanging bow.
++    # Cast from the far end of the sash along the thigh.
++    # At the far return the bank turns up into the light.
++    # Bias the longer shadow toward the raised knee.
+@@ -2554,2 +2566,6 @@
+-        u = (p[0]-cx)/span+.28
+-        return HEIGHT-p[1]-cy-span*(.15-.52*u*u)
++        u = (p[0]-cx)/span
++        # The source follows the sloping belt. The falloff on
++        # the far side is short where the cloth turns toward us.
++        turn = max(0.,-u-.30)
++        fall = .105-.50*(u+.18)**2-2.8*turn**2
++        return HEIGHT-p[1]-cy-span*fall
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/parts/families.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/parts/families.py
+@@ -431 +431,7 @@
+-    return _sub(c,_mul(n,r+ease)),_add(c,_mul(n,r))
++    # A low far puff fills out toward the elbow, leaving a
++    # narrower shoulder. On the near side gravity draws the
++    # loose inside bank past the cuff before it returns to the seam.
++    ease += p.get("gather",0.)*_beta(t,5,2)
++    sag = p.get("fall",0.)*_beta(t,6,1.2)
++    inner = _add(_sub(c,_mul(n,r+ease)),_mul(e,sag))
++    return inner,_add(c,_mul(n,r))
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/parts/sleeve.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/parts/sleeve.py
+@@ -57,0 +58,2 @@
++                      gather=spec.get("gather",0.),
++                      fall=spec.get("fall",0.),
