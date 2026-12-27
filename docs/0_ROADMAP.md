@@ -462,10 +462,13 @@ drawing iterations are not repaired.
 and its Fan control tie at 4/4/5/4/3.5/4 after F review. No promotion.
 [Orbit](evidence/2026-12-27-orbit/README.md) did not resolve expression.
 Changing puff distribution and waist light closed the inner sleeve slit
-without changing the action. Preserve Fan. Investigate why the knee
-fails to anchor the spreading skirt against the airborne ribbons.
-Trace support, contrast and fold paths across the lap before changing
-the rig. Require unaided location of weight and a whole read.
+without changing the action. Preserve Fan. [Support](evidence/2026-12-27-support/README.md)
+found uncertainty about hidden knees even on the teacher. Both plates
+read seated under direct questioning. At the loaded edge the index
+meets the train briefly and vanishes behind it while the teacher light
+continues along the edge. Test distributed palm and index support with
+the free fingertips distinct. Check physical clearance across hip changes,
+unaided action and the complete portrait against Fan.
 
 ## Historical studies in chronological order
 
