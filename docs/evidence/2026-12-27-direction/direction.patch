@@ -1,0 +1,58 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -790 +790,4 @@
+-        tip = lerp2(shoulder, poly[2], .29)
++        # The far shoulder recedes around the throat while the near
++        # binding sweeps across the full breadth of the clavicle.
++        far = side=="left"
++        tip = lerp2(shoulder, poly[2], .09 if far else .38)
+@@ -799 +802,3 @@
+-        hem = fam._bezier(tip, below, lerp2(tip, seam, .72), seam)
++        # Turn under the shoulder before the ribbon covers the binding.
++        lower = lerp2(tip,seam,.72)
++        hem = fam._bezier(tip, below, (lower[0],lower[1]-reach*.38), seam)
+@@ -808 +813 @@
+-            fill=COLLAR_BLUE, grad=(0., slope),
++            fill=("#c2d5d9" if far else COLLAR_BLUE), grad=(0., slope),
+@@ -845 +850 @@
+-    reach = math.hypot(1.32,.21)
++    reach = math.hypot(1.355,.21)
+@@ -874 +879 @@
+-        angle = (cheek[0]+dx*(.23 if far else .33),cheek[1]+height*(.71 if far else .74))
++        angle = (cheek[0]+dx*.25,cheek[1]+height*.65)
+@@ -877 +882 @@
+-            angle = (skull_side[0]+.33*(chin[0]-skull_side[0]),lerp2(skull_side,chin,.81)[1])
++            angle = (skull_side[0]+.30*(chin[0]-skull_side[0]),lerp2(skull_side,chin,.87)[1])
+@@ -1213 +1218 @@
+-        span = (.086+.117*welcome)*r*math.cos(yaw)
++        span = (.077+.126*welcome)*r*math.cos(yaw)
+@@ -1217 +1222 @@
+-               +bank*(.010+.061*welcome)*bow)
++               +bank*(.013+.058*welcome)*bow)
+@@ -1609 +1614 @@
+-    end = (chin[0]+.62*radius,chin[1]+.17*radius)
++    end = (chin[0]+.74*radius,chin[1]+.17*radius)
+@@ -1622 +1627 @@
+-        swing = radius*(.21-.09*release)
++        swing = radius*(.26-.12*release)
+@@ -2574,2 +2579,4 @@
+-        u = (p[0]-cx)/span+.28
+-        return HEIGHT-p[1]-cy-span*(.15-.52*u*u)
++        u = (p[0]-cx)/span+.23
++        # Lift the light at the far return where it rounds the thigh.
++        turn = max(0.,-u-.12)
++        return HEIGHT-p[1]-cy-span*(.13-.52*u*u-1.6*turn*turn)
+@@ -2803,2 +2810,4 @@
+-    seam = (corner+TUCKS[0][2])//2
+-    high = (TUCKS[-1][3]//2,TUCKS[-1][2]-5)
++    seam = (corner+TUCKS[0][2])//2+2
++    # Let the long diagonal emerge below the last tuck. Keep the
++    # crown light separate from this loaded line above the knee.
++    high = (TUCKS[0][3]+2,TUCKS[0][2]+3)
+@@ -2814,3 +2823,3 @@
+-        ("A-skirt-bias",front.name,"fold_edge",pull_course(front,high,tip),FOLD_INK),
+-        ("A-skirt-bias-return",lining.name,"fold_edge",
+-         pull_course(lining,(0,seam),(2,seam)),FOLD_INK)])
++        ("A-skirt-bias",front.name,"contact",pull_course(front,high,tip),CONTOUR_INK),
++        ("A-skirt-bias-return",lining.name,"contact",
++         pull_course(lining,(0,seam),(2,seam)),CONTOUR_INK)])

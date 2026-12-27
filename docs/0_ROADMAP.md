@@ -458,16 +458,15 @@ drawing iterations are not repaired.
 
 ## Current state
 
-27 December · R1c open. [Palm](evidence/2026-12-27-palm/README.md)
-and Fan tie at 4/4/4/3.5/4/4. No promotion. Keep Fan as control.
-[Support](evidence/2026-12-27-support/README.md) found uncertain knees
-even on the teacher. A common finger edge survives hip changes but
-does not settle the action. Stop isolated digit changes. [Seat](evidence/2026-12-27-seat/README.md)
-and [Orbit](evidence/2026-12-27-orbit/README.md) likewise shifted local
-cues without changing the whole. Compare the directional relationships
-across hat, visible cheek, neck, shoulders, belt and knee together with
-the gaps and ribbon flow. Test an integrated silhouette against Fan
-for unaided emotion and seated action, preserving physical contact.
+27 December · R1c open. [Direction](evidence/2026-12-27-direction/README.md)
+ties Fan at 4/5/4/3/4/3.5. Retain Fan. The colour landmarks already
+agree to within a degree across eyes, bow, cuff and wrist. Changes
+to jaw, lids, collar, waist light and knee pull did not shift the
+whole action. [Palm](evidence/2026-12-27-palm/README.md) preserves
+a transferable hand contact. Trace the near hair mass from brim to
+cuff, including the intervening air and shoulder openings. Test a
+separated fall across head and chest turns for whole gesture and
+expression without shifting the limb anchors.
 
 ## Historical studies in chronological order
 
