@@ -1,0 +1,54 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -487 +487 @@
+-                lid_closure=.43+.10*weight,gaze_drop=.30)
++                lid_closure=.40+.10*weight,gaze_drop=.36)
+@@ -821 +821 @@
+-    jaw = math.radians(20)
++    jaw = math.radians(22)
+@@ -849 +849 @@
+-        angle = (cheek[0]+dx*(.26 if far else .33),cheek[1]+height*(.66 if far else .74))
++        angle = (cheek[0]+dx*(.23 if far else .33),cheek[1]+height*(.71 if far else .74))
+@@ -852 +852 @@
+-            angle = (skull_side[0]+.33*(chin[0]-skull_side[0]),lerp2(skull_side,chin,.74)[1])
++            angle = (skull_side[0]+.33*(chin[0]-skull_side[0]),lerp2(skull_side,chin,.81)[1])
+@@ -1107 +1107,4 @@
+-                drop += .10*u*arc
++                drop += .21*u*arc
++            else:
++                # The far corner narrows under the retreating temple.
++                drop -= .15*u*arc
+@@ -1139 +1142 @@
+-            return eye(outward*u,-1.51+.17*u*u+.16*u+side_of_arch*weight)
++            return eye(outward*u,-1.48+.13*u*u+.29*u+side_of_arch*weight)
+@@ -1297,0 +1301,12 @@
++        if label == "lock-left":
++            # The heavy inner bank rolls back above the jaw. Keep
++            # the leading edge against the eye until the lash clears,
++            # then let the wind carry the free end toward the fan.
++            cut = count//2
++            chin,temple,_,_ = head_ring()
++            span = L["head_radius"]
++            def toward_wind(u,v):
++                return temple[0]+span*u,chin[1]+span*v
++            sections = sections[:cut]+extend(sections[cut],
++                (.48*span,toward_wind(.35,-.17),toward_wind(-.55,.04)),
++                .003*span,36,.11*span)
+@@ -1499,3 +1514,9 @@
+-    lock("curl-left", "the shorter tip turning back towards the jaw",
+-         (temple,from_temple(-.44,.76),from_temple(-.55,1.37),
+-          from_temple(-.16,1.38)), .085*radius, CURL_Z)
++    # A rolling hook crosses the opening below the brim, gathers
++    # under the temple and bends back out into the streamer's wind.
++    root = tuple((temple[0]+k*radius*.055, HEIGHT-temple[1], CURL_Z)
++                 for k in (1,-1))
++    hook = extend(root,(.58*radius,from_temple(-.72,1.31),
++                        from_temple(-.10,1.48)),.046*radius,36,.043*radius)
++    hook += extend(hook[-1],(.46*radius,from_temple(.11,1.76),
++                              from_temple(-.12,1.94)),.003*radius,32,.032*radius)[1:]
++    plume("curl-left","wind folding the loose tip back under the far cheek",hook)
+@@ -1538 +1559,3 @@
+-        half = radius*(.016+.14*(1-t))
++        # Keep a broad lit ribbon through the first return, then
++        # taper rapidly as the terminal rolls toward the neck.
++        half = radius*(.004+.152*(1-t)+.058*math.sin(math.pi*t)**2)

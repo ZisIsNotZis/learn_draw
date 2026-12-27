@@ -458,15 +458,14 @@ drawing iterations are not repaired.
 
 ## Current state
 
-27 December · R1c open. [Wrist](evidence/2026-12-27-wrist/README.md)
-and neutral tie at 4/5/5/4/3.5/4.5. Two teacher readers also confused
-the placket and cuff. Matching shadow sequences favour the arm beside
-the belt. Preserve the outward route as a construction option. Stop
-moving the forearm to fix that attribution. Keep neutral as control.
-Next compare the face as a turned volume, including unequal cheek
-exposure, jaw, curled locks, brow and eye direction together. Check
-against earlier head rotations and eye-only studies before drawing.
-Require both expression and action in the full frame.
+27 December · R1c open. [Sweep](evidence/2026-12-27-sweep/README.md)
+and neutral tie at 4/4.5/4.5/3/4.5/4. Keep neutral. Both readers
+noticed the curl but neither saw a change of expression. Preserve
+the curved route for transfer. Stop lowering pupils on this skull.
+Test the broad placket as a turned facing between two gathered
+fronts, with its head under the bow and foot tucked into the belt.
+Check actual overlap and seam continuity as the torso turns.
+Expression and seated action remain open.
 
 ## Historical studies in chronological order
 
