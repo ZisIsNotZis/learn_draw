@@ -1,0 +1,5 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -524 +524 @@
+-LAYOUT = loaded(1.)
++LAYOUT = loaded(-1.)

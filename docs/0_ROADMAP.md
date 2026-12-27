@@ -458,16 +458,15 @@ drawing iterations are not repaired.
 
 ## Current state
 
-27 December · R1c open. [Look](evidence/2026-12-27-look/README.md)
-and span tie at 4/4.5/4/4/4.5/4.5. Both miss the expression and
-retain structural complaints. No promotion or presentation.
-Stop commissioning panels for isolated eye changes. A broader
-opening also exposes more far pigment. Keep the two head frames
-as controls. Test a whole gesture driven by the support of the
-seated pelvis, with coordinated rib cage and shoulder inclination,
-head counterturn, clothing tension and arm loading. Check actual
-change in axes before rendering. Preserve the opposing grip and
-asymmetric cuff clearance. Do not infer pose from scores alone.
+27 December · R1c open. [Load](evidence/2026-12-27-load/README.md)
+and look tie at 4/5/5/3/4/4. Neither direction of shoulder roll solves
+the pose or expression. Keep neutral for likeness, both extrema
+for transfer. No promotion. Stop varying pose on the same lap.
+Examine which folds and seams remain visible across the actual
+foreground light in teacher and control. Test the relationship
+of gathered waist, near thigh and long free edge as one continuous
+drape, retaining the seated pivot and the hand contact. Keep
+physical support and perceived action as separate checks.
 
 ## Historical studies in chronological order
 

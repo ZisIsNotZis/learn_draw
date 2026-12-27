@@ -1,0 +1,86 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -249,2 +249 @@
+-    centre, width, turn = chest()
+-    shoulder = (centre[0]+width*math.cos(turn), centre[1]-.22*width*math.sin(turn))
++    shoulder = shoulder_seat(1)
+@@ -490 +489,36 @@
+-LAYOUT = poise(1.)
++def rotate_offset(p,angle):
++    x,y = p
++    c,s = math.cos(angle),math.sin(angle)
++    return x*c-y*s,x*s+y*c
++
++
++def loaded(balance):
++    """Roll the yoke over the pelvic support. Keep the gaze level in the moving frame."""
++    base = poise(1.)
++    _,knee,hip = base["lap_supports"]
++    seat = (hip[0]+base["seat_depth"],hip[1])
++    pivot = lerp2(seat,knee,.44)
++    # The fall from knee to hip sets the range of the shoulder counterpose.
++    roll = balance*.5*math.atan2(seat[1]-knee[1],seat[0]-knee[0])
++    def swing(p,origin,angle):
++        dx,dy = rotate_offset((p[0]-origin[0],p[1]-origin[1]),angle)
++        return origin[0]+dx,origin[1]+dy
++    collar = {name:tuple(swing(p,pivot,roll) for p in base[name])
++              for name in ("collar_left","collar_right")}
++    def neck(layout):
++        return lerp2(layout["collar_left"][0],layout["collar_right"][0],.5)
++    # The neck inclines against the shoulder roll. Carry the skull, hat
++    # and fringe together without changing pitch or eye direction.
++    origin = neck(base)
++    x,y = neck(collar)
++    a,b = swing(base["skull"],origin,-1.7*roll)
++    dx,dy = x-origin[0]+a-base["skull"][0],y-origin[1]+b-base["skull"][1]
++    def follow(p):
++        return p[0]+dx,p[1]+dy
++    return {**base,**collar,"load_roll":roll,
++            "skull":follow(base["skull"]),"hat_center":follow(base["hat_center"]),
++            "bangs_anchors":tuple(map(follow,base["bangs_anchors"])),
++            "bang_depth":tuple(y+dy for y in base["bang_depth"])}
++
++
++LAYOUT = loaded(1.)
+@@ -1424,0 +1459,3 @@
++    # Wind carries the released hair sideways with the moving head.
++    # Let the lower fan drift instead of pinning the tips to the frame.
++    retreat = L["skull"][0]-poise(1.)["skull"][0]
+@@ -1426 +1463 @@
+-         ((rx, HEIGHT-ry), (889,329), (885,608), (1090,674)), 45, .255, True, root=branch)
++         ((rx, HEIGHT-ry), (889+retreat,329), (885+retreat,608), (1090+retreat,674)), 45, .255, True, root=branch)
+@@ -1435,0 +1473,2 @@
++        # Pass over the sleeve but beneath the temple hair throughout
++        # the swing, even when the lifted shoulder draws the locks together.
+@@ -1437 +1476 @@
+-        return a[2]+(.405-a[2])*s*s*(3-2*s)
++        return a[2]+(.385-a[2])*s*s*(3-2*s)
+@@ -1580 +1619 @@
+-    neck = (neck[0]+LAYOUT["shoulder_shift"]*.5,neck[1])
++    shift = LAYOUT["shoulder_shift"]*.5
+@@ -1583 +1622,2 @@
+-    centre = (neck[0]+radius*.22*math.sin(yaw),neck[1]+radius*.6)
++    dx,dy = rotate_offset((shift+radius*.22*math.sin(yaw),radius*.6),LAYOUT["load_roll"])
++    centre = neck[0]+dx,neck[1]+dy
+@@ -1586,0 +1627,11 @@
++def shoulder_seat(sign):
++    """Both sleeve seams and the arm solver share the rolled clavicle."""
++    centre,r,yaw = chest()
++    x,y = sign*r*math.cos(yaw),-sign*r*.22*math.sin(yaw)
++    if sign<0:
++        x -= r*.55*math.sin(yaw)
++        y -= r*.45*math.sin(yaw)
++    dx,dy = rotate_offset((x,y),LAYOUT["load_roll"])
++    return centre[0]+dx,centre[1]+dy
++
++
+@@ -1590 +1641 @@
+-    shoulder = centre[0]+r*math.cos(yaw),centre[1]-r*.22*math.sin(yaw)
++    shoulder = shoulder_seat(1)
+@@ -1621,2 +1672 @@
+-        x = centre[0]+sign*r*math.cos(yaw)
+-        y = centre[1]-sign*r*.22*math.sin(yaw)
++        x,y = shoulder_seat(sign)
+@@ -1632,2 +1681,0 @@
+-            x -= r*.55*math.sin(yaw)
+-            y -= r*.45*math.sin(yaw)
