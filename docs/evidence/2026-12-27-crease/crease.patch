@@ -1,0 +1,68 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -1964 +1964,2 @@
+-    return SheetPart(name=name, intent=intent, grid=grid, front_fill=fill, back_fill=fill)
++    part = FarLap if name == "A-fold-cream" else SheetPart
++    return part(name=name, intent=intent, grid=grid, front_fill=fill, back_fill=fill)
+@@ -2154,2 +2154,0 @@
+-            if j<bridge:
+-                return 8.5+1.1*max(0.,knee+3-j)
+@@ -2160,0 +2160,8 @@
++        # Lap the stripe over the free lip at the knee. Its leading
++        # diagonal climbs from the exposed tip and returns to the
++        # regular stripe width as the hanging leaf opens below it.
++        def welt(i,j):
++            leading = i-7-1.1*max(0.,knee+4-j)
++            fold = min(1.,max(0.,(bridge+5-j)/3))
++            return min(leading,10+5*fold-i)
++
+@@ -2164,0 +2172,2 @@
++        lip = {point:welt(i,j) for i,row in enumerate(self.grid)
++               for j,point in enumerate(row)}
+@@ -2168 +2177,6 @@
+-            if woven(k):
++            if i>=7 and j<bridge+5:
++                light,dark = divide_dye([(p,lip[p]) for p in tri],0.)
++                for ring,dye in ((light,fill),(dark,BORDER_BLUE)):
++                    for n in range(1,len(ring)-1):
++                        out.append(((ring[0][0],ring[n][0],ring[n+1][0]),dye,name))
++            elif woven(k):
+@@ -2250 +2264,3 @@
+-        slack = span*.28*fullness**3*min(1.,i/steps)
++        # The belt takes some of the surplus. Let the lip roll
++        # toward the shin without pulling the whole facing sideways.
++        slack = span*.19*fullness**3*min(1.,i/steps)
+@@ -2254,0 +2271,3 @@
++        # The hanging rail tilts down around the thigh rather
++        # than fanning out flat across the viewer.
++        slack += span*.05*fullness**2*math.sin(math.pi*min(1.,i/steps))
+@@ -2258 +2277 @@
+-        y -= span*.12*weight*max(0.,1-abs(i-steps)/3) if i<=steps else span*.12*weight*(1-rise)
++        y -= span*.12*weight*max(0.,1-abs(i-steps)/3) if i<=steps else span*.12*weight*(1-.35*rise)
+@@ -2377,0 +2397,23 @@
++def under_sash(faces):
++    # A single pool of cool light falls across both planes of the lap.
++    # The belt casts toward the far knee, widest beneath its hanging bow.
++    left,right = belt(0,1),belt(1,1)
++    span = right[0]-left[0]
++    cx,cy = belt(.5,1)
++    def shade(p):
++        u = (p[0]-cx)/span+.28
++        return HEIGHT-p[1]-cy-span*(.15-.52*u*u)
++    out = []
++    for tri,fill,name in faces:
++        cool,warm = divide_dye([(p,shade(p)) for p in tri],0.)
++        for ring,tone in ((cool,PALE_BLUE),(warm,fill)):
++            for n in range(1,len(ring)-1):
++                out.append(((ring[0][0],ring[n][0],ring[n+1][0]),tone,name))
++    return out
++
++
++class FarLap(SheetPart):
++    def faces(self):
++        return under_sash(super().faces())
++
++
+@@ -2399 +2441 @@
+-        return result
++        return under_sash(result)

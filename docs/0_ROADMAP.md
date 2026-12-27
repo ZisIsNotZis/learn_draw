@@ -458,15 +458,12 @@ drawing iterations are not repaired.
 
 ## Current state
 
-27 December · R1c open. [Load](evidence/2026-12-27-load/README.md)
-and look tie at 4/5/5/3/4/4. Neither direction of shoulder roll solves
-the pose or expression. Keep neutral for likeness, both extrema
-for transfer. No promotion. Stop varying pose on the same lap.
-Examine which folds and seams remain visible across the actual
-foreground light in teacher and control. Test the relationship
-of gathered waist, near thigh and long free edge as one continuous
-drape, retaining the seated pivot and the hand contact. Keep
-physical support and perceived action as separate checks.
+27 December · R1c open. [Crease](evidence/2026-12-27-crease/README.md)
+and neutral tie at 4/5/5/3.5/4/3.5. Retain neutral. Neither shoulder
+roll nor stronger knee binding establishes the action. Teacher
+shows the far arm disappearing behind the lap, separate from the placket.
+One reader mistook shirt for fingers. Check both forearm silhouettes through
+the overlaps. The frontal expression remains an independent blocker.
 
 ## Historical studies in chronological order
 
