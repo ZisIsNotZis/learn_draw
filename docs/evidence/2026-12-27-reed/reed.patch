@@ -1,0 +1,67 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -1250 +1250 @@
+-def hair_parts(opening,cuff):
++def hair_parts(opening,cuff,temple_panel):
+@@ -1272,0 +1273,6 @@
++            # Draw the short hair up behind the ear, retaining the
++            # branch support and the outermost trailing attachment.
++            branch_col = 2*len(roots)//3
++            if j>branch_col:
++                run = (j-branch_col)/(len(roots)-1-branch_col)
++                end_y -= .53*radius*math.sin(math.pi*run)**2
+@@ -1371,0 +1378,15 @@
++            # A lock separates over the puff. The branch inherits one
++            # longitudinal edge of the section that rolls outwards.
++            # The lower half still turns about the cuff guide.
++            fork,guide = count//6,count//2
++            span = L["head_radius"]
++            for i in range(fork+1,guide):
++                u = (i-fork)/(guide-fork)
++                right,left = sections[i]
++                arch = math.sin(math.pi*u)**2
++                flare = .62*(1-u)**1.3
++                # Turn the inner edge across the shoulder before
++                # the two banks descend on the outside of the arm.
++                sections[i] = ((right[0]+span*.205*arch,*right[1:]),
++                               (left[0]+(right[0]-left[0])*flare+span*.205*arch,
++                                left[1]+(right[1]-left[1])*flare,left[2]))
+@@ -1518,0 +1540 @@
++    cuff_steps = 48
+@@ -1521 +1543 @@
+-         width,lift,count=48,root=start)
++         width,lift,count=cuff_steps,root=start)
+@@ -1552,0 +1575,24 @@
++    # Split the lit lock at the shoulder. The lighter strand falls
++    # inside the main sweep, narrowing on its way to the binding.
++    fore = out["A-hair-underlock"].grid
++    fork = cuff_steps//6
++    root = fore[fork+1][-1],fore[fork][-1]
++    cuff_tip = fore[cuff_steps//2][-1]
++    def beside_cuff(dx,dy):
++        return cuff_tip[0]+radius*dx,HEIGHT-cuff_tip[1]+radius*dy
++    split = extend(root,(.58*radius,beside_cuff(-.60,-1.24),
++                         beside_cuff(-.18,-.22)),.003*radius,38)
++    plume("puff-lock","fine leading lock brushing the puff toward the cuff",split)
++
++    # A short turn peels from the temple bank onto the collar.
++    # Follow the actual inner seam, then lift forward from its plane.
++    panel = temple_panel.outline
++    seam = tuple((pt.u,pt.v,.390) for pt in panel[-11:-9])
++    def about_neck(u,v):
++        return chin[0]+radius*u,chin[1]+radius*v
++    return_lock = extend(seam,(.44*radius,about_neck(1.31,1.25),
++                               about_neck(1.77,.41)),.004*radius,52,.047*radius)
++    return_lock = [tuple((x,y,z+.009*min(1.,i/6)) for x,y,z in row)
++                   for i,row in enumerate(return_lock)]
++    plume("nape-loop","short temple return curling toward the shoulder",return_lock)
++
+@@ -3109 +3155 @@
+-    hair, hair_marks = hair_parts(headwear["A-hat-brim-under"].grid[0],parts["A-right-cuff"])
++    hair, hair_marks = hair_parts(headwear["A-hat-brim-under"].grid[0],parts["A-right-cuff"],parts["A-hair-temple"])
+@@ -3156 +3202 @@
+-                "A-hair-brow-sweep","A-hair-underlock",
++                "A-hair-brow-sweep","A-hair-underlock","A-hair-puff-lock","A-hair-nape-loop",
+@@ -3180 +3226 @@
+-    "hair-locks": (["A-hair-lock-left", "A-hair-lock-right","A-hair-underlock"],
++    "hair-locks": (["A-hair-lock-left", "A-hair-lock-right","A-hair-underlock","A-hair-puff-lock","A-hair-nape-loop"],

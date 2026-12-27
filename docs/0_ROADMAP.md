@@ -458,15 +458,16 @@ drawing iterations are not repaired.
 
 ## Current state
 
-27 December · R1c open. [Direction](evidence/2026-12-27-direction/README.md)
-ties Fan at 4/5/4/3/4/3.5. Retain Fan. The colour landmarks already
-agree to within a degree across eyes, bow, cuff and wrist. Changes
-to jaw, lids, collar, waist light and knee pull did not shift the
-whole action. [Palm](evidence/2026-12-27-palm/README.md) preserves
-a transferable hand contact. Trace the near hair mass from brim to
-cuff, including the intervening air and shoulder openings. Test a
-separated fall across head and chest turns for whole gesture and
-expression without shifting the limb anchors.
+27 December · R1c open. [Reed](evidence/2026-12-27-reed/README.md)
+ties Fan at 4.5/5/4.5/2.5/4/4. Keep Fan. Both native and calibrated
+pairs preferred whichever they saw second. The split exposes sleeve
+between real locks without a demonstrated whole gain. [Direction](evidence/2026-12-27-direction/README.md)
+already found close upper-body landmarks. Return to the recurring
+chest-hand attribution. Read [Support](evidence/2026-12-27-support/README.md)
+and [Wrist](evidence/2026-12-27-wrist/README.md) before testing competing
+sleeve, glove and hanging panel interpretations against contour continuity
+in the teacher. Require a coherent limb route and clear garment ownership
+before changing the rig. Preserve the near grip and unprompted seated read.
 
 ## Historical studies in chronological order
 
