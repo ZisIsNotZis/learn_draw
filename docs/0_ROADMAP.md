@@ -458,14 +458,17 @@ drawing iterations are not repaired.
 
 ## Current state
 
-27 December · R1c open. [Sweep](evidence/2026-12-27-sweep/README.md)
-and neutral tie at 4/4.5/4.5/3/4.5/4. Keep neutral. Both readers
-noticed the curl but neither saw a change of expression. Preserve
-the curved route for transfer. Stop lowering pupils on this skull.
-Test the broad placket as a turned facing between two gathered
-fronts, with its head under the bow and foot tucked into the belt.
-Check actual overlap and seam continuity as the torso turns.
-Expression and seated action remain open.
+27 December · R1c open. [Tuck](evidence/2026-12-27-tuck/README.md)
+16 and neutral tie at 4/4.5/5/2.5/4/3. Keep the two sewn rails
+and rolling tail as construction options. Neutral remains the control.
+Repeated small changes around the same silhouette have not changed
+the overall action. Test a coordinated drawing across the frame:
+establish the relative scale and angle of face, sleeve, lap and
+negative spaces from teacher landmarks first. Reconcile the opposing
+scale claims. Use the paired arm lighting, turning locks, gathering
+and ribbon where compatible, with a coherent line hierarchy from face
+to lower skirt. Compare whole action and expression before attributing
+any preference to an individual detail.
 
 ## Historical studies in chronological order
 

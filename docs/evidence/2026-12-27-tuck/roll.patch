@@ -1,0 +1,55 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/ribbon.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/ribbon.py
+@@ -50,9 +50,4 @@
+-    # Free tail leaves the knot under gravity, turning toward the wind.
+-    for label, t in (("knot", 0.), ("fall", .68), ("end", 1.)):
+-        # The outer corner leads the fall as the cloth rolls over.
+-        angle = .15 - .64*t**4
+-        width = PINCH * (1 + .42*math.sin(math.pi*t))
+-        if label == "knot":
+-            width *= .64
+-        yield label, (-PINCH/2 - REACH*t**3, PINCH + t*(DROP-PINCH),
+-                      width*math.cos(angle), width*math.sin(angle), 0.)
++    # Narrow exit, broad hanging lip, then the blue side of the fork.
++    yield "knot", (-PINCH/2,PINCH,.64*PINCH*math.cos(.15),.64*PINCH*math.sin(.15),0.)
++    yield "fall", (-.70*REACH,DROP-2.2*PINCH,1.84*PINCH,.08*PINCH,0.)
++    yield "end", (-1.85*REACH,DROP+3*PINCH,-1.63*PINCH,-PINCH,0.)
+@@ -100,2 +95,3 @@
+-    # The descending tail trails behind the first, then drops past
+-    # the cuff. Ease the pull in from zero at the knot.
++    # The falling tail flattens into a shelf under the knot. Its
++    # selvedges exchange sides at the turn, then flare in the wind.
++    # Width is projected along the fold, not rotated in the picture.
+@@ -104,16 +100,16 @@
+-        # Catch the wind at the throat, then let the free end hang.
+-        x -= REACH*(u*u + 1.85*u*u*(1-u) - .32*u**4)
+-        y += 3*PINCH*u**3
+-        # Hold the descending face above the binding before the free
+-        # end blows across the far cuff. Preserve both end tangents.
+-        pocket = math.sin(math.pi*u)**2
+-        x += .60*REACH*u*pocket
+-        y -= .61*PINCH*pocket
+-    # Wind turns the long tail at its crest. Gravity rolls the short
+-    # one beyond its fall. Both half-turns leave the tied section fixed.
+-    for station, direction in (("lift",-1),("fall",1)):
+-        progress = min(1.,max(0.,.5+direction*(along-names.index(station)-(.08 if station=="fall" else 0.))*.75))
+-        if progress:
+-            angle = math.pi*progress**2*(3-2*progress)
+-            c,s = math.cos(angle),math.sin(angle)
+-            dx,dy = c*dx-s*dy,s*dx+c*dy
++        start,lip,tip = values[names.index("knot"):]
++        # Station offsets in collar units. The lip turns edge-on
++        # between the hanging rose and the windblown reverse.
++        track = (start, (-.35*REACH,.84,.25,.045,0.),
++                 lip,
++                 (-1.48*REACH,DROP-PINCH,-.21,.055,0.),
++                 tip)
++        phase = u*(len(track)-1)
++        j = min(int(phase),len(track)-2)
++        x,y,dx,dy,curl = profile(track,j,phase-j)
++    # The long tail rolls over at its crest.
++    progress = min(1.,max(0.,.5-(along-names.index("lift"))*.75))
++    if progress:
++        angle = math.pi*progress**2*(3-2*progress)
++        c,s = math.cos(angle),math.sin(angle)
++        dx,dy = c*dx-s*dy,s*dx+c*dy

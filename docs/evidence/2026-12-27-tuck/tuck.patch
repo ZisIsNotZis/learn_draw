@@ -1,0 +1,137 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -1713,0 +1714,28 @@
++class GatheredFront(SheetPart):
++    """Cool light caught just inside the sloping pinch beside the binding."""
++    def faces(self):
++        faces = super().faces()
++        near = self.name.endswith("-near")
++        width = len(self.grid[0])-1
++        for k,(tri,fill,name) in enumerate(faces):
++            row,col = divmod(k//2,width)
++            away = col if near else width-1-col
++            # The crease runs along station four. Its shadow narrows
++            # to a single triangle where the roll flattens into the shirt.
++            if row==(3 if near else 4) and (away==0 or (away==1 and k%2==int(not near))):
++                faces[k] = tri,PALE_BLUE,name
++        return faces
++
++
++class FacedShirt(SheetPart):
++    """A narrow folded binding sharing both rails with the fitted shirt."""
++    def faces(self):
++        faces = super().faces()
++        for k,(tri,fill,name) in enumerate(faces):
++            col = (k//2) % (len(self.grid[0])-1)
++            if col in (7,8):
++                # The return catches cool light along its near bank.
++                faces[k] = tri,CUFF_NAVY if col==7 else "#314363",name
++        return faces
++
++
+@@ -1743,2 +1771,20 @@
+-    cloth = cloth_sheet("A-bodice-upper","blouse from both sleeve seats to the waist",
+-                      section,CREAM,16,24)
++    # Lay out the cloth from the opening outwards. The two facing
++    # rails follow the turned sternum and meet the belt with the shirt.
++    def station(u,col):
++        mid = .5-math.sin(chest()[2])*(.19+.25*u)
++        half = (1+.26*u)/24
++        if col<7:
++            return (mid-half)*col/7
++        if col>9:
++            return mid+half+(1-mid-half)*(col-9)/15
++        return mid+(col-8)*half
++
++    def fitted(u,col):
++        x,y,z = section(u,station(u,col))
++        # Press the fold forward between the sewn rails, with flat
++        # ends under the collar and belt.
++        rise = .006*math.sin(math.pi*u)**2 if col==8 else 0.
++        return x,y,z+rise
++    cloth = FacedShirt(name="A-bodice-upper",intent="fitted shirt with turned navy facing",
++                        front_fill=CREAM,back_fill=CREAM,
++                        grid=tuple(tuple(fitted(i/16,j) for j in range(25)) for i in range(17)))
+@@ -1760,4 +1806,3 @@
+-    def front(u):
+-        return .5-math.sin(chest()[2])*(.19+.16*u)
+-    lines.append(("A-blouse-placket",cloth.name,"hem",
+-                  tuple(on_shirt(i/96,front(i/96)) for i in range(97)),CUFF_NAVY))
++    opening = 8/24
++    lines.append(("A-blouse-placket",cloth.name,"fold_edge",
++                  tuple(row[8] for row in cloth.grid),CUFF_NAVY))
+@@ -1769 +1814 @@
+-            v = front(u)+sign*(.095+.075*t+.032*math.sin(math.pi*2*t))
++            v = opening+sign*(.095+.075*t+.032*math.sin(math.pi*2*t))
+@@ -1776 +1821 @@
+-                v = front(u)+sign*t*(.108+.026*i)
++                v = opening+sign*t*(.108+.026*i)
+@@ -1785,6 +1830,2 @@
+-    centre = 24*front(.875)
+-    # Snap numerical residue only. A duplicate knot gives a zero-area face.
+-    if abs(centre-round(centre)) < 1e-10:
+-        centre = round(centre)
+-    for side,start,end,sag in (("far",centre-4,centre-1,.16),
+-                               ("near",centre+2,centre+7,.38)):
++    # The wider near panel carries a deeper hanging lobe.
++    for side,start,end,sag in (("far",3,7,.18),("near",9,14,.52)):
+@@ -1792,3 +1833,2 @@
+-        cols = [start,*range(math.floor(start)+1,math.ceil(end)),end]
+-        def hanging(t,w):
+-            col = cols[round(w*(len(cols)-1))]
++        cols = range(start,end+1)
++        def hanging(t,col):
+@@ -1797 +1837 @@
+-                return on_shirt(.75,col/24)
++                return on_shirt(.625,col/24)
+@@ -1801 +1841 @@
+-                a = on_shirt(.75,col/24)
++                a = on_shirt(.625,col/24)
+@@ -1804 +1844 @@
+-            bx,by = belt(.02+.96*col/24,.1+sag*wave)
++            bx,by = belt(.02+.96*station(1,col),.1+sag*wave)
+@@ -1810,2 +1850 @@
+-        def gathered(t,w):
+-            col = cols[round(w*(len(cols)-1))]
++        def gathered(t,col):
+@@ -1819 +1858 @@
+-            x,y,z = hanging(s,w)
++            x,y,z = hanging(s,col)
+@@ -1826 +1865 @@
+-                width = math.dist(on_shirt(.75,start/24),on_shirt(.75,end/24))
++                width = math.dist(on_shirt(.625,start/24),on_shirt(.625,end/24))
+@@ -1831,2 +1870,2 @@
+-            _,low = belt(.02+.96*col/24,.1+sag*math.sin(math.pi*u))
+-            _,high = belt(.02+.96*col/24,.1)
++            _,low = belt(.02+.96*station(1,col),.1+sag*math.sin(math.pi*u))
++            _,high = belt(.02+.96*station(1,col),.1)
+@@ -1835,2 +1874,5 @@
+-        flap = cloth_sheet("A-blouse-fall-"+side,"gathered front hanging over belt",
+-                           gathered,CREAM,16,len(cols)-1)
++        flap = GatheredFront(name="A-blouse-fall-"+side,
++                              intent="gathered front hanging over belt",
++                              grid=tuple(tuple(gathered(i/16,col)
++                                               for col in cols) for i in range(17)),
++                              front_fill=CREAM,back_fill=CREAM)
+@@ -1837,0 +1880,5 @@
++        # Pull the top pleat down and away from the facing.
++        crease = flap.grid[4]
++        if side=="far":
++            crease = crease[::-1]
++        lines.append((flap.name+"-gather",flap.name,"fold_edge",crease[:3],FOLD_INK))
+@@ -2622 +2669 @@
+-    # Reserve the broad navy stripe for the placket. Give the folded lining a narrow trim.
++    # Give the folded lining a narrower trim than the shirt facing.
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/ribbon.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/ribbon.py
+@@ -107,2 +107,5 @@
+-        # The wind lifts the turning throat, releasing the tip to gravity.
+-        y -= PINCH*math.sin(math.pi*u)**2
++        # Hold the descending face above the binding before the free
++        # end blows across the far cuff. Preserve both end tangents.
++        pocket = math.sin(math.pi*u)**2
++        x += .60*REACH*u*pocket
++        y -= .61*PINCH*pocket
+@@ -112 +115 @@
+-        progress = min(1.,max(0.,.5+direction*(along-names.index(station))*.75))
++        progress = min(1.,max(0.,.5+direction*(along-names.index(station)-(.08 if station=="fall" else 0.))*.75))
