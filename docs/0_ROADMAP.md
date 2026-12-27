@@ -458,12 +458,15 @@ drawing iterations are not repaired.
 
 ## Current state
 
-27 December · R1c open. [Crease](evidence/2026-12-27-crease/README.md)
-and neutral tie at 4/5/5/3.5/4/3.5. Retain neutral. Neither shoulder
-roll nor stronger knee binding establishes the action. Teacher
-shows the far arm disappearing behind the lap, separate from the placket.
-One reader mistook shirt for fingers. Check both forearm silhouettes through
-the overlaps. The frontal expression remains an independent blocker.
+27 December · R1c open. [Wrist](evidence/2026-12-27-wrist/README.md)
+and neutral tie at 4/5/5/4/3.5/4.5. Two teacher readers also confused
+the placket and cuff. Matching shadow sequences favour the arm beside
+the belt. Preserve the outward route as a construction option. Stop
+moving the forearm to fix that attribution. Keep neutral as control.
+Next compare the face as a turned volume, including unequal cheek
+exposure, jaw, curled locks, brow and eye direction together. Check
+against earlier head rotations and eye-only studies before drawing.
+Require both expression and action in the full frame.
 
 ## Historical studies in chronological order
 

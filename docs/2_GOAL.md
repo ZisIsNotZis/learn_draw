@@ -128,6 +128,10 @@ cross the skirt's edge, rather than floating inside it):
 - A relationship that is *absent* (the shapes do not touch) does **not** score; and if it is absent,
   say so — that is missing structure, not a correct occlusion.
 
+For E6, locate the panel and hand crossings separately on both images. Follow each
+hand back to a cuff before assigning fingers. The slash does not specify a hand at
+the chest. Report uncertain ownership and missing crossings explicitly.
+
 ## F · Style and composition
 
 Score on `[1]` flat cel style (no gradients where the reference is flat), `[2]` the palette is in the

@@ -1,0 +1,46 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -2662,3 +2662,3 @@
+-        # The third cross section is the elbow. Keep the surface intact
+-        # and change only the dye on the two intervals under the puff.
+-        elbow = 2
++        # Locate the elbow on each chain. Keep the surface intact
++        # and change only the dye on the intervals under the puff.
++        elbow = 3 if self.name=="A-far-arm" else 2
+@@ -2696 +2696 @@
+-        surface = BentArm if name=="A-arm" else SheetPart
++        surface = BentArm if name in ("A-arm","A-far-arm") else SheetPart
+@@ -2699 +2699 @@
+-        tone = SKIN if name == "A-far-arm" else "#d9dfcd"
++        tone = "#d9dfcd"
+@@ -2712,7 +2712,17 @@
+-    # Return from the released cuff toward the far belt end. The
+-    # forearm continues behind the lap on this same line of action.
+-    waist_x,waist_y = belt(0,.42)
+-    travel = (waist_x-x)*15*r/(waist_y-y)
+-    flesh("A-far-arm", "far arm descending from its sleeve behind the skirt",
+-          [row(x+travel*t,y+15*r*t,shoulder_z*(1-t)+.186*t,r*(1-.31*t),.16)
+-           for t in (i/12 for i in range(13))])
++    # Below the far cuff the elbow follows the sleeve, then turns
++    # toward the raised knee. The wrist reaches behind the thigh,
++    # a quarter of the way from the seated waist toward the knee.
++    _,knee,_ = LAYOUT["lap_supports"]
++    elbow = (x+.28*r,y+3.75*r)
++    reach = lerp2(belt(0,1),knee,.25)
++    end = (reach[0],y+15*r)
++    fore = []
++    for i in range(13):
++        t = i/12
++        u,v = (lerp2((x,y),elbow,i/3) if i<=3 else
++               lerp2(elbow,end,(i-3)/9))
++        slope = (elbow[0]-end[0])/(end[1]-elbow[1])
++        tilt = -.28/3.75 if i<3 else slope/2 if i==3 else slope
++        fore.append(row(u,v,shoulder_z*(1-t)+.186*t,
++                        r*(1-.31*t+.12*math.sin(math.pi*t)),tilt))
++    flesh("A-far-arm","far elbow turning toward the raised knee",fore)
+@@ -2772 +2782 @@
+-        breadth = 1.08-.29*t+.225*swell+.045*arc
++        breadth = 1.08-.29*t+.10*swell+.145*arc**2
+@@ -2774 +2784 @@
+-        arm.append(row(u-.47*r*arc**2,v,.286+(wrist_z-.286)*(1-(1-t)**3),
++        arm.append(row(u-.47*r*arc**2*(.4+1.3*t),v,.286+(wrist_z-.286)*(1-(1-t)**3),
