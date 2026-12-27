@@ -131,6 +131,9 @@ cross the skirt's edge, rather than floating inside it):
 For E6, locate the panel and hand crossings separately on both images. Follow each
 hand back to a cuff before assigning fingers. The slash does not specify a hand at
 the chest. Report uncertain ownership and missing crossings explicitly.
+Distinguish the upper waistband edge from the lower lap seam. At x680
+the [teacher study](evidence/2026-12-27-panel/README.md) finds a light
+interval between them. Do not count contact with one as proof of the other.
 
 ## F · Style and composition
 

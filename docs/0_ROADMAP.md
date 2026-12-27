@@ -459,12 +459,14 @@ drawing iterations are not repaired.
 ## Current state
 
 27 December · R1c open. [Coil](evidence/2026-12-27-coil/README.md)
-ties Fan at 3.5/5/5/2.5/3.5/3. Keep Fan as control. Two native
-readers recognised the lower head but disagreed on torso inclination.
-Save the bend for stress testing. Restore the teacher eye line. Resolve
-the visible load path across blouse panels, waist, planted hand and
-lap before varying pose again. Check material ownership and actual
-crossings alongside unprompted descriptions of support. No promotion.
+ties Fan at 3.5/5/5/2.5/3.5/3. Keep Fan as control. The
+[ownership study](evidence/2026-12-27-panel/README.md) finds a
+visible waist interval in the teacher and panel-over-belt contact
+in both builds. Preserve both waist contours and the original eye
+line. Test a different distribution of cloth over the thigh and
+through the hand, with the shared grip fold as a construction option.
+Check the actual edge and ask what supports the sitter unprompted.
+No promotion or change to the gate.
 
 ## Historical studies in chronological order
 

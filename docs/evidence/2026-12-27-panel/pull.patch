@@ -1,0 +1,52 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -2107,0 +2108,2 @@
++    if name == "A-skirt-teal":
++        part = PinchedTrain
+@@ -2491,0 +2494,34 @@
++GRIP_ROOT = TRAIN_BEND+5
++GRIP_FALL = round(TRAIN_BEND*4/11)
++
++
++def grip_rail(row):
++    """The diagonal pull runs two wefts down for each warp toward the knee."""
++    return TRAIN_COLS-(row-GRIP_ROOT)/2
++
++
++def grip_hollow(row,col):
++    # The index anchors a valley. Keep its lip free of the outside edge
++    # and unwind the recess gradually before reaching the train hem.
++    t = (row-GRIP_ROOT)/GRIP_FALL
++    if not 0<t<1:
++        return 0.
++    bank = max(0.,1-abs(col-grip_rail(row))/1.5)
++    return math.sin(math.pi*t)**2*bank*min(1.,TRAIN_COLS-col)
++
++
++class PinchedTrain(SheetPart):
++    """The recessed bank loses skylight. The opposite bank catches cool light."""
++    def faces(self):
++        for k,(tri,fill,name) in enumerate(super().faces()):
++            i,j = divmod(k//2,TRAIN_COLS)
++            h = grip_hollow(i,j)
++            cross = grip_hollow(i+1,j+1)
++            side = grip_hollow(i,j+1) if k%2 else grip_hollow(i+1,j)
++            # Change in relative relief across the actual facet, independent
++            # of the inclination of the whole lap.
++            slope = side-h if k%2 else cross-side
++            dye = "#1e4259" if slope>.21 else "#39657b" if slope<-.21 else fill
++            yield tri,dye,name
++
++
+@@ -2537,0 +2574 @@
++    depth -= .012*grip_hollow(u*TRAIN_BEND,j)
+@@ -2766 +2803 @@
+-    root,bank = TRAIN_BEND+5,len(train[0])-1
++    root,bank = GRIP_ROOT,TRAIN_COLS
+@@ -2769 +2806,2 @@
+-    crease("grip",(root,bank),(min(root+release,len(train)-1),bank-release/5),None)
++    end = root+GRIP_FALL
++    crease("grip",(root,bank),(end,grip_rail(end)),None)
+@@ -2930 +2968 @@
+-    hook = edge[TRAIN_BEND+5][-1]
++    hook = edge[GRIP_ROOT][-1]
