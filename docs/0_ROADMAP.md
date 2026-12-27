@@ -461,10 +461,12 @@ drawing iterations are not repaired.
 27 December · R1c open. [Canopy](evidence/2026-12-27-canopy/README.md)
 No promotion. Retain vault as whole control and seat 17 for motion.
 Bending the rim and opening the far facing left the upright reading
-intact. Stop testing peripheral changes alone. Reconstruct support
-from shoulder through wrist into the near skirt turn. Identify the
-missing lower-right material before assigning it to dress or seat.
-Compare head inclination and gaze relative to that support.
+intact. Stop testing peripheral changes alone. [Corner](evidence/2026-12-27-corner/README.md)
+supports a returning hair tip at lower right. Its source remains
+ambiguous. The forearm follows the teacher through most of its
+reach. Test a turning knuckle arch and staggered finger depth at
+the near selvedge, together with head inclination and gaze.
+Keep the opposing cloth contacts through the hip sweep.
 
 ## Historical studies in chronological order
 

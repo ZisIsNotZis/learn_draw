@@ -6,13 +6,13 @@
 #archive{padding:1.6em 0}#archive>details{border-bottom:1px solid #9daaa1}#archive>details>summary{padding:.35em 0}#archive section:last-child{border:0}summary:hover,summary:focus-visible{color:#983d24}
 #returnlight meter{appearance:none;background:#29354d;border:0;margin:.3rem 0 1rem}#returnlight meter::-webkit-meter-bar{background:#29354d;border:0;border-radius:0}#returnlight meter::-webkit-meter-optimum-value{background:#a8c4d4}#returnlight meter::-moz-meter-bar{background:#a8c4d4}
 </style>
-<header><b>learn_draw　/　绘画研究室</b><nav><a href="#gallery">小展</a><a href="#canopy">实验</a><a href="#archive">记录</a><a href="#road">路线</a></nav></header>
+<header><b>learn_draw　/　绘画研究室</b><nav><a href="#gallery">小展</a><a href="#wrist">实验</a><a href="#archive">记录</a><a href="#road">路线</a></nav></header>
 <main>
 <section class="spread"><div><small>研究手记　·　2026 年 12 月 27 日</small>
 <h1>画出重量落在哪里</h1>
 <p>手提起壶，书页托住镜框。换个角度，谁在承重、谁挡住谁，还能一眼看清吗？</p>
 <p>我们从一幅动漫肖像学起，把画法写成可复用的 SVG 与 CSS。最终要合上参考，凭陌生题意独立作画，直至能组织星夜般复杂的光、节奏与空间。</p></div>
-<article><strong>人物关卡仍开放</strong><h2>裙摆展开了，人坐稳了吗？</h2><p>两位评审都注意到左下角的变化，却仍觉得人物比例不对。另一位单看新稿，在坐着和悬浮之间犹豫。</p><a href="#canopy">看裙边与手指的关系 ↓</a></article></section>
+<article><strong>人物关卡仍开放</strong><h2>裙摆展开了，人坐稳了吗？</h2><p>两位评审都注意到左下角的变化，却仍觉得人物比例不对。另一位单看新稿，在坐着和悬浮之间犹豫。</p><a href="#wrist">看裙边与手指的关系 ↓</a></article></section>
 <section id="gallery"><small>01　/　已获小展认可</small><h2>三种支承</h2>
 <p>点图放大。三幅的主题都被读出，桶提梁具体如何扣住挂点仍不清楚。</p>
 <div class="gallery">
@@ -21,13 +21,20 @@
 <figure><a href='docs/evidence/2026-11-30-suspended/artwork.png'><img src='docs/evidence/2026-11-30-suspended/artwork.png' alt='挂钉承受空桶的重量'></a><figcaption><b>雨停以后</b>　挂钉承受空桶的重量</figcaption></figure>
 </div>
 <details><summary>如何复核这三幅画？</summary>隔离构建中，《暮前浇水》和《雨停以后》用 Python 3.11 通过复验。《借光》在 3.11 下 SVG 字节不同，按约定换用 3.14 后，两次独立构建的 SVG 与构造清单均逐字节吻合。<a href="docs/evidence/2026-11-30-r4-gallery/README.md">小展记录与复建入口</a></details></section>
+<section class="spread" id="wrist"><div><small>12 月 27 日　·　手腕截面</small><h2>前臂走向相近，差别集中在掌指</h2>
+<p>横向色带宽度，单位为原图像素。原画取浅肤色，试件取描线前可见表面的最外跨度。阴影会缩短原画色带。</p>
+<svg viewBox="0 0 360 156" role="img" aria-label="原画和试件第740行均宽55，第820行宽40和34，第880行宽15和22">
+<g stroke-width="12"><path stroke="#d59076" d="M80 14h220M80 65h160M80 116h60"/><path stroke="#479694" d="M80 30h220M80 81h136M80 132h88"/></g>
+<g fill="currentColor" font-size="14"><text y="27">前臂</text><text y="79">腕上</text><text y="131">指尖</text><text x="306" y="27">55/55</text><text x="247" y="79">40/34</text><text x="175" y="131">15/22</text></g></svg><p>橙色为原画，青色为试件。取样行依次为 740、820、880。</p></div>
+<div><h3>四指如何绕过裙边？</h3><p>手掌向外翻时，远侧的指节应逐渐藏到近侧之后。下一次验证要检查这个推测，同时保留手掌压在布上、指端绕到布后的接触。</p>
+<p>本次只做结构试件。回卷发束通过 27 组头部姿态检查，尚未验证手臂移动时的表现。</p><a href="docs/evidence/2026-12-27-corner/README.md">查看取样与复建方法 ↗</a></div></section>
 <section class="spread" id="canopy"><div><small>02　/　12 月 27 日　·　坐姿与支撑</small>
 <h2>膝线不动，裙边向左展开</h2>
 <p>第 840 行，从画框左边到膝盖。前景光从 237 才开始，解释不了左边的缺口。</p>
 <svg viewBox="0 0 360 134" role="img" aria-label="浅色布边从56移到11，深色膝线保持在107">
 <g fill="currentColor" font-size="14"><text y="34">旧稿</text><text y="84">新稿</text><text x="55" y="122">0</text><text x="80" y="122">11</text><text x="173" y="122">56</text><text x="284" y="122">107</text></g>
 <g transform="translate(60 0) scale(2.2 1)" stroke-width="30" fill="none"><path stroke="#a1daca" d="M0 29H56"/><path stroke="#e9f5fa" d="M0 79H11"/><path stroke="#f1d797" d="M56 29H107M11 79H107"/><path stroke="#354764" d="M107 29H134M107 79H134"/></g></svg></div>
-<div><h3>能数出四指，仍看不清手在做什么</h3><p>第 880 行，深色裙面到 832 为止，四条手指落在 834 至 856。仅凭这一行无法断定手是否承重。右下角三个截面都缺少衣料，需要先辨认原画中托住人物的形状。</p>
+<div><h3>能数出四指，仍看不清手在做什么</h3><p>第 880 行，深色裙面到 832 为止，四条手指落在 834 至 856。仅凭这一行无法断定手是否承重。右下角的紫色带与深色裙面分离，更像绕回画内的发梢。画外部分无法直接确认。</p>
 <p>两位评审都没读出羞怯。特征与遮挡各 3.5 分，低于 4 分要求。保留原基准。</p><a href="docs/evidence/2026-12-27-canopy/README.md">查看截面与盲评记录 ↗</a></div></section>
 <section class="spread" id="registerstudy"><div><small>回看　/　12 月 27 日　·　帽檐与发顶</small>
 <h2>第 120 行，横坐标 640 至 760</h2><p>蓝色是发顶，青色是檐底，深色是帽边和帽冠。原画按色区估读，两稿按描线前的表面计算。</p>

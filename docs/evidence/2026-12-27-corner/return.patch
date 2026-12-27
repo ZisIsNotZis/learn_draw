@@ -1,0 +1,31 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -656,0 +657,3 @@
++        ("near-strand", "rose reflected at the returning tip beyond the cuff",
++         ("A-hair-underlock",), (0,far[1]-.8*LAYOUT["head_radius"]),
++         (0,HEIGHT), ((0,HAIR_LIT),(.48,"#697a9d"),(1,"#987d9e"))),
+@@ -1286,0 +1290,24 @@
++        if label == "underlock":
++            # Continue along the cuff strand's tangent. Air turns the
++            # released end back under the elbow, broadside to the light.
++            sections = sections[:7*count//8+1]
++            right,left = sections[-1]
++            half = math.dist(right,left)/2
++            span = L["head_radius"]
++            origin = lerp2(right,left,.5)
++            def offset(u,v):
++                return origin[0]+span*u,origin[1]-span*v
++            first = offset((right[1]-left[1])*.78/half,
++                           (right[0]-left[0])*.78/half)
++            bend,end = offset(-.46,1.94),offset(.24,3.6)
++            for j in range(1,37):
++                u = j/36
++                ab,bc,cd = (lerp2(v,w,u) for v,w in
++                            ((origin,first),(first,bend),(bend,end)))
++                a1,b1 = lerp2(ab,bc,u),lerp2(bc,cd,u)
++                x,y = lerp2(a1,b1,u)
++                dx,dy = b1[0]-a1[0],b1[1]-a1[1]
++                wide = half*(1-.68*math.sin(math.pi*min(1.,1.5*u))**2+1.15*u*u)
++                scale = wide/math.hypot(dx,dy)
++                sections.append(tuple((x-k*dy*scale,y+k*dx*scale,right[2])
++                                      for k in (1,-1)))
