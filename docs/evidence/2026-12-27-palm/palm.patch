@@ -1,0 +1,33 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -2931,7 +2930,0 @@
+-    def edge_at(y):
+-        for before,after in zip(edge[TRAIN_BEND:],edge[TRAIN_BEND+1:]):
+-            a,b = before[-1],after[-1]
+-            if a[1]>=HEIGHT-y>=b[1]:
+-                t = (y-HEIGHT+a[1])/(a[1]-b[1])
+-                return a[0]+t*(b[0]-a[0]),a[2]+t*(b[2]-a[2])
+-        raise ValueError("outside train")
+@@ -2965,5 +2958,8 @@
+-    ky = HEIGHT-hook[1]-.32*1.63*r+.38*.86*r/math.hypot(1,.38)
+-    edge_x, edge_z = edge_at(ky)
+-    # Keep the index base clear of the edge as the arch turns away.
+-    span = .86*r
+-    knuckles = row(edge_x+span+.18*r,ky,edge_z+.009,span,.38)
++    # Seat the first metacarpal at the preceding weft. The radial
++    # bank of the index bears on one full edge before curling behind.
++    bearing = edge[TRAIN_BEND+4][-1]
++    slope = .16
++    half = .86*r/math.hypot(1,slope)
++    knuckles = row(bearing[0]+half,HEIGHT-bearing[1]+half*slope,
++                    bearing[2],.86*r,slope)
++    knuckles = (bearing,)+knuckles[1:]
+@@ -2982,0 +2979,2 @@
++    # The cupped palm clears the outward bow of the loaded cloth.
++    middle = tuple((x,y,z+.006) for x,y,z in middle)
+@@ -3010 +3008 @@
+-                angle = fall+math.radians(-8+8*(i-1))
++                angle = fall+math.radians(5+8*(i-1))
+@@ -3030 +3028 @@
+-                y-reach*(index[0]-heel[0]), z+.01*reach)
++                y-reach*(index[0]-heel[0]), z+.024*t*(1-t)+.01*reach)
