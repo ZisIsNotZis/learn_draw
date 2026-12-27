@@ -458,15 +458,16 @@ drawing iterations are not repaired.
 
 ## Current state
 
-27 December · R1c open. [Brace](evidence/2026-12-27-brace/README.md)
-83 and ensemble 81 tie at 4/4.5/5/3.5/4/4.5. Carry 83 for verified
-heel contact through 27 poses. No promotion. Four hidden-role
-comparisons over two studies favoured the second image for action.
-Collect standalone descriptions before comparison. Stop moving
-joint centres. Test the competing readings of the blouse as a hand
-and of the bracing hand as dangling by studying contour continuity
-and deformation at the load. Address the blunt fringe and its
-relationship to the gaze alongside the full pose.
+27 December · R1c open. [Bearing](evidence/2026-12-27-bearing/README.md)
+32 ties brace at 4/5/5/3.5/3.5/4. Keep the shared grip knot.
+Remove the extra shirt lines and return to narrower clefts.
+No promotion. Local framing and contact edits have repeatedly
+failed to separate whole reads. Change strategy. Establish distinct
+expressive poses at constant identity by coupling head inclination,
+orbital asymmetry, upper lid sweep, gaze and mouth to the action.
+Use a contrasting intent as a hard control. Collect unprompted
+standalone descriptions before comparison and retain both failures
+and successes. Check the teacher separately for ambiguity.
 
 ## Historical studies in chronological order
 

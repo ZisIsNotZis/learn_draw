@@ -1,0 +1,95 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -182 +182 @@
+-    tips = (brow(.13,.48),brow(.89,.29),brow(1.34,.39),
++    tips = (brow(.09,.49),brow(.84,.34),brow(1.33,.43),
+@@ -194,3 +194,2 @@
+-        # Lower the partings under the crown, leaving shorter wedges
+-        # of warm skin above the lash.
+-        fraction = (.42,.51,.62)[i]
++        # Open the clefts over the lash to separate the tapered tips.
++        fraction = (.33,.41,.58)[i]
+@@ -1449 +1448 @@
+-              (-.56,-.45),(-.11,-.20))), .115*radius, LASH_Z+BROW_STEP, count=36)
++              (-.56,-.45),(-.10,-.23))), .084*radius, LASH_Z+BROW_STEP, count=36)
+@@ -1948,0 +1948,5 @@
++        # A long grain line descends from the bias fold. Follow
++        # the material rather than stacking finger-like cross marks.
++        grain = 1 if side=="near" else -2
++        lines.append((flap.name+"-grain",flap.name,"fold_edge",
++                      tuple(row[grain] for row in flap.grid[5:13]),FOLD_INK))
+@@ -2503,0 +2508,7 @@
++    # Draw the free bank toward the curled index. The heel holds
++    # the first weft still. Ease the pull through neighbouring warps.
++    run = drop*TRAIN_BEND-1
++    if 0 < run < 8:
++        strain = math.sin(math.pi*run/8)**2*max(0.,1-(TRAIN_COLS-j)/4)**2
++        x += .19*chest()[1]/6*strain
++        depth += .004*strain
+@@ -2730,22 +2741,5 @@
+-    # Pull the free edge where the curling index actually returns
+-    # behind it. The hanging edge is straight below the hip.
+-    hip_edge, hem_edge = train[len(train)//2][-1], train[-1][-1]
+-    def beyond(p):
+-        t = (p[1]-hip_edge[1])/(hem_edge[1]-hip_edge[1])
+-        return p[0] - (hip_edge[0]+t*(hem_edge[0]-hip_edge[0]))
+-    track = [tuple((a+b)/2 for a,b in zip(*section))
+-             for section in parts["A-finger-1"].grid]
+-    for a,b in zip(track,track[1:]):
+-        if beyond(a)>=0>beyond(b):
+-            level = a[1]+(b[1]-a[1])*beyond(a)/(beyond(a)-beyond(b))
+-            break
+-    else:
+-        raise ValueError("index misses the free edge")
+-    bank = len(train[0])-1
+-    for i,(before,after) in enumerate(zip(train,train[1:])):
+-        top,bottom = before[bank][1],after[bank][1]
+-        if top >= level > bottom:
+-            root = i+(top-level)/(top-bottom)
+-            break
+-    else:
+-        raise ValueError("grip beyond the free edge")
++    # The crease radiates from the first bend of the index,
++    # seated on a material knot of the displaced selvedge.
++    root,bank = TRAIN_BEND+5,len(train[0])-1
++    if parts["A-finger-1"].grid[1][0]!=train[root][bank]:
++        raise ValueError("unseated index")
+@@ -2913,2 +2907 @@
+-    a,b = edge[len(edge)//2][-1],edge[-1][-1]
+-    slope = (b[0]-a[0])/(a[1]-b[1])
++    hook = edge[TRAIN_BEND+5][-1]
+@@ -2916,2 +2909,6 @@
+-        t = (y-HEIGHT+a[1])/(a[1]-b[1])
+-        return a[0]+t*(b[0]-a[0]),a[2]+t*(b[2]-a[2])
++        for before,after in zip(edge[TRAIN_BEND:],edge[TRAIN_BEND+1:]):
++            a,b = before[-1],after[-1]
++            if a[1]>=HEIGHT-y>=b[1]:
++                t = (y-HEIGHT+a[1])/(a[1]-b[1])
++                return a[0]+t*(b[0]-a[0]),a[2]+t*(b[2]-a[2])
++        raise ValueError("outside train")
+@@ -2945 +2942 @@
+-    ky = wy+2.58*r
++    ky = HEIGHT-hook[1]-.32*1.63*r+.38*.86*r/math.hypot(1,.38)
+@@ -2966,0 +2964,3 @@
++    # Carry the first phalanges round the edge as a group. The
++    # index touches. The other bends leave increasing clearance.
++    pivot = tuple(v-u for u,v in zip(knuckles[0],hook))
+@@ -2979,6 +2979,12 @@
+-            dx = r*length*t*(slope-1.43*t)+fan
+-            dy = r*length*t
+-            digit.append(tuple((a[0]+(b[0]-a[0])*s+dx,
+-                                a[1]+(b[1]-a[1])*s-dy,
+-                                a[2]+(b[2]-a[2])*s-.042*t)
+-                               for s in ((1-width)/2,(1+width)/2)))
++            # Flex past the contact along the back of the fabric.
++            u = (t-.32)/.68
++            dx = pivot[0]+fan-r*length*.72*u**1.5
++            dy = -pivot[1]+r*length*.68*u
++            dz = pivot[2]-.037*u
++            section = tuple((a[0]+(b[0]-a[0])*s+dx,
++                             a[1]+(b[1]-a[1])*s-dy,
++                             a[2]+(b[2]-a[2])*s+dz)
++                            for s in ((1-width)/2,(1+width)/2))
++            if i==0 and t==.32:
++                section = hook,section[1]
++            digit.append(section)
