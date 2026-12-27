@@ -1,0 +1,81 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -1819 +1819 @@
+-            # The crease runs along station four. Its shadow narrows
++            # Each valley turns away from the light. Its shadow narrows
+@@ -1821 +1821 @@
+-            if row==(3 if near else 4) and (away==0 or (away==1 and k%2==int(not near))):
++            if row in (3,11) and (away==0 or (away==1 and k%2==int(not near))):
+@@ -1853,0 +1854,2 @@
++        # On the far side a little slack overlaps the sleeve shadow.
++        px -= (right[0]-left[0])*.105*u**3*(1-u)*5*(1-v)**4
+@@ -1870 +1872,3 @@
+-        mid = .5-math.sin(chest()[2])*(.19+.25*u)
++        # Turn over the chest, then drop nearly vertically from
++        # the lower ribs. Retain the anchor under the collar.
++        mid = .5-math.sin(chest()[2])*(.19+.25*u+.60*max(0.,u-.42)*(.84-u))
+@@ -1927 +1931 @@
+-    for side,start,end,sag in (("far",3,7,.18),("near",9,14,.52)):
++    for side,start,end,sag in (("far",3,7,.09),("near",9,14,.29)):
+@@ -1943,3 +1947,3 @@
+-        # At the opening, excess fabric banks above a slanting valley.
+-        # From the placket the valley descends and dies into the side.
+-        # The seam and the turn halfway down retain their material knots.
++        # Paired ruffles spring from the same turned opening. Two
++        # valleys on each side descend away from the binding. The
++        # roll between them catches the light and flares at its lip.
+@@ -1947,20 +1951,18 @@
+-            u = (col-start)/(end-start)
+-            away = u if side=="near" else 1-u
+-            slope = .28+.18*away
+-            if t<.5:
+-                s = t*4*slope if t<=.25 else slope+(t-.25)*4*(.5-slope)
+-            else:
+-                s = t
+-            x,y,z = hanging(s,col)
+-            # Two unequal banks flank the crease. The upper one spills
+-            # into the opening. The lower one rolls over the belt.
+-            bank = math.sin(4*math.pi*t)**2
+-            load = (1-away)**2
+-            hem = max(0.,2*t-1)
+-            if t<.5:
+-                width = math.dist(on_shirt(.625,start/24),on_shirt(.625,end/24))
+-                toward = -1 if side=="near" else 1
+-                x += toward*width*load*(.14*bank-.06*math.sin(2*math.pi*t)**4)
+-                z += .012*bank*(1-away)
+-            # Part of the drop is taken up in the two rolls.
+-            _,low = belt(.02+.96*station(1,col),.1+sag*math.sin(math.pi*u))
++            near = side=="near"
++            fraction = (col-start)/(end-start)
++            away = fraction if near else 1-fraction
++            phase = t + .085*away*math.sin(math.pi*t)
++            # Parameterise along the two drops so the lower roll has
++            # material to turn without crowding the belt.
++            knot = .72
++            travel = .5*phase/knot if phase<knot else .5+.5*(phase-knot)/(1-knot)
++            x,y,z = hanging(travel,col)
++            width = math.dist(on_shirt(.625,start/24),on_shirt(.625,end/24))
++            flounce = math.sin(2*math.pi*t)**2
++            ridge = math.sin(4*math.pi*t)**2
++            # Open the outer selvage in two waves. The stitching
++            # beside the facing remains narrow and almost straight.
++            sign = 1 if near else -1
++            x += sign*width*(.13*away**2*ridge+.065*flounce-.028*ridge)
++            z += (.009+.006*away)*ridge
++            _,low = belt(.02+.96*station(1,col),.1+sag*math.sin(math.pi*fraction))
+@@ -1968 +1970 @@
+-            return x,y+hem*(low-high)*.5,z
++            return x,y+max(0.,2*travel-1)*(low-high)*.5,z
+@@ -1976,5 +1978,7 @@
+-        # Pull the top pleat down and away from the facing.
+-        crease = flap.grid[4]
+-        if side=="far":
+-            crease = crease[::-1]
+-        lines.append((flap.name+"-gather",flap.name,"fold_edge",crease[:3],FOLD_INK))
++        # Alternate full and abbreviated creases to describe the
++        # returning cloth. Stop before the outer edge goes slack.
++        for label,i,size in (("-gather",4,3),("-low-gather",12,4)):
++            crease = flap.grid[i]
++            if side=="far":
++                crease = crease[::-1]
++            lines.append((flap.name+label,flap.name,"fold_edge",crease[:size],FOLD_INK))

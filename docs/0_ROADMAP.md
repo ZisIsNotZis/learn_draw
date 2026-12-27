@@ -458,16 +458,16 @@ drawing iterations are not repaired.
 
 ## Current state
 
-27 December · R1c open. [Reed](evidence/2026-12-27-reed/README.md)
-ties Fan at 4.5/5/4.5/2.5/4/4. Keep Fan. Both native and calibrated
-pairs preferred whichever they saw second. The split exposes sleeve
-between real locks without a demonstrated whole gain. [Direction](evidence/2026-12-27-direction/README.md)
-already found close upper-body landmarks. Return to the recurring
-chest-hand attribution. Read [Support](evidence/2026-12-27-support/README.md)
-and [Wrist](evidence/2026-12-27-wrist/README.md) before testing competing
-sleeve, glove and hanging panel interpretations against contour continuity
-in the teacher. Require a coherent limb route and clear garment ownership
-before changing the rig. Preserve the near grip and unprompted seated read.
+27 December · R1c open. [Ruff](evidence/2026-12-27-ruff/README.md)
+92 scores 4.5/5/5/3/4/3.5 after D review. Fan remains control.
+Both native readers prefer the continuous facing. Both comparison
+readers still infer a hand in the folds. No evidence warrants a
+second limb route. Retain the pleat construction and stop tuning
+that local cue. [Reed](evidence/2026-12-27-reed/README.md) and Ruff
+both flag lower shapes. Audit the visual hierarchy across the
+entire lap, foreground lights and mint wave using previous light
+studies. Separate the graphic field from load-bearing fabric, check
+the visibility of its contour and judge whole composition and gesture.
 
 ## Historical studies in chronological order
 
