@@ -458,16 +458,15 @@ drawing iterations are not repaired.
 
 ## Current state
 
-27 December · R1c open. [Bearing](evidence/2026-12-27-bearing/README.md)
-32 ties brace at 4/5/5/3.5/3.5/4. Keep the shared grip knot.
-Remove the extra shirt lines and return to narrower clefts.
-No promotion. Local framing and contact edits have repeatedly
-failed to separate whole reads. Change strategy. Establish distinct
-expressive poses at constant identity by coupling head inclination,
-orbital asymmetry, upper lid sweep, gaze and mouth to the action.
-Use a contrasting intent as a hard control. Collect unprompted
-standalone descriptions before comparison and retain both failures
-and successes. Check the teacher separately for ambiguity.
+27 December · R1c open. [Acting](evidence/2026-12-27-acting/README.md)
+61 and 18 read as the same sitter with distinct affect. The seated
+action remained alike. Both and control 43 score 3.5/3/3.5/3/4/3.5
+after B and D review. No promotion. Keep 61 for the guarded pose.
+The next contrast should move the support itself. Compare bearing
+on the skirt with releasing it and reaching, through the whole
+shoulder, elbow, wrist, fingers and released cloth. Require blind
+action descriptions before comparison. Preserve the original
+teacher read and test the hand without relying on a chest-hand cue.
 
 ## Historical studies in chronological order
 

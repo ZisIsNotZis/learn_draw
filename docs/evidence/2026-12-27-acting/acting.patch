@@ -1,0 +1,74 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -182 +182 @@
+-    tips = (brow(.09,.49),brow(.84,.34),brow(1.33,.43),
++    tips = (brow(.13,.48),brow(.89,.29),brow(1.34,.39),
+@@ -194,2 +194,3 @@
+-        # Open the clefts over the lash to separate the tapered tips.
+-        fraction = (.33,.41,.58)[i]
++        # Lower the partings under the crown, leaving shorter wedges
++        # of warm skin above the lash.
++        fraction = (.42,.51,.62)[i]
+@@ -489 +490,11 @@
+-LAYOUT = poise(1.)
++def attention(welcome):
++    """A guarded glance opens into recognition as the shoulders release."""
++    if not 0 <= welcome <= 1:
++        raise ValueError("expression outside seated range")
++    return dict(poise(1.-.24*welcome), welcome=welcome,
++                head_turn=32.-3*welcome, nod=12.-6*welcome,
++                eye_roll=-2.+6*welcome, lid_closure=.56-.36*welcome,
++                gaze_drop=.36-.24*welcome)
++
++
++LAYOUT = attention(0.)
+@@ -962,0 +974 @@
++    welcome = LAYOUT.get("welcome",0.)
+@@ -993 +1005 @@
+-        gx, gy = -.29, .06
++        gx, gy = -.29+.30*welcome, .06
+@@ -1123 +1135,4 @@
+-            drop = LAYOUT["lid_closure"]*arc**2
++            # Preserve the arched centre. Under lowered attention the
++            # near outer third droops while the nasal end stays alert.
++            drop = LAYOUT["lid_closure"]*arc**1.45
++            drop += (1-welcome)*(.085 if outward>0 else .035)*arc*(2*t-1)
+@@ -1131,2 +1146,2 @@
+-            width = (.06 + .34*math.sin(math.pi*.70*t)**1.5 if outward > 0
+-                     else .08 + .29*math.sin(math.pi*.79*t))
++            width = (.06 + .25*math.sin(math.pi*.76*t)**1.5 if outward > 0
++                     else .08 + .23*math.sin(math.pi*.79*t))
+@@ -1160 +1175,4 @@
+-            return eye(outward*u,-1.48+.13*u*u+.29*u+side_of_arch*weight)
++            # Lift the inside of the brow in reserve, then round
++            # the whole arch as attention turns outward.
++            return eye(outward*u,-1.38-.15*welcome+(.13+.16*welcome)*u*u
++                       +(.33-.26*welcome)*u+side_of_arch*weight)
+@@ -1175,4 +1193,14 @@
+-    # The lips meet in a short tapered dash. Carry the slight
+-    # downward slant with the skull and foreshorten it in yaw.
+-    parts["A-mouth"] = planar("A-mouth", "fine seam of the closed lips",
+-                              .35, ellipse(*mouth, .06*r*math.cos(yaw), .009*r, 10+math.degrees(roll)), fill="#674247")
++    # A pressed seam with one low corner widens into an open
++    # smile. Both lips meet at the same two foreshortened corners.
++    def lip(u,bank):
++        span = (.086+.117*welcome)*r*math.cos(yaw)
++        x = span*u
++        bow = (1-u*u)
++        y = r*((.012-.017*welcome)*u+(.085*welcome-.007)*bow
++               +bank*(.010+.061*welcome)*bow)
++        return full(mouth[0]+x*math.cos(roll)-y*math.sin(roll),
++                    mouth[1]+x*math.sin(roll)+y*math.cos(roll))
++    lips = tuple(lip(i/16,-1) for i in range(-16,17))+tuple(
++        lip(i/16,1) for i in range(15,-16,-1))
++    parts["A-mouth"] = planar("A-mouth","lip seam opening as the cheeks lift",
++                              .35,lips,fill="#783f51")
+@@ -1448 +1476 @@
+-              (-.56,-.45),(-.10,-.23))), .084*radius, LASH_Z+BROW_STEP, count=36)
++              (-.56,-.45),(-.11,-.20))), .115*radius, LASH_Z+BROW_STEP, count=36)
+@@ -1948,5 +1975,0 @@
+-        # A long grain line descends from the bias fold. Follow
+-        # the material rather than stacking finger-like cross marks.
+-        grain = 1 if side=="near" else -2
+-        lines.append((flap.name+"-grain",flap.name,"fold_edge",
+-                      tuple(row[grain] for row in flap.grid[5:13]),FOLD_INK))
