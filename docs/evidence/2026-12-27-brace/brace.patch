@@ -1,0 +1,90 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -673,2 +673,2 @@
+-         ("A-hair-underlock",), (0,far[1]-.8*LAYOUT["head_radius"]),
+-         (0,HEIGHT), ((0,HAIR_LIT),(.48,"#697a9d"),(1,"#987d9e"))),
++         ("A-hair-underlock",), (0,far[1]-1.8*LAYOUT["head_radius"]),
++         (0,HEIGHT), ((0,HAIR_LIT),(.43,"#697a9d"),(1,"#987d9e"))),
+@@ -1308 +1308,8 @@
+-                    width += radius*.97*math.sin(math.pi*(2*t-1))**2
++                    # At the release, wind takes the strand clear of
++                    # the forearm. Keep the cuff tangent and differentiate
++                    # the displacement before building transverse sections.
++                    u = 2*t-1
++                    drift = L["head_radius"]*.62
++                    x += drift*u*u*(3-2*u)
++                    dx += drift*4*u*(1-u)
++                    width += radius*.82*math.sin(math.pi*u)**2
+@@ -1635,0 +1643,17 @@
++def palm_seat(radius, rail=None):
++    """Press the inside heel along the first hanging weft after the hip."""
++    if rail is None:
++        t = (TRAIN_BEND+1)/(2*TRAIN_BEND)
++        rail = tuple(settle(train_point(t,s)) for s in (1-1/TRAIN_COLS,1.))
++    inner,edge = rail
++    run = math.dist(inner[:2],edge[:2])
++    if run<.70*radius:
++        raise ValueError("insufficient bearing surface")
++    # The first interval sits flush. The outer palm turns toward the
++    # viewer beyond the edge. Its centre determines the arm target.
++    def pad(u,lift):
++        return tuple(v+u*radius*(v-w)/run+(lift if j==2 else 0.)
++                     for j,(v,w) in enumerate(zip(edge,inner)))
++    return pad(-.70,0.),edge,pad(.26,.009),pad(.65,.016),pad(1.02,.019)
++
++
+@@ -1640,6 +1664,2 @@
+-    # The wrist wraps round the hanging edge. Use the same two stations
+-    # that the hand uses after the skirt has been triangulated.
+-    a,b = (settle(train_point(t,1.)) for t in (.5,1.))
+-    wy = pelvis_back()[1]+.74*r/6
+-    t = (wy-HEIGHT+a[1])/(a[1]-b[1])
+-    wrist = a[0]+t*(b[0]-a[0])+.26*r/6,wy
++    x,y,_ = palm_seat(r/6)[2]
++    wrist = x,HEIGHT-y
+@@ -1676 +1696 @@
+-            cuff = lerp2(shoulder,elbow,.65)
++            cuff = lerp2(shoulder,elbow,.616)
+@@ -2889 +2909 @@
+-    wy = hip[1]+.74*r
++    wy = target[1]
+@@ -2898,4 +2918,3 @@
+-    # Place the heel across the selvedge. The forearm follows
+-    # this cloth-relative wrist while the hooked fingers retain their arc.
+-    wx = edge_at(wy)[0]+.26*r
+-    if math.dist((wx,wy),target)>1e-7:
++    wrist = palm_seat(r,edge[TRAIN_BEND+1][-2:])
++    wx,level,wrist_z = wrist[2]
++    if math.dist((wx,HEIGHT-level),target)>1e-7:
+@@ -2903,2 +2922 @@
+-    wrist_z = edge_at(wy)[1]+.035
+-    wrist = row(wx,wy,wrist_z,.79*r,.1)
++    heel_slope = (wrist[0][1]-wrist[-1][1])/(wrist[-1][0]-wrist[0][0])
+@@ -2920,3 +2938,3 @@
+-        breadth = 1.08-.29*t+.10*swell+.145*arc**2
+-        section_slope = bend*(1-t)+.1*t+.47*arc
+-        arm.append(row(u-.47*r*arc**2*(.4+1.3*t),v,.286+(wrist_z-.286)*(1-(1-t)**3),
++        breadth = 1.08-.22*t+.10*swell+.10*arc**2
++        section_slope = bend*(1-t)+heel_slope*t+.40*arc
++        arm.append(row(u-.69*r*arc**2*(.25+1.5*t),v,.286+(wrist_z-.286)*t**6,
+@@ -2934 +2952 @@
+-    roll = math.radians(62)
++    roll = math.radians(54)
+--- a/scripts/vector_visibility.py
++++ b/scripts/vector_visibility.py
+@@ -112,4 +112,11 @@
+-            bias = 1e-5 if other_index < index else -1e-5
+-            cutter = line_clip(list(other),
+-                               lambda p: da * p[0] + db * p[1] + dc + bias,
+-                               True)
++            # Resolve ties only when the two planes coincide. A
++            # constant depth offset on intersecting planes steals
++            # a strip of the front surface at a true contact edge.
++            def difference(p):
++                return da*p[0]+db*p[1]+dc
++            if max(abs(difference(p)) for p in (*tri,*other))<1e-10:
++                if other_index>index:
++                    continue
++                cutter = list(other)
++            else:
++                cutter = _clip_halfspace(list(other), difference, True, 0.)

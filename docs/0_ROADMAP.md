@@ -458,16 +458,15 @@ drawing iterations are not repaired.
 
 ## Current state
 
-27 December · R1c open. [Ensemble](evidence/2026-12-27-ensemble/README.md)
-64 ties neutral at 3.5/4.5/4/3.5/3.5/4.5 and ties shadow 81 at
-4/5/4.5/2.5/4/5 in a fresh panel. Preserve 81 as the integrated
-construction, no promotion. Hidden-role whole reads split on action
-and barely distinguished expression. No uniform scale correction.
-Investigate the negative space from sleeve and cuff to wrist. The
-cuff sits lower, the outer lock enters earlier and changes colour
-later. Follow both strand banks through the released fork and test
-the arm's load at the wrist across poses. Retain the native blind
-comparison alongside the gate. Do not add a speculative chest hand.
+27 December · R1c open. [Brace](evidence/2026-12-27-brace/README.md)
+83 and ensemble 81 tie at 4/4.5/5/3.5/4/4.5. Carry 83 for verified
+heel contact through 27 poses. No promotion. Four hidden-role
+comparisons over two studies favoured the second image for action.
+Collect standalone descriptions before comparison. Stop moving
+joint centres. Test the competing readings of the blouse as a hand
+and of the bracing hand as dangling by studying contour continuity
+and deformation at the load. Address the blunt fringe and its
+relationship to the gaze alongside the full pose.
 
 ## Historical studies in chronological order
 
