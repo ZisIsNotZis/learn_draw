@@ -458,17 +458,16 @@ drawing iterations are not repaired.
 
 ## Current state
 
-27 December · R1c open. [Tuck](evidence/2026-12-27-tuck/README.md)
-16 and neutral tie at 4/4.5/5/2.5/4/3. Keep the two sewn rails
-and rolling tail as construction options. Neutral remains the control.
-Repeated small changes around the same silhouette have not changed
-the overall action. Test a coordinated drawing across the frame:
-establish the relative scale and angle of face, sleeve, lap and
-negative spaces from teacher landmarks first. Reconcile the opposing
-scale claims. Use the paired arm lighting, turning locks, gathering
-and ribbon where compatible, with a coherent line hierarchy from face
-to lower skirt. Compare whole action and expression before attributing
-any preference to an individual detail.
+27 December · R1c open. [Ensemble](evidence/2026-12-27-ensemble/README.md)
+64 ties neutral at 3.5/4.5/4/3.5/3.5/4.5 and ties shadow 81 at
+4/5/4.5/2.5/4/5 in a fresh panel. Preserve 81 as the integrated
+construction, no promotion. Hidden-role whole reads split on action
+and barely distinguished expression. No uniform scale correction.
+Investigate the negative space from sleeve and cuff to wrist. The
+cuff sits lower, the outer lock enters earlier and changes colour
+later. Follow both strand banks through the released fork and test
+the arm's load at the wrist across poses. Retain the native blind
+comparison alongside the gate. Do not add a speculative chest hand.
 
 ## Historical studies in chronological order
 

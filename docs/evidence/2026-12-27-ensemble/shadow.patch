@@ -1,0 +1,19 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -649,0 +650,11 @@
++    # The projecting brim throws a sloping edge over the skin.
++    # Carry one hard cel boundary from forehead to socket to lid.
++    # The shadow follows the near orbit, with the slope of the
++    # tilted brim compressed by its projected minor axis.
++    roll = math.radians(LAYOUT["hat_roll"])
++    tilt = math.radians(LAYOUT["hat_tilt"])
++    slope = math.tan(roll)*math.cos(tilt)
++    x,y = orbit(1)
++    span = LAYOUT["head_radius"]
++    y -= .28*span
++    start,end = ((x-k*slope*span,y+k*span) for k in (-1,1))
+@@ -650,0 +662,4 @@
++        ("brim", "rose brim shadow continuing across the upper lids",
++         ("A-face","A-brow-shade","A-socket-left","A-socket-right",
++          "A-upper-lid-left","A-upper-lid-right"), start,end,
++         ((0,SKIN_SHADE),(.5,SKIN_SHADE),(.5,SKIN),(1,SKIN))),

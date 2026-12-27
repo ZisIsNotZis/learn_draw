@@ -1,0 +1,63 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -82,2 +82,2 @@
+-    "contact": (FOLD_INK, 1.05),
+-    "fold_edge": (FOLD_INK, 0.95),
++    "contact": (FOLD_INK, .93),
++    "fold_edge": (FOLD_INK, .76),
+@@ -85 +85 @@
+-    "hair_edge": (HAIR_INK, 1.15),
++    "hair_edge": (HAIR_INK, .97),
+@@ -487 +487 @@
+-                lid_closure=.40+.10*weight,gaze_drop=.36)
++                lid_closure=.39+.10*weight,gaze_drop=.30)
+@@ -572,2 +572,2 @@
+-                ((.86,.75),(.98,.84),(.96,.96),(.68,1.06)),.047*WIDTH,4,
+-                ((0,"#4586ac"),(.4,"#49cbbe"),(.76,"#51e098"),(1,"#92cd4b")))
++                ((.865,.73),(.985,.84),(.92,.97),(.70,1.06)),.040*WIDTH,4,
++                ((0,"#386e95"),(.4,"#40b8b2"),(.76,"#48c98e"),(1,"#87bf48")))
+@@ -1064,0 +1065,4 @@
++        # Foreshorten the iris on the receding globe. Keep the two
++        # pupils coupled and carry the rose return with its blue bank.
++        breadth = 1-.36*span if outward<0 else 1-.075*span
++        gx -= (1-breadth)*.49
+@@ -1071 +1075 @@
+-            return eye(gx+.695*u+(focus-gx)*lift*.65,
++            return eye(gx+.695*breadth*u+(focus-gx)*lift*.65,
+@@ -1076 +1080 @@
+-              gaze(oval(gx,gy+.26,.54,.46)), IRIS)
++              gaze(oval(gx,gy+.26,.54*breadth,.46)), IRIS)
+@@ -1296,0 +1301,5 @@
++            if label == "fall-left":
++                # The inside bank fans out below the eye. Retain the
++                # narrow outside silhouette against the sky.
++                phase = max(0.,2*t-1)
++                banks = (-1-2.6*phase**2*(3-2*phase),.38,1)
+@@ -1311 +1320 @@
+-                (.48*span,toward_wind(.35,-.17),toward_wind(-.55,.04)),
++                (.48*span,toward_wind(.42,-.07),toward_wind(-.28,.34)),
+@@ -1495,0 +1505,2 @@
++    # Carry the release of the broad bank into the wind. Preserve
++    # the handoff and lose the surplus before the low point.
+@@ -3056,0 +3068,12 @@
++    # The gather strokes leave the opening under pressure and fade
++    # across the cloth. Follow the local tangent even as the bank turns.
++    for key,owner,weight,points,_ in shirt_marks:
++        if not (key.endswith("-gather") or key.startswith("A-blouse-pinch-")):
++            continue
++        offsets = []
++        for i,p in enumerate(points):
++            a,b = points[max(0,i-1)],points[min(len(points)-1,i+1)]
++            t = i/(len(points)-1)
++            half = LINE_POLICY[weight][1]*(1-t*t)*.72/math.dist(a[:2],b[:2])
++            offsets.append(((a[1]-b[1])*half,(b[0]-a[0])*half))
++        pressure[key] = tuple(offsets)
+@@ -3064 +3087,2 @@
+-                "A-hair-brow-sweep","A-hair-underlock"):
++                "A-hair-brow-sweep","A-hair-underlock",
++                "A-hair-lock-left","A-hair-lock-right","A-hair-curl-left"):
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/ribbon.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/ribbon.py
+@@ -33 +33 @@
+-        reach = REACH * (1 + side*.065)
++        reach = REACH * (1 - side*.055)
