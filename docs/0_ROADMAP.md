@@ -458,15 +458,14 @@ drawing iterations are not repaired.
 
 ## Current state
 
-27 December · R1c open. [Coil](evidence/2026-12-27-coil/README.md)
-ties Fan at 3.5/5/5/2.5/3.5/3. Keep Fan as control. The
-[ownership study](evidence/2026-12-27-panel/README.md) finds a
-visible waist interval in the teacher and panel-over-belt contact
-in both builds. Preserve both waist contours and the original eye
-line. Test a different distribution of cloth over the thigh and
-through the hand, with the shared grip fold as a construction option.
-Check the actual edge and ask what supports the sitter unprompted.
-No promotion or change to the gate.
+27 December · R1c open. [Saddle](evidence/2026-12-27-saddle/README.md)
+scores 4/4.5/5/3/4/2.5. Both native readers prefer Fan. Greater
+hand overlap and a raised knee did not clarify support. Keep Fan as
+control and retire facet shading of the grip. The continuous alternative
+has geometry evidence only. No promotion. Address the persistent frontal
+gaze through orbital opening, iris exposure, brow and cheek planes at
+teacher scale. Preserve pupil chord and the head placement lost in Coil.
+Check identity, expression and the entire composition independently.
 
 ## Historical studies in chronological order
 

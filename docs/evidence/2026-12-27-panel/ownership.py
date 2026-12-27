@@ -36,18 +36,18 @@ def audit(scene,front):
     print(sorted(hidden.items()))
     return hidden
 
-scene=f.build()
-panels={'A-blouse-fall-near','A-blouse-fall-far'}
-waist=audit(scene,panels)
-grip=audit(scene,{'A-hand','A-thumb',*(f'A-finger-{i}' for i in range(1,5))})
-for panel in panels:
-    assert waist[panel,'A-waist-band'] and waist[panel,'A-bodice-upper']
-    assert not any(key==panel and 'skirt' in below for key,below in waist)
-for part in ('A-hand','A-thumb'):
-    assert grip[part,'A-skirt-teal'] and grip[part,'air']
+if __name__=="__main__":
+    scene=f.build()
+    panels={'A-blouse-fall-near','A-blouse-fall-far'}
+    waist=audit(scene,panels)
+    grip=audit(scene,{'A-hand','A-thumb',*(f'A-finger-{i}' for i in range(1,5))})
+    for panel in panels:
+        assert waist[panel,'A-waist-band'] and waist[panel,'A-bodice-upper']
+        assert not any(key==panel and 'skirt' in below for key,below in waist)
+    for part in ('A-hand','A-thumb'):
+        assert grip[part,'A-skirt-teal'] and grip[part,'air']
 
-# Cross-check native totals against independently clipped opaque SVG fills.
-if __name__=='__main__':
+    # Cross-check native totals against independently clipped opaque SVG fills.
     import sys
     from pathlib import Path
     from xml.etree import ElementTree as ET

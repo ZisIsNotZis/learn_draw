@@ -1,0 +1,24 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -500 +500,9 @@
+-LAYOUT = attention(0.)
++def seated(lift):
++    """Raise the forward thigh against the other knee while the hip stays seated."""
++    pose = attention(0.)
++    far,near,hip = pose["lap_supports"]
++    rise = lift*(near[0]-far[0])/9
++    return dict(pose,lap_supports=(far,(near[0],near[1]-rise),hip))
++
++
++LAYOUT = seated(1.)
+@@ -2089 +2097,2 @@
+-        y -= .062*span*weight
++        # Keep a shallow pocket on the belt side of the crown.
++        y -= .062*span*weight*max(0.,distance)
+@@ -2572 +2581,5 @@
+-        x += .19*chest()[1]/6*strain
++        # A handful of fabric bunches under the palm, then rolls
++        # back toward the anchored index. The wrist weft stays fixed.
++        fullness = math.sin(math.pi*min(1.,run/4))**2
++        gather = fullness*max(0.,1-(TRAIN_COLS-j)/4)**2
++        x += chest()[1]/6*(.19*strain+.62*gather)

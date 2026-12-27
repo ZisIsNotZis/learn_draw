@@ -1,0 +1,36 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -2523,0 +2524,3 @@
++    def material_faces(self):
++        return super().faces()
++
+@@ -2525 +2528,3 @@
+-        for k,(tri,fill,name) in enumerate(super().faces()):
++        # Split both banks at the shared valley before turning the light.
++        # Interpolate width along each edge so neighbouring triangles agree.
++        for k,(tri,fill,name) in enumerate(self.material_faces()):
+@@ -2527,8 +2532,16 @@
+-            h = grip_hollow(i,j)
+-            cross = grip_hollow(i+1,j+1)
+-            side = grip_hollow(i,j+1) if k%2 else grip_hollow(i+1,j)
+-            # Change in relative relief across the actual facet, independent
+-            # of the inclination of the whole lap.
+-            slope = side-h if k%2 else cross-side
+-            dye = "#1e4259" if slope>.21 else "#39657b" if slope<-.21 else fill
+-            yield tri,dye,name
++            if not GRIP_ROOT<=i<GRIP_ROOT+GRIP_FALL:
++                yield tri,fill,name
++                continue
++            corners = [(i,j),(i+1,j),(i+1,j+1),(i,j+1)]
++            del corners[1 if k%2 else 3]
++            field = []
++            for p,(row,col) in zip(tri,corners):
++                t = (row-GRIP_ROOT)/GRIP_FALL
++                fullness = 4*t*(1-t)
++                field.append(((*p,fullness),col-grip_rail(row)))
++            left,right = divide_dye(field,0.)
++            for bank,sign,width,dye in ((left,-1,.45,"#1e4259"),(right,1,.22,"#39657b")):
++                lit,plain = divide_dye([(p[:3],sign*u-width*p[3]) for p,u in bank],0.)
++                for ring,tone in ((lit,dye),(plain,fill)):
++                    for n in range(1,len(ring)-1):
++                        yield (ring[0][0],ring[n][0],ring[n+1][0]),tone,name
