@@ -458,15 +458,15 @@ drawing iterations are not repaired.
 
 ## Current state
 
-27 December · R1c open. [Bias](evidence/2026-12-27-bias/README.md)
-The seated lean and near arm gap already approximate the teacher.
-A connected fold across apron and facing survives nine poses but
-does not change the overall read. Both 3.5/4/5/4/4.5 on A–E,
-F 4.5 control and 4 study. No promotion. Keep vault as whole control,
-fork 89 for shoulder and seat 17 for motion. Compare complete visible
-contours relative to fixed head and body rulers, including changes
-of surface ownership. Use those measurements to design a coordinated
-silhouette and expression study before further local finishing.
+27 December · R1c open. [Register](evidence/2026-12-27-register/README.md)
+Ten projected stations close the unwanted gap under the hat.
+The fixed ellipse still misses both lower banks. All three plates
+4/4.5/5/3.5/4.5/2.5. No promotion. Keep vault as whole control,
+fork 89 for shoulder and seat 17 for motion. Compare complete skirt
+and foreground contours including the far return and the hand.
+Distinguish missing material from light obscuring it. Probe flexible
+brim geometry separately. Require a whole gesture and expression
+hypothesis before the next panel.
 
 ## Historical studies in chronological order
 
