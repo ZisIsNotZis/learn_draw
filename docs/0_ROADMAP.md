@@ -458,15 +458,16 @@ drawing iterations are not repaired.
 
 ## Current state
 
-27 December · R1c open. [Release](evidence/2026-12-27-unhold/README.md)
-53 scores 4/5/4/4/5/4 after C and F review but moves the hand from
-the skirt edge to the waist. Both readers prefer it for resemblance
-despite the changed action. Anatomy and expression remain primary
-concerns. No promotion. Preserve 53 as a variation, 86 as the copy
-construction. Transfer visible web spaces and articulated fingers to
-the lowered wrist around the loaded index. Keep the descending
-forearm, verify shoulder and skirt paths and check standalone reads
-before attributing the effect to finger spread.
+27 December · R1c open. [Fan](evidence/2026-12-27-fan/README.md)
+27 scores 4/4.5/5/3.5/4/4.5. The native and scoring pairs preferred
+its separated fingers at the original lowered wrist. Retain 27
+for construction. Neither exact intent nor the far hand is secure.
+Both primary objections concern pose. No promotion. Study the eye
+as a whole opening, including cheek accents currently concentrated
+at the outer corner, upper fan and return light. Check apparent
+head size against cheek and hair contours, preserving the registered
+landmarks and the two expressive endpoints. Distinguish framing
+from real changes of scale.
 
 ## Historical studies in chronological order
 

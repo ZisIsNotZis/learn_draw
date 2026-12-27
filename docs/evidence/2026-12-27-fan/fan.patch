@@ -1,0 +1,79 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -2972 +2972 @@
+-    roll = math.radians(54)
++    roll = math.radians(29)
+@@ -2987,2 +2987,2 @@
+-    # Carry the first phalanges round the edge as a group. The
+-    # index touches. The other bends leave increasing clearance.
++    # The index carries the load. Its neighbours open from
++    # the same knuckle arch but remain on the free side of the hem.
+@@ -2989,0 +2990,4 @@
++    # Follow the local fall below the grip. The longest digit
++    # converges slightly toward it rather than touching the fold.
++    below = edge[TRAIN_BEND+7][-1]
++    fall = math.atan2(below[0]-hook[0],hook[1]-below[1])
+@@ -2993,14 +2997,18 @@
+-        for t in (.32,.69,.88,.97,1.):
+-            # A shared base fans into rounded tips. No ring across a knuckle.
+-            width = (1-.09*t)*math.sqrt(1-max(0,(t-.87)/.13)**2*.99)
+-            # The index hooks over the fold first. The others separate
+-            # from their neighbour by a fraction of one knuckle span.
+-            # The middle pair acts together. The index wraps first
+-            # and the short finger peels away from the bundle.
+-            spread = .09*i+.06*(i==3)
+-            fan = spread*math.dist(a[:2],b[:2])*t*(2-t)
+-            # Flex past the contact along the back of the fabric.
+-            u = (t-.32)/.68
+-            dx = pivot[0]+fan-r*length*.72*u**1.5
+-            dy = -pivot[1]+r*length*.68*u
+-            dz = pivot[2]-.037*u
++        for j in range(13):
++            t = .32+.68*j/12
++            width = (1-.22*t)*math.sqrt(1-max(0,(t-.86)/.14)**2*.99)
++            if i==0:
++                # The first section lies on the loaded weft, the
++                # terminal joint curls back behind the cloth.
++                u = (t-.32)/.68
++                dx = pivot[0]-r*length*.72*u**1.5
++                dy = -pivot[1]+r*length*.68*u
++                dz = pivot[2]-.037*u
++            else:
++                # Splay in the plane of the palm. The long finger
++                # follows the hanging edge, the short one lifts away.
++                angle = fall+math.radians(-8+8*(i-1))
++                reach = r*length*t
++                dx = reach*(math.sin(angle)+.12*math.sin(math.pi*t))
++                dy = reach*math.cos(angle)
++                dz = -.018*t*t
+@@ -3011 +3019 @@
+-            if i==0 and t==.32:
++            if i==0 and j==0:
+@@ -3014,8 +3022,2 @@
+-        flesh(f"A-finger-{i+1}", "curled finger hooking around the skirt edge",
+-              digit, sides=(0,) if i==0 else (-1,) if i==3 else (), tip=True)
+-        if i in (1,2):
+-            # Start on the web and release along the inner bank.
+-            # Ink only the first bend. The free intervals below it
+-            # belong to the actual gaps between the fingers.
+-            marks.append((f"A-digit-web-{i}",f"A-finger-{i+1}","fold_edge",
+-                          (digit[0][0],digit[1][0]),FOLD_INK))
++        intent = "index hooked behind the skirt" if i==0 else "free finger lifting off the fold"
++        flesh(f"A-finger-{i+1}",intent,digit,sides=(0,-1),tip=True)
+@@ -3142 +3144,2 @@
+-    # Lift the pen as the two web accents leave the palm.
++    # Let the contours meet lightly at the web, carrying their
++    # full weight only once they divide into separate silhouettes.
+@@ -3144,4 +3147,8 @@
+-        if key.startswith("A-digit-web-"):
+-            a,b = points
+-            scale = LINE_POLICY[weight][1]/(2*math.dist(a[:2],b[:2]))
+-            pressure[key] = (((a[1]-b[1])*scale,(b[0]-a[0])*scale),(0.,0.))
++        if owner.startswith("A-finger-") and "-side" in key:
++            offsets = []
++            for i,p in enumerate(points):
++                a,b = points[max(0,i-1)],points[min(len(points)-1,i+1)]
++                half = LINE_POLICY[weight][1]*(.28 if i==0 else 1.)/2
++                scale = half/math.dist(a[:2],b[:2])
++                offsets.append(((a[1]-b[1])*scale,(b[0]-a[0])*scale))
++            pressure[key] = tuple(offsets)
