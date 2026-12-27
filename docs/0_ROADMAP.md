@@ -458,15 +458,13 @@ drawing iterations are not repaired.
 
 ## Current state
 
-27 December · R1c open. [Register](evidence/2026-12-27-register/README.md)
-Ten projected stations close the unwanted gap under the hat.
-The fixed ellipse still misses both lower banks. All three plates
-4/4.5/5/3.5/4.5/2.5. No promotion. Keep vault as whole control,
-fork 89 for shoulder and seat 17 for motion. Compare complete skirt
-and foreground contours including the far return and the hand.
-Distinguish missing material from light obscuring it. Probe flexible
-brim geometry separately. Require a whole gesture and expression
-hypothesis before the next panel.
+27 December · R1c open. [Canopy](evidence/2026-12-27-canopy/README.md)
+No promotion. Retain vault as whole control and seat 17 for motion.
+Bending the rim and opening the far facing left the upright reading
+intact. Stop testing peripheral changes alone. Reconstruct support
+from shoulder through wrist into the near skirt turn. Identify the
+missing lower-right material before assigning it to dress or seat.
+Compare head inclination and gaze relative to that support.
 
 ## Historical studies in chronological order
 

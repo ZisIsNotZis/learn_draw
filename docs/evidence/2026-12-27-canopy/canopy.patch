@@ -1,0 +1,72 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -237,0 +238,2 @@
++        # The fringe follows the flex of the lower welt.
++        v -= math.sin(math.radians(LAYOUT["hat_tilt"]))*hat.flex(phase,r)
+@@ -682,0 +685,5 @@
++    # The left rim curves into the knee, revealing sky below
++    # the turning current instead of filling the entire corner.
++    heel = (far[0]*.08,far[1]-.16*rise)
++    cove = (far[0]*.31,far[1]+rise*1.18)
++    inlet = arc(cove,reach(cove,-.06,-.18),reach(heel,.025,.50),heel)
+@@ -687 +694,2 @@
+-             +(toe,(toe[0],bottom),(left[0],bottom)))
++             +(toe,(toe[0],bottom),(cove[0],bottom))
++             +inlet+arc(heel,reach(heel,-.14,-.55),reach(left,0,1.1),left))
+@@ -699 +707,2 @@
+-            +(drift,(left[0],bottom)))
++            +(drift,)
++            +arc((foot[0],drift[1]),reach(foot,-.07,.54),reach(lip,.05,1.),lip))
+@@ -708 +717,2 @@
+-             +(tail,(tail[0],bottom),(root[0],bottom)))
++             +(tail,)
++             +arc(heel,reach(heel,-.14,-.55),reach(root,.01,1.2),root))
+@@ -713 +723 @@
+-    start = (left[0],far[1]-.28*rise)
++    start = heel
+@@ -721 +731 @@
+-    toe_in = (far[0]*.08,start[1]+.12*rise)
++    toe_in = (far[0]*.19,start[1]+.10*rise)
+@@ -724 +734 @@
+-    bank = (arc(start,reach(start,.64,-.52),reach(throat,-.45,0),throat)
++    bank = (arc(start,reach(start,.42,-.39),reach(throat,-.45,0),throat)
+@@ -730 +740 @@
+-            +arc(toe_in,reach(toe_in,-.08,-.04),reach(start,.08,.01),start))
++            +arc(toe_in,reach(toe_in,-.045,-.05),reach(start,-.035,.02),start))
+@@ -1841,0 +1852,7 @@
++        # The free selvedge billows outside the dark kneecap.
++        # Release the gathered facing over the first half-drop.
++        # Carry the underlying edge and the reverse with it.
++        breadth = max(0.,1-v/far_turn(u))
++        flare = min(1.,length/(near[0]-far[0])/.42)
++        overhang = math.sin(flare*math.pi/2)**2
++        px -= .16*(near[0]-far[0])*overhang*breadth**2
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/hat.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/hat.py
+@@ -8,0 +9,12 @@
++def flex(phase,radius):
++    """Gravity lowers the front. The wind lifts the trailing quadrant."""
++    # Blend at the sides, keeping the pressed front almost level.
++    side = cos(phase)
++    across = min(1.,max(0.,.5+sin(phase)*1.1))
++    across = across*across*(3-2*across)
++    # Both side tips hold their shape as the trailing quadrant lifts.
++    t = min(1.,max(0.,(abs(side)-.75)/.25))
++    release = 1-t*t*(3-2*t)
++    return radius*release*(-.031+across*.088*max(0.,side))
++
++
+@@ -25,3 +37,5 @@
+-    def ring(r, h):
+-        points = tuple(project(r*cos(2*pi*i/COUNT), r*sin(2*pi*i/COUNT), h)
+-                       for i in range(COUNT))
++    def ring(r, h, free=False):
++        def knot(phase):
++            lift = flex(phase,radius) if free else 0.
++            return project(r*cos(phase),r*sin(phase),h+lift)
++        points = tuple(knot(2*pi*i/COUNT) for i in range(COUNT))
+@@ -36,2 +50,2 @@
+-    inner, outer = ring(opening, 0), ring(radius, 0)
+-    high, seat = ring(radius, thickness), ring(opening, thickness)
++    inner, outer = ring(opening, 0), ring(radius, 0, True)
++    high, seat = ring(radius, thickness, True), ring(opening, thickness)
