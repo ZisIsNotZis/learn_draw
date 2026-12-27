@@ -458,15 +458,15 @@ drawing iterations are not repaired.
 
 ## Current state
 
-27 December · R1c open. [Acting](evidence/2026-12-27-acting/README.md)
-61 and 18 read as the same sitter with distinct affect. The seated
-action remained alike. Both and control 43 score 3.5/3/3.5/3/4/3.5
-after B and D review. No promotion. Keep 61 for the guarded pose.
-The next contrast should move the support itself. Compare bearing
-on the skirt with releasing it and reaching, through the whole
-shoulder, elbow, wrist, fingers and released cloth. Require blind
-action descriptions before comparison. Preserve the original
-teacher read and test the hand without relying on a chest-hand cue.
+27 December · R1c open. [Release](evidence/2026-12-27-unhold/README.md)
+53 scores 4/5/4/4/5/4 after C and F review but moves the hand from
+the skirt edge to the waist. Both readers prefer it for resemblance
+despite the changed action. Anatomy and expression remain primary
+concerns. No promotion. Preserve 53 as a variation, 86 as the copy
+construction. Transfer visible web spaces and articulated fingers to
+the lowered wrist around the loaded index. Keep the descending
+forearm, verify shoulder and skirt paths and check standalone reads
+before attributing the effect to finger spread.
 
 ## Historical studies in chronological order
 
