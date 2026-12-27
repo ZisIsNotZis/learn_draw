@@ -458,14 +458,15 @@ drawing iterations are not repaired.
 
 ## Current state
 
-26 December · R1c open. [Shelter](evidence/2026-12-26-shelter/README.md)
-Teacher readers also disagree about the distant hand and gaze elevation.
-A fuller fringe and clearer lash corner split preferences. Both plates
-3.5/4.5/5/3.5/3.5/3. No promotion. Keep vault as whole control,
-fork 89 for shoulder and seat 17 for motion. Five transverse axes
-lie within six degrees. Compare the visible shoulder, waist and lap
-seams to the teacher, then test weight shift through the whole clothed
-figure and counterturn of the head. Keep the arm and expression gates.
+27 December · R1c open. [Bias](evidence/2026-12-27-bias/README.md)
+The seated lean and near arm gap already approximate the teacher.
+A connected fold across apron and facing survives nine poses but
+does not change the overall read. Both 3.5/4/5/4/4.5 on A–E,
+F 4.5 control and 4 study. No promotion. Keep vault as whole control,
+fork 89 for shoulder and seat 17 for motion. Compare complete visible
+contours relative to fixed head and body rulers, including changes
+of surface ownership. Use those measurements to design a coordinated
+silhouette and expression study before further local finishing.
 
 ## Historical studies in chronological order
 

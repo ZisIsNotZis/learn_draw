@@ -1,0 +1,116 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -1626,2 +1626,2 @@
+-    # The far end of the waist tie opens behind the descending bow.
+-    # Keep its gathered root on the projected centre of the belt.
++    # Two leaves gathered behind the belt. The near leaf returns
++    # below the arm. Its upper bank rolls into the shadow of the cuff.
+@@ -1631,3 +1631,4 @@
+-        spread = 1-v
+-        reach = r*(1.45-.3*math.sin(yaw))
+-        x = root[0]-spread*reach*(1-.12*(2*u-1)**4)
++        side = 2*v-1
++        spread = abs(side)
++        reach = r*(1.45-.3*math.sin(yaw) if side<0 else 1.45)
++        x = root[0]+side*reach*(1-.12*(2*u-1)**4)
+@@ -1635 +1636,3 @@
+-        y = root[1]+height*(u-.5)+r*.12*spread**2
++        # The near gathering rises under the rib cage.
++        rise = max(0.,side)*(1-spread)
++        y = root[1]+height*(u-.5)+r*(.12*spread**2-.48*rise)
+@@ -1637,6 +1640,9 @@
+-        return x,HEIGHT-y,z
+-    tie = cloth_sheet("A-waist-wing","far wing gathered behind the belt",
+-                      wing,"#4da6b3",16,20)
+-    # One turn from the upper seam around the free end to the lower seam.
+-    edge = (tie.grid[0][::-1]+tuple(row[0] for row in tie.grid[1:])+tie.grid[-1][1:])
+-    return {band.name:band,tie.name:tie},[("A-wing-edge",tie.name,"free_edge",edge,CONTOUR_INK)]
++        valley = max(0.,min(8*u,1.5-4*u))*math.sin(math.pi*spread)
++        return x,HEIGHT-y-.07*r*valley,z-.014*valley
++    tie = cloth_sheet("A-waist-wing","paired wings gathered behind the belt",
++                      wing,"#4da6b3",16,40)
++    edge = (tie.grid[0]+tuple(row[-1] for row in tie.grid[1:])+
++            tie.grid[-1][-2::-1]+tuple(row[0] for row in tie.grid[-2::-1]))
++    return {band.name:band,tie.name:tie},[
++        ("A-wing-edge",tie.name,"free_edge",edge,CONTOUR_INK),
++        ("A-wing-hollow",tie.name,"fold_edge",tie.grid[2][2:-2],FOLD_INK)]
+@@ -1710,0 +1717,3 @@
++    # A short crease drags from the near armhole toward the belt.
++    lines.append(("A-blouse-side-pull",cloth.name,"fold_edge",
++                  pull_course(cloth,(9,18),(15,23)),FOLD_INK))
+@@ -2407,0 +2417,34 @@
++def pull_course(part, start, stop):
++    """Lift a taut chord between cloth knots onto connected triangles."""
++    a,b = (part.grid[i][j] for i,j in (start,stop))
++    # Each shared edge gets one intersection, independent of winding.
++    # Follow depth through the surface rather than jumping to a fold
++    # that happens to project to the same position.
++    dx,dy = b[0]-a[0],b[1]-a[1]
++    def distance(p):
++        return dx*(p[1]-a[1])-dy*(p[0]-a[0])
++    def along(p):
++        return (p[0]-a[0])*dx+(p[1]-a[1])*dy
++    links = {}
++    for tri,_,_ in part.faces():
++        hits = set()
++        for p,q in zip(tri,tri[1:]+tri[:1]):
++            u,v = distance(p),distance(q)
++            if u==0:
++                hits.add(p)
++            if u*v<0:
++                if u>0:
++                    p,q,u,v = q,p,v,u
++                hits.add(tuple(x+(y-x)*u/(u-v) for x,y in zip(p,q)))
++        if len(hits)==2:
++            p,q = sorted(hits,key=along)
++            links.setdefault(p,set()).add(q)
++    path = [a]
++    while path[-1]!=b:
++        onward = links.get(path[-1],())
++        if len(onward)!=1:
++            raise ValueError(("ambiguous pull",part.name,start,stop,path[-1]))
++        path.append(next(iter(onward)))
++    return tuple(path)
++
++
+@@ -2489,0 +2533,19 @@
++    # Tension crosses the thigh from beside the short tuck to
++    # the hem, continuing on the facing up to the sewn stripe.
++    front = parts["A-skirt-front"]
++    lining = parts["A-underskirt"]
++    corner = round(APRON_KNEE*64)
++    seam = (corner+TUCKS[0][2])//2
++    high = (TUCKS[-1][3]//2,TUCKS[-1][2]-5)
++    tip = (len(apron)-1,seam)
++    # The unloaded side slackens over the knee. Turn through
++    # a third cloth knot before the line fades into the open plane.
++    crown = (36,corner-2)
++    bank = (42,corner+8)
++    end = (45,TUCKS[0][2]-8)
++    crown_fold = pull_course(front,crown,bank)[:-1]+pull_course(front,bank,end)
++    falls.extend([
++        ("A-skirt-crown",front.name,"fold_edge",crown_fold,FOLD_INK),
++        ("A-skirt-bias",front.name,"fold_edge",pull_course(front,high,tip),FOLD_INK),
++        ("A-skirt-bias-return",lining.name,"fold_edge",
++         pull_course(lining,(0,seam),(2,seam)),FOLD_INK)])
+@@ -2518,4 +2580,2 @@
+-        # Keep the pull on the first paired thread on the hip side
+-        # of the lifted station. Leave the crown itself unmarked.
+-        for j, stop in ((round(APRON_KNEE*(len(apron[-1])-1)/2)+1, 13),
+-                        (24, 9))
++        # Keep the short pull beside the near hip.
++        for j, stop in ((24, 9),)
+@@ -2782,0 +2843,13 @@
++    # Release the pen at the loose ends. Keep pressure across
++    # the sewn join from the long pull to its short return.
++    for key,owner,weight,points,_ in marks:
++        if key not in ("A-skirt-bias","A-skirt-crown","A-blouse-side-pull"):
++            continue
++        a,b = points[0],points[-1]
++        length = math.dist(a[:2],b[:2])
++        normal = ((a[1]-b[1])/length,(b[0]-a[0])/length)
++        def load(p):
++            t = math.dist(a[:2],p[:2])/length
++            return min(1.,5*t,1. if key=="A-skirt-bias" else 5*(1-t))
++        pressure[key] = tuple(tuple(u*load(p)*LINE_POLICY[weight][1]/2
++                                    for u in normal) for p in points)
