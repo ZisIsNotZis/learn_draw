@@ -458,16 +458,16 @@ drawing iterations are not repaired.
 
 ## Current state
 
-27 December · R1c open. [Ruff](evidence/2026-12-27-ruff/README.md)
-92 scores 4.5/5/5/3/4/3.5 after D review. Fan remains control.
-Both native readers prefer the continuous facing. Both comparison
-readers still infer a hand in the folds. No evidence warrants a
-second limb route. Retain the pleat construction and stop tuning
-that local cue. [Reed](evidence/2026-12-27-reed/README.md) and Ruff
-both flag lower shapes. Audit the visual hierarchy across the
-entire lap, foreground lights and mint wave using previous light
-studies. Separate the graphic field from load-bearing fabric, check
-the visibility of its contour and judge whole composition and gesture.
+27 December · R1c open. [Tide](evidence/2026-12-27-tide/README.md)
+ties Fan at 4/4.5/4/3.5/4/2 after F review. No promotion. Both
+native readers preferred Tide and both comparison readers preferred
+Fan. In seven matched studies 13 of 14 within-reader pairs had
+identical checklists. The one exception rewarded a fold as fingers.
+Stop isolated changes. Keep Fan as control. Develop a distinct
+three-quarter construction carrying the head turn through the
+orbital planes, cheek, collar and rib cage to a foreshortened lap.
+Check against teacher anchors and test spontaneous recognition of
+turn, downcast affect and weight. Preserve all gates and grip checks.
 
 ## Historical studies in chronological order
 
