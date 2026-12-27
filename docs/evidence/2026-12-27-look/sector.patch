@@ -1,0 +1,13 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -1074,0 +1075,7 @@
++        def return_light(i):
++            # The lower iris reflects the lap all the way to the limbus.
++            # Follow the globe below the equator, with a shallow arched
++            # terminator above. Leave only the ink rim outside the light.
++            angle = i*math.tau/72
++            u,v = math.cos(angle),math.sin(angle)
++            return eye(gx+.68*u,gy+(.79 if v>0 else .19)*v)
+@@ -1076 +1083 @@
+-              gaze(oval(gx,gy+.26,.54,.46)), IRIS)
++              gaze(return_light(i) for i in range(72)), IRIS)

@@ -458,15 +458,16 @@ drawing iterations are not repaired.
 
 ## Current state
 
-27 December · R1c open. [Span](evidence/2026-12-27-span/README.md)
-and arch tie at 4/5/5/3/4/5. No promotion. Neither face nor lap
-width supports uniform resizing. Keep the asymmetric cuff mechanism.
-Arm traces still reach the placket. Stop using perceived head size
-or arm votes alone as evidence for skeletal changes. Both readers
-prioritise the frontal, level gaze. Reconstruct the expression as
-a whole from brow exposure, lid and sclera shapes, cheek and mouth
-direction together. Compare both eyes in the same facial frame.
-Use native teacher evidence before changing yaw or gaze again.
+27 December · R1c open. [Look](evidence/2026-12-27-look/README.md)
+and span tie at 4/4.5/4/4/4.5/4.5. Both miss the expression and
+retain structural complaints. No promotion or presentation.
+Stop commissioning panels for isolated eye changes. A broader
+opening also exposes more far pigment. Keep the two head frames
+as controls. Test a whole gesture driven by the support of the
+seated pelvis, with coordinated rib cage and shoulder inclination,
+head counterturn, clothing tension and arm loading. Check actual
+change in axes before rendering. Preserve the opposing grip and
+asymmetric cuff clearance. Do not infer pose from scores alone.
 
 ## Historical studies in chronological order
 

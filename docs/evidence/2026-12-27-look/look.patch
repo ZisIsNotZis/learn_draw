@@ -1,0 +1,44 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -467 +467 @@
+-    # The head turns away above that joint, following the far knee.
++    # The neck counterturns to keep the far orbit open.
+@@ -486 +486 @@
+-                head_turn=32.+3*weight,nod=9.+3*weight,eye_roll=-2.,
++                head_turn=32.-3*weight,nod=9.+3*weight,eye_roll=-2.,
+@@ -978,2 +978,3 @@
+-        gx, gy = -.196, .108
+-        focus, v = gx-.695*span, gy+.015
++        # Seat the far pigment nearer its temple under foreshortening.
++        gx, gy = -.29, .06
++        focus, v = gx-.58*span, gy+.035
+@@ -992 +993 @@
+-            gx,gy = focus+.695*span,v+.04
++            gx,gy = focus+.66*span,v+.02
+@@ -1017 +1018,5 @@
+-            v = baseline+(1-baseline)*math.sin(angle)*math.sin(angle)
++            # The cheek cups the globe. Hold the lower arc wide beside
++            # the iris instead of pinching the exposed white to a point.
++            arch = math.sin(angle)**2
++            # Retain the corner tangent where the cheek folds back.
++            v = baseline+(1-baseline)*arch*(1+.78*arch*(1-arch))
+@@ -1071 +1076 @@
+-              gaze(oval(gx,gy+.29,.575,.45)), IRIS)
++              gaze(oval(gx,gy+.26,.54,.46)), IRIS)
+@@ -1073 +1078 @@
+-              gaze(oval(focus,v,.14,.23)), PUPIL_GREEN)
++              gaze(oval(focus,v,.135,.16)), PUPIL_GREEN)
+@@ -1133,2 +1138,2 @@
+-            weight = math.sin(math.pi*t)*(.045-.018*u)
+-            return eye(outward*u,-1.51+.17*u*u+.045*u+side_of_arch*weight)
++            weight = math.sin(math.pi*t)*(.054-.021*u)
++            return eye(outward*u,-1.51+.17*u*u+.16*u+side_of_arch*weight)
+@@ -1139 +1144 @@
+-        brow = tuple(full(*lerp2((p.u,HEIGHT-p.v),apex,.20)) for p in brow)
++        brow = tuple(full(*lerp2((p.u,HEIGHT-p.v),apex,.13)) for p in brow)
+@@ -1145 +1150,4 @@
+-    mouth = lerp2(nose,chin,.47)
++    # Recede from the protruding nose along the rounded muzzle.
++    x,y = lerp2(nose,chin,.49)
++    retreat = .10*r*math.sin(yaw)
++    mouth = x+retreat*math.cos(roll),y+retreat*math.sin(roll)
