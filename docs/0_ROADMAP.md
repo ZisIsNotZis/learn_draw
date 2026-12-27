@@ -458,15 +458,15 @@ drawing iterations are not repaired.
 
 ## Current state
 
-27 December · R1c open. [Canopy](evidence/2026-12-27-canopy/README.md)
-No promotion. Retain vault as whole control and seat 17 for motion.
-Bending the rim and opening the far facing left the upright reading
-intact. Stop testing peripheral changes alone. [Corner](evidence/2026-12-27-corner/README.md)
-supports a returning hair tip at lower right. Its source remains
-ambiguous. The forearm follows the teacher through most of its
-reach. Test a turning knuckle arch and staggered finger depth at
-the near selvedge, together with head inclination and gaze.
-Keep the opposing cloth contacts through the hip sweep.
+27 December · R1c open. [Arch](evidence/2026-12-27-arch/README.md)
+ties canopy at 4/3.5/4/3/4.5/4.5. No promotion. Retain vault
+as whole control and seat 17 for motion. The near grip works
+under hip variation. Stop varying digits and yaw in isolation.
+Test the entire dressed body as a silhouette against the teacher,
+including negative spaces from cheek to shoulder and elbow to
+waist. Measure relative head, shirt and lap spans before deciding
+whether to rescale. Separate the far sleeve and cuff from the
+shirt placket in the overall value pattern.
 
 ## Historical studies in chronological order
 

@@ -58,9 +58,12 @@ def measure(yaw):
         assert max(map(abs,lost[2:]))<1e-6
         cuff=scene['parts']['A-right-cuff']
         _,_,a,b=map(cuff.frame.support().local_to_world,cuff.outline)
-        mid=lock[len(lock)//2]
-        assert dist([(u+v)/2 for u,v in zip(*mid)][:2],
-                    [u+(v-u)/16 for u,v in zip(a,b)][:2])<1e-7
+        # A returning tip may extend the strand past its original end.
+        # Require one unique interior station centred on the cuff guide.
+        target=[u+(v-u)/16 for u,v in zip(a,b)][:2]
+        assert sum(dist([(u+v)/2 for u,v in zip(*section)][:2],target)<1e-7
+                   for section in lock[1:-1])==1
+
 
 for yaw in range(26,37):
     with patch.dict(f.LAYOUT,turn=yaw):

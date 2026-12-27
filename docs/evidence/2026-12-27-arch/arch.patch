@@ -1,0 +1,27 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -467 +467 @@
+-    # The head turns back toward the viewer above that joint.
++    # The head turns away above that joint, following the far knee.
+@@ -486,2 +486,2 @@
+-                head_turn=32.-3*weight,nod=9.+3*weight,eye_roll=-2.,
+-                lid_closure=.43+.06*weight,gaze_drop=.30)
++                head_turn=32.+3*weight,nod=9.+3*weight,eye_roll=-2.,
++                lid_closure=.43+.10*weight,gaze_drop=.30)
+@@ -2761 +2761 @@
+-    ky = wy+2.12*r
++    ky = wy+2.58*r
+@@ -2765 +2765 @@
+-    knuckles = row(edge_x+span+.18*r,ky,edge_z+.009,span,.23)
++    knuckles = row(edge_x+span+.18*r,ky,edge_z+.009,span,.38)
+@@ -2768 +2768 @@
+-    roll = math.radians(45)
++    roll = math.radians(62)
+@@ -2793 +2793 @@
+-            spread = .18*i+.12*(i==3)
++            spread = .09*i+.06*(i==3)
+@@ -2816,2 +2816,2 @@
+-    thumb = [(heel,middle[0]),(pad(.48,.235),pad(.73,.045)),
+-             (pad(.90,.14),pad(.96,.058))]
++    thumb = [(heel,middle[0]),(pad(.48,.15),pad(.73,.045)),
++             (pad(.90,.103),pad(.96,.058))]
