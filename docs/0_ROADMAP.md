@@ -458,16 +458,16 @@ drawing iterations are not repaired.
 
 ## Current state
 
-27 December · R1c open. [Fan](evidence/2026-12-27-fan/README.md)
-27 scores 4/4.5/5/3.5/4/4.5. The native and scoring pairs preferred
-its separated fingers at the original lowered wrist. Retain 27
-for construction. Neither exact intent nor the far hand is secure.
-Both primary objections concern pose. No promotion. Study the eye
-as a whole opening, including cheek accents currently concentrated
-at the outer corner, upper fan and return light. Check apparent
-head size against cheek and hair contours, preserving the registered
-landmarks and the two expressive endpoints. Distinguish framing
-from real changes of scale.
+27 December · R1c open. [Orbit](evidence/2026-12-27-orbit/README.md)
+24 ties fan 57 at 4/4.5/5/3.5/4/4 after F review. 82 reaches 4
+on features with a smile that changes the intent. Both principal
+objections are structural. No promotion. Retain fan 57. Isolated
+orbital refinements have not shifted the whole read. Investigate
+the seated turn as a single relationship from shoulder slope and
+rib cage through the waistband to the raised knee. Compare the
+negative spaces on both sides and the crossings at the waist
+against the teacher before changing global scale. Preserve the
+loaded hand and expressive variation.
 
 ## Historical studies in chronological order
 
