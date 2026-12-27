@@ -1,0 +1,83 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -1601,0 +1602,5 @@
++def inner_drape():
++    """Extra cloth pooling on the rib side of the near binding."""
++    return .165*chest()[1]
++
++
+@@ -1610,13 +1615,2 @@
+-        # The far upper arm foreshortens as it passes behind the rib cage.
+-        length = r*(1.32+sign*.26*math.sin(yaw))
+-        # The near upper arm points toward the viewer as the shoulder
+-        # turns. Project its reach before swinging the sleeve forward.
+-        if sign > 0:
+-            length *= math.cos(yaw)
+-        # Let the arm swing with the added lean about the fixed belt.
+-        # Preserve shoulder-to-cuff length as the elbow comes toward the lap.
+-        shift = LAYOUT["shoulder_shift"]
+-        # The reach belongs to the torso, independent of skirt and hip edits.
+-        angle = math.atan2(shift,2.25*r)
+-        c,s = math.cos(angle),math.sin(angle)
+-        cuff = (x+length*(sign*.29*c-s),y+length*(c+sign*.29*s))
++        # A deeper opening lets the near cuff settle over the elbow.
++        # Keep its centre on the articulated arm, even as the wrist moves.
+@@ -1625 +1619 @@
+-            cuff = lerp2(shoulder,elbow,.63)
++            cuff = lerp2(shoulder,elbow,.65)
+@@ -1633 +1627,6 @@
+-            cuff = lerp2((x,y),waist,.58)
++            # Swing the elbow out from the belt. Its projected offset
++            # grows as the chest turns, while upper-arm reach stays fixed.
++            ux,uy = (p-q for p,q in zip(waist,(x,y)))
++            swing = .26*math.sin(yaw)
++            c,s = math.cos(swing),math.sin(swing)
++            cuff = x+.58*(ux*c-uy*s),y+.58*(ux*s+uy*c)
+@@ -1641 +1640,3 @@
+-            spec.update(cuff_radius=.30*r,band_depth=.41*r,underarm_ease=.40*r)
++            spec.update(cuff_radius=.285*r,band_depth=.41*r,underarm_ease=.27*r,
++                        inner_drape=inner_drape(),
++                        skew=-.24*r*math.sin(yaw))
+@@ -1644,2 +1645,2 @@
+-            spec.update(z=.305-.009*math.sin(yaw),shoulder_radius=.28*r,
+-                        fullness=.14*r,cuff_radius=.145*r,band_depth=.20*r)
++            spec.update(z=.305-.009*math.sin(yaw),shoulder_radius=.19*r,
++                        fullness=.10*r,cuff_radius=.13*r,band_depth=.20*r)
+@@ -2671,0 +2673,5 @@
++        # The near arm follows the original axis inside the loose ring.
++        if side=="right":
++            offset = inner_drape()/(2*math.dist(a[:2],b[:2]))
++            x += (b[0]-a[0])*offset
++            y += (b[1]-a[1])*offset
+@@ -2697,0 +2704,4 @@
++    # Return from the released cuff toward the far belt end. The
++    # forearm continues behind the lap on this same line of action.
++    waist_x,waist_y = belt(0,.42)
++    travel = (waist_x-x)*15*r/(waist_y-y)
+@@ -2699 +2709 @@
+-          [row(x-2.5*r*t,y+15*r*t,shoulder_z*(1-t)+.186*t,r*(1-.31*t),.16)
++          [row(x+travel*t,y+15*r*t,shoulder_z*(1-t)+.186*t,r*(1-.31*t),.16)
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/parts/families.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/parts/families.py
+@@ -427,0 +428,3 @@
++    # Surplus cloth settles on the inside of the hanging arm.
++    # Carry that allowance through the binding without shifting the arm.
++    ease += p.get("inner_drape",0.)*_smooth(t)
+@@ -447,2 +450,6 @@
+-    r=spec["cuff_radius"]+spec["band_ease"];d=spec["band_depth"]
+-    u=_sub(C,_mul(n,r));v=_add(C,_mul(n,r));lo_v=_add(_add(C,_mul(e,d)),_mul(n,r+1.5));lo_u=_add(_add(C,_mul(e,d)),_mul(n,-r-1.5))
++    d=spec["band_depth"]
++    # Both terminal points come from the actual sleeve section.
++    u,v=(tuple(sleeve.named_stations["cuff_"+side]) for side in ("left","right"))
++    u,v=_sub(u,_mul(n,spec["band_ease"])),_add(v,_mul(n,spec["band_ease"]))
++    lo_v=_add(_add(v,_mul(e,d)),_mul(n,1.5))
++    lo_u=_sub(_add(u,_mul(e,d)),_mul(n,1.5))
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/parts/sleeve.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/parts/sleeve.py
+@@ -58,0 +59 @@
++                      inner_drape=spec.get("inner_drape",0.),
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/ribbon.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/ribbon.py
+@@ -106,0 +107,2 @@
++        # The wind lifts the turning throat, releasing the tip to gravity.
++        y -= PINCH*math.sin(math.pi*u)**2

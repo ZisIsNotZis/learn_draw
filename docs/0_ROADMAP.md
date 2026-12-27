@@ -458,15 +458,15 @@ drawing iterations are not repaired.
 
 ## Current state
 
-27 December · R1c open. [Arch](evidence/2026-12-27-arch/README.md)
-ties canopy at 4/3.5/4/3/4.5/4.5. No promotion. Retain vault
-as whole control and seat 17 for motion. The near grip works
-under hip variation. Stop varying digits and yaw in isolation.
-Test the entire dressed body as a silhouette against the teacher,
-including negative spaces from cheek to shoulder and elbow to
-waist. Measure relative head, shirt and lap spans before deciding
-whether to rescale. Separate the far sleeve and cuff from the
-shirt placket in the overall value pattern.
+27 December · R1c open. [Span](evidence/2026-12-27-span/README.md)
+and arch tie at 4/5/5/3/4/5. No promotion. Neither face nor lap
+width supports uniform resizing. Keep the asymmetric cuff mechanism.
+Arm traces still reach the placket. Stop using perceived head size
+or arm votes alone as evidence for skeletal changes. Both readers
+prioritise the frontal, level gaze. Reconstruct the expression as
+a whole from brow exposure, lid and sclera shapes, cheek and mouth
+direction together. Compare both eyes in the same facial frame.
+Use native teacher evidence before changing yaw or gaze again.
 
 ## Historical studies in chronological order
 
