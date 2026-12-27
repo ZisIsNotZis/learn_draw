@@ -1,0 +1,50 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -456 +456 @@
+-def poise(weight):
++def poise(weight, bend=0.):
+@@ -464 +464,8 @@
+-    torso = lean(REST,.25+excursion/(right[0]-left[0]))
++    # Fold toward the raised thigh. The near knee rises as the far
++    # leg relaxes. Keep the seated hip fixed and the palm on the train.
++    arc = math.radians(8*bend)
++    reach = span*math.sin(arc)
++    supports = ((far[0]+reach/4,far[1]+reach/6),
++                (knee[0]+reach/4,knee[1]-reach/3),hip)
++    torso = lean(dict(REST,turn=REST["turn"]+9*bend,lap_supports=supports),
++                 .25+(excursion-reach)/(right[0]-left[0]))
+@@ -477 +484 @@
+-    angle = -math.atan2(.75*excursion,math.hypot(a,b))
++    angle = -math.atan2(.75*excursion,math.hypot(a,b))-arc
+@@ -490 +497 @@
+-def attention(welcome):
++def attention(welcome, bend=0.):
+@@ -494,4 +501,6 @@
+-    return dict(poise(1.-.24*welcome), welcome=welcome,
+-                head_turn=32.-3*welcome, nod=12.-6*welcome,
+-                eye_roll=-2.+6*welcome, lid_closure=.56-.36*welcome,
+-                gaze_drop=.36-.24*welcome)
++    if not 0 <= bend <= 1:
++        raise ValueError("bend outside seated range")
++    return dict(poise(1.-.24*welcome,bend), welcome=welcome,bend=bend,
++                head_turn=32.-3*welcome+8*bend, nod=12.-6*welcome+9*bend,
++                eye_roll=-2.+6*welcome-7*bend, lid_closure=.56-.36*welcome+.16*bend,
++                gaze_drop=.36-.24*welcome+.16*bend)
+@@ -500 +509 @@
+-LAYOUT = attention(0.)
++LAYOUT = attention(0.,1.)
+@@ -890 +899 @@
+-        apex = (skull_top[0]+dx, skull_top[1]+dx*math.sin(math.radians(L["head_turn"])))
++        apex = (skull_top[0]+dx, skull_top[1]+dx*math.sin(math.radians(L["head_turn"]))*(1-L.get("bend",0.)))
+@@ -1497,0 +1507,4 @@
++    # The first guide follows the sweatband. The loose end stays in the wind.
++    rest = attention(LAYOUT.get("welcome",0.))["hat_center"]
++    def guide(x,y):
++        return tuple(v+(p-q) for v,p,q in zip((x,y),LAYOUT["hat_center"],rest))
+@@ -1499 +1512 @@
+-         ((rx, HEIGHT-ry), (889,329), (885,608), (1090,674)), 45, .255, True, root=branch)
++         ((rx, HEIGHT-ry), guide(889,329), (885,608), (1090,674)), 45, .255, True, root=branch)
+@@ -1870,0 +1884,3 @@
++        # Follow the throat across the yoke as the loaded shoulder
++        # advances past it. Let this slack vanish at the waist.
++        mid += (1-u)*max(0.,-LAYOUT["shoulder_shift"])/(b[0]-a[0])

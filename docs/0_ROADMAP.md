@@ -458,16 +458,13 @@ drawing iterations are not repaired.
 
 ## Current state
 
-27 December · R1c open. [Tide](evidence/2026-12-27-tide/README.md)
-ties Fan at 4/4.5/4/3.5/4/2 after F review. No promotion. Both
-native readers preferred Tide and both comparison readers preferred
-Fan. In seven matched studies 13 of 14 within-reader pairs had
-identical checklists. The one exception rewarded a fold as fingers.
-Stop isolated changes. Keep Fan as control. Develop a distinct
-three-quarter construction carrying the head turn through the
-orbital planes, cheek, collar and rib cage to a foreshortened lap.
-Check against teacher anchors and test spontaneous recognition of
-turn, downcast affect and weight. Preserve all gates and grip checks.
+27 December · R1c open. [Coil](evidence/2026-12-27-coil/README.md)
+ties Fan at 3.5/5/5/2.5/3.5/3. Keep Fan as control. Two native
+readers recognised the lower head but disagreed on torso inclination.
+Save the bend for stress testing. Restore the teacher eye line. Resolve
+the visible load path across blouse panels, waist, planted hand and
+lap before varying pose again. Check material ownership and actual
+crossings alongside unprompted descriptions of support. No promotion.
 
 ## Historical studies in chronological order
 
