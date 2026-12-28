@@ -1,0 +1,70 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -3065,2 +3065,7 @@
+-        arm.append(row(u-.69*r*arc**2*(.25+1.5*t),v,.286+(wrist_z-.286)*t**6,
+-                       r*breadth,section_slope))
++        # Ease out of the forearm line into the heel. Bias only the
++        # distal third, keeping the broad belly and elbow unchanged.
++        x0 = u-.69*r*arc**2*(.25+1.5*t)
++        phase = max(0.,(t-.68)/.32)
++        bend_in = phase**2*(1-phase)
++        x0 -= (ex-wx+.53*(wy-ey))*.32*bend_in
++        arm.append(row(x0,v,.286+(wrist_z-.286)*t**6,r*breadth,section_slope))
+@@ -3084,5 +3089,22 @@
+-    # The thenar pad bridges the wrist and index instead of forming a
+-    # triangular palm that points away from the cloth.
+-    middle = tuple(tuple((a+b)/2 for a,b in zip(u,v))
+-                   for u,v in zip(wrist,knuckles))
+-    palm = [wrist,middle,knuckles]
++    # The index base stays at the fold. Open the transverse arch
++    # toward the little finger as the palm turns over the drape.
++    index = knuckles[0]
++    tilt = math.atan(.38)-math.atan(heel_slope)*.25
++    c,sn = math.cos(tilt),math.sin(tilt)
++    def spread(p):
++        u,v = p[0]-index[0],p[1]-index[1]
++        return index[0]+u*c-v*sn,index[1]+u*sn+v*c,p[2]
++    knuckles = tuple(map(spread,knuckles))
++    # Start the palm down the wrist before sweeping across the train.
++    # Give the supporting thumb room on the inside of the turn.
++    # The first section ends at the web. Use a quadratic sweep
++    # with its start tangent close to the last forearm tangent.
++    def bridge(a,b,t):
++        lead = .22*r
++        drop = 1.18*r
++        return ((1-t*t)*a[0]+t*t*b[0]+2*t*(1-t)*lead,
++                (1-t*t)*a[1]+t*t*b[1]-2*t*(1-t)*drop,
++                (1-t)*a[2]+t*b[2]+.02*t*(1-t))
++    palm = [wrist]+[tuple(bridge(a,b,t) for a,b in zip(wrist,knuckles))
++                    for t in (.32,.46,.60,.74,.88)]+[knuckles]
++    middle = palm[1]
+@@ -3091 +3113 @@
+-                  (palm[1][0],knuckles[0]),FOLD_INK))
++                  tuple(row[0] for row in palm[1:]),FOLD_INK))
+@@ -3131,0 +3154,2 @@
++    # The thumb sweeps under the metacarpal, carrying the
++    # tangent of the radial edge and curling toward the index.
+@@ -3135,6 +3159,13 @@
+-                y-reach*(index[0]-heel[0]), z+.01*reach)
+-    thumb = [(heel,middle[0]),(pad(.48,.15),pad(.73,.045)),
+-             (pad(.90,.103),pad(.96,.058))]
+-    # Round the thumb around the cloth. Both banks leave their
+-    # shared palm edge and bend together toward the index.
+-    root, bend, tip = thumb
++                y-reach*(index[0]-heel[0]),z+.026*reach)
++    # Rotate the edge tangent into the thumb before bending it
++    # back. Both banks must leave on the outside of the same web.
++    root = (heel,middle[0])
++    # The terminal section lies across the heel-to-index chord.
++    tip = (pad(.865,.178),pad(.865,.122))
++    angle = math.atan2(heel[1]-middle[0][1],middle[0][0]-heel[0])
++    def handle(base,end,run):
++        departure = angle+math.radians(22)
++        return (base[0]+run*r*math.cos(departure),
++                base[1]-run*r*math.sin(departure),
++                (base[2]+end[2])/2+.006)
++    controls = tuple(handle(a,b,d) for a,b,d in zip(root,tip,(2.12,1.46)))
+@@ -3145,2 +3176 @@
+-        for a,b,c in zip(root,bend,tip):
+-            control = tuple(2*y-(x+z)/2 for x,y,z in zip(a,b,c))
++        for a,control,c in zip(root,controls,tip):

@@ -111,11 +111,10 @@ bytes.
 the person with what is done and what is not. That is a `need_user_review` milestone: the work that
 does not depend on his eye continues, but the R1c advance closes only on his verdict.
 
-**Risk/alternative:** the seated lower mass is the structural risk. Two distinct lower-mass hypotheses
-are the limit; if both fail the seated read, the evidence is preserved and the gate is reported
-unresolved rather than re-labelled. The hand has the same limit, and the earlier hand studies are the
-record of two failed routes. A contested axis is settled by construction and a further review, never by
-averaging.
+**Risk/alternative:** preserve the evidence on failed lap and hand constructions.
+When distinct approaches fail, reassess the larger drawing and change route.
+The standing goal supersedes the former two-attempt stop. Keep the original
+acceptance questions. Resolve contested axes with verification and another review.
 
 **Status:** v1 reviewed by two independent sighted reviewers (records above). v2 is the advance. No art
 verdict is claimed for v1, and none will be claimed for v2 by its author.
@@ -361,9 +360,8 @@ and coverage facts — never two writers across that seam.
 The integration owner binds source, artifact and evidence hashes and commands to the final revision.
 A fresh independent reviewer checks every milestone artifact and its consistency, and a visual reviewer
 must prove sight before scoring. The person's acceptance follows presentation and is neither delegated
-nor inferred. Failures and prior evidence are preserved. Two distinct structural approaches per
-milestone, at most; after the limit, stop and report unresolved rather than lower an acceptance
-question. No attempt cap turns a failure into a pass.
+nor inferred. Failures and prior evidence are preserved. Repeated failures trigger
+replanning. A package limit never substitutes for evidence of infeasibility.
 
 Workers choose vendor methods, implementation detail, work split and low-level alternatives freely
 inside this contract; they may not waive the person's feedback gate, redefine art acceptance, claim
@@ -458,14 +456,16 @@ drawing iterations are not repaired.
 
 ## Current state
 
-28 December · R1c open. [Pen](evidence/2026-12-28-pen/README.md)
-ties Return at 4/4/3.5/2/4/3 despite restoring palm contrast and
-two visible folds. Keep Fan as visual control, Return for construction,
-Balance for variants. At the loaded wrist the projected axis turns
-65–77° in one join. Test distributing that turn from the forearm
-through the metacarpals while preserving heel and index contact,
-visible finger air and cuff attachment. No more isolated ink, cuff
-or eye treatments. Require a changed whole read. Preserve all gates.
+28 December · R1c open. [Carpus](evidence/2026-12-28-carpus/README.md)
+ties Return at 4/4.5/5/2.5/4/1.5. Keep Fan as visual control and
+Return as a reproducible construction. Neither darker pen nor a
+distributed wrist turn resolved the detached read. Save Carpus for
+grip variants. Stop local paired plates. Recompose the whole gesture
+around the teacher's down-left attention, shoulder-to-lap action,
+tapering hand against the train and breathing room around the wave,
+turning locks and foreground light. Audit visible boundaries against
+the teacher before rendering. Full finger exposure belongs to the
+grip exercise. Keep the portrait hand gate and depth computation.
 
 ## Historical studies in chronological order
 
