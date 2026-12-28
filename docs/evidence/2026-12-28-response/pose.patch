@@ -1,0 +1,14 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -500 +500,10 @@
+-LAYOUT = attention(0.)
++def respond(welcome):
++    """Release the far elbow and gather the knee as the sitter looks up."""
++    pose = attention(welcome)
++    far,(x,y),hip = pose["lap_supports"]
++    lift = welcome*pose["head_radius"]*.30
++    return dict(pose, swivel=75.*(1.-welcome),
++                lap_supports=(far,(x,y-lift),hip))
++
++
++LAYOUT = respond(0.)

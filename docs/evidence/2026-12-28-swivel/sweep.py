@@ -56,28 +56,29 @@ def sample(ease):
         return [row[2] for row in grid]
 
 fixed=True
-far,(x,y),hip=f.LAYOUT['lap_supports']
-for angle,lift in product((31,26,36),(0,24,48)):
-    last=None
-    for swivel in (0,45,75,90):
-        with patch.dict(f.LAYOUT,turn=angle,swivel=swivel,lap_supports=(far,(x,y-lift),hip)):
-            base,loose=map(sample,(1.,1.2))
-            assert max(math.dist(a,b) for a,b in zip(base,loose))<1e-8
-            shoulder,joint,target,(sz,ez,wz)=f.far_chain()
-            radius=f.chest()[1]
-            elbow,wrist=base[3],base[-1]
-            def spatial(p):
-                u,v,z=p
-                return u,f.HEIGHT-v,z*f.HEIGHT
-            assert math.dist(spatial(elbow),(*joint,ez*f.HEIGHT))<1e-8
-            assert math.dist(spatial(wrist),(*target,wz*f.HEIGHT))<1e-8
-            root=(*shoulder,sz*f.HEIGHT)
-            for q in base[:4]:
-                assert abs(math.dist(root,spatial(q))+math.dist(spatial(q),spatial(elbow))-2.17*radius)<1e-8
-            assert abs(math.dist(root,spatial(elbow))-2.17*radius)<1e-8
-            assert abs(math.dist(spatial(elbow),spatial(wrist))-1.40*radius)<1e-8
-            if last:
-                assert (root,wrist)==last
-            last=root,wrist
-            print(angle,lift,swivel,*map(lambda n:round(n,3),(*joint,ez)),flush=True)
-            inspect()
+if __name__ == "__main__":
+    far,(x,y),hip=f.LAYOUT['lap_supports']
+    for angle,lift in product((31,26,36),(0,24,48)):
+        last=None
+        for swivel in (0,45,75,90):
+            with patch.dict(f.LAYOUT,turn=angle,swivel=swivel,lap_supports=(far,(x,y-lift),hip)):
+                base,loose=map(sample,(1.,1.2))
+                assert max(math.dist(a,b) for a,b in zip(base,loose))<1e-8
+                shoulder,joint,target,(sz,ez,wz)=f.far_chain()
+                radius=f.chest()[1]
+                elbow,wrist=base[3],base[-1]
+                def spatial(p):
+                    u,v,z=p
+                    return u,f.HEIGHT-v,z*f.HEIGHT
+                assert math.dist(spatial(elbow),(*joint,ez*f.HEIGHT))<1e-8
+                assert math.dist(spatial(wrist),(*target,wz*f.HEIGHT))<1e-8
+                root=(*shoulder,sz*f.HEIGHT)
+                for q in base[:4]:
+                    assert abs(math.dist(root,spatial(q))+math.dist(spatial(q),spatial(elbow))-2.17*radius)<1e-8
+                assert abs(math.dist(root,spatial(elbow))-2.17*radius)<1e-8
+                assert abs(math.dist(spatial(elbow),spatial(wrist))-1.40*radius)<1e-8
+                if last:
+                    assert (root,wrist)==last
+                last=root,wrist
+                print(angle,lift,swivel,*map(lambda n:round(n,3),(*joint,ez)),flush=True)
+                inspect()

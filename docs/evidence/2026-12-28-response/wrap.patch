@@ -1,0 +1,18 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -1736,2 +1736,2 @@
+-    # Shoulder centre sits one arm radius behind the front of the puff.
+-    sz = .305-.009*math.sin(yaw)-.11*r/HEIGHT
++    # Set the far joint behind the chest by the puff and arm radii.
++    sz = .305-.009*math.sin(yaw)-(.19+.11)*r/HEIGHT
+@@ -1909 +1909 @@
+-        # The upper seam rolls away from the planes of both sleeve caps.
++        # The near cap rolls over the upper seam. Fit the far cap below.
+@@ -1918 +1918,6 @@
+-        return px,py,depth*(1-u)+(.301+.008*v)*u+.033*math.cos(yaw)*arch
++        front = depth*(1-u)+(.301+.008*v)*u+.033*math.cos(yaw)*arch
++        # Wrap the far armhole over the receding sleeve cap. Blend
++        # from the sleeve tangent to the chest across the clavicle.
++        shoulder_z = sleeves[0].frame.depth_at_plane(Point(px,py))
++        wrap = min(1.,max(0.,(0.22-v)/.09))
++        return px,py,front+wrap*max(0.,shoulder_z+.02*v-front)

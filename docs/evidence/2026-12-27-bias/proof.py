@@ -27,7 +27,29 @@ def inspect():
     overlap=((lo[:,:2]<=points.max(axis=0)[:2]) &
              (hi[:,:2]>=points.min(axis=0)[:2])).all(axis=1)
     margin=lo[overlap,2].min()-points[:,2].max()
-    assert margin>0,sorted(set(mesh.names[overlap & (lo[:,2]<=points[:,2].max())]))
+    if margin<=0:
+        # A yielding wing need only stay behind the arm where projections
+        # overlap. Bound each pair separately before clipping close pairs.
+        from scripts.vector_visibility import depth_plane,_clip_halfspace
+        wing_faces=np.array([tri for tri,_,key in faces if key==sash.name])
+        low,high=wing_faces.min(axis=1),wing_faces.max(axis=1)
+        top=points[:,2].max()
+        for i in np.flatnonzero(overlap & (lo[:,2]<=top)):
+            hit=((low[:,:2]<=hi[i,:2]) & (high[:,:2]>=lo[i,:2])).all(axis=1)
+            for j in np.flatnonzero(hit & (high[:,2]>=lo[i,2])):
+                ring=list(other[i][0])
+                wing=wing_faces[j].tolist()
+                for k,p in enumerate(wing):
+                    q,r=wing[k-2],wing[k-1]
+                    def side(v):
+                        return (q[0]-p[0])*(v[1]-p[1])-(q[1]-p[1])*(v[0]-p[0])
+                    ring=_clip_halfspace(ring,side,side(r)>=0,0.)
+                    if not ring: break
+                if ring:
+                    a0,b0,c0=depth_plane(wing)
+                    gap=min(z-a0*x-b0*y-c0 for x,y,z in ring)
+                    assert gap>1e-8,(mesh.names[i],gap)
+        # Retain the signed global bound in the log, even when inconclusive.
     counts=[]
     for name,owner,_,line,_ in scene["sheet_marks"]:
         if owner==sash.name:

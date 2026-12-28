@@ -5,7 +5,12 @@ unset PYTHONPATH
 m=docs/evidence/2026-12-26-gesture
 p=.scratch/35-r1-articulated-study/evidence/A-full-figure-v2
 py=$PWD/.venv/bin/python
-export CHROME_HEADLESS_SHELL=$(echo ~/.cache/ms-playwright/chromium-*/chrome-linux*/chrome)
+# Leave headless-shell discovery to scripts/renderer.py if full Chrome is absent.
+if [[ -z ${CHROME_HEADLESS_SHELL:-} ]]; then
+    for browser in ~/.cache/ms-playwright/chromium-*/chrome-linux*/chrome; do
+        if [[ -x $browser ]]; then export CHROME_HEADLESS_SHELL="$browser"; fi
+    done
+fi
 bash "$m/stage.sh" "$1"
 z=$(realpath "$1")
 for change in "${@:2}"; do

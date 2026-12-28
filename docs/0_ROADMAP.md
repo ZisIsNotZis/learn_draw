@@ -458,15 +458,15 @@ drawing iterations are not repaired.
 
 ## Current state
 
-28 December · R1c open. [Gust](evidence/2026-12-28-gust/README.md)
-ties Fan in both wind conditions at 3.5/5/4/2.5/3/3.5. Keep Fan.
-Readers saw the paired motion but could not reliably infer lift alone.
-Reshaping the outer gaps left both checklists unchanged. [Reach](evidence/2026-12-28-reach/README.md)
-decouples the far wrist from cuff ease at nine poses. [Swivel](evidence/2026-12-28-swivel/README.md)
-holds spatial lengths at 36 poses. Full tuck hides half the cuff.
-Use 75° for the seated copy candidate, 0° for action contrast. Couple
-attention to the seated action and check native reads against Fan.
-Preserve all gates.
+28 December · R1c open. [Response](evidence/2026-12-28-response/README.md)
+ties Fan at 4/5/4.5/3/4/3 on the rejected plates. Keep Fan. Both native
+readers recognised the expression change, neither a convincing support.
+The [Swivel](evidence/2026-12-28-swivel/README.md) arm cleared the shirt
+but its sleeve crossed the yoke. Use Response's wrap correction for
+transfer, structurally retested only. All three F readers rejected
+background shapes. Separate field, reflected light and train around the
+seat before recomposing their shared edges. Require native support reads
+and all existing gates.
 
 ## Historical studies in chronological order
 
