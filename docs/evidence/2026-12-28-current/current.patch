@@ -1,0 +1,65 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -752 +752 @@
+-    shade = (arc(root,reach(root,.16,.10),reach(bend,-.09,-.59),bend)
++    far_turn = (arc(root,reach(root,.16,.10),reach(bend,-.09,-.59),bend)
+@@ -754 +754,2 @@
+-             +(tail,)
++             +(tail,))
++    shade = (far_turn
+@@ -757,0 +759,38 @@
++    # Two slivers of the pale eddy rise behind the knees. The first
++    # runs toward the crest, the second follows the deeper trough.
++    for name,centre,run,lift in (("far",far,.53,.96),("near",knee,.72,1.22)):
++        root = (centre[0]-.28*span,centre[1]+.1*rise)
++        point = reach(root,run,-lift)
++        base = reach(root,.26,.46)
++        tail = (arc(root,reach(root,.13,-.57),reach(point,-.18,.14),point)
++                +arc(point,reach(point,-.18,.46),reach(base,.03,-.18),base))
++        layers.append(layer("A-field-eddy-"+name,tail,"#e9e3df"))
++
++    def pen(name,edge):
++        # A fine turning bank. Carry line weight normal to the shared
++        # boundary, letting the colour show through at the ends.
++        sides = ([],[])
++        for i,(x,y) in enumerate(edge):
++            a,b = edge[max(0,i-1)],edge[min(len(edge)-1,i+1)]
++            length = math.dist(a,b)
++            half = .14+.36*math.sin(math.pi*i/(len(edge)-1))
++            for sign,side in zip((-1,1),sides):
++                k = sign*half/length
++                side.append((x-(b[1]-a[1])*k,y+(b[0]-a[0])*k))
++        layers.append(layer(name,tuple(sides[0]+sides[1][::-1]),"#173f47"))
++
++    # The far bank carries a thin line from the incoming turn into the knee.
++    pen("A-field-return-edge",far_turn)
++
++    # A second green tongue bends under the load, behind the hand.
++    # Its root follows the back of the seat, with a full curl beyond
++    # the frame. The light crossing it belongs to the camera.
++    back = pelvis_back()
++    root = (hip[0]-.25*rise,back[1]-.15*rise)
++    exit = (toe[0],hip[1]+1.58*rise)
++    current = fam._bezier(root,reach(root,.32,.78),
++                          reach(exit,-.23,-.17),exit,48)
++    layers.append(layer("A-field-undertow",current+
++                        ((exit[0],bottom),(root[0],bottom)),"#79c39f"))
++    pen("A-field-undertow-edge",current)
++
+@@ -765 +804,3 @@
+-    end = (toe[0],hip[1]+1.68*rise)
++    # The blue lip turns down behind the seat and recedes under the train.
++    shoulder = (back[0],hip[1]-.82*rise)
++    end = (hip[0]-.15*span,bottom)
+@@ -771 +812,2 @@
+-    bank = (arc(start,reach(start,.42,-.39),reach(throat,-.45,0),throat)
++    shelf_edge = arc(start,reach(start,.42,-.39),reach(throat,-.45,0),throat)
++    bank = (shelf_edge
+@@ -773,2 +815,3 @@
+-            +arc(peak,reach(peak,.34,0),reach(end,-.92,-1.87),end)
+-            +(end,(end[0],bottom))
++            +arc(peak,reach(peak,.12,0),reach(shoulder,0,-.53),shoulder)
++            +arc(shoulder,reach(shoulder,0,.94),reach(end,.18,-1.8),end)
++            +(end,)
+@@ -778,0 +822 @@
++    pen("A-field-bank-edge",shelf_edge+(throat,))
