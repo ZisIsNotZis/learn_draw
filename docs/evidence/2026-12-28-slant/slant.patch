@@ -1,0 +1,10 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -1070,0 +1071,7 @@
++            if outward < 0:
++                # Turn the far orbit edge-on about the gaze meridian.
++                # Pitch the entire socket, pigment and lash down toward
++                # the bridge. Keep the temple end clear of the cheek.
++                turn = math.sin(yaw)*(1-welcome)
++                x -= turn*(.28*(x+.45*rx)+.10*rx)
++                y += turn*(.18*y+.22*x)

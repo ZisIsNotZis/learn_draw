@@ -19,7 +19,7 @@
 - 工作保留稿 [Return](docs/evidence/2026-12-28-return/README.md)，区别于正式 baseline。已有可动肩臂、露指手、翻折裙面、分层眼睛、迎风发束和深度遮挡。[Thread](docs/evidence/2026-12-28-thread/README.md) 远肘、袖口、带尾、鼻唇色面可复用。[Pitch](docs/evidence/2026-12-28-pitch/README.md) 4.5 / 5 / 5 / 2 / 4 / 3。转向结构已扩到 49°，两人认可平涂、手、双肩和轮廓，仍拒绝眼睛、鼻口、背景形和中段细节，未晋级。
 - [Breeze](docs/evidence/2026-12-28-breeze/README.md) 同底稿六轮十二组对照，十组逐项相同。[Glance](docs/evidence/2026-12-28-glance/README.md) 单改眼睑、鬓发和嘴形近乎平手。勿用相邻版本评分波动选方向。原姿势光带与双臂投影无交叠，手势问题不能归因于遮挡。[Group](docs/evidence/2026-12-28-group/README.md) 去光去线仍读出坐姿，投影分开衣裙但压暗暖光丢失色彩。[Weight](docs/evidence/2026-12-28-weight/README.md) 收布虽拉近腕指、露出更多手指，也减少掌指与裙面的重叠。胸片搭腰带，未跨下裙缝。勿把胸前褶误当手。
 - [Frame](docs/evidence/2026-12-28-frame/README.md) 整脸比眼区更能判断转向。Pitch 上身盲读两人均选 49° 而非 32° 或加低头侧倾，仍逊原画。正投影眼距随 cos(yaw) 缩短。最近整图 [Chord](docs/evidence/2026-12-28-chord/README.md) 将眼带与头部分开转向，眼距恢复到约 91，两个上身盲读仍偏正。全图 4 / 4.5 / 2.5 / 1.5 / 4 / 2，三人核证，未晋级。眼神警醒、鼻口弱、袖口与前景似浮块。两眼位置接近原画，勿按脸偏右的印象平移整头。
-- [Cup](docs/evidence/2026-12-28-cup/README.md) 上身交叉对照和同眼异轮廓对照，四人仍读成偏正，情绪判断不一致。鬓发、眼白、下颌变化不足。下一步对照远眼从睫毛到虹膜的斜向透视和鼻梁关系，保留已有对照，勿单调转角、眼角、瞳位。下半幅从水波、椅裙、带尾间的负形重建衔接。只调光色仍显分裂。保持手掌接触、硬边平涂和反光上的墨线。先验证局部读感确有突破再跑整图。
+- [Cup](docs/evidence/2026-12-28-cup/README.md) 上身交叉对照和同眼异轮廓对照，四人仍读成偏正，情绪判断不一致。鬓发、眼白、下颌变化不足。[Slant](docs/evidence/2026-12-28-slant/README.md) 隐去原画身份，远眼斜投影与浅鼻交叉对照仍无明确改善。暂停五官局部试错，保留 Chord 对照。水岸提早隆起恢复局部蓝带，未改变整体读感。两人均指向深蓝裙底抢焦，四段截面均证实可见暗色偏多。下一步按 SVG 归属区分裙底轮廓、浅色翻面、反光切分的贡献，重建下半幅布面穿插。保持手掌接触、硬边平涂和反光上的墨线。先验证局部读感确有突破再跑整图。
 
 ## 画法与验证
 
@@ -37,6 +37,6 @@
 
 ## 恢复索引
 
-- 先读上方最新研究 README.md 和复建脚本。当前源码由脚本按顺序将补丁施加到隔离副本，不能只读 .scratch/35-r1-articulated-study/evidence/A-full-figure-v2 底本。复建用 bash docs/evidence/2026-12-28-chord/replay.sh .tmp/未使用的目录名。先复用已有对应哈希和报告。临时目录不可作唯一证据。
+- 先读上方最新研究 README.md 和复建脚本。当前源码由脚本按顺序将补丁施加到隔离副本，不能只读 .scratch/35-r1-articulated-study/evidence/A-full-figure-v2 底本。复建用 bash docs/evidence/2026-12-28-chord/replay.sh .tmp/未使用的目录名。先复用已有对应哈希和报告。临时目录不可作唯一证据。隔离渲染用 plate 的 build_full.py 或文件脚本，勿从工作树根用 python - 导入，根 scripts 会遮蔽隔离版遮挡算法。
 - docs/ 下 0_ROADMAP.md 管阶段承诺和关卡，1_PROBLEM.md 背景，2_GOAL.md 评分，3_REQUIREMENT.md 规则 P1–P41，4_USECASE.md 评审，5_PRODUCT.md 画法词汇与取舍，6_ARCHITECTURE.md 支撑面与深度，7_INTERFACE.md 编译与渲染契约，8_DETAIL.md 算法，9_IMPLEMENTATION.md 环境、命令与发布。0_STAGING.md 仅临时待归位事实。
 - docs/evidence/ 存可复建研究。git log 查版本。.scratch/、inbox/、mail/、teaching/ 是记录。旧完成声明、历史计划与死链不代表现状。

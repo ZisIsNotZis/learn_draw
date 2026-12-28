@@ -1,0 +1,33 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -717 +717 @@
+-    heel = (far[0]*.08,far[1]-.16*rise)
++    heel = (far[0]*.08,far[1]-.24*rise)
+@@ -732 +732 @@
+-    foot = (far[0]*.28,far[1]-.94*rise)
++    foot = (far[0]*.23,far[1]-1.38*rise)
+@@ -735 +735 @@
+-            +arc(hook,reach(hook,-.25,.25),reach(foot,-.2,-.48),foot)
++            +arc(hook,reach(hook,-.21,.24),reach(foot,.11,-.68),foot)
+@@ -745 +745 @@
+-    bend = (foot[0],foot[1]-rise*.28)
++    bend = (foot[0],foot[1]+rise*.08)
+@@ -747,2 +747,2 @@
+-    far_turn = (arc(root,reach(root,.18,.28),reach(bend,-.08,-.78),bend)
+-             +arc(bend,reach(bend,.12,.78),reach(tail,-.18,-.32),tail)
++    far_turn = (arc(root,reach(root,.18,.28),reach(bend,-.09,-.65),bend)
++             +arc(bend,reach(bend,.11,.72),reach(tail,-.24,-.41),tail)
+@@ -782 +782,3 @@
+-    pen("A-field-eye-edge",pool[:2*36+1])
++    # Let both ink lines taper to the point of the eddy.
++    pen("A-field-eye-edge",pool[:37])
++    pen("A-field-eye-return",pool[36:73])
+@@ -814 +816,4 @@
+-    shelf_edge = arc(start,reach(start,.42,-.39),reach(throat,-.45,0),throat)
++    # Crest beside the far knee, then descend into the trough under the fold.
++    crest = (far[0]*.72,far[1]-.37*rise)
++    shelf_edge = (arc(start,reach(start,.12,0),reach(crest,-.13,0),crest)
++                  +arc(crest,reach(crest,.34,0),reach(throat,-.33,0),throat))
+@@ -824 +829 @@
+-    pen("A-field-bank-edge",bank[:3*36+1])
++    pen("A-field-bank-edge",bank[:4*36+1])

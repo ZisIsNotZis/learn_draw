@@ -1,0 +1,17 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -1027,0 +1028,3 @@
++    # A shallow nose meets the face beneath the inner canthus.
++    # Recede along the head normal without changing the jaw.
++    forward *= .86
+@@ -1044 +1047 @@
+-                 for down,forward in ((.34,.99),(.39,1.01),(.41,1.03),(.447,1.)))
++                 for down,forward in ((.34,.99),(.375,1.),(.40,1.015),(.423,.99)))
+@@ -1287 +1290 @@
+-                  ((0,.41,1.03),(.058,.396,.94),(.036,.45,.95),(0,.447,1.)))
++                  ((0,.40,1.015),(.047,.39,.96),(.032,.43,.965),(0,.423,.99)))
+@@ -1294,2 +1297,2 @@
+-    x,y = lerp2(nose,chin,.55)
+-    retreat = .10*r*math.sin(yaw)
++    x,y = lerp2(nose,chin,.51)
++    retreat = .13*r*math.sin(yaw)
