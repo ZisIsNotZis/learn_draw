@@ -1,0 +1,69 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -505 +505 @@
+-    return dict(pose, swivel=75.*(1.-welcome),
++    return dict(pose, swivel=82.*(1.-welcome),
+@@ -932 +932,2 @@
+-            angle = (skull_side[0]+.33*(chin[0]-skull_side[0]),lerp2(skull_side,chin,.81)[1])
++            # Tuck the masseter under the cheek before the throat.
++            angle = lerp2(skull_side,chin,.41)[0],lerp2(skull_side,chin,.77)[1]
+@@ -1240,0 +1242,6 @@
++    # Turn the light underneath the projecting nose. The far point
++    # shares the tip of the ink stroke. The near wing recedes into skin.
++    plane = tuple(full(*skull_point(side,down,forward)) for side,down,forward in
++                  ((0,.41,1.03),(.058,.396,.94),(.036,.45,.95),(0,.447,1.)))
++    parts["A-nose-plane"] = planar("A-nose-plane","warm return below the nose tip",
++                                    .334,plane,fill="#e6baa9")
+@@ -1261,0 +1269,10 @@
++    # The chin catches a short crescent under the lower lip. Follow
++    # the open seam as the smile broadens, releasing both corners.
++    def shade(u,side):
++        foot = lip(u*.66,1)
++        drop = r*(.039+.019*side*(1-u*u))
++        return Point(foot.u-drop*math.sin(roll),foot.v-drop*math.cos(roll))
++    arc = tuple(shade(i/12,-1) for i in range(-12,13))
++    arc += tuple(shade(i/12,1) for i in range(11,-12,-1))
++    parts["A-lip-plane"] = planar("A-lip-plane","soft turn from lip to chin",
++                                   .334,arc,fill="#eac8b5")
+@@ -1783 +1800 @@
+-    sz = .305-.009*math.sin(yaw)-(.19+.11)*r/HEIGHT
++    sz = .305-.009*math.sin(yaw)-(.19+.135)*r/HEIGHT
+@@ -1797 +1814 @@
+-    swivel = math.radians(LAYOUT.get("swivel",75.))
++    swivel = math.radians(LAYOUT.get("swivel",82.))
+@@ -1821 +1838,3 @@
+-            cuff = lerp2((x,y),elbow,.63)
++            # Keep the band above the crossing of the hanging tail.
++            binding = .59
++            cuff = lerp2((x,y),elbow,binding)
+@@ -1839 +1858 @@
+-            mid = sz+.5*.63*(ez-sz)
++            mid = sz+.5*binding*(ez-sz)
+@@ -1841 +1860 @@
+-                        fullness=.10*r,cuff_radius=.13*r,band_depth=.20*r)
++                        fullness=.16*r,cuff_radius=.16*r,band_depth=.23*r)
+@@ -3040 +3059 @@
+-    r = chest()[1]*.11
++    r = chest()[1]*.135
+@@ -3354 +3373 @@
+-    "face": (["A-face","A-brow-shade"], "the face field and reflected brim shadow"),
++    "face": (["A-face","A-brow-shade","A-nose-plane"], "the face field and reflected brim shadow"),
+@@ -3367 +3386 @@
+-    "mouth": (["A-mouth"], "the mouth"),
++    "mouth": (["A-mouth","A-lip-plane"], "the mouth"),
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/ribbon.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/ribbon.py
+@@ -102,0 +103,5 @@
++        # The upper tail pulls taut as it clears the armhole.
++        # Carry the free bend up, narrow the cloth on the bias.
++        pull = math.sin(math.pi*u)**2
++        y -= .85*PINCH*pull
++        dy *= 1-.25*pull
+@@ -112 +117 @@
+-                 (lip[0],lip[1]-.50*PINCH,*lip[2:]),
++                 (lip[0]+.84*PINCH,lip[1]-.50*PINCH,lip[2]*.84,*lip[3:]),
+@@ -118,0 +124,4 @@
++        # Stream sideways before dropping. The entire reversed face
++        # follows the turn, with both fork corners riding together.
++        release = min(1.,max(0.,(u-.42)/.42))
++        x -= 1.12*PINCH*release**2*(3-2*release)

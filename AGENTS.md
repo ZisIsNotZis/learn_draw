@@ -16,9 +16,10 @@
 
 2026-12-28 · R1c 未通过，无外部阻塞。小展三作、支承和原创场景有各自边界，见 [成果索引](docs/project-status.md)。不能据此声称肖像通过或封存题已解。
 
-- 工作保留稿 [Return](docs/evidence/2026-12-28-return/README.md)，区别于正式 baseline。已有可动肩臂、露指手、翻折裙面、分层眼睛、迎风发束和深度遮挡。[Weight](docs/evidence/2026-12-28-weight/README.md) 验证布随手收。最新 [Group](docs/evidence/2026-12-28-group/README.md) 六轴 4.5 / 4.5 / 2 / 2.5 / 4 / 3，未晋级。去线与去光四组仍读出转头坐姿。腰带投影分开衣裙但过宽，压暗暖光丢失左下色彩。三人仍看不清鼻口，感到视线偏正。两人未认出远肩、垂带来源。
-- [Breeze](docs/evidence/2026-12-28-breeze/README.md) 同底稿六轮十二组对照，十组逐项相同。[Glance](docs/evidence/2026-12-28-glance/README.md) 单改眼睑、鬓发和嘴形近乎平手。勿用相邻版本评分波动选方向。原姿势光带与双臂投影无交叠，手势问题不能归因于遮挡。收布虽拉近腕指、露出更多手指，也减少掌指与裙面的重叠。胸片搭腰带，未跨下裙缝。勿把胸前褶误当手。
-- 下一步从 Return 查远侧袖口到腰间的可见连续性。追踪领结、垂带、胸片与手臂相接处，分清结构缺失、狭窄露出与线条误导。先让读者能从肩追至袖下、从结追至带尾，再与脸部整体转向、膝上层次合验。鼻口已比原图深色样本更多，瞳位相近，不再单独加重、挪眼或调光。手可辨和接触可信是底线，不强求特定抓法。
+- 工作保留稿 [Return](docs/evidence/2026-12-28-return/README.md)，区别于正式 baseline。已有可动肩臂、露指手、翻折裙面、分层眼睛、迎风发束和深度遮挡。最新 [Thread](docs/evidence/2026-12-28-thread/README.md) 从 Return 经 Current、Join、Selvedge 改远肘、袖口、带尾和下脸。六轴 4 / 5 / 5 / 2.5 / 4 / 2.5，未晋级。两人认出双臂与鼻口，均认为脸偏正、眼神不符、中段简化。一人仍误认胸片为手。保留远臂和鼻唇色面供复用，无偏好结论。
+- [Breeze](docs/evidence/2026-12-28-breeze/README.md) 同底稿六轮十二组对照，十组逐项相同。[Glance](docs/evidence/2026-12-28-glance/README.md) 单改眼睑、鬓发和嘴形近乎平手。勿用相邻版本评分波动选方向。原姿势光带与双臂投影无交叠，手势问题不能归因于遮挡。[Group](docs/evidence/2026-12-28-group/README.md) 去光去线仍读出坐姿，投影分开衣裙但压暗暖光丢失色彩。[Weight](docs/evidence/2026-12-28-weight/README.md) 收布虽拉近腕指、露出更多手指，也减少掌指与裙面的重叠。胸片搭腰带，未跨下裙缝。勿把胸前褶误当手。
+- 下一步换用参考教学的轮廓构造。先核实偏正读感来自眼区还是脸外框、鬓发和肩部的组合。复用已检查的原尺寸稿做区分实验，避免为每种假设重建全图。以头部为固定尺，量取可见轮廓转折、相接和留白，转成支撑面局部的生成关系，兼顾中段褶线与发束动势。不能把可见裁边直接写进形体。勿再孤立挪眼、加深鼻口或调光。手可辨和接触可信是底线，不强求特定抓法。
+
 ## 画法与验证
 
 - SVG/CSS，只写语义关系、生成器、支撑面。每条路径和层具名并注释意图，每形手写约四个以内地标，其余经关系、词汇节点、trace/region 或生成器求出。绝对画框坐标是编译输出。先身份、附着、结构与深度，再分验线稿、设色，柔光最后。网格边不自动成线。异常提示先追溯上游。
@@ -35,6 +36,6 @@
 
 ## 恢复索引
 
-- 先读上方最新研究 README.md 和复建脚本。当前源码由脚本按顺序将补丁施加到隔离副本，不能只读 .scratch/35-r1-articulated-study/evidence/A-full-figure-v2 底本。复建用 bash docs/evidence/2026-12-28-group/build.sh .tmp/未使用的目录名。先复用已有对应哈希和报告。临时目录不可作唯一证据。
+- 先读上方最新研究 README.md 和复建脚本。当前源码由脚本按顺序将补丁施加到隔离副本，不能只读 .scratch/35-r1-articulated-study/evidence/A-full-figure-v2 底本。复建用 bash docs/evidence/2026-12-28-thread/replay.sh .tmp/未使用的目录名。先复用已有对应哈希和报告。临时目录不可作唯一证据。
 - docs/ 下 0_ROADMAP.md 管阶段承诺和关卡，1_PROBLEM.md 背景，2_GOAL.md 评分，3_REQUIREMENT.md 规则 P1–P41，4_USECASE.md 评审，5_PRODUCT.md 画法词汇与取舍，6_ARCHITECTURE.md 支撑面与深度，7_INTERFACE.md 编译与渲染契约，8_DETAIL.md 算法，9_IMPLEMENTATION.md 环境、命令与发布。0_STAGING.md 仅临时待归位事实。
 - docs/evidence/ 存可复建研究。git log 查版本。.scratch/、inbox/、mail/、teaching/ 是记录。旧完成声明、历史计划与死链不代表现状。
