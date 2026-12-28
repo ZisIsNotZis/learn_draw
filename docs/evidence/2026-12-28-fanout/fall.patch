@@ -1,0 +1,12 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -2593,0 +2594,9 @@
++    # Once the cloth leaves the raised knee, gravity draws the
++    # hanging loop back toward it. Apply the same lateral displacement
++    # to both leaves at a given height, preserving their order.
++    _,near,hip = LAYOUT["lap_supports"]
++    span = hip[0]-near[0]
++    u = min(1.,max(0.,(HEIGHT-y-near[1])/(.55*span)))
++    reach = min(1.,max(0.,1-abs(x-hip[0]+.25*span)/(.76*span)))
++    x -= .105*span*u*u*(3-2*u)*reach**2*(3-2*reach)
++    point = x,y,z

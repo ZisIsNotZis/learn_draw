@@ -1,0 +1,14 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -2807 +2807,2 @@
+-    cx,cy = belt(.5,1)
++    # A short cast follows the curved belt. Carry it below the
++    # turned wings without burying the long tuck in shadow.
+@@ -2809,2 +2810,5 @@
+-        u = (p[0]-cx)/span+.28
+-        return HEIGHT-p[1]-cy-span*(.075-.68*u*u)
++        v = (p[0]-left[0])/span
++        t = min(1.,max(0.,v))
++        hem = belt(t,1)[1]
++        fall = .068+.048*(2*t-1)**2-1.45*(v-t)**2
++        return HEIGHT-p[1]-hem-span*fall

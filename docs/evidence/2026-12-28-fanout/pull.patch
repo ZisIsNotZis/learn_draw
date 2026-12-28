@@ -1,0 +1,25 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -2801 +2801 @@
+-        return HEIGHT-p[1]-cy-span*(.15-.52*u*u)
++        return HEIGHT-p[1]-cy-span*(.075-.68*u*u)
+@@ -2851 +2851,9 @@
+-            knots.extend(((col-1,col-half),(col,col),(col+1,col+half)))
++            # Pull the long tuck diagonally over the loaded knee.
++            # The two banks fan apart below the belt, then meet at
++            # the tip. Return to the sewn binding beyond the gather.
++            drift = 0.
++            if col == TUCKS[0][2]:
++                drift = 4.5*t*(1-release)**2
++                half += 3.1*math.sin(math.pi*t)**2
++            centre = col-drift
++            knots.extend(((col-1,centre-half),(col,centre),(col+1,centre+half)))
+@@ -2854 +2862 @@
+-        knots.extend((j,float(j)) for j in (30,42,48,58))
++        knots.extend((j,float(j)) for j in (24,42,48,58))
+@@ -3043,2 +3051,3 @@
+-    bank = (42,corner+8)
+-    end = (45,TUCKS[0][2]-8)
++    bank = (41,corner+7)
++    end = (TUCKS[0][3],TUCKS[0][2]-1)
++    # Let the crown tension resolve at the long tuck.
