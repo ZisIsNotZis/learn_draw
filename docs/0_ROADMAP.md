@@ -458,14 +458,14 @@ drawing iterations are not repaired.
 
 ## Current state
 
-28 December · R1c open. [Balance](evidence/2026-12-28-balance/README.md)
-seats an open index on the apron in 27 poses. One reader recovered
-the hand, one did not. The native reader merged two hands. Scores
-4/4/3.5/3.5/4/1.5. Keep Fan as control and the contact solver for
-variants. Audit perceived scale against teacher landmarks separately
-for skull, hair, brim and torso. Recompose the mid-frame around the
-actual cuff, panels and lap boundaries. Preserve the hanging action
-for the copy. No more isolated [eye trials](evidence/2026-12-28-sclera/README.md).
+28 December · R1c open. [Turn](evidence/2026-12-28-turn/README.md)
+rejects a uniform head rescale and an isolated sleeve treatment.
+Keep Fan. Preserve [Balance](evidence/2026-12-28-balance/README.md)
+for variants. The pale apron returns over the lining beside the arm
+where the teacher shows a turned edge and blue underside. Test a
+physical hem turn over the near thigh with a connected dark train,
+shared facing, waist folds and hanging grip. Colour separation alone
+already failed in Masses. Hold eye and cuff studies.
 
 ## Historical studies in chronological order
 

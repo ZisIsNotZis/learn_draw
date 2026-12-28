@@ -1,0 +1,54 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -1759,0 +1760,35 @@
++def sleeve_turn(part):
++    """Two valleys fanning from the binding into the near puff."""
++    a,b = (part.anchors['terminal_'+side].point for side in ('left','right'))
++    span = b.v-a.v
++    def station(run,rise):
++        return Point(a.u-span*rise,a.v+span*run)
++    # The main turnover casts a triangular cool plane. A sliver of
++    # light returns between it and the small second pinch at the edge.
++    return (a,station(.21,.23),station(.57,.60),station(.67,.14),
++            station(.91,.34),station(.81,0.))
++
++
++def materials(part,component):
++    """Partition a single planar support. Leave every boundary and depth intact."""
++    if part.name!='A-right-sleeve':
++        return (component,)
++    turn = sleeve_turn(part)
++    ring = list(component.outline)
++    i = ring.index(turn[0])
++    # The outline travels from the outer to the inner end of the binding.
++    assert ring[i-1]==part.anchors['terminal_right'].point
++    ring[i:i+1] = reversed(turn)
++    return (dataclasses.replace(component,outline=tuple(ring)),
++            dataclasses.replace(component,outline=turn,fill=PALE_BLUE,
++                                intent="cool return under the puff at the gathered seam"))
++
++
++def puff_marks(part):
++    # Ink only the compressed sides of the two valleys.
++    world = part.frame.support().local_to_world
++    a,b,c,d,e,g = sleeve_turn(part)
++    return [("A-puff-"+name,part.name,"fold_edge",tuple(map(world,path)),FOLD_INK)
++            for name,path in (("draw",(a,b)),("pinch",(e,g)))]
++
++
+@@ -1772 +1807,3 @@
+-            cuff = lerp2(shoulder,elbow,.616)
++            # Drop the puff one tenth of a chest radius. Pay for that
++            # cloth from the band, so its opening stays on the arm.
++            cuff = lerp2(shoulder,elbow,.616+.10/2.17)
+@@ -1783 +1820 @@
+-            spec.update(cuff_radius=.285*r,band_depth=.41*r,underarm_ease=.27*r,
++            spec.update(cuff_radius=.285*r,band_depth=.31*r,underarm_ease=.27*r,
+@@ -3168 +3205 @@
+-    marks = (shirt_marks + rim_marks + list(inherited_marks) + list(hair_marks) + list(arm_marks)
++    marks = (puff_marks(parts["A-right-sleeve"]) + shirt_marks + rim_marks + list(inherited_marks) + list(hair_marks) + list(arm_marks)
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/assemble_full.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/assemble_full.py
+@@ -30 +30 @@
+-        planar.append(component)
++        planar.extend(figure.materials(part,component))
