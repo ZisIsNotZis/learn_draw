@@ -456,15 +456,15 @@ drawing iterations are not repaired.
 
 ## Current state
 
-28 December · R1c open. [Breeze](evidence/2026-12-28-breeze/README.md)
-loses hand legibility. Retain Return. Six panels on the identical
-control separate almost none of the alternatives except the hands.
-Stop repeating near-neighbour comparisons. Reconstruct the middle
-distance from the connected spaces between the flying hair, wave,
-bow tails, arm, seat and lap. Test the competing depth readings
-in the full figure before another panel. Keep an exposed hand and
-an independently readable face. The new cuff crossing is usable
-for transfer. The delayed trough and closed hand have no copy win.
+28 December · R1c open. [Join](evidence/2026-12-28-join/README.md)
+recovers the shoulder light and seated reading but misses features
+and composition. Retain Return. [Breeze](evidence/2026-12-28-breeze/README.md)
+shows why repeating near-neighbour comparisons cannot settle the gate.
+Carry the open hand and sleeve pressure forward. Treat the bow tails,
+placket, blouse panels and rear waist wings as one drapery study.
+Identify each attachment and its visible reversals before changing
+the cuts. Both readers miss interior detail even with the wave restored.
+Check the face turn independently of the garment reading.
 
 ## Historical studies in chronological order
 

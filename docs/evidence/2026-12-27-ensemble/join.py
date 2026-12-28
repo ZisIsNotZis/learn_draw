@@ -6,7 +6,7 @@ import math
 import sys
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'2026-12-16-gaze'))
 from containment import edges,crosses
-from source.full import figure as f
+from source.full import figure as f, assemble_full
 from source.parts.frames import face_normal_z
 from scripts.articulated_construction import triangulate_polygon
 
@@ -26,7 +26,8 @@ for yaw,roll,nod in product((29,32,35),(-2,1,4),(6,9,12)):
         assert wave[0][1:]==hair['fall-left-shade'].grid[-1]
         assert wave[-1][:2]==hair['loop'].grid[0]
         assert wave[-1][1:]==hair['wisp'].grid[0]
-        marks={k:points for k,_,_,points,_ in scene['sheet_marks']}
+        # Pressure can follow a planar edge as well as a sheet mark.
+        marks={k:points for k,_,_,_,points in assemble_full.mark_geometry(scene)}
         for key,v in scene['pressure'].items():
             assert len(v)==len(marks[key]) and all(math.isfinite(x) for p in v for x in p),key
         print(yaw,roll,nod,len(scene['pressure']))
