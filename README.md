@@ -214,8 +214,7 @@ image.jpg,     the reference target and the component plates cropped from it (st
 *.png          not covered by the code licence — see Licensing)
 ```
 
-`AGENTS.md` is the entry point for an agent working here: the rules that override habit, and a table
-that routes any question to the one document that owns it.
+[AGENTS.md](AGENTS.md) is the recovery entry for goals, current state, decisions and working rules.
 
 ## How to develop
 
@@ -275,8 +274,7 @@ new one from intent, up to a Starry-Night-class scene that no parameter was fitt
 
 ## Where the facts live
 
-`docs/` is the project's memory and answers by question, not by date: `0_ROADMAP.md` (milestones, gates,
-the current advance), `1_PROBLEM.md` (why), `2_GOAL.md` (what good means), `3_REQUIREMENT.md` (the
+`docs/` is the project's memory and answers by question, not by date: `0_ROADMAP.md` (milestones and gates), `1_PROBLEM.md` (why), `2_GOAL.md` (what good means), `3_REQUIREMENT.md` (the
 binding rules `P1`–`P41`), `4_USECASE.md` (the loop and the review protocol), `5_PRODUCT.md` (the
 authoring language and the adopted canons), `6_ARCHITECTURE.md`, `7_INTERFACE.md`, `8_DETAIL.md`,
 `9_IMPLEMENTATION.md` (commands, gates, environment). `.scratch/`, `inbox/`, `mail/` and `teaching/`

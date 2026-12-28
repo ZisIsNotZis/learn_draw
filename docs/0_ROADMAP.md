@@ -1,6 +1,6 @@
-# 0_ROADMAP — the milestones and the promises they carry, the gates, the workpackage contract, where the project stands, and the next entry
+# 0_ROADMAP — the milestones and the promises they carry, the gates, the workpackage contract
 
-This file owns *when* and *what is promised*. What good means is `2_GOAL.md`; why the work matters is
+[AGENTS.md](../AGENTS.md) owns the current state and next decision. This file owns milestone promises and order. What good means is `2_GOAL.md`; why the work matters is
 `1_PROBLEM.md`; the rules that bind every milestone are `3_REQUIREMENT.md`; who does what is
 `4_USECASE.md`. A milestone is a user-perceivable artwork or a newly demonstrated visual capability —
 never an engine, a test suite or a document — and it is current, reviewable and ready for the person's
@@ -456,16 +456,8 @@ drawing iterations are not repaired.
 
 ## Current state
 
-28 December · R1c open. [Selvedge](evidence/2026-12-28-selvedge/README.md)
-makes the two turns traceable in geometry. Readers still lose their
-origins. Keep Return. [Join](evidence/2026-12-28-join/README.md) and
-Selvedge have identical faces and hands but their perceived quality
-moves. All three latest rubric readers see round or level eyes.
-Before changing the body, study expression in the face alone. Test
-upper-lid slope, lash thickness, temple framing and apparent gaze
-against teacher and unchanged control at native size. Separate
-perceived scale from measured landmarks. Preserve sleeve pressure,
-the open hand and the test for extra ribbon reversals.
+See [the active brief](../AGENTS.md) and [offline dashboard](../dashboard.html).
+Dated entries below preserve evidence and decisions at the time of each study.
 
 ## Historical studies in chronological order
 

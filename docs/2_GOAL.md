@@ -6,7 +6,7 @@ anchors and thresholds, how the score vector is read, why metrics are alarms rat
 alarm gates, and the similarity alarm as an instrument.
 
 It does not own how a review is run (see `4_USECASE.md`), how anything is built (`5_PRODUCT.md`
-through `9_IMPLEMENTATION.md`), milestone promises, gate definitions and current state
+through `9_IMPLEMENTATION.md`), current state ([AGENTS.md](../AGENTS.md)), milestone promises and gates
 (`0_ROADMAP.md`), or the binding rules `P1`–`P41` (`3_REQUIREMENT.md`).
 
 # EXPLICIT

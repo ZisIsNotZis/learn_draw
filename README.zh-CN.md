@@ -159,7 +159,7 @@ image.jpg,     参考目标图与从它裁出的部件图版（研究材料，�
 *.png
 ```
 
-`AGENTS.md` 是给在这里工作的 agent 的入口：那些优先于习惯的规则，以及一张把任何问题路由到唯一归属文档的表格。
+[AGENTS.md](AGENTS.md) 是恢复入口，维护目标、现状、决策与工作规范。
 
 ## 如何开发
 
@@ -212,7 +212,7 @@ scripts/tests/test_ribbon_family.py`；每个画作包把自己的一套测试�
 
 ## 事实住在哪里
 
-`docs/` 是这个项目的记忆，按问题而不是按日期作答：`0_ROADMAP.md`（里程碑、关卡、当前推进）、
+`docs/` 是这个项目的记忆，按问题而不是按日期作答：`0_ROADMAP.md`（里程碑与关卡）、
 `1_PROBLEM.md`（为什么）、`2_GOAL.md`（什么叫好）、`3_REQUIREMENT.md`（硬性规则 `P1`–`P41`）、
 `4_USECASE.md`（循环与评审规程）、`5_PRODUCT.md`（作画语言与采纳的规范）、`6_ARCHITECTURE.md`、
 `7_INTERFACE.md`、`8_DETAIL.md`、`9_IMPLEMENTATION.md`（命令、关卡、环境）。`.scratch/`、`inbox/`、

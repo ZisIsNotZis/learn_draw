@@ -2,7 +2,7 @@
 
 **The whole project is unfinished.** Three drawing families are verified at their own exhibition
 boundaries; the reference-figure study was not accepted, and the project's own review rejected it
-too. This page is the top-level answer to "what is true right now"; the earlier close-out
+too. This page indexes verified work and its limits. The earlier close-out
 narrative in [COMPLETION.md](../COMPLETION.md) is an entry-audit record only — a slice's own
 closure is not project acceptance. Start with [what a stranger can try](what-a-stranger-can-do.md).
 
@@ -24,15 +24,13 @@ closure is not project acceptance. Start with [what a stranger can try](what-a-s
 
 | Claim | Its boundary |
 |---|---|
-| The reference-figure study (`image.jpg` and the articulated reproduction). | **Not accepted.** The project's own independent review pair scores it below the milestone bar; its remaining defects are the owner's reading to rank. It is study material, not an accomplishment. |
+| The reference-figure study (`image.jpg` and the articulated reproduction). | **Not accepted.** The project's own independent review pair scores it below the milestone bar; the owner judges the image after the review gate. It is study material, not an accomplishment. |
 | PNG pixel-level reproduction of any drawing. | Verified in exactly one environment (WSL x86_64, Chrome 158). Other environments: untested, not claimed. |
 | The beam joint's attachment point (桶梁挂点). | **A negative result of the drawing method**: flat orthographic projection cuts the through-rod into four fragments with 82/91 px gaps. No reader could read the joint; no global acceptance gate exists. The pin variant also failed to read. |
 | The 61 published entry packs. | Only one was actually run end-to-end; for the rest the record asserts a documentation gap, not a failure. |
 | The byte-rebuild records of the published packs. | Produced in clean `git archive` exports, not in this working tree, which carries unrelated uncommitted edits. |
 | The publication channel itself. | Direct `git push` over HTTPS/SSH reached a TLS breakpoint here; one successful branch push via the API-credential path is a single verification, not a guarantee that the channel is stable. |
 
-## Current work · 16 December 2026
+## Current work
 
-The owner delegated continued work within the existing scope. See the [offline dashboard](../dashboard.html)
-and [current roadmap](0_ROADMAP.md#current-state). The figure remains open. The gallery has its own
-exhibition acceptance. The sealed task remains closed to the creator until released.
+[Project brief and recovery](../AGENTS.md) · [Offline dashboard](../dashboard.html)

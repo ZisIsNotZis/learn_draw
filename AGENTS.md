@@ -1,64 +1,41 @@
-# learn_draw — rule overrides and the few things that must be known immediately
+# learn_draw · 项目入口
 
-Learn to draw by authoring programmatic art: SVG/CSS built from computed relations and depth, never
-diffusion or pixel generation — first by recreating the reference `image.jpg` (an anime-style
-portrait), later with the reference closed, and at the end from intent alone. The drawing *skill* is
-the deliverable; a picture is how it is judged.
+新会话、压缩、换 Agent 或恢复时重读本文件。首件事检查 mail/（README 除外），把事实落实到归属文档、指令执行后再删除来信。检查 git status -sb、git log -1、git worktree list，核实真实进程后再续跑。若从外层旧检出进入，检查两处 mail/，转到 .tmp/current（learn/figure）重读本文件。外层 detached HEAD 有既存改动，勿清理、覆盖或合并。下文路径相对工作分支根。
 
-Everything below is a rule that overrides habit, or a fact a newcomer must have before touching the
-repo. Everything else lives in `docs/`, one home per meaning, and is reached from this list.
+本文件拥有目标、当前状态、优先级、恢复和停止决定。变更时原位改写，删掉失效计划。Goal 仅负责执行。验收细则、算法、证据各有唯一归属，冲突按最新用户要求修正源头。不要从历史记录推断当前任务。
 
-| if you need | read |
-| --- | --- |
-| why the work matters, what the person asked for | `docs/1_PROBLEM.md` |
-| what success means, the acceptance questions, the rubric | `docs/2_GOAL.md` |
-| the binding rules — `P1`–`P41` | `docs/3_REQUIREMENT.md` |
-| who does what: the loop, the review protocol, the person's gate | `docs/4_USECASE.md` |
-| what can be expressed: the authoring language, vocabulary, canons, adopted and rejected directions | `docs/5_PRODUCT.md` |
-| subsystem boundaries, support surfaces, the depth-visibility principle | `docs/6_ARCHITECTURE.md` |
-| the compiled node format, traced data, the renderer contract | `docs/7_INTERFACE.md` |
-| module algorithms: resolution, clipping, generators, coordinates | `docs/8_DETAIL.md` |
-| commands, gates to run, environment, where the records live | `docs/9_IMPLEMENTATION.md` |
-| milestones, gates, the current advance and the next entry | `docs/0_ROADMAP.md` |
-| a fact worth keeping that has no home yet | `docs/0_STAGING.md` |
+## 交付与边界
 
-## Invariant rules
+学会并传承程序化绘画。用可复建的完整作品证明，从指定动漫肖像临摹，到合上参考后重建、受控变式和跨题迁移，最终只凭陌生意图独立创作结构可信、风格统一、有表现力的插画，完成星夜级光色、节奏与空间挑战。交付作品、源码、可复用画法、适用边界与失败对照。用户以作品和迁移能力验收。
 
-1. **Semantic layer only.** Every path and layer gets a name and an intent comment. Every edit is
-   justified by a statement about the drawing ("the brim ellipse is too flat"), never by "moved a point
-   to lower a metric". Chasing pixel metrics is optimizer regression and is forbidden.
-2. **Structure, line art and colouring are separate concerns.** Establish component identity,
-   attachment and depth-based visibility first; then design and review line art separately from
-   colouring; soft fields come last. A projected mesh edge is not automatically an art line.
-3. **A weird hint means upstream error.** If a diff hint points at something the mental model cannot
-   explain, the earlier drawing is structurally wrong — investigate backward, do not patch forward.
-4. **Metrics are signal, never target.** Log edge-F1 and colour distance per iteration; never tune
-   against them. `check` prints them as a breakage alarm only.
-5. **Geometry is computed, never eyeballed** (`P19`). No shape carries more than about four hand-typed
-   coordinates; anything larger comes from a relation, a vocabulary node, `trace`/`region`, or a
-   generator. The authoring language is `docs/5_PRODUCT.md`; the spatial component model is
-   `docs/6_ARCHITECTURE.md`. Absolute frame coordinates are compiler output, never an authoring target.
-6. **The engine never sees the target** (`P18`). A reference may seed the values in a spec, and then it
-   is closed: every addition is tested with the image deleted. Tracing is a teacher, never the engine.
-   For spatial work, never hand-specify visibility cuts — component depth decides occlusion.
-7. **Never judge your own render.** Run `draw check`, then give `report.txt`'s image list — and nothing
-   else — to a fresh-context reviewer, asking "what is wrong here?". Verify a reviewer's spatial claims
-   against the bundle's region coordinates (`P7`: observations are reliable, locations are not).
-8. **Never regress the recorded best.** `check` prints `vs recorded best:`; structural sketches are not
-   comparable finished drawings and must not replace the baseline. "Final", "readable" and "done"
-   require the applicable gate in `docs/0_ROADMAP.md`. Promote a new best only through
-   `scripts/draw baseline`, and only after a passed whole-drawing gate.
+- 当前 R1c 只做 image.jpg 同一人物、神态、坐姿与构图的原尺寸全图。肩颈双臂、腕掌手指、膝上衣裙、头发帽饰、飘带、背景与光层关系清楚。身份、人体、轮廓、特征、遮挡、风格构图六轴各 ≥4/5，两位独立评审首要问题均限技法。分差 ≥2 核证后第三人复评。达标后给用户原尺寸作品与局限，等本人判断。未过不展示、不晋级。
+- 原有承诺保留。R1a 物件研究按用户要求暂停。R1b 参考部分并入 R1c，原创部分需有衣上身、弯臂、手和道具互动、实质变式及困难对照。R2 多姿态保持身份、附着与接触，衣发随动作响应。R3 参考构图含正面和四分之三视角或有依据的视角对。R4 冻结有限题组，验证未见参考临摹、显著变式或跨主体迁移、短意图无参考原创、星夜级整图。隔离封存题、参考与作者权限。已验收能力按证据复用。遵守各关依赖，勿提前开题。
+- 每件分验结构动作、碰撞接触、深度可见性与物件完整性、艺术质量、复建。焦点、情绪、空间、节奏、线色、细节共同服务意图。核心达到期望，其他维度无明显短板或严重退化。局部进步、工具、文档、分数均不能代替整幅画。
 
-## Facts that must not be re-derived
+## 当前状态
 
-- **The person judges the picture.** No metric, self-review or agent verdict substitutes for his; a
-  picture its own review rejected is not put in front of him.
-- **A milestone is an artwork**, never an engine, a test suite or a document.
-- **A record is not a fact document.** `.scratch/`, `inbox/`, `mail/` and `teaching/` hold records, which
-  keep their dates and their dead links. State and decisions live in `docs/`. See `.scratch/README.md`.
-- **`mail/` is read before any other work in a session.** Reading a message means landing it — the fact
-  into the document that owns it, the order carried out — then deleting the file.
-- **`vendor/` is third-party** and is never edited; `image.jpg` and the plates cropped from it are study
-  material outside the AGPL grant (`README.md`).
-- **Push an atomic unit when it is finished**, and leave nothing running and nothing uncommitted at a
-  stop (`docs/9_IMPLEMENTATION.md`).
+2026-12-28 · R1c 未通过，无外部阻塞。小展三作、支承和原创场景有各自边界，见 [成果索引](docs/project-status.md)。不能据此声称肖像通过或封存题已解。
+
+- 工作保留稿 [Return](docs/evidence/2026-12-28-return/README.md)，区别于正式 baseline。已有可动肩臂、露指手、翻折裙面、分层眼睛、迎风发束和深度遮挡。最新 [Glance](docs/evidence/2026-12-28-glance/README.md) 只改脸部，复建和姿态检查通过，匿名脸部读图与旧稿近乎平手，仍偏正面。特征、手部辨识和中段构图未过关。
+- [Breeze](docs/evidence/2026-12-28-breeze/README.md) 同底稿六轮十二组对照，十组逐项相同。勿用近邻稿评分波动选方向。[Join](docs/evidence/2026-12-28-join/README.md) 掌与拇指叠在裙面，四指在轮廓外。胸片搭腰带，未跨下裙缝。勿把胸前褶误当手。[Selvedge](docs/evidence/2026-12-28-selvedge/README.md) 两带翻面连贯，读者仍失去来处。
+- 下一步集中解决整图主次。检查从脸到肩、袖口、手腕、承重裙褶的连续轮廓及前景光与轮廓冲突。优先解决哪只手做什么、上衣如何落到膝上。保留已验证的接触与动作。单改眼睑斜度、收拢手指、只给飘带描边都不足。一次整合高价值改动后再正式复建。
+
+## 画法与验证
+
+- SVG/CSS，只写语义关系、生成器、支撑面。每条路径和层具名并注释意图，每形手写约四个以内地标，其余经关系、词汇节点、trace/region 或生成器求出。绝对画框坐标是编译输出。先身份、附着、结构与深度，再分验线稿、设色，柔光最后。网格边不自动成线。异常提示先追溯上游。
+- 禁扩散、生成像素、手裁遮挡、运行时读参考、拟合指标。参考只供学习和定参数。每次新增隔离无参考构建，校验清单、测试、确定性、穿插和回归。记录 edge F1、色差等警报。只在整图过关后用 scripts/draw baseline 晋级，草图不可替代最佳。
+- 作者不自评。先 scripts/draw check，再把 report.txt 图单交给无上下文评审，先问 “what is wrong here?”，不泄露历史、假设、分数。原尺寸判细节，对照图判布局。按 docs/4_USECASE.md 校准视力和执行能力，核对图块坐标、遮挡归属、逐项回答与争议，用 scripts/portrait_scores.py 计分。用户判断不可替代。
+
+## 推进与停止
+
+- 自主推进，只在不可替代的外部依赖或用户验收处求助，继续独立工作。先收全结果、评分和反例，判断离整体验收的实质差距，比较不同路线。能直接解决就集中做完。小实验只消除关键不确定性。正式验证前解决已知高价值问题，静态、切片、冒烟、采集通过。保留版本关系与失败原因，不重跑有效证据。
+- 每轮核算时间、Token、算力和收益。确定工作交给程序，独立高价值工作合理并行，研发子代理仅 Luna。无独立工作就阻塞等待已有句柄，超时先查存活，勿重复提交。仅真实持续监督任务每 30 分钟集中检查，按需冒烟、热加载，不重置任务。
+- 项目模型调用统一用用户指定双地址 OpenAI-compatible 服务。私有配置在 XDG_CONFIG_HOME 下 learn_draw/model.env（默认 ~/.config/learn_draw/model.env），LEARN_DRAW_BASE_URLS 逗号分隔，LEARN_DRAW_API_KEY 作 Bearer。不可提交、输出或放上看板。迁机缺失时从授权配置恢复，勿换供应商。单一客户端、小时级超时、自动切换。连接失败、超时、临时不可用无限重试，指数退避限顶加抖动。永久错误及时诊断。异步任务稳定 ID、持久化、去重、断点续跑。不适用于子代理。
+- 每轮问是否已满足整体验收。没达标且路线耗尽就换实质路线，不降标准。充分证据证明当前范围不可行才与用户商量前提或停止。全部达标、用户认可且剩余收益低，完成真实使用、复建、维护交接检查后结束。勿追加课题。用户关卡只阻塞依赖它的工作。
+- 完成原子单元即提交并推送工作分支。停点确认无遗留任务、工作树干净，保留他人改动。同步离线 [dashboard.html](dashboard.html) 和关键证据，避免流水账。vendor/ 只读，image.jpg 与裁片不属 AGPL。历史材料保留日期和原貌。
+
+## 恢复索引
+
+- 先读上方最新研究 README.md 和 replay.sh。当前源码由脚本按顺序将补丁施加到隔离副本，不能只读 .scratch/35-r1-articulated-study/evidence/A-full-figure-v2 底本。复建用 bash docs/evidence/2026-12-28-glance/replay.sh .tmp/未使用的目录名。先复用已有对应哈希和报告。临时目录不可作唯一证据。
+- docs/ 下 0_ROADMAP.md 管阶段承诺和关卡，1_PROBLEM.md 背景，2_GOAL.md 评分，3_REQUIREMENT.md 规则 P1–P41，4_USECASE.md 评审，5_PRODUCT.md 画法词汇与取舍，6_ARCHITECTURE.md 支撑面与深度，7_INTERFACE.md 编译与渲染契约，8_DETAIL.md 算法，9_IMPLEMENTATION.md 环境、命令与发布。0_STAGING.md 仅临时待归位事实。
+- docs/evidence/ 存可复建研究。git log 查版本。.scratch/、inbox/、mail/、teaching/ 是记录。旧完成声明、历史计划与死链不代表现状。
