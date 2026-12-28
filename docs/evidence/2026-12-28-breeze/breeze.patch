@@ -1,0 +1,71 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -87,0 +88 @@
++    "reflection": (HIGHLIGHT, 2.15),
+@@ -704,2 +705,4 @@
+-    low = WIND_LOW
+-    span = low[0]-WIND_TIP[0]
++    # The long wave lags the flying hair. Their low points must
++    # not form one uninterrupted edge from shoulder to crest.
++    span = WIND_LOW[0]-WIND_TIP[0]
++    low = (WIND_LOW[0]+.10*span,WIND_LOW[1]+.042*span)
+@@ -707 +710 @@
+-    rise = low[1]-crest[1]
++    rise = WIND_LOW[1]-crest[1]
+@@ -709 +712 @@
+-    top = (low[0]+span*.82,low[1]-rise*1.32)
++    top = (WIND_LOW[0]+span*.82,WIND_LOW[1]-rise*1.32)
+@@ -781,0 +785,2 @@
++    # Draw the receding crest as its own fine waterline.
++    pen("A-field-swell-edge",swell[:3*36+1])
+@@ -843 +848,4 @@
+-        tip = lerp2(shoulder, poly[2], .29)
++        # As the arm braces, the near leaf spreads over the puff.
++        # The far leaf gathers into the throat, exposing the turn.
++        gather = (1-L.get("welcome",0.))*math.sin(math.radians(L["turn"]))
++        tip = lerp2(shoulder,poly[2],.29+(.34 if side=="right" else -.16)*gather)
+@@ -852 +860,4 @@
+-        hem = fam._bezier(tip, below, lerp2(tip, seam, .72), seam)
++        bank = lerp2(tip,seam,.72)
++        if side=="right":
++            bank = (bank[0],bank[1]+reach*gather)
++        hem = fam._bezier(tip,below,bank,seam)
+@@ -1184,0 +1196,10 @@
++        # The waterline reflects below the pupil on the rose return.
++        # The thin broken reflection follows the projected iris, never
++        # the upper corneal light. The far return is seen edge on.
++        rose = "A-iris-deep-"+side
++        for glimmer,(lo,hi) in enumerate(((-.39,-.21),(-.14,-.095))):
++            line = gaze(eye(gx+breadth*t,gy+.40+.55*(t+.23)**2)
++                        for t in (lo,(lo+hi)/2,hi))
++            lines.append((f"A-waterlight-{side}-{glimmer}",rose,
++                          "free_edge" if glimmer else "reflection",
++                          flat_mark(line,.37),HIGHLIGHT))
+@@ -1233,0 +1255,8 @@
++        # Split the outer lash at its turn. The tuft follows the
++        # ridge tangent and rolls down as the near eye looks away.
++        for index in (17,20):
++            root = ridge[index]
++            prev = ridge[index-2]
++            tip = Point(root.u+.78*(root.u-prev.u),root.v+.78*(root.v-prev.v)-.07*ry)
++            lines.append((f"A-lash-tuft-{side}-{index}", "A-lash-"+side,
++                          "contact",flat_mark((root,tip),.38),EYE_DARK))
+@@ -1260 +1289,3 @@
+-            weight = math.sin(math.pi*t)*(.054-.021*u)
++            # A fine, long arch is visible in the gap between locks.
++            weight = math.sin(math.pi*t)*(.038-.013*u)
++            rise = (.44 if outward<0 else .13)*(1-welcome)
+@@ -1263 +1294 @@
+-            return eye(outward*u,-1.38-.15*welcome+(.13+.16*welcome)*u*u
++            return eye(outward*u,-1.38-.15*welcome-rise+(.13+.16*welcome)*u*u
+@@ -1620 +1651,4 @@
+-    gx,gy,_ = tuple(p+(q-p)/16 for p,q in zip(outer,inner))
++    # The lock drifts across the arm shadow before wind lifts it clear.
++    # The open response releases it toward the outer end of the binding.
++    guide = (4-3*L.get("welcome",0.))/16
++    gx,gy,_ = tuple(p+(q-p)*guide for p,q in zip(outer,inner))
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/assemble_full.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/assemble_full.py
+@@ -185 +185 @@
+-        bound = bound or name.startswith("A-limbus-")
++        bound = bound or name.startswith(("A-limbus-","A-waterlight-"))

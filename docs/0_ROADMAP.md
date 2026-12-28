@@ -456,15 +456,15 @@ drawing iterations are not repaired.
 
 ## Current state
 
-28 December · R1c open. [Apposition](evidence/2026-12-28-appose/README.md)
-restores continuous skin, but neither spontaneous read recovered the
-grip. End isolated hand studies. Retain the closed and free variants
-and the tested, unrendered sleeve crossing for transfer. Return remains
-the visual control. The [last formal comparison](evidence/2026-12-28-canthus/README.md)
-still fails features. Address the context of the turn, contact and
-expression in one composition. Distinguish the wave from a garment
-at its shared boundary with the flying lock. Preserve the teacher's
-light interval between the front panels and the lower lap seam.
+28 December · R1c open. [Breeze](evidence/2026-12-28-breeze/README.md)
+loses hand legibility. Retain Return. Six panels on the identical
+control separate almost none of the alternatives except the hands.
+Stop repeating near-neighbour comparisons. Reconstruct the middle
+distance from the connected spaces between the flying hair, wave,
+bow tails, arm, seat and lap. Test the competing depth readings
+in the full figure before another panel. Keep an exposed hand and
+an independently readable face. The new cuff crossing is usable
+for transfer. The delayed trough and closed hand have no copy win.
 
 ## Historical studies in chronological order
 
