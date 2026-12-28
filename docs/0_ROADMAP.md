@@ -462,10 +462,11 @@ drawing iterations are not repaired.
 ties Fan in both wind conditions at 3.5/5/4/2.5/3/3.5. Keep Fan.
 Readers saw the paired motion but could not reliably infer lift alone.
 Reshaping the outer gaps left both checklists unchanged. [Reach](evidence/2026-12-28-reach/README.md)
-decouples the far wrist from cuff ease at nine poses. Keep its outward
-elbow as an action contrast. For the copy investigate tucked elbow
-depth and couple gaze to the seated action.
-Test spontaneous action and support before surface work. Preserve all gates.
+decouples the far wrist from cuff ease at nine poses. [Swivel](evidence/2026-12-28-swivel/README.md)
+holds spatial lengths at 36 poses. Full tuck hides half the cuff.
+Use 75° for the seated copy candidate, 0° for action contrast. Couple
+attention to the seated action and check native reads against Fan.
+Preserve all gates.
 
 ## Historical studies in chronological order
 
