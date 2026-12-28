@@ -1,0 +1,27 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -1015,0 +1016,7 @@
++def muzzle(side,down,forward):
++    # The nose sits between the turned bridge and the wider eye band.
++    # Give the near wing room to unfold under the tip.
++    return lerp2(skull_point(side,down,forward),
++                 skull_point(side,down,forward,band=True),.72)
++
++
+@@ -1018 +1025 @@
+-    return (skull_point(0,0,.76),skull_point(0,.55,.88),head_ring()[0],
++    return (skull_point(0,0,.76),muzzle(0,.55,.88),head_ring()[0],
+@@ -1025,2 +1032,2 @@
+-    turn = tuple(skull_point(0,down,forward)
+-                 for down,forward in ((.35,.98),(.39,1.),(.41,1.03)))
++    turn = tuple(muzzle(0,down,forward)
++                 for down,forward in ((.34,.99),(.39,1.01),(.41,1.03),(.447,1.)))
+@@ -1256 +1263 @@
+-    plane = tuple(full(*skull_point(side,down,forward)) for side,down,forward in
++    plane = tuple(full(*muzzle(side,down,forward)) for side,down,forward in
+@@ -1264 +1271 @@
+-    x,y = lerp2(nose,chin,.49)
++    x,y = lerp2(nose,chin,.55)
+@@ -1273 +1280 @@
+-        y = r*((.012-.017*welcome)*u+(.085*welcome-.007)*bow
++        y = r*((.018-.023*welcome)*u+(.091*welcome-.013)*bow

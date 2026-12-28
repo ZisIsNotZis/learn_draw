@@ -6,13 +6,13 @@
 #archive{padding:1.6em 0}#archive>details{border-bottom:1px solid #9daaa1}#archive>details>summary{padding:.35em 0}#archive section:last-child{border:0}summary:hover,summary:focus-visible{color:#983d24}
 #returnlight meter{appearance:none;background:#29354d;border:0;margin:.3rem 0 1rem}#returnlight meter::-webkit-meter-bar{background:#29354d;border:0;border-radius:0}#returnlight meter::-webkit-meter-optimum-value{background:#a8c4d4}#returnlight meter::-moz-meter-bar{background:#a8c4d4}
 </style>
-<header><b>learn_draw　/　绘画研究室</b><nav><a href="#gallery">小展</a><a href="#pitch141">实验</a><a href="#archive">记录</a><a href="#road">路线</a></nav></header>
+<header><b>learn_draw　/　绘画研究室</b><nav><a href="#gallery">小展</a><a href="#chord142">实验</a><a href="#archive">记录</a><a href="#road">路线</a></nav></header>
 <main>
 <section class="spread"><div><small>研究手记　·　2026 年 12 月 28 日</small>
 <h1>画出重量落在哪里</h1>
 <p>手提起壶，书页托住镜框。换个角度，谁在承重、谁挡住谁，还能一眼看清吗？</p>
 <p>我们从一幅动漫肖像学起，把画法写成可复用的 SVG 与 CSS。最终要合上参考，凭陌生题意独立作画，直至能组织星夜般复杂的光、节奏与空间。</p></div>
-<article><strong>人物关卡仍开放</strong><h2>转头更明显了，眼睛为何挤在一起？</h2><p>两位读者都选了转向更强的上身稿。整图里，眼距随投影缩短，五官和中段构图仍未过关。</p><a href="#pitch141">查看转向实验 ↓</a></article></section>
+<article><strong>人物关卡仍开放</strong><h2>眼距接近了，神态为什么还不像？</h2><p>两位读者都认出了坐姿，却把低垂的目光读成警醒。裙面上的光也抢走了注意力。</p><a href="#chord142">查看眼距对照 ↓</a></article></section>
 <section id="gallery"><small>01　/　已获小展认可</small><h2>三种支承</h2>
 <p>点图放大。三幅的主题都被读出，桶提梁具体如何扣住挂点仍不清楚。</p>
 <div class="gallery">
@@ -21,14 +21,14 @@
 <figure><a href='docs/evidence/2026-11-30-suspended/artwork.png'><img src='docs/evidence/2026-11-30-suspended/artwork.png' alt='挂钉承受空桶的重量'></a><figcaption><b>雨停以后</b>　挂钉承受空桶的重量</figcaption></figure>
 </div>
 <details><summary>如何复核这三幅画？</summary>隔离构建中，《暮前浇水》和《雨停以后》用 Python 3.11 通过复验。《借光》在 3.11 下 SVG 字节不同，按约定换用 3.14 后，两次独立构建的 SVG 与构造清单均逐字节吻合。<a href="docs/evidence/2026-11-30-r4-gallery/README.md">小展记录与复建入口</a></details></section>
-<section class="spread" id="pitch141"><div><small>02　/　12 月 28 日　·　侧转与眼距</small>
-<h2>同一双眼睛，两种转角</h2>
+<section class="spread" id="chord142"><div><small>02　/　12 月 28 日　·　侧转与眼距</small>
+<h2>同样侧转，眼距能保留多少？</h2>
 <svg viewBox="0 0 350 152" role="img" aria-label="头部尺度不变，正投影瞳距从32度时92像素缩为49度时72像素，原画约95像素">
-<g font-size="13" fill="currentColor"><text x="4" y="26">原画</text><text x="4" y="76">32°</text><text x="4" y="126">49°</text><text x="273" y="26">约 95 px</text><text x="273" y="76">92 px</text><text x="273" y="126">72 px</text></g>
-<g stroke-width="3" stroke="#819291"><path d="M65 21h190 M68 71h184 M88 121h144"/></g>
-<g fill="#287767"><circle cx="65" cy="21" r="6"/><circle cx="255" cy="21" r="6"/><circle cx="68" cy="71" r="6"/><circle cx="252" cy="71" r="6"/></g><g fill="#b6603b"><circle cx="88" cy="121" r="6"/><circle cx="232" cy="121" r="6"/></g></svg>
-<p>圆点按间距居中示意。两眼在同一深度，头越往侧面转，正面看到的间距越短。</p></div>
-<div><h3>转向和眼距要分开画</h3><p>两位读者都觉得 49° 比 32° 更接近原画。增加低头和侧倾没有帮助。下一稿将让脸部中线转过去，同时保留眼睛之间的空间。</p><p>整图采用分区平涂，十条裙褶与衣边线穿过反光。六轴为 4.5、5、5、2、4、3。复建约 9 分钟，11 项测试通过。</p><a href="docs/evidence/2026-12-28-pitch/README.md">转向对照与整图评审 ↗</a></div></section>
+<g font-size="13" fill="currentColor"><text x="4" y="26">原画</text><text x="4" y="76">分开转</text><text x="4" y="126">一起转</text><text x="273" y="26">约 95 px</text><text x="273" y="76">91 px</text><text x="273" y="126">72 px</text></g>
+<g stroke-width="3" stroke="#819291"><path d="M65 21h190 M69 71h182 M88 121h144"/></g>
+<g fill="#287767"><circle cx="65" cy="21" r="6"/><circle cx="255" cy="21" r="6"/><circle cx="69" cy="71" r="6"/><circle cx="251" cy="71" r="6"/></g><g fill="#b6603b"><circle cx="88" cy="121" r="6"/><circle cx="232" cy="121" r="6"/></g></svg>
+<p>圆点按间距居中示意。头转 49° 时，让双眼只转约 34°，瞳距从 72 恢复到约 91 像素。</p></div>
+<div><h3>两眼分开了，脸还是显得正</h3><p>两位读者看了三幅上身稿，都认为原画转向更明确。近眼两侧的眼白在新稿中几乎等大，原画靠太阳穴一侧明显更宽。下一步会一起检查脸颊、鬓发和眼白。</p><p>整图复建用时 8 分 17 秒，11 项测试通过。两人盲评，第三人复核构图。六轴为 4、4.5、2.5、1.5、4、2。水波和椅裙之间的穿插仍不清楚，保留原稿。</p><a href="docs/evidence/2026-12-28-chord/README.md">对照与整图证据 ↗</a></div></section>
 <section class="spread" id="frame140"><div><small>回看　/　12 月 28 日　·　转头与视线</small>
 <h2>哪一处开始看得出转向？</h2>
 <svg viewBox="0 0 350 153" role="img" aria-label="三组各两人，只有眼睛时判断不一，看到头部或上身时都读出原画转向更强">

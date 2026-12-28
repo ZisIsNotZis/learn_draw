@@ -1,0 +1,32 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -861 +861 @@
+-def skull_point(side,down,forward):
++def skull_point(side,down,forward,*,band=False):
+@@ -863,0 +864,2 @@
++    if band:
++        yaw = band_angle(yaw)
+@@ -900,0 +903,8 @@
++def band_angle(yaw):
++    """Hold the eyes in a readable three-quarter band through the turn."""
++    # At the ordinary three-quarter turn the orbit still follows the skull.
++    # The features across the face take one eighth of the extra yaw.
++    rest = math.radians(32.)
++    return yaw if yaw<=rest else rest+(yaw-rest)/8
++
++
+@@ -905 +915 @@
+-    return skull_point(sign*.69,-.30*math.sin(arc),.30*math.cos(arc))
++    return skull_point(sign*.69,-.30*math.sin(arc),.30*math.cos(arc),band=True)
+@@ -1029 +1039 @@
+-        span = math.sin(yaw)
++        span = math.sin(band_angle(yaw))
+@@ -1260 +1270 @@
+-        span = (.086+.117*welcome)*r*math.cos(yaw)
++        span = (.086+.117*welcome)*r*math.cos(band_angle(yaw))
+@@ -1696 +1706 @@
+-         tuple(skull_point(*p) for p in ((-1.31,-.78,.31),(-.84,-.06,.31),
++         tuple(skull_point(*p,band=True) for p in ((-1.31,-.78,.31),(-.84,-.06,.31),
+@@ -1700 +1710 @@
+-    root = skull_point(1.34,-.78,.15)
++    root = skull_point(1.34,-.78,.15,band=True)
