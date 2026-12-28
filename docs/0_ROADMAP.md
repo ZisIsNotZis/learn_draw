@@ -461,8 +461,10 @@ drawing iterations are not repaired.
 28 December · R1c open. [Gust](evidence/2026-12-28-gust/README.md)
 ties Fan in both wind conditions at 3.5/5/4/2.5/3/3.5. Keep Fan.
 Readers saw the paired motion but could not reliably infer lift alone.
-Reshaping the outer gaps left both checklists unchanged. Next construct
-gaze, shoulder turn and forearm landing from a shared seated pose.
+Reshaping the outer gaps left both checklists unchanged. [Reach](evidence/2026-12-28-reach/README.md)
+decouples the far wrist from cuff ease at nine poses. Keep its outward
+elbow as an action contrast. For the copy investigate tucked elbow
+depth and couple gaze to the seated action.
 Test spontaneous action and support before surface work. Preserve all gates.
 
 ## Historical studies in chronological order

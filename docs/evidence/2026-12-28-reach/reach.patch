@@ -1,0 +1,62 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -1695,0 +1696,5 @@
++    return shoulder,bent_elbow(shoulder,wrist,upper,lower,1),wrist
++
++
++def bent_elbow(shoulder,wrist,upper,lower,side):
++    """Choose the outward intersection of the two projected reach circles."""
+@@ -1702,2 +1707,2 @@
+-    elbow = (shoulder[0]+along*u+normal*v,shoulder[1]+along*v-normal*u)
+-    return shoulder,elbow,wrist
++    normal *= side
++    return (shoulder[0]+along*u+normal*v,shoulder[1]+along*v-normal*u)
+@@ -1710,0 +1716,17 @@
++def far_chain():
++    """Hang the upper arm from the clavicle and return behind the raised thigh."""
++    centre,r,yaw = chest()
++    shoulder = (centre[0]-r*(math.cos(yaw)+.55*math.sin(yaw)),
++                centre[1]-.23*r*math.sin(yaw))
++    # One third of the way back from the knee toward the hip, one weft down.
++    far,knee,hip = LAYOUT["lap_supports"]
++    reach = lerp2(knee,hip,1/3)
++    grain = (reach[0]-far[0])/(hip[0]-far[0])
++    x,y,z = settle(train_point((TRAIN_BEND+1)/(2*TRAIN_BEND),grain))
++    # Preserve projected link lengths at this depth. Swing the far elbow
++    # away from the ribs as the knee rises, opposite the loaded arm.
++    wrist = (x,HEIGHT-y)
++    elbow = bent_elbow(shoulder,wrist,2.17*r,1.40*r,-1)
++    return shoulder,elbow,wrist,z-.06
++
++
+@@ -1725,12 +1747,2 @@
+-            # The far clavicle opens from the neck, while the near
+-            # shoulder bears weight. Lift the far cap to the yoke and
+-            # let the upper arm hang toward the far end of the belt.
+-            x -= r*.55*math.sin(yaw)
+-            y -= r*.45*math.sin(yaw)
+-            waist = belt(0,.42)
+-            # Swing the elbow out from the belt. Its projected offset
+-            # grows as the chest turns, while upper-arm reach stays fixed.
+-            ux,uy = (p-q for p,q in zip(waist,(x,y)))
+-            swing = .26*math.sin(yaw)
+-            c,s = math.cos(swing),math.sin(swing)
+-            cuff = x+.58*(ux*c-uy*s),y+.58*(ux*s+uy*c)
++            (x,y),elbow,_,_ = far_chain()
++            cuff = lerp2((x,y),elbow,.63)
+@@ -2887,7 +2899,3 @@
+-    # Below the far cuff the elbow follows the sleeve, then turns
+-    # toward the raised knee. The wrist reaches behind the thigh,
+-    # a quarter of the way from the seated waist toward the knee.
+-    _,knee,_ = LAYOUT["lap_supports"]
+-    elbow = (x+.28*r,y+3.75*r)
+-    reach = lerp2(belt(0,1),knee,.25)
+-    end = (reach[0],y+15*r)
++    _,elbow,end,wrist_depth = far_chain()
++    r = chest()[1]*.11
++    upper_slope = (x-elbow[0])/(elbow[1]-y)
+@@ -2900,2 +2908,2 @@
+-        tilt = -.28/3.75 if i<3 else slope/2 if i==3 else slope
+-        fore.append(row(u,v,shoulder_z*(1-t)+.186*t,
++        tilt = upper_slope if i<3 else (upper_slope+slope)/2 if i==3 else slope
++        fore.append(row(u,v,shoulder_z*(1-t)+wrist_depth*t,
