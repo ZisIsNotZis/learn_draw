@@ -1,0 +1,107 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -236,2 +236,3 @@
+-        u = r*math.cos(phase)
+-        v = r*math.cos(math.radians(LAYOUT["hat_tilt"]))*math.sin(phase)
++        span,lift = hat.free_edge(phase,r,UPDRAFT)
++        u = span*math.cos(phase)
++        v = span*math.cos(math.radians(LAYOUT["hat_tilt"]))*math.sin(phase)
+@@ -239 +240 @@
+-        v -= math.sin(math.radians(LAYOUT["hat_tilt"]))*hat.flex(phase,r)
++        v -= math.sin(math.radians(LAYOUT["hat_tilt"]))*lift
+@@ -500,0 +502,3 @@
++# Incidence above the leftward breeze, in degrees. The head and the
++# sailor knot stay fixed. Only the free lengths take up the turn.
++UPDRAFT = 0.
+@@ -1552,0 +1557,15 @@
++    # Carry the fork with the streamer's accumulated turn. Rotate
++    # each interval about its preceding centre, conserving projected
++    # length and width. The two daughters inherit the terminal frame.
++    def bend_stream(grid):
++        bent = [grid[0]]
++        def centre(row):
++            return lerp2(row[0],row[-1],.5)
++        for i,row in enumerate(grid[1:],1):
++            t = i/(len(grid)-1)
++            angle = math.radians(UPDRAFT)*math.sin(t*math.pi/2)**2
++            c,s = math.cos(angle),math.sin(angle)
++            x,y = centre(grid[i-1])
++            a,b = centre(bent[-1])
++            bent.append(tuple((a+(u-x)*c+(v-y)*s,b-(u-x)*s+(v-y)*c,z) for u,v,z in row))
++        return bent
+@@ -1556 +1575,7 @@
+-    wave = valley + extend(valley[-1],(114,(200,WIND_TIP[1]),WIND_TIP),16,48,-3)[1:]
++    # Broaden the fork and bring its leading bank out over the field.
++    fork = (WIND_TIP[0]-.24*radius,WIND_TIP[1]-.12*radius)
++    wave = valley + bend_stream(extend(valley[-1],(114,(200,fork[1]),fork),18,48,-3))[1:]
++    def carried(x,y):
++        u,v = wave[-1][1][:2]
++        c,s = math.cos(math.radians(UPDRAFT)),math.sin(math.radians(UPDRAFT))
++        return u+(x-fork[0])*c-(y-fork[1])*s,HEIGHT-v+(x-fork[0])*s+(y-fork[1])*c
+@@ -1558 +1583 @@
+-    high = extend(wave[-1][1:], (148,(74,112),(147,207)),.24,44)
++    high = extend(wave[-1][1:], (151,carried(64,101),carried(147,207)),.24,44)
+@@ -1571,2 +1596,2 @@
+-    low = extend(wave[-1][:2], (144,(-37,529),(67,553)),6,48,2)
+-    low += extend(low[-1], (53,(185,512),(126,473)),.38,32,2)[1:]
++    low = extend(wave[-1][:2], (162,carried(-30,529),carried(67,553)),6,48,2)
++    low += extend(low[-1], (53,carried(185,512),carried(126,473)),.38,32,2)[1:]
+@@ -1723 +1748 @@
+-            cuff = lerp2(shoulder,elbow,.616)
++            cuff = lerp2(shoulder,elbow,.655-.04*math.sin(math.radians(UPDRAFT)))
+@@ -1744 +1769 @@
+-            spec.update(cuff_radius=.285*r,band_depth=.41*r,underarm_ease=.27*r,
++            spec.update(cuff_radius=.285*r,band_depth=.41*r,underarm_ease=.34*r,
+@@ -1792,0 +1818,3 @@
++        # Open the gathered rear leaves. The far leaf rises more
++        # freely than the one sheltered by the arm.
++        reach += r*.08*spread
+@@ -1797,0 +1826 @@
++        y -= r*math.sin(math.radians(UPDRAFT))*spread**2*(1-.52*side)
+@@ -3085 +3114 @@
+-        HEIGHT, BOW_MAGENTA, BOW_REVERSE, BOW_DARK, CONTOUR_INK)
++        HEIGHT, BOW_MAGENTA, BOW_REVERSE, BOW_DARK, CONTOUR_INK, UPDRAFT)
+@@ -3103 +3132 @@
+-        HEIGHT, (BRIM_TEAL, HAT_NAVY, HAT_CROWN, PUFF_PINK, HAT_UNDER))
++        HEIGHT, (BRIM_TEAL, HAT_NAVY, HAT_CROWN, PUFF_PINK, HAT_UNDER), UPDRAFT)
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/hat.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/hat.py
+@@ -21 +21,9 @@
+-def build(center, radius, angle, tilt, height, colors):
++def free_edge(phase,radius,updraft):
++    """Round the trailing brim outward, raise it in the breeze."""
++    tail = max(0.,cos(phase))**2
++    span = radius*(1+.055*tail)
++    lift = flex(phase,radius)+radius*.12*sin(radians(updraft))*tail
++    return span,lift
++
++
++def build(center, radius, angle, tilt, height, colors, updraft=0.):
+@@ -39,2 +47,5 @@
+-            lift = flex(phase,radius) if free else 0.
+-            return project(r*cos(phase),r*sin(phase),h+lift)
++            lift = 0.
++            span = r
++            if free:
++                span,lift = free_edge(phase,r,updraft)
++            return project(span*cos(phase),span*sin(phase),h+lift)
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/ribbon.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/ribbon.py
+@@ -65 +65 @@
+-def sample(frame, values, index, t, side):
++def sample(frame, values, index, t, side, updraft=0.):
+@@ -115,0 +116,8 @@
++    # Let the loose silk swing about the cinch. Roll the whole
++    # section and taper the rotation to zero at the attachment.
++    if along < names.index("root") or along > names.index("knot"):
++        reach = u*u*(3-2*u)
++        angle = math.radians(updraft)*reach*(1 if along<names.index("root") else .58)
++        c,s = math.cos(angle),math.sin(angle)
++        x,y = x*c-(y-PINCH)*s,PINCH+x*s+(y-PINCH)*c
++        dx,dy = dx*c-dy*s,dx*s+dy*c
+@@ -136 +144 @@
+-def build(left, right, height, front, back, ink, crease_ink=None):
++def build(left, right, height, front, back, ink, crease_ink=None, updraft=0.):
+@@ -147 +155 @@
+-            grid.append(tuple(sample(frame, values, i, j/STEPS, k/HALF_COLS)
++            grid.append(tuple(sample(frame, values, i, j/STEPS, k/HALF_COLS, updraft)

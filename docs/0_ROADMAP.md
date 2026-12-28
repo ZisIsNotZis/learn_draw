@@ -458,14 +458,12 @@ drawing iterations are not repaired.
 
 ## Current state
 
-27 December · R1c open. [Canthus](evidence/2026-12-27-canthus/README.md)
-ties Orbit and Fan at 4/5/4.5/3.5/3.5/3. No promotion. Keep Fan as
-control. Ten paired studies yielded 17 unchanged checklists in 20
-within-reader comparisons. Stop alternating isolated face and lap edits.
-Check the owners of the sky gaps at the wind curl and brim and the
-mint gap under the sleeve. Recompose the outer sweep, hair, sleeve and
-waist together, preserving the eye line and grip. Require a second wind
-condition and an independent whole-figure read. Preserve all gates.
+28 December · R1c open. [Gust](evidence/2026-12-28-gust/README.md)
+ties Fan in both wind conditions at 3.5/5/4/2.5/3/3.5. Keep Fan.
+Readers saw the paired motion but could not reliably infer lift alone.
+Reshaping the outer gaps left both checklists unchanged. Next construct
+gaze, shoulder turn and forearm landing from a shared seated pose.
+Test spontaneous action and support before surface work. Preserve all gates.
 
 ## Historical studies in chronological order
 
