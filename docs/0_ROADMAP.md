@@ -458,14 +458,13 @@ drawing iterations are not repaired.
 
 ## Current state
 
-28 December · R1c open. [Current](evidence/2026-12-28-current/README.md)
-ties Fan at 4/4.5/4.5/3.5/4/3. Both native readers prefer Fan.
-Keep Fan and retain [Response](evidence/2026-12-28-response/README.md)'s
-repaired arm for transfer. Ink under the cyan light restores a boundary
-without clarifying support. Stop isolated background edits. Investigate
-the turned head as a unit, including eye, fringe and jaw occlusion.
-Test the downcast read without changing body scale. The mid-frame
-garment connections still fail. Preserve all gates.
+28 December · R1c open. [Orbital band](evidence/2026-12-28-orbital/README.md)
+ties Fan at 5/4/5/0/4/3. Keep Fan. Greater far-eye foreshortening
+did not secure the dipped expression. At y285 the near nasal white
+disappears as pigment follows the cheek shear. Test independent globe
+projection in the turning face before another panel. Keep the repaired
+[Response](evidence/2026-12-28-response/README.md) arm for transfer.
+Mid-frame connections remain unresolved. Preserve all gates.
 
 ## Historical studies in chronological order
 

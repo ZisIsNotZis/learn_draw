@@ -1,0 +1,79 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -851,5 +851,13 @@
+-def orbit(sign):
+-    # Seat the orbital band above the ear line along the
+-    # sagittal arc, keeping its reach from the ear axis.
+-    arc = ORBIT_ARC
+-    return skull_point(sign*.69,-.30*math.sin(arc),.30*math.cos(arc))
++# A shallow circular band across the brow. The eye centres retain
++# the old ear-relative chord, but the canthi now travel on the same
++# curved section as the pigment and the descending eyebrow.
++ORBIT_LONGITUDE = math.radians(24)
++BAND_RADIUS = .69/math.sin(ORBIT_LONGITUDE)
++
++
++def orbit(sign, station=0.):
++    """Project a signed distance along the orbital band, in head radii."""
++    theta = sign*ORBIT_LONGITUDE+station/BAND_RADIUS
++    depth = BAND_RADIUS*(math.cos(theta)-math.cos(ORBIT_LONGITUDE))
++    return skull_point(BAND_RADIUS*math.sin(theta),-.30*math.sin(ORBIT_ARC),
++                       .30*math.cos(ORBIT_ARC)+depth)
+@@ -877 +885 @@
+-            angle = (skull_side[0]+.33*(chin[0]-skull_side[0]),lerp2(skull_side,chin,.81)[1])
++            angle = (skull_side[0]+.24*(chin[0]-skull_side[0]),lerp2(skull_side,chin,.84)[1])
+@@ -980 +988,3 @@
+-        rx = r*(.285+outward*.135*span)
++        # Width in the unrolled band. The far and near eyes share
++        # one pattern. Apparent width follows the tangent seen by the camera.
++        rx = r*.34
+@@ -992,2 +1002,2 @@
+-            return full(cx+x*math.cos(roll)-y*math.sin(roll),
+-                        cy+x*math.sin(roll)+y*math.cos(roll))
++            px,py = orbit(outward,x/r)
++            return full(px-y*math.sin(roll),py+y*math.cos(roll))
+@@ -1015,3 +1025,12 @@
+-            # Invert the cheek lean and the curved vertical eye map.
+-            focus = (lateral+max(0.,vertical+.55*ry)*(.18-.14*span))/rx
+-            height = vertical/ry+.16*focus
++            # Invert the visible branch of the projected brow circle.
++            # In the rolled frame its lateral coordinate is A sin(t)-B cos(t).
++            pitch = math.radians(LAYOUT["nod"])
++            A,B = math.cos(yaw),math.cos(pitch)*span
++            theta = ORBIT_LONGITUDE
++            along = A*math.sin(theta)-B*math.cos(theta)+lateral/(BAND_RADIUS*r)
++            longitude = math.asin(along/math.hypot(A,B))+math.atan2(B,A)
++            run = r*BAND_RADIUS*(longitude-theta)
++            bend = r*BAND_RADIUS*(math.cos(longitude)-math.cos(theta))*math.sin(pitch)
++            height = vertical-bend
++            focus = (run+max(0.,height+.55*ry)*(.18-.14*span))/rx
++            height = height/ry+.16*focus
+@@ -1027 +1046,6 @@
+-            return eye(u+extension+.32*arc,v+.09*arc)
++            # Under lowered attention the lateral corner of the near
++            # lid drops against the cheek. The far fan rises away
++            # from the receding iris, exposing the white beside it.
++            reserve = 1-welcome
++            turn = (.33*arc if outward>0 else min(0.,v)*(.20-.10*u))
++            return eye(u+extension+.42*arc,v+.09*arc+reserve*turn)
+@@ -1102 +1126,3 @@
+-                       gy+.805*v-.10*lift+.32*min(v,0.))
++                       gy+.805*v-.10*lift+.32*min(v,0.)
++                       # Keep the far iris rooted beneath the lifted fan.
++                       -(.34 if outward<0 else .08)*(1-welcome)*min(0.,v)**2)
+@@ -1137,0 +1164 @@
++            drop -= (1-welcome)*.09*arc
+@@ -1140 +1167 @@
+-                drop += .21*u*arc
++                drop += .10*u*arc
+@@ -1143 +1170 @@
+-                drop -= .15*u*arc
++                drop -= .08*u*arc
+@@ -1603,0 +1631,2 @@
++        # Bring the curl in beneath the eye and release it before the
++        # jaw angle. Hold both ends of the strand on their moving guides.
+@@ -1604,0 +1634 @@
++        hollow = math.sin(math.pi*release)**2*math.sin(2*math.pi*release)
+@@ -1606 +1636 @@
+-        centre = end[0]+(cheek[0]-end[0])*(1-advance)
++        centre = end[0]+(cheek[0]-end[0])*(1-advance)-.28*radius*hollow
