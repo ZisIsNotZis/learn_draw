@@ -458,13 +458,14 @@ drawing iterations are not repaired.
 
 ## Current state
 
-28 December · R1c open. [Sclera](evidence/2026-12-28-sclera/README.md)
-ties Orbital at 4.5/4.5/3.5/2/4/2. Keep Fan. Lower lid curvature
-accounts for more of the lost white than pigment shear. The combined
-probe preserves the gap at 81 poses but fails expression. Stop isolated
-eye variants. Test a coherent seated turn through hat, neck, shoulder
-and lap, with a distinct support gesture. Carry the repaired Response
-arm and check far iris foreshortening. Preserve all gates.
+28 December · R1c open. [Balance](evidence/2026-12-28-balance/README.md)
+seats an open index on the apron in 27 poses. One reader recovered
+the hand, one did not. The native reader merged two hands. Scores
+4/4/3.5/3.5/4/1.5. Keep Fan as control and the contact solver for
+variants. Audit perceived scale against teacher landmarks separately
+for skull, hair, brim and torso. Recompose the mid-frame around the
+actual cuff, panels and lap boundaries. Preserve the hanging action
+for the copy. No more isolated [eye trials](evidence/2026-12-28-sclera/README.md).
 
 ## Historical studies in chronological order
 
