@@ -1,0 +1,35 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -56 +56 @@
+-NOSE_SHADE = "#975f56"
++NOSE_SHADE = "#804856"
+@@ -650,0 +651,6 @@
++    # Reserve full brilliance for the outer return. Thin the warm
++    # reflection through its bend so the gathered train carries through.
++    for light in (rose,crest):
++        light["stops"] = tuple((t,"#"+"".join(
++            f"{round(int(c[i:i+2],16)*(.52+.48*t*t)):02x}" for i in (1,3,5)))
++            for t,c in light["stops"])
+@@ -1020 +1026 @@
+-                 for down,forward in ((.35,.98),(.39,1.),(.41,1.03)))
++                 for down,forward in ((.34,.97),(.405,1.045),(.424,.992)))
+@@ -1271 +1277 @@
+-        span = (.064+.139*welcome)*r*math.cos(yaw)
++        span = (.097+.106*welcome)*r*math.cos(yaw)
+@@ -1274,2 +1280,2 @@
+-        y = r*((.006-.011*welcome)*u+(.085*welcome-.007)*bow
+-               +bank*(.010+.061*welcome)*bow)
++        y = r*((.006-.011*welcome)*u+(.091*welcome-.013)*bow
++               +bank*(.015+.056*welcome)*bow)
+@@ -2727 +2733,2 @@
+-    cx,cy = belt(.5,1)
++    # Follow the dipped hem. The turned wing carries the shadow out
++    # beyond the near end. Let it run off the cloth past both wings.
+@@ -2729,2 +2736,5 @@
+-        u = (p[0]-cx)/span+.28
+-        return HEIGHT-p[1]-cy-span*(.15-.52*u*u)
++        v = (p[0]-left[0])/span
++        t = min(1.,max(0.,v))
++        hem = belt(t,1)[1]
++        fall = .13+.11*(2*t-1)**2-.85*(v-t)**2
++        return HEIGHT-p[1]-hem-span*fall

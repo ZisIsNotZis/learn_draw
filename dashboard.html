@@ -6,13 +6,13 @@
 #archive{padding:1.6em 0}#archive>details{border-bottom:1px solid #9daaa1}#archive>details>summary{padding:.35em 0}#archive section:last-child{border:0}summary:hover,summary:focus-visible{color:#983d24}
 #returnlight meter{appearance:none;background:#29354d;border:0;margin:.3rem 0 1rem}#returnlight meter::-webkit-meter-bar{background:#29354d;border:0;border-radius:0}#returnlight meter::-webkit-meter-optimum-value{background:#a8c4d4}#returnlight meter::-moz-meter-bar{background:#a8c4d4}
 </style>
-<header><b>learn_draw　/　绘画研究室</b><nav><a href="#gallery">小展</a><a href="#weight137">实验</a><a href="#archive">记录</a><a href="#road">路线</a></nav></header>
+<header><b>learn_draw　/　绘画研究室</b><nav><a href="#gallery">小展</a><a href="#group138">实验</a><a href="#archive">记录</a><a href="#road">路线</a></nav></header>
 <main>
 <section class="spread"><div><small>研究手记　·　2026 年 12 月 28 日</small>
 <h1>画出重量落在哪里</h1>
 <p>手提起壶，书页托住镜框。换个角度，谁在承重、谁挡住谁，还能一眼看清吗？</p>
 <p>我们从一幅动漫肖像学起，把画法写成可复用的 SVG 与 CSS。最终要合上参考，凭陌生题意独立作画，直至能组织星夜般复杂的光、节奏与空间。</p></div>
-<article><strong>人物关卡仍开放</strong><h2>布料随手抬起，动作看清了吗？</h2><p>两位评审都看到了手，单看整图的读者仍难判断手在做什么。特征和风格构图未过关，保留翻折稿。</p><a href="#weight137">查看受力与遮挡 ↓</a></article></section>
+<article><strong>人物关卡仍开放</strong><h2>上衣与裙面分开后，动作清楚了吗？</h2><p>四组对照都能看出转头坐姿。新稿分开了衣裙，远肩与垂带仍容易看错，保留翻折稿。</p><a href="#group138">查看明暗实验 ↓</a></article></section>
 <section id="gallery"><small>01　/　已获小展认可</small><h2>三种支承</h2>
 <p>点图放大。三幅的主题都被读出，桶提梁具体如何扣住挂点仍不清楚。</p>
 <div class="gallery">
@@ -21,13 +21,21 @@
 <figure><a href='docs/evidence/2026-11-30-suspended/artwork.png'><img src='docs/evidence/2026-11-30-suspended/artwork.png' alt='挂钉承受空桶的重量'></a><figcaption><b>雨停以后</b>　挂钉承受空桶的重量</figcaption></figure>
 </div>
 <details><summary>如何复核这三幅画？</summary>隔离构建中，《暮前浇水》和《雨停以后》用 Python 3.11 通过复验。《借光》在 3.11 下 SVG 字节不同，按约定换用 3.14 后，两次独立构建的 SVG 与构造清单均逐字节吻合。<a href="docs/evidence/2026-11-30-r4-gallery/README.md">小展记录与复建入口</a></details></section>
-<section class="spread" id="weight137"><div><small>02　/　12 月 28 日　·　手与衣裙</small>
+<section class="spread" id="group138"><div><small>02　/　12 月 28 日　·　衣裙明暗</small>
+<h2>腰带下的影子有多宽？</h2>
+<svg viewBox="0 0 350 138" role="img" aria-label="从清晰到模糊，原画的上衣和裙面先分开再相连，旧稿一直相连，新稿一直分开">
+<g fill="currentColor" font-size="13"><text x="80" y="15">清晰</text><text x="278" y="15">模糊</text><text x="8" y="45">原画</text><text x="8" y="78">收布稿</text><text x="8" y="111">新稿</text></g>
+<path d="M80 40H320 M80 73H320" stroke="#b6603b" stroke-width="19"/><path d="M80 40H200 M80 106H320" stroke="#287767" stroke-width="19"/>
+<g fill="white" font-size="12"><text x="88" y="44">分开</text><text x="212" y="44">连通</text><text x="88" y="77">连通</text><text x="88" y="110">分开</text></g></svg>
+<p>等距显示原尺寸与五档模糊测试。青色表示浅色区域分开，橙色表示相连。</p></div>
+<div><h3>分得太开，仍然读不清</h3><p>影子随腰带绕向近侧，衣裙比原画分得更开。减弱暖光又让左下方失去玫红。两位读者追不到远肩，也看不清垂带从哪里来。接下来沿袖口和领结检查遮挡。</p><p>六轴为 4.5、4.5、2、2.5、4、3。复建约 9 分 19 秒，11 项测试通过。</p><a href="docs/evidence/2026-12-28-group/README.md">对照与复评记录 ↗</a></div></section>
+<section class="spread" id="weight137"><div><small>回看　/　12 月 28 日　·　手与衣裙</small>
 <h2>手指露得更多，掌下的裙面却少了</h2>
 <svg viewBox="0 0 360 176" role="img" aria-label="旧稿与新稿相比，可见手指采样数从410增至514，掌和拇指覆盖裙面从532降至297">
 <g fill="currentColor" font-size="12"><text x="4" y="15">原尺寸采样点　·　灰为旧稿，青为新稿</text><text x="4" y="43">外露手指</text><text x="4" y="113">手掌和拇指覆盖裙面</text><text x="245" y="63">410</text><text x="297" y="85">514</text><text x="306" y="133">532</text><text x="189" y="155">297</text></g>
 <path d="M30 59h205 M30 129h266" stroke="#899e9d" stroke-width="13"/><path d="M30 81h257 M30 151h148.5" stroke="#358785" stroke-width="13"/></svg>
 <p>仅计画面投影，不能据此推算真正的接触面积或力度。</p></div>
-<div><h3>握住一条受力的裙边</h3><p>腕根压住布料，食指把裙边带向手腕，褶线从接触处向膝盖展开。原坐姿下，五层前景光都没有穿过手臂或手。</p><p>六轴得分为 4、4.5、5、2、4、3。11 项测试约 290 秒。下一步从脸、袖、腰与裙面的大块明暗关系入手，检查整图动作。</p><a href="docs/evidence/2026-12-28-weight/README.md">复建与核查记录 ↗</a></div></section>
+<div><h3>握住一条受力的裙边</h3><p>腕根压住布料，食指把裙边带向手腕，褶线从接触处向膝盖展开。原坐姿下，五层前景光都没有穿过手臂或手。</p><p>六轴得分为 4、4.5、5、2、4、3。11 项测试约 290 秒。</p><a href="docs/evidence/2026-12-28-weight/README.md">复建与核查记录 ↗</a></div></section>
 <section class="spread" id="glance136"><div><small>回看　/　12 月 28 日　·　原尺寸盲评</small>
 <h2>手与神态仍是主要缺口</h2>
 <svg viewBox="0 0 360 198" role="img" aria-label="六轴满分五分，虚线表示四分门槛">

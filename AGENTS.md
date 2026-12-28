@@ -16,10 +16,9 @@
 
 2026-12-28 · R1c 未通过，无外部阻塞。小展三作、支承和原创场景有各自边界，见 [成果索引](docs/project-status.md)。不能据此声称肖像通过或封存题已解。
 
-- 工作保留稿 [Return](docs/evidence/2026-12-28-return/README.md)，区别于正式 baseline。已有可动肩臂、露指手、翻折裙面、分层眼睛、迎风发束和深度遮挡。最新 [Weight](docs/evidence/2026-12-28-weight/README.md) 六轴 4 / 4.5 / 5 / 2 / 4 / 3，复建通过，未晋级。手可辨，抓握仍不明确，鼻口、眼神和中段层次未过关。
+- 工作保留稿 [Return](docs/evidence/2026-12-28-return/README.md)，区别于正式 baseline。已有可动肩臂、露指手、翻折裙面、分层眼睛、迎风发束和深度遮挡。[Weight](docs/evidence/2026-12-28-weight/README.md) 验证布随手收。最新 [Group](docs/evidence/2026-12-28-group/README.md) 六轴 4.5 / 4.5 / 2 / 2.5 / 4 / 3，未晋级。去线与去光四组仍读出转头坐姿。腰带投影分开衣裙但过宽，压暗暖光丢失左下色彩。三人仍看不清鼻口，感到视线偏正。两人未认出远肩、垂带来源。
 - [Breeze](docs/evidence/2026-12-28-breeze/README.md) 同底稿六轮十二组对照，十组逐项相同。[Glance](docs/evidence/2026-12-28-glance/README.md) 单改眼睑、鬓发和嘴形近乎平手。勿用相邻版本评分波动选方向。原姿势光带与双臂投影无交叠，手势问题不能归因于遮挡。收布虽拉近腕指、露出更多手指，也减少掌指与裙面的重叠。胸片搭腰带，未跨下裙缝。勿把胸前褶误当手。
-- 下一步换整图构造路线。先从原画确认脸、发、袖、腰、膝和深色裙面之间的主要明暗分组。按可见大形组织完整线色稿，复用已验证的关节和深度。检验去掉细节后转头、坐姿、手与裙的关系是否仍清楚，再恢复必要的局部层次。勿继续指尖、眼睑、光带的单项变体。手可辨和接触可信是底线，不把原画也不明确的特定抓法加为验收项。
-
+- 下一步从 Return 查远侧袖口到腰间的可见连续性。追踪领结、垂带、胸片与手臂相接处，分清结构缺失、狭窄露出与线条误导。先让读者能从肩追至袖下、从结追至带尾，再与脸部整体转向、膝上层次合验。鼻口已比原图深色样本更多，瞳位相近，不再单独加重、挪眼或调光。手可辨和接触可信是底线，不强求特定抓法。
 ## 画法与验证
 
 - SVG/CSS，只写语义关系、生成器、支撑面。每条路径和层具名并注释意图，每形手写约四个以内地标，其余经关系、词汇节点、trace/region 或生成器求出。绝对画框坐标是编译输出。先身份、附着、结构与深度，再分验线稿、设色，柔光最后。网格边不自动成线。异常提示先追溯上游。
@@ -36,6 +35,6 @@
 
 ## 恢复索引
 
-- 先读上方最新研究 README.md 和 replay.sh。当前源码由脚本按顺序将补丁施加到隔离副本，不能只读 .scratch/35-r1-articulated-study/evidence/A-full-figure-v2 底本。复建用 bash docs/evidence/2026-12-28-weight/replay.sh .tmp/未使用的目录名。先复用已有对应哈希和报告。临时目录不可作唯一证据。
+- 先读上方最新研究 README.md 和复建脚本。当前源码由脚本按顺序将补丁施加到隔离副本，不能只读 .scratch/35-r1-articulated-study/evidence/A-full-figure-v2 底本。复建用 bash docs/evidence/2026-12-28-group/build.sh .tmp/未使用的目录名。先复用已有对应哈希和报告。临时目录不可作唯一证据。
 - docs/ 下 0_ROADMAP.md 管阶段承诺和关卡，1_PROBLEM.md 背景，2_GOAL.md 评分，3_REQUIREMENT.md 规则 P1–P41，4_USECASE.md 评审，5_PRODUCT.md 画法词汇与取舍，6_ARCHITECTURE.md 支撑面与深度，7_INTERFACE.md 编译与渲染契约，8_DETAIL.md 算法，9_IMPLEMENTATION.md 环境、命令与发布。0_STAGING.md 仅临时待归位事实。
 - docs/evidence/ 存可复建研究。git log 查版本。.scratch/、inbox/、mail/、teaching/ 是记录。旧完成声明、历史计划与死链不代表现状。
