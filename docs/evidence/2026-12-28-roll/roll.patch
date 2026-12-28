@@ -1,0 +1,27 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -2679,0 +2680,24 @@
++    # Roll the returning leaf toward the braid on the standing leaf.
++    # Both leaves start at the fold, but the return arcs forward
++    # before coming level with the inside of the embroidered border.
++    knee = round(APRON_KNEE*64)
++    opening = knee+(low-knee)//3
++    def rolled(i,j):
++        original = rows[i][j]
++        if i<=steps or not opening<j<low:
++            return original
++        t = (i-steps)/(steps-2)
++        def ease(x):
++            q = min(1.,max(0.,x))
++            return q*q*(3-2*q)
++        unfurl = ease((j-opening)/5)*ease((low-j)/7)
++        # Unroll along the section rather than the projected chord.
++        # The lip stops one warp into the navy band.
++        station = steps-(steps-3)*math.sin(t*math.pi/2)
++        k = int(station)
++        def blend(a,b,w):
++            return tuple(x+(y-x)*w for x,y in zip(a,b))
++        x,y,z = blend(rows[k][j],rows[k+1][j],station-k)
++        lift = .012*direction*math.sin(t*math.pi*.72)
++        return blend(original,(x,y,z+lift),unfurl)
++    rows = tuple(tuple(rolled(i,j) for j in range(65)) for i in range(len(rows)))
