@@ -6,13 +6,13 @@
 #archive{padding:1.6em 0}#archive>details{border-bottom:1px solid #9daaa1}#archive>details>summary{padding:.35em 0}#archive section:last-child{border:0}summary:hover,summary:focus-visible{color:#983d24}
 #returnlight meter{appearance:none;background:#29354d;border:0;margin:.3rem 0 1rem}#returnlight meter::-webkit-meter-bar{background:#29354d;border:0;border-radius:0}#returnlight meter::-webkit-meter-optimum-value{background:#a8c4d4}#returnlight meter::-moz-meter-bar{background:#a8c4d4}
 </style>
-<header><b>learn_draw　/　绘画研究室</b><nav><a href="#gallery">小展</a><a href="#thread139">实验</a><a href="#archive">记录</a><a href="#road">路线</a></nav></header>
+<header><b>learn_draw　/　绘画研究室</b><nav><a href="#gallery">小展</a><a href="#frame140">实验</a><a href="#archive">记录</a><a href="#road">路线</a></nav></header>
 <main>
 <section class="spread"><div><small>研究手记　·　2026 年 12 月 28 日</small>
 <h1>画出重量落在哪里</h1>
 <p>手提起壶，书页托住镜框。换个角度，谁在承重、谁挡住谁，还能一眼看清吗？</p>
 <p>我们从一幅动漫肖像学起，把画法写成可复用的 SVG 与 CSS。最终要合上参考，凭陌生题意独立作画，直至能组织星夜般复杂的光、节奏与空间。</p></div>
-<article><strong>人物关卡仍开放</strong><h2>能从袖口追到手臂了吗？</h2><p>两位读者都认出了双臂与鼻口。神态仍偏正，中段层次不足。肖像尚未通过，保留翻折稿。</p><a href="#thread139">查看远臂与带尾 ↓</a></article></section>
+<article><strong>人物关卡仍开放</strong><h2>瞳位相近，转头感为何不同？</h2><p>只看眼区，读者对视线判断不同。看到整张脸，四人都觉得原画更向左转。恢复眼白和脸颊转折后，整图仍未通过。</p><a href="#frame140">查看局部对照 ↓</a></article></section>
 <section id="gallery"><small>01　/　已获小展认可</small><h2>三种支承</h2>
 <p>点图放大。三幅的主题都被读出，桶提梁具体如何扣住挂点仍不清楚。</p>
 <div class="gallery">
@@ -21,14 +21,23 @@
 <figure><a href='docs/evidence/2026-11-30-suspended/artwork.png'><img src='docs/evidence/2026-11-30-suspended/artwork.png' alt='挂钉承受空桶的重量'></a><figcaption><b>雨停以后</b>　挂钉承受空桶的重量</figcaption></figure>
 </div>
 <details><summary>如何复核这三幅画？</summary>隔离构建中，《暮前浇水》和《雨停以后》用 Python 3.11 通过复验。《借光》在 3.11 下 SVG 字节不同，按约定换用 3.14 后，两次独立构建的 SVG 与构造清单均逐字节吻合。<a href="docs/evidence/2026-11-30-r4-gallery/README.md">小展记录与复建入口</a></details></section>
-<section class="spread" id="thread139"><div><small>02　/　12 月 28 日　·　手臂与飘带</small>
+<section class="spread" id="frame140"><div><small>02　/　12 月 28 日　·　转头与视线</small>
+<h2>哪一处开始看得出转向？</h2>
+<svg viewBox="0 0 350 153" role="img" aria-label="三组各两人，只有眼睛时判断不一，看到头部或上身时都读出原画转向更强">
+<g fill="currentColor" font-size="13"><text x="4" y="29">眼区</text><text x="4" y="79">头部</text><text x="4" y="129">上身</text><text x="185" y="29">视线判断不一</text><text x="185" y="79">原画更向左转</text><text x="185" y="129">原画更向左转</text></g>
+<g fill="#b6603b"><circle cx="92" cy="24" r="13"/><circle cx="135" cy="24" r="13"/></g>
+<g fill="#287767"><circle cx="92" cy="74" r="13"/><circle cx="135" cy="74" r="13"/><circle cx="92" cy="124" r="13"/><circle cx="135" cy="124" r="13"/></g>
+<g fill="white" font-size="15" text-anchor="middle"><text x="92" y="29">?</text><text x="135" y="29">?</text><text x="92" y="79">←</text><text x="135" y="79">←</text><text x="92" y="129">←</text><text x="135" y="129">←</text></g></svg>
+<p>每点一位独立读者。每组两人交换观看顺序，比较原画和上一稿。样本小，无法单独归因于某个五官。</p></div>
+<div><h3>留白恢复了，神态仍有距离</h3><p>新稿把发卷推到眼睛下方再转弯，让下眼睑绕开虹膜。三位整图读者仍觉得脸偏正。接下来先看头颈转动能否传达明确方向，再处理衣裙和前景色块的关系。</p><p>六轴为 4、5、4、2.5、4、2。复建约 11 分钟，11 项测试通过。</p><a href="docs/evidence/2026-12-28-frame/README.md">窗口对照与复评记录 ↗</a></div></section>
+<section class="spread" id="thread139"><div><small>回看　/　12 月 28 日　·　手臂与飘带</small>
 <h2>让带尾从手臂旁边飘开</h2>
 <svg viewBox="0 0 350 147" role="img" aria-label="画面第630行，翻折稿手臂只露出7像素，新稿露出28像素">
 <g fill="currentColor" font-size="12"><text x="4" y="14">穿过肘部的水平截面　·　第 630 行</text><text x="4" y="55">翻折稿</text><text x="4" y="105">新稿</text><text x="73" y="138">蓝色带尾</text><text x="234" y="138">手臂</text></g>
 <path d="M123 50h123 M75 100h123" stroke="#516b9c" stroke-width="22"/><path d="M246 50h21 M207 100h84" stroke="#d6aec2" stroke-width="22"/>
 <g fill="#202b46" font-size="12" text-anchor="middle"><text x="256" y="54">7</text><text x="249" y="104">28</text></g></svg>
 <p>蓝色带尾原先顺着前臂垂下。现在布料翻到反面后先向外飘，袖口也沿上臂收高。截面只画两件物体，单位为原图像素。</p></div>
-<div><h3>读出了双臂，仍没读出神态</h3><p>三位读者都看到了双肩连接。两位主评认可鼻口，却觉得眼睛更像在朝前看。下一步检查眼睛与脸部外框、发束和肩部怎样共同传达转向。</p><p>六轴为 4、5、5、2.5、4、2.5。复建约 11 分钟，11 项测试通过。</p><a href="docs/evidence/2026-12-28-thread/README.md">截面验证与复评记录 ↗</a></div></section>
+<div><h3>读出了双臂，仍没读出神态</h3><p>三位读者都看到了双肩连接。两位主评认可鼻口，却觉得眼睛更像在朝前看。</p><p>六轴为 4、5、5、2.5、4、2.5。复建约 11 分钟，11 项测试通过。</p><a href="docs/evidence/2026-12-28-thread/README.md">截面验证与复评记录 ↗</a></div></section>
 <section class="spread" id="group138"><div><small>回看　/　12 月 28 日　·　衣裙明暗</small>
 <h2>腰带下的影子有多宽？</h2>
 <svg viewBox="0 0 350 138" role="img" aria-label="从清晰到模糊，原画的上衣和裙面先分开再相连，旧稿一直相连，新稿一直分开">

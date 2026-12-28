@@ -33,8 +33,6 @@ patches+=("$thread/thread.patch")
 bash "$m/replay.sh" "$r/plate" "${patches[@]}" >"$r/plate.log"
 export PYTHONPATH="$r/plate/$p:$r/plate"
 .venv/bin/python -B "$study/pose.py"
-thread=docs/evidence/2026-12-28-thread
-patches+=("$thread/thread.patch")
 bash "$trial/verify.sh" "$r/plate"
 .venv/bin/python -B "$current/banks.py"
 .venv/bin/python -B docs/evidence/2026-12-27-tide/sweep.py

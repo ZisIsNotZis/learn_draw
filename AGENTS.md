@@ -16,9 +16,9 @@
 
 2026-12-28 · R1c 未通过，无外部阻塞。小展三作、支承和原创场景有各自边界，见 [成果索引](docs/project-status.md)。不能据此声称肖像通过或封存题已解。
 
-- 工作保留稿 [Return](docs/evidence/2026-12-28-return/README.md)，区别于正式 baseline。已有可动肩臂、露指手、翻折裙面、分层眼睛、迎风发束和深度遮挡。最新 [Thread](docs/evidence/2026-12-28-thread/README.md) 从 Return 经 Current、Join、Selvedge 改远肘、袖口、带尾和下脸。六轴 4 / 5 / 5 / 2.5 / 4 / 2.5，未晋级。两人认出双臂与鼻口，均认为脸偏正、眼神不符、中段简化。一人仍误认胸片为手。保留远臂和鼻唇色面供复用，无偏好结论。
+- 工作保留稿 [Return](docs/evidence/2026-12-28-return/README.md)，区别于正式 baseline。已有可动肩臂、露指手、翻折裙面、分层眼睛、迎风发束和深度遮挡。[Thread](docs/evidence/2026-12-28-thread/README.md) 远肘、袖口、带尾、鼻唇色面可复用。最新 [Frame](docs/evidence/2026-12-28-frame/README.md) 六轴 4 / 5 / 4 / 2.5 / 4 / 2。双臂与手可认。复原远眼留白、颊侧转折、耳后空隙、胸片褶线仍未消除偏正读感和中段简化。未晋级。
 - [Breeze](docs/evidence/2026-12-28-breeze/README.md) 同底稿六轮十二组对照，十组逐项相同。[Glance](docs/evidence/2026-12-28-glance/README.md) 单改眼睑、鬓发和嘴形近乎平手。勿用相邻版本评分波动选方向。原姿势光带与双臂投影无交叠，手势问题不能归因于遮挡。[Group](docs/evidence/2026-12-28-group/README.md) 去光去线仍读出坐姿，投影分开衣裙但压暗暖光丢失色彩。[Weight](docs/evidence/2026-12-28-weight/README.md) 收布虽拉近腕指、露出更多手指，也减少掌指与裙面的重叠。胸片搭腰带，未跨下裙缝。勿把胸前褶误当手。
-- 下一步换用参考教学的轮廓构造。先核实偏正读感来自眼区还是脸外框、鬓发和肩部的组合。复用已检查的原尺寸稿做区分实验，避免为每种假设重建全图。以头部为固定尺，量取可见轮廓转折、相接和留白，转成支撑面局部的生成关系，兼顾中段褶线与发束动势。不能把可见裁边直接写进形体。勿再孤立挪眼、加深鼻口或调光。手可辨和接触可信是底线，不强求特定抓法。
+- 下一步先用低成本结构稿检验明显不同的头颈转向能否被辨出。Thread 的六人窗口对照中，仅眼区视线判断矛盾，看到整脸的四人均读出原画转头更强。勿再单调眼睑、瞳位或鬓发。固定头部尺度，检查拓宽转角时眼眶、下颌、帽发和肩颈的联动及遮挡，防止过转或露底。整稿需同时重组前景色块和裙褶，试硬边平涂与保留底层线色的分区反光，避免再整体调暗。手可辨和接触可信是底线，不强求特定抓法。先证明方向有辨别力再付整稿约 11 分钟的验证成本。
 
 ## 画法与验证
 
@@ -36,6 +36,6 @@
 
 ## 恢复索引
 
-- 先读上方最新研究 README.md 和复建脚本。当前源码由脚本按顺序将补丁施加到隔离副本，不能只读 .scratch/35-r1-articulated-study/evidence/A-full-figure-v2 底本。复建用 bash docs/evidence/2026-12-28-thread/replay.sh .tmp/未使用的目录名。先复用已有对应哈希和报告。临时目录不可作唯一证据。
+- 先读上方最新研究 README.md 和复建脚本。当前源码由脚本按顺序将补丁施加到隔离副本，不能只读 .scratch/35-r1-articulated-study/evidence/A-full-figure-v2 底本。复建用 bash docs/evidence/2026-12-28-frame/replay.sh .tmp/未使用的目录名。先复用已有对应哈希和报告。临时目录不可作唯一证据。
 - docs/ 下 0_ROADMAP.md 管阶段承诺和关卡，1_PROBLEM.md 背景，2_GOAL.md 评分，3_REQUIREMENT.md 规则 P1–P41，4_USECASE.md 评审，5_PRODUCT.md 画法词汇与取舍，6_ARCHITECTURE.md 支撑面与深度，7_INTERFACE.md 编译与渲染契约，8_DETAIL.md 算法，9_IMPLEMENTATION.md 环境、命令与发布。0_STAGING.md 仅临时待归位事实。
 - docs/evidence/ 存可复建研究。git log 查版本。.scratch/、inbox/、mail/、teaching/ 是记录。旧完成声明、历史计划与死链不代表现状。

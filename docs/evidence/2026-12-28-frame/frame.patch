@@ -1,0 +1,118 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -63 +63 @@
+-BOW_DARK = "#a8405f"
++BOW_DARK = "#642840"
+@@ -73 +73 @@
+-FOLD_INK = "#5b6a72"
++FOLD_INK = "#3f535f"
+@@ -496 +496 @@
+-                eye_roll=-2.+6*welcome, lid_closure=.56-.36*welcome,
++                eye_roll=-2.+6*welcome, lid_closure=.43-.23*welcome,
+@@ -687 +687 @@
+-         ((0,BACKGROUND_SKY),(1,"#f1e4e4"))),
++         ((0,BACKGROUND_SKY),(1,"#e9e4e6"))),
+@@ -1111,0 +1112,5 @@
++            # Carry the lower white down the left bank of both irises.
++            # The far temple yields on the receding eye, the nasal
++            # corner opens on the near one. Leave the canthi fixed.
++            cup = (.29 if outward<0 else .23)*rx
++            shift -= cup*arch*t
+@@ -1348,0 +1354,16 @@
++    # Shorten the nape along the original comb lines. The brim and
++    # the fork at the rear fan stay fixed. Level the tips behind the ear.
++    comb_index = round(.70*(len(roots)-1))
++    level = chin[1]-.60*L["head_radius"]
++    cut = [list(row) for row in rows]
++    for j in range(len(roots)//2,len(roots)):
++        floor = max(level,HEIGHT-rows[4][j][1]+.27*L["head_radius"])
++        fall = HEIGHT-rows[-1][j][1]
++        if fall<=floor:
++            continue
++        fraction = (floor+rows[4][j][1]-HEIGHT)/(fall+rows[4][j][1]-HEIGHT)
++        for i in range(5,len(rows)):
++            u = 4+(i-4)*fraction
++            k = int(u)
++            cut[i][j] = tuple(a+(b-a)*(u-k) for a,b in zip(rows[k][j],rows[k+1][j]))
++    rows = [tuple(row) for row in cut]
+@@ -1426,0 +1448,3 @@
++            # The fan turns edge-on beside the ear, reopening below the collar.
++            if label == "fall-right" and t<.5:
++                banks = (-1,.38,1-.24*math.sin(2*math.pi*t)**2)
+@@ -1441 +1465 @@
+-                (.48*span,toward_wind(.42,-.07),toward_wind(-.28,.34)),
++                (.48*span,toward_wind(.28,-.07),toward_wind(-.28,.34)),
+@@ -1645,0 +1670,17 @@
++    # A separate curl leaves the comb just behind the ear. It swings
++    # out over the collar and turns back up toward the long cuff lock.
++    start = rows[-1][comb_index-1:comb_index+2][::-1]
++    origin = start[1][0], HEIGHT-start[1][1]
++    def beside(u,v):
++        return origin[0]+radius*u,origin[1]+radius*v
++    drop = extend(start,(.33*radius,beside(.06,.98),beside(.38,1.16)),
++                  .045*radius,32,.02*radius)
++    hook = extend(drop[-1],(.15*radius,beside(.60,1.21),beside(.64,.94)),
++                  .003*radius,20)
++    # The curl swings forward from the nape before rounding the collar.
++    def lift_curl(row,i):
++        t = min(1.,i/14)
++        return tuple((x,y,z+(.408-z)*t*t*(3-2*t)) for x,y,z in row)
++    drop = [lift_curl(row,i) for i,row in enumerate(drop)]
++    hook = [lift_curl(row,len(drop)) for row in hook]
++    plume("ear-loop","short nape curl returning above the collar",drop+hook[1:])
+@@ -1658,2 +1699,2 @@
+-         tuple(skull_point(*p) for p in ((-1.31,-.78,.31),(-.78,-.06,.31),
+-               (-1.25,.76,.42),(-.69,1.22,.49))), 11, .409)
++         tuple(skull_point(*p) for p in ((-1.31,-.78,.31),(-.84,-.06,.31),
++               (-1.30,.76,.42),(-.69,1.22,.49))), 11, .409)
+@@ -1664,0 +1706,3 @@
++    # Carry the clean temple down past the lower lid before the
++    # first bend. Set the release by the eye and chin, not the frame.
++    release_at = (orbit(1)[1]+.47*radius-root[1])/(end[1]-root[1])
+@@ -1668 +1712 @@
+-        release = max(0.,(t-.41)/.59)
++        release = max(0.,(t-release_at)/(1-release_at))
+@@ -1677 +1721 @@
+-        swing = radius*(.21-.09*release)
++        swing = radius*(.26-.14*release)
+@@ -1697 +1741 @@
+-        blend = min(1.,t/.41)
++        blend = min(1.,t/release_at)
+@@ -2030,6 +2073,0 @@
+-        def pleat(t):
+-            u = 1-(.31+.045*sign)*t
+-            v = opening+sign*(.095+.075*t+.032*math.sin(math.pi*2*t))
+-            return on_shirt(u,v)
+-        lines.append(("A-blouse-tuck-"+side,cloth.name,"contact",
+-                      tuple(pleat(i/40) for i in range(41)),FOLD_INK))
+@@ -2102,0 +2141,5 @@
++        # The hidden shirt cannot carry the crease through the
++        # gathered fronts. Take it down the outside leaf to the hem.
++        rail,foot = (1,len(cols)-2) if side=="near" else (len(cols)-2,1)
++        lines.append((flap.name+"-release",flap.name,"fold_edge",
++                      pull_course(flap,(8,rail),(14,foot)),FOLD_INK))
+@@ -2892 +2935 @@
+-                cuts.add((k-x)/(y-x))
++                cuts.add(round((k-x)/(y-x),12))
+@@ -2916 +2959 @@
+-    valley_ink = tint("#000000", .52)
++    valley_ink = tint("#000000", .78)
+@@ -2918 +2961 @@
+-    tension_ink = tint("#000000", .32)
++    tension_ink = tint("#000000", .65)
+@@ -3368 +3411 @@
+-    "hair-locks": (["A-hair-lock-left", "A-hair-lock-right","A-hair-underlock"],
++    "hair-locks": (["A-hair-lock-left", "A-hair-lock-right","A-hair-underlock","A-hair-ear-loop"],
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/ribbon.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/ribbon.py
+@@ -106 +106 @@
+-        y -= .85*PINCH*pull
++        y -= .23*PINCH*pull
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/hat.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/hat.py
+@@ -18 +18,4 @@
+-    return radius*release*(-.031+across*.088*max(0.,side))
++    # The wind cups the trailing brim behind the nape. The bound sides
++    # stay pressed. Both faces and the welt share the lifted radius.
++    cup = .17*max(0.,sin(phase))**3*max(0.,1-((side-.32)/.62)**2)**2
++    return radius*release*(cup-.031+across*.088*max(0.,side))
