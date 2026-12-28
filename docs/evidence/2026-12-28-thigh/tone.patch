@@ -1,0 +1,20 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -2831 +2831,16 @@
+-        return HEIGHT-p[1]-cy-span*(.075-.68*u*u)
++        cast = HEIGHT-p[1]-cy-span*(.075-.68*u*u)
++        # Estimate the course on the upper thigh between the belt
++        # and the crown. The receding flank turns away from the light.
++        far,near,hip = LAYOUT["lap_supports"]
++        joint = (near[0]-far[0])/(hip[0]-far[0])
++        start = belt(joint,.58)
++        t = (p[0]-start[0])/(near[0]-start[0])
++        axis = lerp2(start,near,t)
++        width = (near[0]-far[0])*.26
++        across = (HEIGHT-p[1]-axis[1])/width
++        # A cool facet narrows into the knee as the rounded load
++        # releases. The belt shadow and the turn share a single dye.
++        v = joint+.39*across
++        slope = (thigh(t,v-.01)-thigh(t,v+.01))/.02
++        turn = width*(1.85-slope)
++        return min(cast,turn)

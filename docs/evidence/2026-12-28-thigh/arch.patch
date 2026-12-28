@@ -1,0 +1,25 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -2199,0 +2200,16 @@
++def thigh(u,v):
++    """A crown over each thigh, shallow between them under the skirt."""
++    far,near,hip = LAYOUT["lap_supports"]
++    joint = (near[0]-far[0])/(hip[0]-far[0])
++    # Arch the longitudinal courses. The smooth envelope lands flat
++    # at both bindings, then releases to the original hanging folds.
++    dome = math.sin(math.pi*u)**2 if 0<u<1 else 0.
++    def cap(centre,radius):
++        # Circular section, eased to zero slope on either flank.
++        w = (v-centre)/radius
++        if abs(w)>=1: return 0.
++        h = (math.sqrt(1-.84*w*w)-.4)/.6
++        return h*h
++    return dome*(.68*cap(.09,.31)+cap(joint,.39))
++
++
+@@ -2217,0 +2234,5 @@
++        # The nearer thigh lifts the top and projects toward the eye.
++        # The apron, train and facings all inherit this displacement.
++        height = thigh(u,v)
++        py -= .045*(near[0]-far[0])*height
++        depth += .018*height
