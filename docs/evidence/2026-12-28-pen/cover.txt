@@ -1,0 +1,10 @@
+A-blouse-tuck-far {'A-waist-band': 6, 'A-blouse-fall-far': 35}
+A-blouse-pinch-far-0 {'clear': 8, 'A-blouse-fall-far': 9}
+A-blouse-pinch-far-1 {'clear': 6, 'A-blouse-fall-far': 11}
+A-blouse-tuck-near {'A-waist-band': 2, 'A-blouse-fall-near': 45}
+A-blouse-pinch-near-0 {'clear': 6, 'A-blouse-fall-near': 11}
+A-blouse-pinch-near-1 {'clear': 5, 'A-blouse-fall-near': 12}
+A-cheek-lash-left-5 {'clear': 1, 'A-hair-lock-left': 1}
+A-cheek-lash-left-7 {'clear': 1, 'A-hair-lock-left': 1}
+A-cheek-lash-right-5 {'clear': 3}
+A-cheek-lash-right-7 {'clear': 2}

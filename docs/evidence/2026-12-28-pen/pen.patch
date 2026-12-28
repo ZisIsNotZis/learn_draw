@@ -1,0 +1,102 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -45 +45 @@
+-HAIR_INK = "#233c60"
++HAIR_INK = "#152e4c"
+@@ -63 +63 @@
+-BOW_DARK = "#a8405f"
++BOW_DARK = "#52233d"  # wine edge over both the rose face and blue reverse
+@@ -72,2 +72,2 @@
+-CONTOUR_INK = "#2f3d47"
+-FOLD_INK = "#5b6a72"
++CONTOUR_INK = "#192f3c"
++FOLD_INK = "#384e58"
+@@ -82,0 +83,3 @@
++    "arm_bank": ("#28223a", 1.17),
++    "crease": ("#263847", 1.04),
++    "lash_tip": (EYE_DARK, 1.08),
+@@ -974 +977 @@
+-                 for down,forward in ((.35,.98),(.39,1.),(.41,1.03)))
++                 for down,forward in ((.345,.98),(.39,1.02),(.414,1.04),(.445,1.018)))
+@@ -1169,0 +1173,12 @@
++        # The lash breaks into two fine tips on its outer turn. Start
++        # on the lash ridge, varying the flick with the lifted lid.
++        for index,sweep in ((-6,.15),(-3,.105)):
++            base = ridge[index]
++            end = Point(base.u+outward*rx*sweep,base.v+ry*sweep*.56)
++            lines.append((f"A-lash-flick-{side}{index}","A-lash-"+side,
++                          "lash_tip",flat_mark((base,end),.38),EYE_DARK))
++        # Catch the lower corner with a short line that releases
++        # before the white meets the cheek under the pupil.
++        bank = opening[1:12] if outward>0 else opening[35:24:-1]
++        lines.append(("A-lower-rim-"+side,"A-lower-lid-"+side,
++                      "lash_tip",flat_mark(bank,.377),EYE_DARK))
+@@ -1193 +1208 @@
+-        layer("brow", "softly lifted eyebrow", .335, brow, HAIR_INK)
++        layer("brow", "softly lifted eyebrow", .335, brow, "#233c60")
+@@ -1560 +1575 @@
+-            marks.append((name+"-"+edge,name,"hair_edge",tuple(r[col] for r in grid),HAIR_INK))
++            marks.append((name+"-"+edge,name,"hair_edge",tuple(r[col] for r in grid),"#425678"))
+@@ -1962 +1977 @@
+-    # Short compression folds at the two sides of the opening. They splay
++    # Short pinches at the two sides of the opening. They splay
+@@ -1965,6 +1979,0 @@
+-        def pleat(t):
+-            u = 1-(.31+.045*sign)*t
+-            v = opening+sign*(.095+.075*t+.032*math.sin(math.pi*2*t))
+-            return on_shirt(u,v)
+-        lines.append(("A-blouse-tuck-"+side,cloth.name,"contact",
+-                      tuple(pleat(i/40) for i in range(41)),FOLD_INK))
+@@ -2037,0 +2047,6 @@
++        # The outside leaf takes up the compression over the hidden
++        # shirt. A tuck descends from the lower bank and fans outward.
++        rail = 1 if side=="near" else len(cols)-2
++        foot = len(cols)-2 if side=="near" else 1
++        lines.append((flap.name+"-release",flap.name,"crease",
++                      pull_course(flap,(8,rail),(14,foot)),FOLD_INK))
+@@ -2827 +2842,2 @@
+-                cuts.add((k-x)/(y-x))
++                # A warp, weft and diagonal can hit the same knot.
++                cuts.add(round((k-x)/(y-x),12))
+@@ -2851,3 +2867,3 @@
+-    valley_ink = tint("#000000", .52)
+-    return_ink = tint(PALE_BLUE, .24)
+-    tension_ink = tint("#000000", .32)
++    valley_ink = tint("#000000", .82)
++    return_ink = tint(PALE_BLUE, .46)
++    tension_ink = tint("#000000", .73)
+@@ -2985,2 +3001,3 @@
+-            marks.append((name+"-side"+str(col),name,"contact",
+-                          tuple(r[col] for r in grid),FOLD_INK))
++            marks.append((name+"-side"+str(col),name,
++                          "contact" if name.startswith("A-finger-") else "arm_bank",
++                          tuple(r[col] for r in grid),LINE_POLICY["arm_bank"][0]))
+@@ -3091 +3108 @@
+-                  (palm[1][0],knuckles[0]),FOLD_INK))
++                  (palm[1][0],knuckles[0]),LINE_POLICY["arm_bank"][0]))
+@@ -3269,0 +3287,25 @@
++    # A crease is loaded at its root and released over the form.
++    # Measure distance along the entire mark before any occlusion.
++    for key,owner,kind,path,_ in marks:
++        if not key.startswith(("A-lash-flick-","A-lower-rim-","A-bow-gather-",
++                               "A-skirt-valley-","A-skirt-ridge","A-blouse-fall-","A-nose")):
++            continue
++        if key.startswith("A-blouse-fall-") and not key.endswith("-release"):
++            continue
++        lengths = [0.]
++        for a,b in zip(path,path[1:]):
++            lengths.append(lengths[-1]+math.dist(a[:2],b[:2]))
++        offsets = []
++        for i,run in enumerate(lengths):
++            a,b = path[max(i-1,0)],path[min(i+1,len(path)-1)]
++            t = run/lengths[-1]
++            load = 1.4*(1-t*t)
++            if key.startswith("A-bow-gather-"):
++                load = 1.6*t**.55
++            elif key=="A-nose":
++                load = .17+1.18*math.sin(math.pi*t)**.7
++            elif key.startswith("A-skirt-"):
++                load = .4+.92*math.sin(math.pi*t)**.55
++            half = LINE_POLICY[kind][1]*load/(2*math.dist(a[:2],b[:2]))
++            offsets.append(((a[1]-b[1])*half,(b[0]-a[0])*half))
++        pressure[key] = tuple(offsets)
