@@ -1,0 +1,87 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -35 +35 @@
+-BACKGROUND_SKY = "#c6d8dc"
++BACKGROUND_SKY = "#cfdcdf"
+@@ -498 +498 @@
+-                head_turn=32.-3*welcome, nod=12.-6*welcome,
++                head_turn=49.-20*welcome, nod=12.-6*welcome,
+@@ -588,0 +589,2 @@
++    # Hold colour across each reflection facet. Warm light turns
++    # amber at the corner, ice turns green on the return.
+@@ -591,2 +593 @@
+-                ((0,"#df446e"),(.46,"#df5550"),(.66,"#d65b51"),
+-                 (.87,"#e6af56"),(1,"#efad4c")))
++                ((0,"#df5364"),(.70,"#df5364"),(.70,"#e9ad50"),(1,"#e9ad50")))
+@@ -595 +596 @@
+-                ((0,"#386e95"),(.4,"#40b8b2"),(.76,"#48c98e"),(1,"#87bf48")))
++                ((0,"#47b7be"),(.65,"#47b7be"),(.65,"#64c989"),(1,"#64c989")))
+@@ -610 +611 @@
+-                stops=((0,"#c7af46"),(.68,"#58ca61"),(1,"#50d878")))
++                stops=((0,"#58ca61"),(1,"#58ca61")))
+@@ -627 +628 @@
+-                stops=((0,"#a83350"),(.48,"#aa3b57"),(1,"#d98356")))
++                stops=((0,"#aa3b57"),(1,"#aa3b57")))
+@@ -653 +654 @@
+-                 stops=((0,"#7388bd"),(.6,"#85a0cc"),(1,"#a597c9")))
++                 stops=((0,"#85a0cc"),(1,"#85a0cc")))
+@@ -665,7 +665,0 @@
+-    far,_,_ = LAYOUT["lap_supports"]
+-    # Reflected warmth travels across the trailing lock toward the lower left.
+-    dx, dy = (lo-tip for lo,tip in zip(WIND_LOW,WIND_TIP))
+-    middle = (WIND_LOW[0]-dx/2, (WIND_LOW[1]+far[1])/2)
+-    scale = (far[1]-WIND_LOW[1])/(2*(dx*dx+dy*dy)**.5)
+-    cool = (middle[0]+dy*scale, middle[1]-dx*scale)
+-    warm = (middle[0]-dy*scale, middle[1]+dx*scale)
+@@ -688,10 +682,6 @@
+-        ("sky", "cool overhead light warming near the horizon",
+-         ("A-local-composition-field",), (0,0), (0,far[1]),
+-         ((0,BACKGROUND_SKY),(1,"#e9e4e6"))),
+-        ("swell", "mint crest reflecting green below the curl",
+-         ("A-field-swell",), cool, warm,
+-         ((0,"#6fc9c2"),(1,"#abd6b1"))),
+-        ("near-strand", "rose reflected at the returning tip beyond the cuff",
+-         ("A-hair-underlock",), (0,far[1]-1.8*LAYOUT["head_radius"]),
+-         (0,HEIGHT), ((0,HAIR_LIT),(.43,"#697a9d"),(1,"#987d9e"))),
+-        ("strand", "rose reflected along both branches of the swept lock",
++        # Hold the sky and the swell flat. Warmth only reaches the
++        # ends of the locks where they swing into reflected light.
++        ("near-strand", "purple return beyond the cuff",
++         ("A-hair-underlock",), (0,LAYOUT["lap_supports"][0][1]), (0,HEIGHT),
++         ((0,HAIR_LIT),(.43,HAIR_LIT),(.43,"#83779a"),(1,"#83779a"))),
++        ("strand", "rose at the bend of the windblown hair",
+@@ -700 +690 @@
+-         ((0,"#c9859e"),(.22,"#b38ba8"),(.6,HAIR_LIT),(1,HAIR_LIT))))
++         ((0,"#b884a1"),(.31,"#b884a1"),(.31,HAIR_LIT),(1,HAIR_LIT))))
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/assemble_full.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/assemble_full.py
+@@ -147,0 +148,14 @@
++    # Lighten the dyed planes, then lay the depth-tested pen over
++    # the reflection so the train's stress lines survive the bend.
++    for light in scene.get("lights",()):
++        key = light["name"]
++        (a,b),(c,d) = light["axis"]
++        out.append(f'<!-- {key}: {html.escape(light["intent"])} -->')
++        out.append(f'<defs><linearGradient id="{key}-spectrum" gradientUnits="userSpaceOnUse" '
++                   f'x1="{a}" y1="{b}" x2="{c}" y2="{d}">')
++        for t,colour in light["stops"]:
++            out.append(f'<stop offset="{t}" stop-color="{colour}"/>')
++        out.append('</linearGradient></defs>')
++        ray = "M "+" L ".join(f"{x:.4f},{y:.4f}" for x,y in light["rim"])+" Z"
++        out.append(f'<path id="{key}" d="{ray}" fill="url(#{key}-spectrum)" '
++                   'style="mix-blend-mode:screen"/>')
+@@ -195,14 +208,0 @@
+-    # A camera-plane light field brightens both ink and dye. It neither
+-    # occludes surfaces nor takes part in the opaque depth competition.
+-    for light in scene.get("lights",()):
+-        key = light["name"]
+-        (a,b),(c,d) = light["axis"]
+-        out.append(f'<!-- {key}: {html.escape(light["intent"])} -->')
+-        out.append(f'<defs><linearGradient id="{key}-spectrum" gradientUnits="userSpaceOnUse" '
+-                   f'x1="{a}" y1="{b}" x2="{c}" y2="{d}">')
+-        for t,colour in light["stops"]:
+-            out.append(f'<stop offset="{t}" stop-color="{colour}"/>')
+-        out.append('</linearGradient></defs>')
+-        ray = "M "+" L ".join(f"{x:.4f},{y:.4f}" for x,y in light["rim"])+" Z"
+-        out.append(f'<path id="{key}" d="{ray}" fill="url(#{key}-spectrum)" '
+-                   'style="mix-blend-mode:screen"/>')

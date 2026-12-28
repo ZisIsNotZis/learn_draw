@@ -1,0 +1,21 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -157 +157,4 @@
+-    part = (part[0],lerp2(apex,low,.34)[1])
++    # The part follows the brow along the compressed temple.
++    # Carry the inner root with the bridge as it turns away.
++    run = LAYOUT["head_radius"]*(math.sin(math.radians(LAYOUT["head_turn"]))-.5)
++    part = (part[0]-.58*run,lerp2(apex,low,.34)[1])
+@@ -903 +906,3 @@
+-    return chin,tangent(-1),skull_point(0,-1.57,.90),tangent(1)
++    # The visible vault is a tangent, not the tip of the forehead.
++    # Ease its forward reach as the receding temple turns out of view.
++    return chin,tangent(-1),skull_point(0,-1.57,.90*math.cos(yaw)),tangent(1)
+@@ -946 +951 @@
+-        apex = (skull_top[0]+dx, skull_top[1]+dx*math.sin(math.radians(L["head_turn"])))
++        apex = (skull_top[0]+dx, skull_top[1]+dx*.48*math.sin(math.radians(L["head_turn"])))
+@@ -1130 +1135,3 @@
+-                width = ry*(.18-.14*outward*span)*1.37*v
++                # The outside bank follows the same cup as the white.
++                # On the receding side the projected rib narrows first.
++                width = ry*(.18-.14*outward*span)*1.37*v+rx*.29*v*(1-u)/2
