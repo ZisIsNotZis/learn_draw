@@ -1,0 +1,53 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -1285,0 +1286,16 @@
++    # Shorten the nape along the original comb lines. The brim and
++    # the fork at the rear fan stay fixed. Level the tips behind the ear.
++    comb_index = round(.70*(len(roots)-1))
++    level = chin[1]-.60*L["head_radius"]
++    cut = [list(row) for row in rows]
++    for j in range(len(roots)//2,len(roots)):
++        floor = max(level,HEIGHT-rows[4][j][1]+.27*L["head_radius"])
++        fall = HEIGHT-rows[-1][j][1]
++        if fall<=floor:
++            continue
++        fraction = (floor+rows[4][j][1]-HEIGHT)/(fall+rows[4][j][1]-HEIGHT)
++        for i in range(5,len(rows)):
++            u = 4+(i-4)*fraction
++            k = int(u)
++            cut[i][j] = tuple(a+(b-a)*(u-k) for a,b in zip(rows[k][j],rows[k+1][j]))
++    rows = [tuple(row) for row in cut]
+@@ -1358,0 +1375,3 @@
++            # The fan turns edge-on beside the ear, reopening below the collar.
++            if label == "fall-right" and t<.5:
++                banks = (-1,.38,1-.24*math.sin(2*math.pi*t)**2)
+@@ -1561,0 +1581,18 @@
++    # A separate curl leaves the comb just behind the ear. It swings
++    # out over the collar and turns back up toward the long cuff lock.
++    start = rows[-1][comb_index-1:comb_index+2][::-1]
++    origin = start[1][0], HEIGHT-start[1][1]
++    def beside(u,v):
++        return origin[0]+radius*u,origin[1]+radius*v
++    drop = extend(start,(.33*radius,beside(.06,.98),beside(.38,1.16)),
++                  .045*radius,32,.02*radius)
++    hook = extend(drop[-1],(.15*radius,beside(.60,1.21),beside(.64,.94)),
++                  .003*radius,20)
++    # The curl swings forward from the nape before rounding the collar.
++    def lift_curl(row,i):
++        t = min(1.,i/14)
++        return tuple((x,y,z+(.408-z)*t*t*(3-2*t)) for x,y,z in row)
++    drop = [lift_curl(row,i) for i,row in enumerate(drop)]
++    hook = [lift_curl(row,len(drop)) for row in hook]
++    plume("ear-loop","short nape curl returning above the collar",drop+hook[1:])
++
+@@ -3285 +3322 @@
+-    "hair-locks": (["A-hair-lock-left", "A-hair-lock-right","A-hair-underlock"],
++    "hair-locks": (["A-hair-lock-left", "A-hair-lock-right","A-hair-underlock","A-hair-ear-loop"],
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/hat.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/hat.py
+@@ -18 +18,4 @@
+-    return radius*release*(-.031+across*.088*max(0.,side))
++    # The wind cups the trailing brim behind the nape. The bound sides
++    # stay pressed. Both faces and the welt share the lifted radius.
++    cup = .17*max(0.,sin(phase))**3*max(0.,1-((side-.32)/.62)**2)**2
++    return radius*release*(cup-.031+across*.088*max(0.,side))

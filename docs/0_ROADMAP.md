@@ -456,15 +456,15 @@ drawing iterations are not repaired.
 
 ## Current state
 
-28 December · R1c open. [Whole](evidence/2026-12-28-whole/README.md)
-lost to Return with both readers. One native read recovered a resting
-hand and slight lean but saw sadness. The combined pose, pen and current
-did not resolve proportion, paired eyes, tapered overlap or mid-frame
-depth. Keep Fan as control and Return as working construction. Audit
-the face opening and negative spaces cut by the locks before replacing
-the hair construction. Protect both pupils and cheek turns. Separate
-this framing from gaze. Reconcile the sweep and lap layers in the whole
-portrait before further formal comparison.
+28 December · R1c open. [Opening](evidence/2026-12-28-opening/README.md)
+separates the nape curl from the falling hair and lifts the trailing
+brim to reveal the swell in 27 poses. Structural only. Removing hair
+from [Whole](evidence/2026-12-28-whole/README.md) barely changes either
+eye opening, though it restores lash area. Keep Return as working
+control and Fan for earlier comparisons. Carry Opening into the next
+composition. Address the shape and direction of the paired eyes
+independently of hair, the taper at the lap and the mid-frame sweep
+before formal review. No evidence yet of improved perceived proportion.
 
 ## Historical studies in chronological order
 
