@@ -458,14 +458,15 @@ drawing iterations are not repaired.
 
 ## Current state
 
-28 December · R1c open. [Turn](evidence/2026-12-28-turn/README.md)
-rejects a uniform head rescale and an isolated sleeve treatment.
-Keep Fan. Preserve [Balance](evidence/2026-12-28-balance/README.md)
-for variants. The pale apron returns over the lining beside the arm
-where the teacher shows a turned edge and blue underside. Test a
-physical hem turn over the near thigh with a connected dark train,
-shared facing, waist folds and hanging grip. Colour separation alone
-already failed in Masses. Hold eye and cuff studies.
+28 December · R1c open. [Return](evidence/2026-12-28-return/README.md)
+exposes the lining in 27 pose checks and separates the arm at five
+viewing scales, but ties Fan at 4/3.5/3/1.5/3.5/1.5. Keep Fan as
+visual control, Return for construction, Balance for variants.
+Close local hem, cuff and eye comparisons. Audit the whole drawing's
+line hierarchy against material and light. The eyes, clothing and wrist
+lose narrow accents, the lower face and wind do not. Distinguish absent
+lines from pressure, contrast and wash before an integrated redraw.
+Preserve all gates.
 
 ## Historical studies in chronological order
 

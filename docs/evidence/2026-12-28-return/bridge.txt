@@ -1,0 +1,18 @@
+image.jpg
+2 separate
+4 separate
+8 separate
+12 separate
+16 separate
+.tmp/test126/71/draft-fullres.png
+2 first joined by 764 light runs [(655, 753), (775, 863)]
+4 first joined by 762 light runs [(657, 760), (768, 864)]
+8 first joined by 758 light runs [(661, 868)]
+12 first joined by 754 light runs [(667, 871)]
+16 first joined by 752 light runs [(665, 873)]
+.tmp/test126/32/draft-fullres.png
+2 separate
+4 separate
+8 separate
+12 separate
+16 separate
