@@ -456,15 +456,16 @@ drawing iterations are not repaired.
 
 ## Current state
 
-28 December · R1c open. [Join](evidence/2026-12-28-join/README.md)
-recovers the shoulder light and seated reading but misses features
-and composition. Retain Return. [Breeze](evidence/2026-12-28-breeze/README.md)
-shows why repeating near-neighbour comparisons cannot settle the gate.
-Carry the open hand and sleeve pressure forward. Treat the bow tails,
-placket, blouse panels and rear waist wings as one drapery study.
-Identify each attachment and its visible reversals before changing
-the cuts. Both readers miss interior detail even with the wave restored.
-Check the face turn independently of the garment reading.
+28 December · R1c open. [Selvedge](evidence/2026-12-28-selvedge/README.md)
+makes the two turns traceable in geometry. Readers still lose their
+origins. Keep Return. [Join](evidence/2026-12-28-join/README.md) and
+Selvedge have identical faces and hands but their perceived quality
+moves. All three latest rubric readers see round or level eyes.
+Before changing the body, study expression in the face alone. Test
+upper-lid slope, lash thickness, temple framing and apparent gaze
+against teacher and unchanged control at native size. Separate
+perceived scale from measured landmarks. Preserve sleeve pressure,
+the open hand and the test for extra ribbon reversals.
 
 ## Historical studies in chronological order
 

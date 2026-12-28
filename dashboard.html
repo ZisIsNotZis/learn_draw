@@ -6,13 +6,13 @@
 #archive{padding:1.6em 0}#archive>details{border-bottom:1px solid #9daaa1}#archive>details>summary{padding:.35em 0}#archive section:last-child{border:0}summary:hover,summary:focus-visible{color:#983d24}
 #returnlight meter{appearance:none;background:#29354d;border:0;margin:.3rem 0 1rem}#returnlight meter::-webkit-meter-bar{background:#29354d;border:0;border-radius:0}#returnlight meter::-webkit-meter-optimum-value{background:#a8c4d4}#returnlight meter::-moz-meter-bar{background:#a8c4d4}
 </style>
-<header><b>learn_draw　/　绘画研究室</b><nav><a href="#gallery">小展</a><a href="#join134">实验</a><a href="#archive">记录</a><a href="#road">路线</a></nav></header>
+<header><b>learn_draw　/　绘画研究室</b><nav><a href="#gallery">小展</a><a href="#selvedge135">实验</a><a href="#archive">记录</a><a href="#road">路线</a></nav></header>
 <main>
 <section class="spread"><div><small>研究手记　·　2026 年 12 月 28 日</small>
 <h1>画出重量落在哪里</h1>
 <p>手提起壶，书页托住镜框。换个角度，谁在承重、谁挡住谁，还能一眼看清吗？</p>
 <p>我们从一幅动漫肖像学起，把画法写成可复用的 SVG 与 CSS。最终要合上参考，凭陌生题意独立作画，直至能组织星夜般复杂的光、节奏与空间。</p></div>
-<article><strong>人物关卡仍开放</strong><h2>肩头连上了，手压在哪里？</h2><p>独立读图能看出低头坐姿。手与衣裙的接触仍难辨，两位评审也都指出胸前到膝上的层次少了。</p><a href="#join134">查看空间核查 ↓</a></article></section>
+<article><strong>人物关卡仍开放</strong><h2>看得到带尾，能追到结心吗？</h2><p>读者找到了两处燕尾，却拿不准它们是否来自同一只领结。保留翻折稿。下一轮单独核查眼神。</p><a href="#selvedge135">查看翻面实验 ↓</a></article></section>
 <section id="gallery"><small>01　/　已获小展认可</small><h2>三种支承</h2>
 <p>点图放大。三幅的主题都被读出，桶提梁具体如何扣住挂点仍不清楚。</p>
 <div class="gallery">
@@ -21,7 +21,14 @@
 <figure><a href='docs/evidence/2026-11-30-suspended/artwork.png'><img src='docs/evidence/2026-11-30-suspended/artwork.png' alt='挂钉承受空桶的重量'></a><figcaption><b>雨停以后</b>　挂钉承受空桶的重量</figcaption></figure>
 </div>
 <details><summary>如何复核这三幅画？</summary>隔离构建中，《暮前浇水》和《雨停以后》用 Python 3.11 通过复验。《借光》在 3.11 下 SVG 字节不同，按约定换用 3.14 后，两次独立构建的 SVG 与构造清单均逐字节吻合。<a href="docs/evidence/2026-11-30-r4-gallery/README.md">小展记录与复建入口</a></details></section>
-<section class="spread" id="join134"><div><small>02　/　12 月 28 日　·　整图盲评</small>
+<section class="spread" id="selvedge135"><div><small>02　/　12 月 28 日　·　领结与飘带</small>
+<h2>布条在什么地方翻面？</h2>
+<svg viewBox="0 0 360 150" role="img" aria-label="从短带末端到结心，初稿正面三角形数量先增后减，新稿只转一次">
+<g fill="currentColor" font-size="12"><text x="5" y="16">每排朝前的三角形数　·　共八个</text><text x="5" y="54">初稿</text><text x="5" y="112">新稿</text><text x="68" y="146">燕尾</text><text x="295" y="146">结心</text></g>
+<path d="M70 68 H330 M70 127 H330" stroke="#ceded8"/><path d="M70 68 H120 L150 59 L180 32 H210 L240 41 L270 36.5 L300 32 H330" fill="none" stroke="#b6603b" stroke-width="3"/><path d="M70 127 H120 L150 122.5 L180 95.5 L210 91 H330" fill="none" stroke="#358785" stroke-width="3"/></svg>
+<p>只查燕尾，两版都能通过。沿整条带子检查，才发现初稿在转折前又翻回去了一小块。</p></div>
+<div><h3>几何连贯，来处仍难辨</h3><p>托起转弯前的一段布，让短带顺势垂下。三个尺寸下，长短带都各翻一次面。单看整图，读者仍怀疑其中一条是独立的腰带。</p><p>两次复建结果一致，11 项测试用时约五分半。与上一稿相比，脸和手完全没变，读者对它们的判断却发生变化。特征复评得 2 分，下一步把眼神与整图构图分开检查。</p><a href="docs/evidence/2026-12-28-selvedge/README.md">复建与盲评记录 ↗</a></div></section>
+<section class="spread" id="join134"><div><small>回看　/　12 月 28 日　·　整图盲评</small>
 <h2>一道袖缝，决定亮面在哪里停下</h2>
 <svg viewBox="0 0 360 140" role="img" aria-label="六种条件下肩头亮面连通次数">
 <g fill="currentColor" font-size="13"><text x="3" y="18">肩头亮面连通　·　六种条件</text><text x="3" y="52">原画</text><text x="3" y="87">翻折稿</text><text x="3" y="122">新稿</text><text x="305" y="52">6 / 6</text><text x="305" y="87">0 / 6</text><text x="305" y="122">5 / 6</text></g>
