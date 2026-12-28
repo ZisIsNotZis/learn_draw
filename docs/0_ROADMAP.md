@@ -458,13 +458,13 @@ drawing iterations are not repaired.
 
 ## Current state
 
-28 December · R1c open. [Orbital band](evidence/2026-12-28-orbital/README.md)
-ties Fan at 5/4/5/0/4/3. Keep Fan. Greater far-eye foreshortening
-did not secure the dipped expression. At y285 the near nasal white
-disappears as pigment follows the cheek shear. Test independent globe
-projection in the turning face before another panel. Keep the repaired
-[Response](evidence/2026-12-28-response/README.md) arm for transfer.
-Mid-frame connections remain unresolved. Preserve all gates.
+28 December · R1c open. [Sclera](evidence/2026-12-28-sclera/README.md)
+ties Orbital at 4.5/4.5/3.5/2/4/2. Keep Fan. Lower lid curvature
+accounts for more of the lost white than pigment shear. The combined
+probe preserves the gap at 81 poses but fails expression. Stop isolated
+eye variants. Test a coherent seated turn through hat, neck, shoulder
+and lap, with a distinct support gesture. Carry the repaired Response
+arm and check far iris foreshortening. Preserve all gates.
 
 ## Historical studies in chronological order
 

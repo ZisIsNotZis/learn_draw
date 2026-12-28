@@ -1,0 +1,16 @@
+False False [6.96, 4.29, 1.73, -0.42, -2.03, -2.93]
+0.0 range of minima -3.97 -1.43 closed 27
+0.5 range of minima -0.63 1.33 closed 9
+1.0 range of minima 2.58 3.95 closed 0
+False True [8.27, 6.2, 4.17, 2.52, 1.38, 0.94]
+0.0 range of minima -0.36 2.04 closed 6
+0.5 range of minima 2.77 4.61 closed 0
+1.0 range of minima 5.78 7.03 closed 0
+True False [6.09, 3.97, 2.08, 0.67, -0.31, -1.03]
+0.0 range of minima -1.97 0.17 closed 24
+0.5 range of minima 1.47 3.03 closed 0
+1.0 range of minima 4.74 5.75 closed 0
+True True [7.4, 5.87, 4.52, 3.61, 3.1, 2.83]
+0.0 range of minima 1.64 3.63 closed 0
+0.5 range of minima 4.86 6.24 closed 0
+1.0 range of minima 7.79 8.7 closed 0

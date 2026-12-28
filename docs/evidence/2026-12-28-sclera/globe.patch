@@ -1,0 +1,34 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -977,0 +978,4 @@
++PLANE = True
++CUP = True
++
++
+@@ -1004,0 +1009,13 @@
++        def globe(u,h):
++            # Use the tangent at the pupil longitude for each iris.
++            # Keep its centre tied to the paired gaze and its vertical
++            # meridians independent of the slope of the cheek.
++            if not PLANE:
++                return eye(u,h)
++            origin = eye(focus,v)
++            tilt = yaw-outward*ORBIT_LONGITUDE-rx*focus/(r*BAND_RADIUS)
++            horizontal = rx*(u-focus)*math.cos(tilt)
++            vertical = ry*(h-v)
++            return Point(origin.u+horizontal*math.cos(roll)-vertical*math.sin(roll),
++                         origin.v-horizontal*math.sin(roll)-vertical*math.cos(roll))
++
+@@ -1006 +1023 @@
+-            return tuple(eye(x + w*math.cos(i*math.tau/72),
++            return tuple(globe(x + w*math.cos(i*math.tau/72),
+@@ -1079,0 +1097,4 @@
++            # Let the lower rim leave the nasal corner more vertically
++            # before it cups the iris. The correction vanishes at both ends.
++            if outward>0 and CUP:
++                shift -= rx*.25*arch*t
+@@ -1125,2 +1146,2 @@
+-            return eye(gx+.695*breadth*u+(focus-gx)*lift*.65,
+-                       gy+.805*v-.10*lift+.32*min(v,0.)
++            return globe(gx+.695*breadth*u+(focus-gx)*lift*.65,
++                       gy+.805*v-.10*lift+(.07 if PLANE else .32)*min(v,0.)

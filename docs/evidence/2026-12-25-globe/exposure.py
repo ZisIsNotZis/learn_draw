@@ -45,9 +45,10 @@ def inspect(side,parts,faces):
         assert leak<1e-6,(yaw,roll,side,leak)
     print(yaw,roll,side,round(free,4),round(leak,6),flush=True)
 
-for yaw,roll in product((32,29,35),(-2,1,4)):
-    with patch.dict(f.LAYOUT,head_turn=yaw,eye_roll=roll):
-        scene=f.build()
-        faces=assemble_full.scene_faces(scene)
-        for side in ("left","right"):
-            inspect(side,scene['parts'],faces)
+if __name__ == "__main__":
+    for yaw,roll in product((32,29,35),(-2,1,4)):
+        with patch.dict(f.LAYOUT,head_turn=yaw,eye_roll=roll):
+            scene=f.build()
+            faces=assemble_full.scene_faces(scene)
+            for side in ("left","right"):
+                inspect(side,scene['parts'],faces)
