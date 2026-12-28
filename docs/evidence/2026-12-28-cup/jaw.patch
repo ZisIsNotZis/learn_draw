@@ -1,0 +1,14 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -948,2 +948,2 @@
+-            # Tuck the masseter under the cheek before the throat.
+-            angle = lerp2(skull_side,chin,.41)[0],lerp2(skull_side,chin,.77)[1]
++            # Keep the jaw deep to the ear, then slope gently to the chin.
++            angle = lerp2(skull_side,chin,.24)[0],lerp2(skull_side,chin,.86)[1]
+@@ -1484 +1484,5 @@
+-                banks = (-1-2.6*phase**2*(3-2*phase),.38,1)
++                # Show the sky through the gap behind the far eye.
++                turn = math.sin(math.pi*t)**2
++                banks = (-1-2.6*phase**2*(3-2*phase),.38-.72*turn,1-.92*turn)
++            if label == "lock-left":
++                banks = (-1,1-.74*math.sin(math.pi*t)**2)

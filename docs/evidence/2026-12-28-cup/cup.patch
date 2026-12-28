@@ -1,0 +1,11 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -1109,0 +1110,4 @@
++            # Draw the near socket away from the bridge. Share its
++            # turn with the lid seam, leaving the gaze axis intact.
++            if outward>0:
++                inset = .17*max(0.,-u)**2+.105*arc
+@@ -1143,0 +1148,3 @@
++            # The white opens below the temporal side of the iris.
++            if outward>0:
++                shift += .20*rx*arch*(1-t)*(1-welcome)
