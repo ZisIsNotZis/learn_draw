@@ -1,0 +1,26 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -2341 +2341 @@
+-    return 1.11 + .33*loop - .14*knee - .39*hitch
++    return 1.11 + .365*loop - .14*knee - .39*hitch
+@@ -2492,2 +2492,2 @@
+-        # six paired intervals evenly between border and plain return.
+-        start,stop = 2*stride,5*stride
++        # six paired intervals into a narrow braid and a broad pale return.
++        start,stop = 2*stride,4*stride
+@@ -2503,2 +2503,2 @@
+-                return 2<=i<10
+-            return start<=k<stop or (bridge<=j<low and 7<=i<10)
++                return 2<=i<9
++            return start<=k<stop or (bridge<=j<low and 7<=i<9)
+@@ -2521 +2521 @@
+-            return min(leading,10+5*fold-i)
++            return min(leading,10+3.6*fold-i)
+@@ -2707 +2707 @@
+-    crown, throat = .14, .05
++    crown, throat = .159, .05
+@@ -2712,2 +2712,2 @@
+-        return throat + (crown-throat)*bend**2.5
+-    return throat + (.286-throat)*math.sqrt(bend)
++        return throat + (crown-throat)*bend**1.63
++    return throat + (.307-throat)*bend**.45

@@ -1,0 +1,84 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -2490,7 +2490,4 @@
+-        stride = 2*(len(self.grid[0])-1)
+-        # The first two intervals are the exposed allowance. Divide the
+-        # six paired intervals into a narrow braid and a broad pale return.
+-        start,stop = 2*stride,4*stride
+-        # Carry the border around the bent knee and down the turned edge.
+-        # A bridge one stripe wide joins the two banks before the hollow.
+-        cols = stride//2
++        # Run a single binding along the free lip. Measure each warp
++        # back from that lip so the braid follows the return across
++        # the knee without widening with the stretched triangles.
++        cols = len(self.grid[0])-1
+@@ -2498,32 +2495,2 @@
+-        low = round(APRON_LOOP*cols)
+-        bridge = knee+(low-knee)//3
+-        def woven(k):
+-            i,j = divmod(k//2,cols)
+-            if bridge<=j<bridge+3:
+-                return 2<=i<9
+-            return start<=k<stop or (bridge<=j<low and 7<=i<9)
+-        faces = self.material_faces()
+-        # The bias climbs onto the free lip at each lifted corner.
+-        # Use a steeper diagonal on the knee and let the stripe reach
+-        # the edge in the hollow before it wraps the hip.
+-        def course(j):
+-            middle = (cols+low)/2
+-            phase = min(1.,max(0.,(j-low)/(middle-low)))
+-            climb = phase*phase*(3-2*phase)
+-            return 8.5+6.6*climb-3.1*max(0.,(j-middle)/(cols-middle))**.5
+-
+-        # Lap the stripe over the free lip at the knee. Its leading
+-        # diagonal climbs from the exposed tip and returns to the
+-        # regular stripe width as the hanging leaf opens below it.
+-        def welt(i,j):
+-            leading = i-7-1.1*max(0.,knee+4-j)
+-            fold = min(1.,max(0.,(bridge+5-j)/3))
+-            return min(leading,10+3.6*fold-i)
+-
+-        # Index by the actual triangle corners. The rising side has
+-        # the opposite diagonal. Subdivision preserves its plane.
+-        # As the turn opens, keep the braid at the free lip. Measure
+-        # along each returning warp instead of counting stretched cells.
+-        thread = {}
+-        root = TUCKS[-1][2]
+-        gauge = chest()[1]/10
++        gauge = chest()[1]/8
++        reach = {}
+@@ -2531,2 +2498,4 @@
+-            t = max(0.,min(1.,(j-root)/6))
+-            blend = t*t*(3-2*t)
++            # Turn the blue underside out into the light at the far
++            # end. The braid emerges gradually over the raised knee.
++            t = min(1.,max(0.,(j-knee*.6)/(knee*.8)))
++            width = gauge*t*t*(3-2*t)
+@@ -2538,3 +2507 @@
+-                thread[p] = (1-blend)*(i-course(j))+blend*1.5*(1-2*length/gauge)
+-        lip = {point:welt(i,j) for i,row in enumerate(self.grid)
+-               for j,point in enumerate(row)}
++                reach[p] = length-width
+@@ -2542,17 +2509,5 @@
+-        for k,(tri,fill,name) in enumerate(faces):
+-            i,j = divmod(k//2,cols)
+-            if i>=7 and j<bridge+5:
+-                light,dark = divide_dye([(p,lip[p]) for p in tri],0.)
+-                for ring,dye in ((light,fill),(dark,BORDER_BLUE)):
+-                    for n in range(1,len(ring)-1):
+-                        out.append(((ring[0][0],ring[n][0],ring[n+1][0]),dye,name))
+-            elif woven(k):
+-                out.append((tri,BORDER_BLUE,name))
+-            elif i<7 or bridge<=j<low:
+-                out.append((tri,fill,name))
+-            else:
+-                above,rest = divide_dye([(p,thread[p]) for p in tri],-1.5)
+-                stripe,below = divide_dye(rest,1.5)
+-                for ring,dye in ((above,fill),(stripe,BORDER_BLUE),(below,fill)):
+-                    for n in range(1,len(ring)-1):
+-                        out.append(((ring[0][0],ring[n][0],ring[n+1][0]),dye,name))
++        for tri,fill,name in self.material_faces():
++            border,plain = divide_dye([(p,reach[p]) for p in tri],0.)
++            for ring,dye in ((border,BORDER_BLUE),(plain,fill)):
++                for i in range(1,len(ring)-1):
++                    out.append(((ring[0][0],ring[i][0],ring[i+1][0]),dye,name))

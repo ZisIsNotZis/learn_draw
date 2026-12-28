@@ -1,0 +1,18 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -557 +557 @@
+-            step = (bridge-lower[1])/2.45
++            step = (bridge-lower[1])/2.57
+@@ -561,2 +561,2 @@
+-                reach = width*(.22+.58*k)
+-                return [(x,y),(x+reach,y-.32*step)]
++                reach = width*(.16+.68*k)
++                return [(x,y),(x+reach,y-(.25+.11*k)*step)]
+@@ -569 +569 @@
+-            heel = (hip[0]-1.38*width,pleat(2)[1][1])
++            heel = (hip[0]-1.49*width,pleat(2)[1][1])
+@@ -600,2 +600,2 @@
+-    width = WIDTH*.09
+-    peak = (.66*WIDTH,HEIGHT-.7*width)
++    width = WIDTH*.105
++    peak = (.66*WIDTH,HEIGHT-.61*width)
