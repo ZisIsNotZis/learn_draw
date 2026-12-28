@@ -456,15 +456,15 @@ drawing iterations are not repaired.
 
 ## Current state
 
-28 December · R1c open. [Closing the hand](evidence/2026-12-28-canthus/README.md)
-ties Return at 4.5/5/4.5/3/4/4 after tracing hands. Split preference.
-Keep Return as control. The new nape, eye light, folded grip and
-released fan are reproducible. Even the teacher alone evoked an
-attentive gaze and uncertain seat. Separate differences from shared
-ambiguities. Stop lid-angle comparisons. Study shared contour versus
-interior ink on apposed fingers, keeping pen separation for the open
-fan. Resolve the face and the apparent cape in the context of the
-whole gesture. Keep both spontaneous and cuff-traced judgements.
+28 December · R1c open. [Apposition](evidence/2026-12-28-appose/README.md)
+restores continuous skin, but neither spontaneous read recovered the
+grip. End isolated hand studies. Retain the closed and free variants
+and the tested, unrendered sleeve crossing for transfer. Return remains
+the visual control. The [last formal comparison](evidence/2026-12-28-canthus/README.md)
+still fails features. Address the context of the turn, contact and
+expression in one composition. Distinguish the wave from a garment
+at its shared boundary with the flying lock. Preserve the teacher's
+light interval between the front panels and the lower lap seam.
 
 ## Historical studies in chronological order
 

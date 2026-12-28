@@ -1,0 +1,70 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -3201 +3201,3 @@
+-    roll = math.radians(29+28*grip)
++    if not 0 <= grip <= 1:
++        raise ValueError("grip outside hand range")
++    roll = math.radians(29+33*grip)
+@@ -3244,9 +3245,0 @@
+-                # Approach the selvedge from its free side. First flex
+-                # away in depth, then curl the distal bones behind it.
+-                # Shorter digits make a tighter arc over the same fold.
+-                bend = max(0.,(hook[1]-(a[1]+b[1])/2+dy)/r)
+-                approach = pivot[0]+r*(.09+.11*(i-1))
+-                curl = approach-r*.50*bend**1.35
+-                width *= 1-.32*grip*min(1.,bend)
+-                dx += grip*(curl-dx)
+-                dz -= grip*.026*t
+@@ -3256,0 +3250,17 @@
++            # Adduction brings the proximal sides into contact. Each
++            # joint follows the loaded index until the distal bones
++            # turn independently. Neighbours share actual 3D rails.
++            u = j/12
++            distal = max(0.,2*u-1)
++            travel = .64*u+.48*(length-1.22)*distal**2
++            def closed(k):
++                bank = knuckles[k]
++                return (hook[0]+(bank[0]-knuckles[0][0])*(1-.26*u)
++                        -r*.46*travel**1.5,
++                        hook[1]+(bank[1]-knuckles[0][1])*(1-.26*u)-r*travel,
++                        hook[2]+bank[2]-knuckles[0][2]-.036*travel)
++            centre = tuple((x+y)/2 for x,y in zip(closed(i),closed(i+1)))
++            pad = math.sqrt(1-.99*distal**4)
++            section = tuple(tuple(a+(b+(c-b)*(1-pad)-a)*grip
++                                  for a,b,c in zip(point,closed(i+k),centre))
++                            for k,point in enumerate(section))
+@@ -3260 +3270 @@
+-        intent = "index hooked behind the skirt" if i==0 else "free finger lifting off the fold"
++        intent = "index hooked behind the skirt" if i==0 else "finger opening from the loaded fold"
+@@ -3386,0 +3397,5 @@
++            # A common seam carries no double outline. Restore both
++            # banks gradually as projected air opens between them.
++            number = int(owner.rsplit("-",1)[1])
++            right = key.endswith("-side-1")
++            peer = parts.get(f"A-finger-{number+(1 if right else -1)}")
+@@ -3389,0 +3405,3 @@
++                if peer:
++                    facing = peer.grid[i][0 if right else -1]
++                    half = min(half,.23*math.dist(p[:2],facing[:2]))
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/assemble_full.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/assemble_full.py
+@@ -140,0 +141,4 @@
++    # Paint the hand as one continuous skin after depth resolution.
++    # Retain each semantic region in defs for ownership and line support.
++    skin = {}
++    hand = {"A-hand","A-thumb",*(f"A-finger-{i}" for i in range(1,5))}
+@@ -145,0 +150,5 @@
++        pigment = paints.get(name,color)
++        bank = _flip(path)
++        if name in hand:
++            skin.setdefault(pigment,[]).append(bank)
++            out.append('<defs>')
+@@ -147 +156,7 @@
+-                   f'd="{_flip(path)}" fill="{paints.get(name,color)}" fill-rule="nonzero"/>')
++                   f'd="{bank}" fill="{pigment}" fill-rule="nonzero"/>')
++        if name in hand:
++            out.append('</defs>')
++    for i,(pigment,banks) in enumerate(skin.items()):
++        out.append('<!-- Shared hand skin: cancel touching banks, retain open clefts. -->')
++        out.append(f'<path id="skin-hand-{i}" d="{outline(" ".join(banks))}" '
++                   f'fill="{pigment}" fill-rule="nonzero"/>')

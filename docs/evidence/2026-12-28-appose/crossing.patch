@@ -1,0 +1,8 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -1620 +1620,4 @@
+-    gx,gy,_ = tuple(p+(q-p)/16 for p,q in zip(outer,inner))
++    # The lock drifts across the arm shadow before wind lifts it clear.
++    # The open response releases it toward the outer end of the binding.
++    guide = (4-3*L.get("welcome",0.))/16
++    gx,gy,_ = tuple(p+(q-p)*guide for p,q in zip(outer,inner))
