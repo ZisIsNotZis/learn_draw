@@ -456,15 +456,15 @@ drawing iterations are not repaired.
 
 ## Current state
 
-28 December · R1c open. [Opening](evidence/2026-12-28-opening/README.md)
-separates the nape curl from the falling hair and lifts the trailing
-brim to reveal the swell in 27 poses. Structural only. Removing hair
-from [Whole](evidence/2026-12-28-whole/README.md) barely changes either
-eye opening, though it restores lash area. Keep Return as working
-control and Fan for earlier comparisons. Carry Opening into the next
-composition. Address the shape and direction of the paired eyes
-independently of hair, the taper at the lap and the mid-frame sweep
-before formal review. No evidence yet of improved perceived proportion.
+28 December · R1c open. [Closing the hand](evidence/2026-12-28-canthus/README.md)
+ties Return at 4.5/5/4.5/3/4/4 after tracing hands. Split preference.
+Keep Return as control. The new nape, eye light, folded grip and
+released fan are reproducible. Even the teacher alone evoked an
+attentive gaze and uncertain seat. Separate differences from shared
+ambiguities. Stop lid-angle comparisons. Study shared contour versus
+interior ink on apposed fingers, keeping pen separation for the open
+fan. Resolve the face and the apparent cape in the context of the
+whole gesture. Keep both spontaneous and cuff-traced judgements.
 
 ## Historical studies in chronological order
 
