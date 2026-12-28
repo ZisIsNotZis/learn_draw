@@ -1,0 +1,194 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -45 +45 @@
+-HAIR_INK = "#233c60"
++HAIR_INK = "#152e4c"
+@@ -63 +63 @@
+-BOW_DARK = "#a8405f"
++BOW_DARK = "#52233d"  # wine edge over both the rose face and blue reverse
+@@ -72,2 +72,2 @@
+-CONTOUR_INK = "#2f3d47"
+-FOLD_INK = "#5b6a72"
++CONTOUR_INK = "#192f3c"
++FOLD_INK = "#384e58"
+@@ -82,0 +83,3 @@
++    "arm_bank": ("#28223a", 1.17),
++    "crease": ("#263847", 1.04),
++    "lash_tip": (EYE_DARK, 1.08),
+@@ -464 +467,3 @@
+-    torso = lean(REST,.25+excursion/(right[0]-left[0]))
++    # A guarded shoulder rolls over the lap. Keep the grip and seat fixed.
++    pitch = math.radians(2*weight)
++    torso = lean(dict(REST,turn=REST["turn"]+2*weight),.25+(excursion-span*math.sin(pitch))/(right[0]-left[0]))
+@@ -477 +482 @@
+-    angle = -math.atan2(.75*excursion,math.hypot(a,b))
++    angle = -pitch-math.atan2(.75*excursion,math.hypot(a,b))
+@@ -495,3 +500,3 @@
+-                head_turn=32.-3*welcome, nod=12.-6*welcome,
+-                eye_roll=-2.+6*welcome, lid_closure=.56-.36*welcome,
+-                gaze_drop=.36-.24*welcome)
++                head_turn=35.-6*welcome, nod=16.-10*welcome,
++                eye_roll=-5.+9*welcome, lid_closure=.66-.46*welcome,
++                gaze_drop=.42-.30*welcome)
+@@ -591 +596 @@
+-                ((.865,.73),(.985,.84),(.92,.97),(.70,1.06)),.040*WIDTH,4,
++                ((.86,.73),(.97,.82),(.916,.94),(.82,1.06)),.035*WIDTH,4,
+@@ -752 +757 @@
+-    shade = (arc(root,reach(root,.16,.10),reach(bend,-.09,-.59),bend)
++    far_turn = (arc(root,reach(root,.16,.10),reach(bend,-.09,-.59),bend)
+@@ -754 +759,2 @@
+-             +(tail,)
++             +(tail,))
++    shade = (far_turn
+@@ -757,0 +764,38 @@
++    # Two slivers of the pale eddy rise behind the knees. The first
++    # runs toward the crest, the second follows the deeper trough.
++    for name,centre,run,lift in (("far",far,.53,.96),("near",knee,.72,1.22)):
++        root = (centre[0]-.28*span,centre[1]+.1*rise)
++        point = reach(root,run,-lift)
++        base = reach(root,.26,.46)
++        tail = (arc(root,reach(root,.13,-.57),reach(point,-.18,.14),point)
++                +arc(point,reach(point,-.18,.46),reach(base,.03,-.18),base))
++        layers.append(layer("A-field-eddy-"+name,tail,"#e9e3df"))
++
++    def pen(name,edge):
++        # A fine turning bank. Carry line weight normal to the shared
++        # boundary, letting the colour show through at the ends.
++        sides = ([],[])
++        for i,(x,y) in enumerate(edge):
++            a,b = edge[max(0,i-1)],edge[min(len(edge)-1,i+1)]
++            length = math.dist(a,b)
++            half = .14+.36*math.sin(math.pi*i/(len(edge)-1))
++            for sign,side in zip((-1,1),sides):
++                k = sign*half/length
++                side.append((x-(b[1]-a[1])*k,y+(b[0]-a[0])*k))
++        layers.append(layer(name,tuple(sides[0]+sides[1][::-1]),"#173f47"))
++
++    # The far bank carries a thin line from the incoming turn into the knee.
++    pen("A-field-return-edge",far_turn)
++
++    # A second green tongue bends under the load, behind the hand.
++    # Its root follows the back of the seat, with a full curl beyond
++    # the frame. The light crossing it belongs to the camera.
++    back = pelvis_back()
++    root = (hip[0]-.25*rise,back[1]-.15*rise)
++    exit = (toe[0],hip[1]+1.58*rise)
++    current = fam._bezier(root,reach(root,.32,.78),
++                          reach(exit,-.23,-.17),exit,48)
++    layers.append(layer("A-field-undertow",current+
++                        ((exit[0],bottom),(root[0],bottom)),"#79c39f"))
++    pen("A-field-undertow-edge",current)
++
+@@ -765 +809,3 @@
+-    end = (toe[0],hip[1]+1.68*rise)
++    # The blue lip turns down behind the seat and recedes under the train.
++    shoulder = (back[0],hip[1]-.82*rise)
++    end = (hip[0]-.15*span,bottom)
+@@ -771 +817,2 @@
+-    bank = (arc(start,reach(start,.42,-.39),reach(throat,-.45,0),throat)
++    shelf_edge = arc(start,reach(start,.42,-.39),reach(throat,-.45,0),throat)
++    bank = (shelf_edge
+@@ -773,2 +820,3 @@
+-            +arc(peak,reach(peak,.34,0),reach(end,-.92,-1.87),end)
+-            +(end,(end[0],bottom))
++            +arc(peak,reach(peak,.12,0),reach(shoulder,0,-.53),shoulder)
++            +arc(shoulder,reach(shoulder,0,.94),reach(end,.18,-1.8),end)
++            +(end,)
+@@ -778,0 +827 @@
++    pen("A-field-bank-edge",shelf_edge+(throat,))
+@@ -974 +1023 @@
+-                 for down,forward in ((.35,.98),(.39,1.),(.41,1.03)))
++                 for down,forward in ((.345,.98),(.39,1.02),(.414,1.04),(.445,1.018)))
+@@ -1064,0 +1114,3 @@
++            # Cup the lower lid under the iris on the near cheek.
++            if outward>0:
++                shift -= rx*.25*arch*t
+@@ -1169,0 +1222,12 @@
++        # The lash breaks into two fine tips on its outer turn. Start
++        # on the lash ridge, varying the flick with the lifted lid.
++        for index,sweep in ((-6,.15),(-3,.105)):
++            base = ridge[index]
++            end = Point(base.u+outward*rx*sweep,base.v+ry*sweep*.56)
++            lines.append((f"A-lash-flick-{side}{index}","A-lash-"+side,
++                          "lash_tip",flat_mark((base,end),.38),EYE_DARK))
++        # Catch the lower corner with a short line that releases
++        # before the white meets the cheek under the pupil.
++        bank = opening[1:12] if outward>0 else opening[35:24:-1]
++        lines.append(("A-lower-rim-"+side,"A-lower-lid-"+side,
++                      "lash_tip",flat_mark(bank,.377),EYE_DARK))
+@@ -1193 +1257 @@
+-        layer("brow", "softly lifted eyebrow", .335, brow, HAIR_INK)
++        layer("brow", "softly lifted eyebrow", .335, brow, "#233c60")
+@@ -1560 +1624 @@
+-            marks.append((name+"-"+edge,name,"hair_edge",tuple(r[col] for r in grid),HAIR_INK))
++            marks.append((name+"-"+edge,name,"hair_edge",tuple(r[col] for r in grid),"#425678"))
+@@ -1927 +1991,2 @@
+-        mid = .5-math.sin(chest()[2])*(.19+.25*u)
++        # Collar holds the top closer to centre than the freely turning waist.
++        mid = .5-math.sin(chest()[2])*(.16+.28*u)
+@@ -1962 +2027 @@
+-    # Short compression folds at the two sides of the opening. They splay
++    # Short pinches at the two sides of the opening. They splay
+@@ -1965,6 +2029,0 @@
+-        def pleat(t):
+-            u = 1-(.31+.045*sign)*t
+-            v = opening+sign*(.095+.075*t+.032*math.sin(math.pi*2*t))
+-            return on_shirt(u,v)
+-        lines.append(("A-blouse-tuck-"+side,cloth.name,"contact",
+-                      tuple(pleat(i/40) for i in range(41)),FOLD_INK))
+@@ -2037,0 +2097,6 @@
++        # The outside leaf takes up the compression over the hidden
++        # shirt. A tuck descends from the lower bank and fans outward.
++        rail = 1 if side=="near" else len(cols)-2
++        foot = len(cols)-2 if side=="near" else 1
++        lines.append((flap.name+"-release",flap.name,"crease",
++                      pull_course(flap,(8,rail),(14,foot)),FOLD_INK))
+@@ -2827 +2892,2 @@
+-                cuts.add((k-x)/(y-x))
++                # A warp, weft and diagonal can hit the same knot.
++                cuts.add(round((k-x)/(y-x),12))
+@@ -2851,3 +2917,3 @@
+-    valley_ink = tint("#000000", .52)
+-    return_ink = tint(PALE_BLUE, .24)
+-    tension_ink = tint("#000000", .32)
++    valley_ink = tint("#000000", .82)
++    return_ink = tint(PALE_BLUE, .46)
++    tension_ink = tint("#000000", .73)
+@@ -2985,2 +3051,3 @@
+-            marks.append((name+"-side"+str(col),name,"contact",
+-                          tuple(r[col] for r in grid),FOLD_INK))
++            marks.append((name+"-side"+str(col),name,
++                          "contact" if name.startswith("A-finger-") else "arm_bank",
++                          tuple(r[col] for r in grid),LINE_POLICY["arm_bank"][0]))
+@@ -3091 +3158 @@
+-                  (palm[1][0],knuckles[0]),FOLD_INK))
++                  (palm[1][0],knuckles[0]),LINE_POLICY["arm_bank"][0]))
+@@ -3115 +3182 @@
+-                angle = fall+math.radians(-8+8*(i-1))
++                angle = fall+math.radians(-15+8*(i-1))
+@@ -3269,0 +3337,25 @@
++    # A crease is loaded at its root and released over the form.
++    # Measure distance along the entire mark before any occlusion.
++    for key,owner,kind,path,_ in marks:
++        if not key.startswith(("A-lash-flick-","A-lower-rim-","A-bow-gather-",
++                               "A-skirt-valley-","A-skirt-ridge","A-blouse-fall-","A-nose")):
++            continue
++        if key.startswith("A-blouse-fall-") and not key.endswith("-release"):
++            continue
++        lengths = [0.]
++        for a,b in zip(path,path[1:]):
++            lengths.append(lengths[-1]+math.dist(a[:2],b[:2]))
++        offsets = []
++        for i,run in enumerate(lengths):
++            a,b = path[max(i-1,0)],path[min(i+1,len(path)-1)]
++            t = run/lengths[-1]
++            load = 1.4*(1-t*t)
++            if key.startswith("A-bow-gather-"):
++                load = 1.6*t**.55
++            elif key=="A-nose":
++                load = .17+1.18*math.sin(math.pi*t)**.7
++            elif key.startswith("A-skirt-"):
++                load = .4+.92*math.sin(math.pi*t)**.55
++            half = LINE_POLICY[kind][1]*load/(2*math.dist(a[:2],b[:2]))
++            offsets.append(((a[1]-b[1])*half,(b[0]-a[0])*half))
++        pressure[key] = tuple(offsets)

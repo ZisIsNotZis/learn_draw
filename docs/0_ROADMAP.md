@@ -456,16 +456,15 @@ drawing iterations are not repaired.
 
 ## Current state
 
-28 December · R1c open. [Carpus](evidence/2026-12-28-carpus/README.md)
-ties Return at 4/4.5/5/2.5/4/1.5. Keep Fan as visual control and
-Return as a reproducible construction. Neither darker pen nor a
-distributed wrist turn resolved the detached read. Save Carpus for
-grip variants. Stop local paired plates. Recompose the whole gesture
-around the teacher's down-left attention, shoulder-to-lap action,
-tapering hand against the train and breathing room around the wave,
-turning locks and foreground light. Audit visible boundaries against
-the teacher before rendering. Full finger exposure belongs to the
-grip exercise. Keep the portrait hand gate and depth computation.
+28 December · R1c open. [Whole](evidence/2026-12-28-whole/README.md)
+lost to Return with both readers. One native read recovered a resting
+hand and slight lean but saw sadness. The combined pose, pen and current
+did not resolve proportion, paired eyes, tapered overlap or mid-frame
+depth. Keep Fan as control and Return as working construction. Audit
+the face opening and negative spaces cut by the locks before replacing
+the hair construction. Protect both pupils and cheek turns. Separate
+this framing from gaze. Reconcile the sweep and lap layers in the whole
+portrait before further formal comparison.
 
 ## Historical studies in chronological order
 
