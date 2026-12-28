@@ -1,0 +1,77 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -2098,0 +2099,6 @@
++        # Return the compression fold on the exposed leaf as it
++        # opens away from the placket, before the hanging hem.
++        rail = 1 if side=="near" else len(cols)-2
++        foot = len(cols)-2 if side=="near" else 1
++        lines.append((flap.name+"-release",flap.name,"fold_edge",
++                      pull_course(flap,(8,rail),(14,foot)),CONTOUR_INK))
+@@ -2687,0 +2694,12 @@
++    # The heel pins the first weft. The index bunches the next
++    # four toward it. Let the slack out below the grip and across
++    # the neighbouring warps before the cloth reaches the hem.
++    # Carry the pull up the fall, rather than stretching the palm
++    # to reach an unloaded, evenly spaced hanging thread.
++    station = drop*TRAIN_BEND-1
++    if 0 < station < 12:
++        pull = min(station/4,(12-station)/8)
++        easing = pull*pull*(3-2*pull)*max(0.,1-(TRAIN_COLS-j)/5)**2
++        length = chest()[1]/6
++        x -= .54*length*easing
++        y += .80*length*easing
+@@ -2893 +2911 @@
+-                cuts.add((k-x)/(y-x))
++                cuts.add(round((k-x)/(y-x),12))
+@@ -2917,3 +2935,3 @@
+-    valley_ink = tint("#000000", .52)
+-    return_ink = tint(PALE_BLUE, .24)
+-    tension_ink = tint("#000000", .32)
++    valley_ink = tint("#000000", .78)
++    return_ink = tint(PALE_BLUE, .38)
++    tension_ink = tint("#000000", .68)
+@@ -2934 +2952,4 @@
+-    crease("grip",(root,bank),(min(root+release,len(train)-1),bank-release/5),None)
++    crease("grip",(root,bank),(min(root+release,len(train)-1),bank-release/3),(root+release,bank-release/2))
++    # A second pull radiates back over the raised knee. The thumb
++    # lies over its root. Register both strokes on the actual cloth.
++    crease("brace",(root,bank),(bend,bank-release),None)
+@@ -3047 +3068,3 @@
+-        tone = "#d9dfcd"
++        # A warm half-tone carries the cuff shadow through both
++        # elbow turns. The thumb turns into reflected skirt light.
++        tone = "#f0dbcb" if name!="A-thumb" else "#dbb4b6"
+@@ -3049,0 +3073,2 @@
++        # The outer arm is a silhouette. Keep the finger webs fine.
++        contour = "free_edge" if name in ("A-arm","A-far-arm","A-hand") else "contact"
+@@ -3051,2 +3076,2 @@
+-            marks.append((name+"-side"+str(col),name,"contact",
+-                          tuple(r[col] for r in grid),FOLD_INK))
++            marks.append((name+"-side"+str(col),name,contour,
++                          tuple(r[col] for r in grid),CONTOUR_INK))
+@@ -3136 +3161 @@
+-    ky = HEIGHT-hook[1]-.32*1.63*r+.38*.86*r/math.hypot(1,.38)
++    ky = HEIGHT-hook[1]-.32*1.63*r+.38*.94*r/math.hypot(1,.38)
+@@ -3139 +3164 @@
+-    span = .86*r
++    span = .94*r
+@@ -3165 +3190 @@
+-    for i, length in enumerate((1.63,1.87,1.66,1.22)):
++    for i, length in enumerate((1.63,2.15,1.91,1.41)):
+@@ -3331,0 +3357,16 @@
++        pressure[key] = tuple(offsets)
++    # The pulls radiate from the pinch and die out over the seat.
++    # Taper by projected length to keep the load at the actual joint.
++    for key,owner,weight,points,_ in marks:
++        if not (key.endswith("-release") or key in (
++                "A-skirt-valley-grip","A-skirt-valley-brace","A-skirt-lip-grip")):
++            continue
++        distances = [0.]
++        for a,b in zip(points,points[1:]):
++            distances.append(distances[-1]+math.dist(a[:2],b[:2]))
++        offsets = []
++        for i,length in enumerate(distances):
++            a,b = points[max(0,i-1)],points[min(len(points)-1,i+1)]
++            half = (.54 if weight=="fold_edge" else .79)*(1-.88*length/distances[-1])
++            scale = half/math.dist(a[:2],b[:2])
++            offsets.append(((a[1]-b[1])*scale,(b[0]-a[0])*scale))
