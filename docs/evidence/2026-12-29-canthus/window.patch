@@ -1,0 +1,36 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -1120,3 +1120,5 @@
+             # Open the other side into the temple below the brow.
+-            tilt = .18*u-.105 if outward<0 else .32*arc**2
++            # The near corner rides on the zygomatic arch, only
++            # turning down after the broad temporal white.
++            tilt = .18*u-.105 if outward<0 else .14*arc**2
+             inset = -.48*tilt*max(0.,-u) if outward<0 else 0.
+@@ -1249,6 +1251,9 @@
+             if outward > 0:
+-                drop += .21*u*arc
++                # Carry the lash out over the white before the hook.
++                drop += (.21-.23*reserve)*u*arc
+             else:
+                 # The far corner narrows under the retreating temple.
+-                drop -= .15*u*arc
++                # Pull the far fan up toward its temple, keeping
++                # the short nasal return against the nose.
++                drop -= .15*u*arc+.135*reserve*arc*(1-t)
+             lid.append(aperture(u, v+drop))
+@@ -1257,2 +1262,6 @@
+                      else .08 + .23*math.sin(math.pi*.79*t))
++            # Ease pressure at the vault and reload at the
++            # outer corner as the bristles turn down.
++            if outward>0:
++                width *= 1+reserve*(.27*t**4-.18*arc**2)
+             ridge.append(aperture(u*(1+width*.42), v+drop-width))
+@@ -1786,3 +1795,6 @@
+         # Keep both the root and release tangent unchanged.
+-        x += .12*radius*math.sin(math.pi*min(1.,t/.53))**2
++        # Open a window at the outer canthus. The lock rejoins
++        # its old course as the first curl clears the eye.
++        phase = min(1.,t/release_at)
++        x += .19*radius*math.sin(math.pi*phase)**2
+         advance = math.sin(math.pi*release/2)
