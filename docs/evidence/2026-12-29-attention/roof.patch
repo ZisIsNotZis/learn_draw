@@ -1,0 +1,8 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -1265 +1265,4 @@
+-            fold.append(step(root,0,-ry*(.16+.36*math.sin(math.pi*t))))
++            # Keep the skin return above the sclera while the lash
++            # travels. Undo the cubic lift along the local vertical.
++            roof = step(root,0,ry*(3*u*(1-u)*lift-.24-.42*math.sin(math.pi*t)))
++            fold.append(roof)
