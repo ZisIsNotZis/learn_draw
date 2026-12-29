@@ -1,0 +1,40 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -1089,0 +1090,6 @@
++def lateral_turn():
++    # Release the outer arch progressively as the face comes front.
++    sweep = min(1.,max(0.,(LAYOUT["head_turn"]-29.)/20))
++    return LAYOUT.get("temple_turn",1.)*(1-LAYOUT["welcome"])*sweep
++
++
+@@ -1143,0 +1150 @@
++        turn = lateral_turn()
+@@ -1153 +1160,11 @@
+-            return eye(u+extension+.32*arc+(1-welcome)*inset,v+.09*arc+(1-welcome)*tilt)
++            # The near eye follows the arch over the cheek, with
++            # more temporal than nasal travel. The far corner rises
++            # as it disappears around the other side of the nose.
++            x = u+extension+.32*arc+(1-welcome)*inset
++            y = v+.09*arc+(1-welcome)*tilt
++            if outward>0:
++                x += turn*(.10+.20*min(1.,arc))
++                y += turn*(.13-.24*arc)
++            else:
++                y -= .18*turn*max(0.,-u)**2
++            return eye(x,y)
+@@ -1200 +1217 @@
+-            return aperture(u*(1.16 if outward>0 else 1.), v*(1.37 if v>0 else 1.18))
++            return aperture(u*(1.16-.085*turn*max(u,0.) if outward>0 else 1.), v*(1.37 if v>0 else 1.18))
+@@ -1216 +1233,6 @@
+-            return tuple(Point(p.u+look[0],p.v+look[1]) for p in ring)
++            # Couple both irises to one gaze signal. The receding
++            # globe has less projected travel at the temple.
++            glance = LAYOUT.get("sidelong",1.)*(1-welcome)
++            travel = rx*glance*(.22 if outward>0 else .035)
++            return tuple(step(Point(p.u+look[0],p.v+look[1]),-travel,0.)
++                         for p in ring)
+@@ -1818 +1840,3 @@
+-        x += .12*radius*math.sin(math.pi*min(1.,t/.53))**2
++        # Release the near temple as the lateral canthus rolls out.
++        turn = lateral_turn()
++        x += (.12+.19*turn)*radius*math.sin(math.pi*min(1.,t/(.53+.12*turn)))**2
