@@ -1,0 +1,35 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -255,14 +255,25 @@
+     radius = LAYOUT["head_radius"]
+-    # The free bank first follows the binding, then rounds
+-    # over the ear and falls toward the outside of the sleeve.
++    # Under the binding the comb splits into a long blade
++    # over the puff and a shorter blade following the ear.
+     pressed = tuple(rim(i) for i in range(middle,middle+5))
+     leave = pressed[-1]
++    # The longer blade follows the falling mass first, then
++    # bends inward where the hair above the sleeve turns out.
++    short = lerp2(cheek,end,.84)
+     outer = pressed[:-1]+tuple(fam._bezier(leave,
+-                        (leave[0]+radius*.44,leave[1]+radius*.72),
+-                        (end[0]+radius*.99,end[1]-radius*.54),end,24))
+-    inner = fam._bezier(end, (end[0]-.46*radius,end[1]-.36*radius),
+-                        (cheek[0],cheek[1]), tips[-1], 18)
++                        (leave[0]+radius*.33,leave[1]+radius*.89),
++                        (end[0]+radius*.41,end[1]-radius*.94),end,24))
++    inner = fam._bezier(short, (short[0]-.58*radius,short[1]-.67*radius),
++                        (cheek[0]+.12*radius,cheek[1]), tips[-1], 18)
++    # The hair divides above the ear. Two curved banks meet at
++    # the cleft and separate toward their free ends.
++    cleft = lerp2(inner[10],outer[12],.32)
++    def edge(point, lean):
++        h = point[1]-cleft[1]
++        return fam._bezier(cleft,(cleft[0]+lean*radius,cleft[1]+.42*h),
++                           (point[0]-.23*radius,point[1]-.24*h),point,16)
++    split_banks = edge(end,.06)[-2::-1]+edge(short,-.04)[1:]
+     # The temple fall begins at the brim, beneath the last brow lock.
+     # Its root spans the chord between the hat and the brow tip.
+-    temple = list(outer)+list(inner[1:])
++    temple = list(outer)+list(split_banks)+list(inner[1:])
+     # The last lock follows the outer arc halfway to the shoulder,
