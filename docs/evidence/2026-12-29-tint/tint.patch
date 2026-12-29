@@ -1,0 +1,44 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -681,4 +681,12 @@
+          ((0,SKIN_SHADE),(.5,SKIN_SHADE),(.5,SKIN),(1,SKIN))),
+-        # Hold the sky and the swell flat. Warmth only reaches the
+-        # ends of the locks where they swing into reflected light.
++        # Air warms down to the water. The sunlit bank rises on the
++        # windward side, while the trough stays cool beneath the hair.
++        ("air", "sky warming towards the bank",
++         ("A-local-composition-field",), (0,0),(0,HEIGHT),
++         ((0,"#c3d8dc"),(1,"#efe5e5"))),
++        ("shallows", "sunlight from the far knee disperses into mint",
++         ("A-field-swell",), WIND_LOW, LAYOUT["lap_supports"][0],
++         ((0,"#70c9c2"),(.48,"#85cebb"),(1,"#afd7ae"))),
++        # The long lock picks up the same wash at the windward turn.
++        # Keep the collar, sleeves and all skin in hard cel planes.
+         ("near-strand", "purple return beyond the cuff",
+@@ -689,3 +697,3 @@
+          (0,WIND_TIP[1]), (WIND_LOW[0],WIND_TIP[1]),
+-         ((0,"#b884a1"),(.31,"#b884a1"),(.31,HAIR_LIT),(1,HAIR_LIT))))
++         ((0,"#b884a1"),(.13,"#b884a1"),(.49,HAIR_LIT),(1,HAIR_LIT))))
+ 
+@@ -1996,5 +2004,9 @@
+         spread = abs(side)
+-        reach = r*(1.45-.3*math.sin(yaw) if side<0 else 1.45)
++        reach = r*(1.45-.3*math.sin(yaw)-.095 if side<0 else 1.45)
+         x = root[0]+side*reach*(1-.12*(2*u-1)**4)
++        # The far leaf tucks behind the elbow, lower at its
++        # rolled top, still seated against the hip below.
+         height = r*(.26+1.08*spread**.8)
++        if side<0:
++            height -= r*.12*spread**2
+         # The near gathering rises under the rib cage.
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/ribbon.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/ribbon.py
+@@ -106,3 +106,7 @@
+         y -= .23*PINCH*pull
+-        dy *= 1-.25*pull
++        # Push the crest into the breeze, keeping the collar
++        # fixed. Open the blue reverse on the descent.
++        x -= 1.58*PINCH*pull
++        y += .52*PINCH*u**3
++        dy *= 1-.12*pull
+     # The falling tail flattens into a shelf under the knot. Its

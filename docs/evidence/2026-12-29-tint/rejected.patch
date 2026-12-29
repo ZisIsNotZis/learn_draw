@@ -1,0 +1,12 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/ribbon.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/ribbon.py
+@@ -121,3 +121,3 @@
+                  (lip[0]+.84*PINCH,lip[1]-.50*PINCH,lip[2]*.84,*lip[3:]),
+-                 (-1.48*REACH,DROP-1.68*PINCH,-.21,.055,0.),
++                 (-1.39*REACH,DROP-1.04*PINCH,-.21,.055,0.),
+                  # The inner fork hangs longer below the lifted turn.
+@@ -130,3 +130,3 @@
+         release = min(1.,max(0.,(u-.42)/.42))
+-        x -= 1.12*PINCH*release**2*(3-2*release)
++        x -= .41*PINCH*release**2*(3-2*release)
+     # The long tail rolls over at its crest.
