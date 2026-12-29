@@ -25,7 +25,8 @@
 - [Take-in 181](docs/evidence/2026-12-29-takein/README.md) 远角减松，光源不动，x280、300 底布连续，粉蓝交界有尖角。两人坐姿平手。单看 180 或原画都读出偏左和圆眼，互看后神态排序相反。
 - [Oblique 182](docs/evidence/2026-12-29-oblique/README.md) 从 181 合并眼轴与鬓卷。双评 4.5 / 5 / 4 / 3 / 4 / 4，均首指警醒，拒绝 D2、E6、F6。未晋级。静态宽高对照中两人均未选最小眼，两人各选最后一张为最沉静，方向相反。停止眼部参数试错。
 - [Pleat 183](docs/evidence/2026-12-29-pleat/README.md) 让衣片向外卷，门襟 y640 由 7 拓至 14 像素，保持腰带与掌裙接触。逆序两人均选新稿，保留。勿把前片读成手。
-- 当前工作稿 [Brow 184](docs/evidence/2026-12-29-brow/README.md)。远眉改按额头投影，原尺寸双评及 F 复评 4 / 5 / 4 / 3 / 4 / 3，未晋级。D2 神态及 F6 中段持续未过。原画和稿件天空都有微渐变，瞳点不同意整脸向右移数十像素的说法。停止局部五官搜索。下一步比较整图线条的组织方式，特别是头发、上睫与衣料上哪些轮廓连得过满，哪些内部的细线在原尺寸丢失；以可读的动作和神态评估整幅线稿，勿照评分反馈堆线。
+- 工作底本 [Brow 184](docs/evidence/2026-12-29-brow/README.md)。远眉改按额头投影，原尺寸双评及 F 复评 4 / 5 / 4 / 3 / 4 / 3，未晋级。D2 神态及 F6 中段持续未过。原画和稿件天空都有微渐变，瞳点不同意整脸向右移数十像素的说法。停止局部五官搜索。
+- [Pen 185](docs/evidence/2026-12-29-pen/README.md) 保持 94 个色面，加入凸帽冠投影轮廓，重组衣发线宽。双评 5 / 5 / 5 / 2.5 / 4 / 4，均首指神态，F6 本轮通过，勿推断是线宽的功劳。D2 是眼睛大小与对位，神态另有修饰位。B 指出双眼下方有淡圈。先核证同肤色分片露底，保持眼部结构和遮挡。
 
 ## 画法与验证
 
@@ -43,6 +44,6 @@
 
 ## 恢复索引
 
-- 先读上方最新研究 README.md 和复建脚本。当前源码由脚本按顺序将补丁施加到隔离副本，不能只读 .scratch/35-r1-articulated-study/evidence/A-full-figure-v2 底本。当前稿直接运行 bash docs/evidence/2026-12-29-brow/rebuild.sh .tmp/未使用的目录名。一次无参考构建，产出 brow.svg 和 report.json，校验 SHA256。输出根可作后续 plate。先复用已有对应哈希和报告。临时目录不可作唯一证据。隔离渲染用 plate 的 build_full.py 或文件脚本，勿从工作树根用 python - 导入，根 scripts 会遮蔽隔离版遮挡算法。
+- 先读上方最新研究 README.md 和复建脚本。当前源码由脚本按顺序将补丁施加到隔离副本，不能只读 .scratch/35-r1-articulated-study/evidence/A-full-figure-v2 底本。184 底本直接运行 bash docs/evidence/2026-12-29-brow/rebuild.sh .tmp/未使用的目录名。一次无参考构建，产出 brow.svg 和 report.json，校验 SHA256。输出根可作后续 plate。先复用已有对应哈希和报告。临时目录不可作唯一证据。隔离渲染用 plate 的 build_full.py 或文件脚本，勿从工作树根用 python - 导入，根 scripts 会遮蔽隔离版遮挡算法。
 - docs/ 下 0_ROADMAP.md 管阶段承诺和关卡，1_PROBLEM.md 背景，2_GOAL.md 评分，3_REQUIREMENT.md 规则 P1–P41，4_USECASE.md 评审，5_PRODUCT.md 画法词汇与取舍，6_ARCHITECTURE.md 支撑面与深度，7_INTERFACE.md 编译与渲染契约，8_DETAIL.md 算法，9_IMPLEMENTATION.md 环境、命令与发布。0_STAGING.md 仅临时待归位事实。
 - docs/evidence/ 存可复建研究。git log 查版本。.scratch/、inbox/、mail/、teaching/ 是记录。旧完成声明、历史计划与死链不代表现状。

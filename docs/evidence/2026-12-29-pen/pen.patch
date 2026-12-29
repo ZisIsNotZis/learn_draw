@@ -1,0 +1,37 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/assemble_full.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/assemble_full.py
+@@ -172,0 +173,15 @@
++        # A fine cool nib separates pale surfaces. Preserve coloured
++        # stitching, skin accents, broad sewn bands and loaded strokes.
++        if line_class == "hat_edge":
++            color = "#081d2b"
++            width = 1.18 if name.endswith("lower-rim") else .94
++        elif line_class == "hair_edge":
++            color, width = "#101d3d", .89
++        elif line_class in ("free_edge","silhouette","closure","contact","fold_edge"):
++            if color == figure.CONTOUR_INK:
++                color = "#102433"
++            elif color == figure.FOLD_INK:
++                color = "#233844"
++            elif color.lower() == "#642840":
++                color = "#430f2a"
++            width *= .78 if line_class in ("silhouette","closure","free_edge") else .92
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/hat.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/hat.py
+@@ -71,0 +72,16 @@
++    # The convex felt dome turns away along the projected hull. Retain
++    # the original stations and their depth, including where the brim hides it.
++    stations = sorted(set(p for row in cap for p in row))
++    def chain(order):
++        bank = []
++        for q in order:
++            while len(bank)>1:
++                a,b = bank[-2:]
++                if (b[0]-a[0])*(q[1]-a[1]) > (b[1]-a[1])*(q[0]-a[0]):
++                    break
++                bank.pop()
++            bank.append(q)
++        return bank
++    horizon = chain(stations)[:-1]+chain(reversed(stations))
++    marks.append(("A-hat-dome", "A-hat-crown", "hat_edge", tuple(horizon), ink))
++
