@@ -19,28 +19,13 @@
 - 复建链见下。Return → Thread → Pitch → Chord 建立可动肩臂、分层眼、翻裙与迎风发。Pitch 六轴 4.5 / 5 / 5 / 2 / 4 / 3，49° 上身比 32° 易读。Chord 眼带独立转向恢复眼距，整图仍偏正。Plane 同图单脸与上身判断相反，勿因局部印象平移整头。Breeze 同底稿十二组十组逐项相同，勿按相邻稿分数波动选路线。
 - Chord → Lap → Fanout → Roll 14 的卷边通过三截面九髋位。Weight 收布损失掌裙重叠，Drape 改膝宽和反光整图平手。原画手部承重也有歧义。原姿势光带未遮双臂。停止调裙宽、织带和光带。
 - Roll → Tint 上飘带、腰翼、水面、发尾柔光。撤回遮远臂的下飘带。Tint 4.5 / 5 / 2.5 / 3 / 4 / 2.5。Edge 恢复右下紫发尾。Reserve、Vault 改睑弧和视线，低垂可读但眼小睑重。对照及反例按英文名小写查 docs/evidence/2026-12-{28,29}-*/README.md。
-- 此前整图 [Canthus](docs/evidence/2026-12-29-canthus/README.md) 157 分开两侧睑缘，鬓发让出眼角。双评与 C 复核 4.5 / 4.5 / 3 / 2 / 4 / 2，未晋级。两人仍觉眼大、鼻弱。停局部眼形试错，保留 Edge 对照。原画最大薄荷色连通块止于 x717，右边另有水面。
-- [Fork](docs/evidence/2026-12-29-fork/README.md) 从 Edge 复建至 clear.svg。后发迎风张开，水岸接入发隙。15 空间无穿插却压住臂缘，Clear 撤回前发偏移，九种髋位恢复完整可见段，保留作工作对照。勿把 Breeze 必须截断臂缘的旧断言用于连续臂缘。未晋级。
-- [Comb](docs/evidence/2026-12-29-comb/README.md) 分开鬓发仍露同色后发，两人整图平手，保留 Clear。
-- [Relief](docs/evidence/2026-12-29-relief/README.md) 317 路径固定，跨发束和衣料的渐变让鬓发抢焦，两人都选 Clear。[Union](docs/evidence/2026-12-29-union/README.md) 同色并去刘海折返内线，两人仍判平手，眼大小判断相反。停止调内缝、渐变、睑弧。
-- 工作对照 [Bearing 162](docs/evidence/2026-12-29-bearing/README.md) 从 Fork Clear 经 study.sh 复建。头颈、肩点、袖口与发束联动，九姿势通过，前臂间距增至 16.14。双评及轮廓复核 4 / 5 / 4.5 / 2.5 / 4 / 4，未晋级。保留作工作对照。两人均觉眼大偏正、中段简化，鼻口意见相反。帽缘、下巴位置接近，勿按头大印象整头缩放。
-- [Parallax 163](docs/evidence/2026-12-29-parallax/README.md) 4 / 5 / 3.5 / 2.5 / 4 / 4，未晋级。抬远眶、移近眼白、缩鼻唇间隔，远瞳高度近原画，两人认可鼻口，三人仍觉偏正。近眼白重心外移主要损失鼻侧留白。停止按色块中心、局部闭合和相邻评分试错。
-- [Facet](docs/evidence/2026-12-29-facet/README.md) 统一转角、[Hinge](docs/evidence/2026-12-29-hinge/README.md) 下颌与鬓卷、[Crescent](docs/evidence/2026-12-29-crescent/README.md) 远眼、[Canopy](docs/evidence/2026-12-29-canopy/README.md) 两侧帽下留白，四组八人均未读出稳定的整图侧转收益。无标签时原画常被读得更警醒。Canopy 固定 63 个非发部件，左右帽底间隙恢复，仍被指侧发圆。保留 Bearing，停止头部局部试验。
-- [Sailor 168](docs/evidence/2026-12-29-sailor/README.md) 从 Bearing 重建领口、结、双袖和胸片。远袖上下段比例改善，掌裙重叠不变。双评 4 / 5 / 5 / 2 / 4 / 3.5。未晋级。两人均拒绝眼睛比例、鼻口、中段细节，掌裙承重难读。保留 Bearing 作对照，Sailor 可复用衣袖。
-- [Ink 169](docs/evidence/2026-12-29-ink/README.md) 从 Sailor 复建。鼻唇收缩、远眶抬升、眼球纵向压缩、睫线向眉加厚。两人认可鼻口，仍觉圆睁。核证后 4 / 5 / 4.5 / 3 / 4 / 4。未晋级。保留 Ink 作工作对照。
-- [Tide 170](docs/evidence/2026-12-29-tide/README.md) 双评 4.5 / 5 / 4.5 / 3 / 4.5 / 3.5，未晋级。降低双睑、反光后仍读成圆睁，近眼上睫变直，虹膜下方露白增多。原画瞳上下都有亮块，Ink 暖亮重心不能定位唯一反光。Glint 已试过反光变式，停止调亮点。
-- [Limbus 171](docs/evidence/2026-12-29-limbus/README.md) 从 Ink 延展下半虹膜，随头倾旋转，区分远近，补足下睑包覆。修正 22/30 角度漏色，消除 Tide 下方露白，双评仍觉圆睁。4.5 / 5 / 4.5 / 3 / 4 / 3.5，未晋级。保留 Ink，停止局部眼部试验。
-- [Sash 172](docs/evidence/2026-12-29-sash/README.md) 从 Ink 收束腰带上缘、调整两叶和膝上褶。九姿势通过，x680 重现原画两道暗线间的 33 行浅带。两人初读仍混淆，均拒绝 E6、D2。第三人复核 F，整图 4.5 / 5 / 5 / 3 / 4 / 4，未晋级。留作衣裙结构对照，停止调整下摆坐标，勿加胸前手。
-- [Orbit 173](docs/evidence/2026-12-29-orbit/README.md) 从 Sash 用鼻梁至脸缘定眼眶，带动颌颈鬓卷。下颌改善，眶心各移动不足 2 像素，回正时眼距反缩。双评 4 / 5 / 5 / 3 / 4 / 3.5，均首指偏正圆睁。保留 Sash，停固定比例投影。
-- [Arc 174](docs/evidence/2026-12-29-canthus-arc/README.md) 从 Sash 复建，眼角作支点，上下睑各用三次曲线，睫根与开合分开。30 角度、九姿态遮挡通过。双评 4.5 / 5 / 5 / 3 / 4 / 4，均首指警醒直视。未晋级。当前工作对照 Arc，复建用 Sash 输出和 Chord plate。别再按评审建议重复拆睑，构造变了，实际眼缘只移几像素。
-- [Attention 175](docs/evidence/2026-12-29-attention/README.md) 基于 Arc 修复收睑时皮肤回折边进入眼白。82 为新对照，31 下转约 6 像素，67 收睑，45 同时。两位逆序盲读均选原画 59，均未按下转分组，只有一人稳定读出收睑，且偏困。与 Vault 一致，停纵向搜索。诊断未晋级。
-- [Sidelong 176](docs/evidence/2026-12-29-sidelong/README.md) 从 82 交叉比较眼角与鬓发转向、虹膜横移。五图两人都分不清四份程序稿，另两人单看一对稍偏好 54。整图两人仍首指偏正圆睁，4.5 / 5 / 4.5 / 2.5 / 4 / 4。保留 Attention 82。停局部移瞳、改眼角和压睑。
-- [Aspect 177](docs/evidence/2026-12-29-aspect/README.md) 从 82 联动颌颈、眼带、肩头、发扇与鬓卷。可见发缘改变，仍偏正圆睁。两评加 F 复核 4 / 4.5 / 5 / 3 / 4 / 3，未晋级。停改头框。保留 82。
-- [Crosswind 178](docs/evidence/2026-12-29-crosswind/README.md) 远腕在裙后，现有证据不支持胸前加手。转窄带尾、腰下加垂让浅色臂末行从 719 到 742，逆序两人偏好相反。粉色上臂宽度与浅色前臂连续性分验，勿最大化露出。保留 82。现衣片接缝用 Crosswind/seams.py。
-- [Glaze 179](docs/evidence/2026-12-29-glaze/README.md) 以最高睫根为轴共同投影眼睑、眼白和虹膜，渐变笔压。色带下延仍显警醒。双评 4.5 / 5 / 5 / 2.5 / 4 / 3，均拒绝 D2、E6、F5、F6，未晋级。保留 82。停止逐个修改局部。
+- 后续复建链 Edge → Fork Clear → Bearing → Sailor → Ink → Sash → Arc → Attention 82。Fork 让后发张开，九髋位保持臂缘连续。Bearing 带动头颈肩袖。Sailor 重建水手领与袖口。Ink 收短鼻唇。Sash 使 x680 衣片与裙缝间重现 33 行浅带。Arc 分开睫根与眼睑开合，Attention 修复皮肤回折边。各阶段 README 与脚本按英文名小写查 docs/evidence/2026-12-29-*/，Arc 目录 canthus-arc。
+- 反例。Comb 分鬓仍露同色后发，Relief 跨束渐变抢焦。Plane 单脸和上身读感相反。Parallax、Orbit、Hinge、Canopy、Aspect 换颌颈投影与鬓发轮廓，整图仍偏正。Tide 降双睑增下露白，Limbus 延展色层有漏色风险，Glaze 加墨未改警醒。Attention、Sidelong 的交叉盲读未稳定辨认瞳移，收睑有时显困。勿凭相邻分数、反光色心或口述移头。Crosswind 浅色臂段延长不等于上臂应更宽，远腕在裙后。接缝用 Crosswind/seams.py，Tuck 的旧列号不适用。
 - [Confluence 180](docs/evidence/2026-12-29-confluence/README.md) 从 82 合并 Aspect 与 Crosswind，18° 低头，发梢、双膝水纹、反光联动。水纹过宽已收窄。双评 5 / 4.5 / 5 / 3 / 4 / 3，均首指圆睁偏正，未晋级。左下粉片被浅蓝裙里截断，x280 y811–854 确认为 A-underskirt。
 - [Take-in 181](docs/evidence/2026-12-29-takein/README.md) 远角减松，光源不动，x280、300 底布连续，粉蓝交界有尖角。两人坐姿平手。单看 180 或原画都读出偏左和圆眼，互看后神态排序相反。
-- [Oblique 182](docs/evidence/2026-12-29-oblique/README.md) 从 181 合并眼轴与鬓卷。双评 4.5 / 5 / 4 / 3 / 4 / 4，均首指警醒，拒绝 D2、E6、F6。未晋级。静态宽高对照中两人均未选最小眼，两人各选最后一张为最沉静，方向相反。停止眼部参数试错。当前对照 182。先解决 x610–730 y590–755 的前片、门襟、腰带及上裙褶的层次与线条缺失，按实际可见归属核证，勿把门襟画成手。D2 仍需实质新路线。
+- [Oblique 182](docs/evidence/2026-12-29-oblique/README.md) 从 181 合并眼轴与鬓卷。双评 4.5 / 5 / 4 / 3 / 4 / 4，均首指警醒，拒绝 D2、E6、F6。未晋级。静态宽高对照中两人均未选最小眼，两人各选最后一张为最沉静，方向相反。停止眼部参数试错。
+- [Pleat 183](docs/evidence/2026-12-29-pleat/README.md) 让衣片向外卷，门襟 y640 由 7 拓至 14 像素，保持腰带与掌裙接触。逆序两人均选新稿，保留。勿把前片读成手。
+- 当前工作稿 [Brow 184](docs/evidence/2026-12-29-brow/README.md)。远眉改按额头投影，原尺寸双评及 F 复评 4 / 5 / 4 / 3 / 4 / 3，未晋级。D2 神态及 F6 中段持续未过。原画和稿件天空都有微渐变，瞳点不同意整脸向右移数十像素的说法。停止局部五官搜索。下一步比较整图线条的组织方式，特别是头发、上睫与衣料上哪些轮廓连得过满，哪些内部的细线在原尺寸丢失；以可读的动作和神态评估整幅线稿，勿照评分反馈堆线。
 
 ## 画法与验证
 
@@ -58,6 +43,6 @@
 
 ## 恢复索引
 
-- 先读上方最新研究 README.md 和复建脚本。当前源码由脚本按顺序将补丁施加到隔离副本，不能只读 .scratch/35-r1-articulated-study/evidence/A-full-figure-v2 底本。复建用 bash docs/evidence/2026-12-28-chord/replay.sh .tmp/未使用的目录名。先复用已有对应哈希和报告。临时目录不可作唯一证据。隔离渲染用 plate 的 build_full.py 或文件脚本，勿从工作树根用 python - 导入，根 scripts 会遮蔽隔离版遮挡算法。
+- 先读上方最新研究 README.md 和复建脚本。当前源码由脚本按顺序将补丁施加到隔离副本，不能只读 .scratch/35-r1-articulated-study/evidence/A-full-figure-v2 底本。当前稿直接运行 bash docs/evidence/2026-12-29-brow/rebuild.sh .tmp/未使用的目录名。一次无参考构建，产出 brow.svg 和 report.json，校验 SHA256。输出根可作后续 plate。先复用已有对应哈希和报告。临时目录不可作唯一证据。隔离渲染用 plate 的 build_full.py 或文件脚本，勿从工作树根用 python - 导入，根 scripts 会遮蔽隔离版遮挡算法。
 - docs/ 下 0_ROADMAP.md 管阶段承诺和关卡，1_PROBLEM.md 背景，2_GOAL.md 评分，3_REQUIREMENT.md 规则 P1–P41，4_USECASE.md 评审，5_PRODUCT.md 画法词汇与取舍，6_ARCHITECTURE.md 支撑面与深度，7_INTERFACE.md 编译与渲染契约，8_DETAIL.md 算法，9_IMPLEMENTATION.md 环境、命令与发布。0_STAGING.md 仅临时待归位事实。
 - docs/evidence/ 存可复建研究。git log 查版本。.scratch/、inbox/、mail/、teaching/ 是记录。旧完成声明、历史计划与死链不代表现状。

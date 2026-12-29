@@ -1,0 +1,21 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -1345,0 +1346,18 @@
++        if outward<0:
++            # The far brow wraps onto the vault as the head turns.
++            # Draw the inner end down toward the bridge, retaining
++            # the shared arch above the globe as the sitter returns.
++            _,temple,peak,other = head_ring()
++            start = lerp2(temple,peak,.57)
++            brow_base = lerp2(temple,other,.27)
++            def arch(i,bank):
++                u = i/20
++                foot = lerp2(start,brow_base,u)
++                x = foot[0]+.045*r*(1-u)
++                y = foot[1]-r*(.45*u+.048*math.sin(math.pi*u))
++                y += bank*r*.009*math.sin(math.pi*u)
++                return (x,y)
++            curve = tuple(arch(i,-1) for i in range(20,-1,-1))+tuple(
++                    arch(i,1) for i in range(1,20))
++            brow = tuple(full(*lerp2((p.u,HEIGHT-p.v),target,temple_sweep()))
++                         for p,target in zip(brow,curve))
