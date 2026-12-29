@@ -1,0 +1,14 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -710,3 +710,5 @@
+     top = (low[0]+span*.82,low[1]-rise*1.32)
+-    toe = (WIDTH+span*.12,hip[1])
++    # The water reaches the outer fall before the two locks
++    # converge. Carry the shoulder into the cleft, then descend.
++    toe = (WIDTH+span*.12,hip[1]-.42*rise)
+     bottom = HEIGHT+span*.22
+@@ -730,3 +732,3 @@
+              +arc(low,reach(low,.35,0),reach(top,-.35,0),top)
+-             +arc(top,reach(top,.41,0),reach(toe,-.52,-1.88),toe)
++             +arc(top,reach(top,.41,0),reach(toe,-.405,-1.88),toe)
+              +(toe,(toe[0],bottom),(cove[0],bottom))
