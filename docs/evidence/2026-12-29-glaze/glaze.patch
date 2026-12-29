@@ -1,0 +1,37 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -1097,0 +1098 @@
++        first_mark = len(lines)
+@@ -1302,0 +1304,15 @@
++        # Under a nod the exposed cup descends from the lash apex.
++        # Project the WHOLE socket, ink included, in a common basis:
++        # affine incidence keeps a tangent return tangent to its iris.
++        pole = min(lid, key=lambda p: (HEIGHT-p.v)*c-p.u*s)
++        def project(p):
++            drop = ((pole.v-p.v)*c-(p.u-pole.u)*s)*(1-welcome)
++            run = (.145 if outward>0 else .055)*drop
++            return step(p,run,(.19 if outward>0 else .105)*drop)
++        for name,part in list(parts.items()):
++            if name.endswith("-"+side):
++                parts[name] = dataclasses.replace(part,outline=tuple(map(project,part.outline)))
++        for i in range(first_mark,len(lines)):
++            key,owner,weight,path,ink = lines[i]
++            lines[i] = key,owner,weight,tuple((q.u,q.v,z) for x,y,z in path
++                                               for q in (project(Point(x,y)),)),ink
+@@ -3528,0 +3545,16 @@
++    # The reflected lower bank dissolves the dark rim. Hold the
++    # thickest stroke where the iris meets the roots of the lashes.
++    for key,owner,weight,points,_ in lash_marks:
++        if not key.startswith("A-limbus-"):
++            continue
++        ring = points[:-1]
++        low,high = min(p[1] for p in ring),max(p[1] for p in ring)
++        offsets = []
++        for i,p in enumerate(ring):
++            a,b = ring[i-1],ring[(i+1)%len(ring)]
++            rise = (p[1]-low)/(high-low)
++            load = min(1.,rise*1.6)
++            half = .26+(.052 if key.endswith("right") else .038)*(high-low)*load**2*(3-2*load)
++            scale = half/math.dist(a[:2],b[:2])
++            offsets.append(((a[1]-b[1])*scale,(b[0]-a[0])*scale))
++        pressure[key] = tuple(offsets+offsets[:1])
