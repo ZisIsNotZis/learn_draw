@@ -1,0 +1,106 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -1157,0 +1158,20 @@
++        # The two canthi seat both lids. Handles are relative to
++        # their own corner, with reach measured along the rolled chord.
++        left = aperture(-math.cos(math.pi*b),-math.sin(math.pi*b))
++        right = aperture(math.cos(math.pi*a),-math.sin(math.pi*a))
++        c,s = math.cos(roll),math.sin(roll)
++        chord = (right.u-left.u)*c-(right.v-left.v)*s
++        def step(p,run,down):
++            return Point(p.u+c*run-s*down,p.v-s*run-c*down)
++        def margin(t,handles):
++            (x,y),(u,v) = handles
++            p = step(left,x*chord,y*ry)
++            q = step(right,-u*chord,v*ry)
++            h = 1-t
++            return Point(*(h**3*l+3*t*h*h*m+3*t*t*h*n+t**3*r
++                           for l,m,n,r in zip((left.u,left.v),(p.u,p.v),
++                                              (q.u,q.v),(right.u,right.v))))
++        # The cheek supports the temporal end. The far lid runs
++        # steeply along the temple before turning into the nasal corner.
++        lower = (((.13,1.31),(.24,1.41)) if outward>0 else
++                 ((.12,1.65),(.30,1.44)))
+@@ -1159,29 +1179,5 @@
+-            angle = math.pi*i/36
+-            if i>36:
+-                t = (i-36)/36
+-                theta = math.pi*(1+b+t*(1-a-b))
+-                return aperture(math.cos(theta),math.sin(theta))
+-            u = math.cos(angle)
+-            start,end = math.pi*a, math.pi*b
+-            # Bring the lower lid to the corners while leaving the centre low.
+-            t = (1-u)/2
+-            x = (1-t)*math.cos(start)-t*math.cos(end)
+-            baseline = -(1-t)*math.sin(start)-t*math.sin(end)
+-            # The cheek cups the globe. Hold the lower arc wide beside
+-            # the iris instead of pinching the exposed white to a point.
+-            arch = math.sin(angle)**2
+-            # Retain the corner tangent where the cheek folds back.
+-            v = baseline+(1-baseline)*arch*(1+.78*arch*(1-arch))
+-            # Carry the lower rim across the projected chord. The eye's
+-            # cheek shear would otherwise drag the arc toward the nose.
+-            right = aperture(math.cos(start),-math.sin(start))
+-            left = aperture(-math.cos(end),-math.sin(end))
+-            at = aperture(x,v)
+-            c,s = math.cos(roll),math.sin(roll)
+-            shift = ((1-t)*right.u+t*left.u-at.u)*c-((1-t)*right.v+t*left.v-at.v)*s
+-            # Carry the lower white down the left bank of both irises.
+-            # The far temple yields on the receding eye, the nasal
+-            # corner opens on the near one. Leave the canthi fixed.
+-            cup = (.29 if outward<0 else .23)*rx
+-            shift -= cup*arch*t
+-            return Point(at.u+shift*c,at.v-shift*s)
++            if i<=36:
++                return margin(1-i/36,lower)
++            # The sclera continues under the moving upper lid.
++            theta = math.pi*(1+b+(i-36)/36*(1-a-b))
++            return aperture(math.cos(theta),math.sin(theta))
+@@ -1254,2 +1250,5 @@
+-        # Arc parameter runs from inside to outside on both eyes. Upper ink
+-        # broadens over the iris and turns down with the outer corner.
++        # The upper edge moves independently of the cheek. Seat
++        # the high point nasally on the near eye and out at the far temple.
++        lift = .43-LAYOUT["lid_closure"]
++        upper = (((.16,-.49-lift),(.24,-.74-lift)) if outward>0 else
++                 ((.26,-.28-lift),(.18,-.61-lift)))
+@@ -1259,29 +1258,10 @@
+-            a = math.pi*(.08+.84*t)
+-            # Turn the opening along the globe. Lift the nasal corner
+-            # and let the temple end reach the lateral equator.
+-            if outward > 0:
+-                a += .08*math.pi
+-            u, v = -outward*math.cos(a), -math.sin(a)
+-            # Open from the central vault, preserving both canthi.
+-            # The temporal half turns down with the near cheek. Keep
+-            # this term independent of gaze and of the central lift.
+-            arc = math.sin(math.pi*t)
+-            # Preserve the arched centre. Under lowered attention the
+-            # near outer third droops while the nasal end stays alert.
+-            drop = LAYOUT["lid_closure"]*arc**1.45
+-            drop += (1-welcome)*(.085 if outward>0 else .035)*arc*(2*t-1)
+-            if outward > 0:
+-                drop += .21*u*arc
+-            else:
+-                # The far corner narrows under the retreating temple.
+-                drop -= .15*u*arc
+-            lid.append(aperture(u, v+drop))
+-            fold.append(aperture(u, v-.12))
+-            width = (.06 + .25*math.sin(math.pi*.76*t)**1.5 if outward > 0
+-                     else .08 + .23*math.sin(math.pi*.79*t))
+-            # Carry the dark ridge toward the brow without closing the aperture.
+-            width *= 1+.31*(1-welcome)
+-            ridge.append(aperture(u*(1+width*.42), v+drop-width))
+-            crease.append(aperture(u*.86, v-.49+.20*drop))
+-        # Turn the last tuft under the thick outer edge.
+-        tip = aperture(1.14 if outward>0 else -1.05, .22 if outward>0 else -.12)
++            u = t if outward>0 else 1-t
++            root = margin(u,upper)
++            lid.append(root)
++            # Ink swells over the lateral third, thinning at the tear duct.
++            weight = .05+.34*math.sin(math.pi*t*.69)**1.8
++            ridge.append(step(root,outward*rx*(.12 if outward>0 else .045)*t*t,-weight*ry))
++            # A skin return beds the lash above the exposed sclera.
++            fold.append(step(root,0,-ry*(.16+.36*math.sin(math.pi*t))))
++            crease.append(step(root,0,-ry*(.38+.12*math.sin(math.pi*t))))
++        tip = step(lid[-1],outward*(.18 if outward>0 else .06)*rx,.10*ry)
