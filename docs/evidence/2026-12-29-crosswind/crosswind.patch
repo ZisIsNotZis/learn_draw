@@ -1,0 +1,27 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -2364 +2364,3 @@
+-    t = 1-(1-t)**2
++    # The far hip drops steeply out of the belt before the
++    # cloth spans the knees. Keep both supported ends fixed.
++    t = 1-(1-t)**4
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/ribbon.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/ribbon.py
+@@ -105,0 +106,3 @@
++        # The loop dips as it clears the binding, then lifts at
++        # the reversal. Tension opens the outer blue bank.
++        y += .72*PINCH*math.sin(math.pi*min(1.,u/.62))**2
+@@ -109 +112 @@
+-        x -= 1.58*PINCH*pull
++        x -= 2.14*PINCH*pull
+@@ -111 +114 @@
+-        dy *= 1-.12*pull
++        dy *= 1+.17*pull
+@@ -131 +134,6 @@
+-        x -= 1.12*PINCH*release**2*(3-2*release)
++        # Foreshorten the width as the reverse turns alongside
++        # the elbow. Both banks stay on the same ruled surface.
++        roll = release**2*(3-2*release)
++        x -= .42*PINCH*roll
++        dx *= 1-.23*roll
++        dy *= 1-.23*roll
