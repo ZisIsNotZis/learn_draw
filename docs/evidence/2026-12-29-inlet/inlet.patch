@@ -1,0 +1,63 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -716,3 +716,3 @@
+     # the turning current instead of filling the entire corner.
+-    heel = (far[0]*.08,far[1]-.16*rise)
++    heel = (far[0]*.08,far[1]-.24*rise)
+     cove = (far[0]*.31,far[1]+rise*1.18)
+@@ -731,6 +731,6 @@
+     hook = (far[0]*1.16,low[1]+rise*.72)
+-    foot = (far[0]*.28,far[1]-.94*rise)
++    foot = (far[0]*.23,far[1]-1.38*rise)
+     drift = (knee[0],far[1]+rise*.63)
+     pool = (arc(lip,reach(lip,.27,-.78),reach(hook,-.26,.07),hook)
+-            +arc(hook,reach(hook,-.25,.25),reach(foot,-.2,-.48),foot)
++            +arc(hook,reach(hook,-.21,.24),reach(foot,.11,-.68),foot)
+             +arc(foot,reach(foot,.27,.99),reach(drift,-.48,-.81),drift)
+@@ -744,6 +744,6 @@
+     root = reach(lip,0,-1.03)
+-    bend = (foot[0],foot[1]-rise*.28)
++    bend = (foot[0],foot[1]+rise*.08)
+     tail = (far[0],far[1])
+-    far_turn = (arc(root,reach(root,.18,.28),reach(bend,-.08,-.78),bend)
+-             +arc(bend,reach(bend,.12,.78),reach(tail,-.18,-.32),tail)
++    far_turn = (arc(root,reach(root,.18,.28),reach(bend,-.09,-.65),bend)
++             +arc(bend,reach(bend,.11,.72),reach(tail,-.24,-.41),tail)
+              +(tail,))
+@@ -756,3 +756,3 @@
+     wisps = []
+-    for name,centre,run,lift in (("far",far,.66,1.17),("near",knee,.81,1.25)):
++    for name,centre,run,lift in (("far",far,.66,1.04),("near",knee,.41,1.18)):
+         root = (centre[0]-.28*span,centre[1]+.1*rise)
+@@ -781,3 +781,5 @@
+     pen("A-field-swell-edge",swell[:3*36+1])
+-    pen("A-field-eye-edge",pool[:2*36+1])
++    # Let both ink lines taper to the point of the eddy.
++    pen("A-field-eye-edge",pool[:37])
++    pen("A-field-eye-return",pool[36:73])
+     for name,stroke in wisps:
+@@ -803,3 +805,6 @@
+     # behind the lap. Keep its turn by the hip fixed.
+-    throat = (knee[0],far[1]+.30*rise)
++    # Sink behind the nearer knee, then stand up beneath the
++    # free ribbon. The far shelf and high back face opposite ways.
++    throat = (knee[0],knee[1]+.22*rise)
++    post = (knee[0]+.18*span,throat[1]-.62*rise)
+     peak = (hip[0],hip[1]-1.88*rise)
+@@ -813,5 +818,9 @@
+     deep = (knee[0],bottom)
+-    shelf_edge = arc(start,reach(start,.42,-.39),reach(throat,-.45,0),throat)
++    # Crest beside the far knee, then descend into the trough under the fold.
++    crest = (far[0]*.72,far[1]-.37*rise)
++    shelf_edge = (arc(start,reach(start,.12,0),reach(crest,-.13,0),crest)
++                  +arc(crest,reach(crest,.34,0),reach(throat,-.33,0),throat))
+     bank = (shelf_edge
+-            +arc(throat,reach(throat,.28,0),reach(peak,-.86,0),peak)
++            +arc(throat,reach(throat,.18,0),reach(post,0,.42),post)
++            +arc(post,reach(post,0,-.99),reach(peak,-.43,0),peak)
+             +arc(peak,reach(peak,.12,0),reach(shoulder,0,-.53),shoulder)
+@@ -823,3 +832,3 @@
+     layers.append(layer("A-field-bank",bank,"#4ca6ae"))
+-    pen("A-field-bank-edge",bank[:3*36+1])
++    pen("A-field-bank-edge",bank[:4*36+1])
+     # Highlight the rim of the raised current as it rolls under the hip.
