@@ -1,0 +1,24 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -1236,4 +1236,4 @@
+             fold.append(aperture(u, v-.12))
+-            width = (.06 + .25*math.sin(math.pi*.76*t)**1.5 if outward > 0
+-                     else .08 + .23*math.sin(math.pi*.79*t))
++            width = (.07 + .34*math.sin(math.pi*.76*t)**1.5 if outward > 0
++                     else .09 + .31*math.sin(math.pi*.79*t))
+             ridge.append(aperture(u*(1+width*.42), v+drop-width))
+@@ -1253,3 +1253,3 @@
+         # touch toward the cheek. Both grow from the real lower rim.
+-        for station, size in ((5,.11),(7,.065)):
++        for station, size in ((6,.16),(8,.105)):
+             i = station if outward>0 else 36-station
+@@ -1258,3 +1258,3 @@
+             lines.append((f"A-cheek-lash-{side}-{station}","A-lower-lid-"+side,
+-                          "fold_edge",flat_mark((root,end),.377), EYE_DARK))
++                          "free_edge",flat_mark((root,end),.377), EYE_DARK))
+         # The brow turns over the orbit. The arch tapers toward
+@@ -1264,3 +1264,3 @@
+             u = 1.72*(t-.5)
+-            weight = math.sin(math.pi*t)*(.054-.021*u)
++            weight = math.sin(math.pi*t)*(.074-.032*u)
+             # Lift the inside of the brow in reserve, then round

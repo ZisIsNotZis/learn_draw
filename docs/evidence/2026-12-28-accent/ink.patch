@@ -1,0 +1,20 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -3444,2 +3444,17 @@
+     pressure = {}
++    # The iris owns only the inward bank. Pool ink under the
++    # upper lashes and release it into the reflected lower light.
++    for key,owner,weight,points,_ in lash_marks:
++        if not key.startswith("A-limbus-"):
++            continue
++        ring = points[:-1]
++        low,high = min(p[1] for p in ring),max(p[1] for p in ring)
++        offsets = []
++        for i,p in enumerate(ring):
++            a,b = ring[i-1],ring[(i+1)%len(ring)]
++            rise = (p[1]-low)/(high-low)
++            half = .42+2.05*math.sin(math.pi*.58*rise)
++            scale = half/math.dist(a[:2],b[:2])
++            offsets.append(((a[1]-b[1])*scale,(b[0]-a[0])*scale))
++        pressure[key] = tuple(offsets+offsets[:1])
+     # Keep the top of the near puff in the same light as the yoke.
