@@ -1,0 +1,37 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -2051,0 +2052,3 @@
++    # Tension across the sternum takes the dip out of the upper edge.
++    # The seated pelvis still fixes the lower seam and skirt attachments.
++    y -= r*.10*(1-drop)*fullness**2
+@@ -2216 +2219 @@
+-    for side,start,end,sag in (("far",2,7,.24),("near",9,14,.62)):
++    for side,start,end,sag in (("far",2,7,.19),("near",9,15,.56)):
+@@ -2218,0 +2222,6 @@
++        def fullness(u):
++            # The facing draws the inner edge taut. The slack drops on
++            # the hip side of the near leaf, then turns up at the side.
++            if side=="near":
++                u -= .61*u*(1-u)
++            return math.sin(math.pi*u)
+@@ -2224 +2233 @@
+-            wave = math.sin(math.pi*w)
++            wave = fullness(w)
+@@ -2255 +2264 @@
+-            _,low = belt(.02+.96*station(1,col),.1+sag*math.sin(math.pi*u))
++            _,low = belt(.02+.96*station(1,col),.1+sag*fullness(u))
+@@ -2257 +2266,3 @@
+-            return x,y+hem*(low-high)*.5,z
++            # A short return shows the shaded waist under the outer corner.
++            turn = away**3 if side=="near" else 0.
++            return x,y+hem*((low-high)*.51+turn*(high-belt(.02+.96*station(1,col),0)[1])),z
+@@ -2272,0 +2284,4 @@
++        # Short counterfold from the waist-facing side of the lower roll.
++        if side=="near":
++            lines.append((flap.name+"-turn",flap.name,"fold_edge",
++                          pull_course(flap,(11,foot),(13,foot-2)),FOLD_INK))
+@@ -3192,0 +3208,4 @@
++    # A short pull leaves the band on the hip side of the facing.
++    # The valley bends into the bias crease above the loaded thigh.
++    falls.append(("A-skirt-waist-pull",front.name,"fold_edge",
++                  tuple(row[high[1]] for row in apron[:high[0]+1]),FOLD_INK))
