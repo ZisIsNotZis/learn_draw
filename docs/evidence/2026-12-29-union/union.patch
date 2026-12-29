@@ -1,0 +1,27 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -146 +146 @@
+-def fringe(anchors, teeth=5, depth=(232.0, 268.0), arc_samples=10):
++def fringe(anchors, teeth=5, depth=(232.0, 268.0), arc_samples=10, *, banks=False):
+@@ -279 +279,8 @@
+-    return tuple(tuple(full(x,y) for x,y in arc) for arc in (front,temple))
++    # The overlapping sheets share one continuous colour.
++    # Ink only free banks. The outer arc hands its tangent to the
++    # temple at the split, the inner arc returns to the fringe at release.
++    arcs = (front,temple)
++    if banks:
++        arcs += (front[:len(crest)+1],front[len(crest)+len(fold)-1:],
++                 temple[split:len(outer)+release])
++    return tuple(tuple(full(x,y) for x,y in arc) for arc in arcs)
+@@ -1025 +1032 @@
+-    edge, fall = fringe(anchors, teeth=L["bang_teeth"], depth=L["bang_depth"])
++    edge, fall, top, lower, hanging = fringe(anchors, banks=True, teeth=L["bang_teeth"], depth=L["bang_depth"])
+@@ -1027,2 +1034,3 @@
+-                  edge, rows=[("hair_edge", edge, "the fringe's edge")],
+-                  fill=HAIR_SHADE,
++                  edge, rows=[("hair_edge", top, "the crown below the brim"),
++                              ("hair_edge", lower, "the tips across the brow")],
++                  fill=HAIR_LIT,
+@@ -1031 +1039 @@
+-                   .390, fall, rows=[("hair_edge", fall, "the hanging temple banks")],
++                   .390, fall, rows=[("hair_edge", hanging, "the hanging temple banks")],

@@ -1,0 +1,61 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -663,0 +664,37 @@
++def relief(parts):
++    """Share light across locks. Preserve facing and reverse dyes on cloth."""
++    eye = orbit(1)
++    radius = LAYOUT["head_radius"]
++    def screen(p):
++        return p[0],HEIGHT-p[1]
++    chest = parts["A-bodice-upper"].grid
++    crown = screen(chest[0][8])
++    belt = screen(chest[-1][8])
++    # The brim cools the roots. The exposed turn reflects the sky
++    # before the long strands descend into the shadow by the sleeve.
++    yield ("canopy","one turn of light across the forelocks and temple",
++           tuple("A-hair-"+k for k in ("temple","bangs","brow-fan","brow-fine",
++                 "brow-sweep","lock-left","lock-right","ear-loop","curl-left",
++                 "fall-left","fall-right","fall-right-rim")),
++           (eye[0]+.24*radius,eye[1]-.85*radius),
++           (eye[0]-.18*radius,eye[1]+1.65*radius),
++           ((0,"#325e92"),(.29,HAIR_LIT),(.44,"#508db7"),(.60,HAIR_LIT),(1,"#31598a")))
++    # Reflected blue under the collar gives way to the light on the
++    # sternum. Only the cream face receives this wash, never the placket.
++    yield ("sternum","raised shirt between collar and gathered waist",
++           (("A-bodice-upper",CREAM),("A-right-sleeve",CREAM),("A-left-sleeve",CREAM)),
++           crown,belt,((0,"#bad0d1"),(.27,CREAM),(.49,"#edf1df"),(.82,"#c2d9d7"),(1,"#94bac9")))
++    for side in ("near","far"):
++        name = "A-blouse-fall-"+side
++        row = parts[name].grid[9]
++        if side=="far":
++            row = row[::-1]
++        yield ("roll-"+side,"light crossing the return of the gathered "+side+" panel",
++               ((name,CREAM),),screen(row[0]),screen(row[-1]),
++               ((0,"#aacbd1"),(.32,CREAM),(.59,"#eff1df"),(1,"#bdd7d6")))
++    # Keep the bright knee distinct from the shirt and the blue reverse.
++    yield ("lap","shadow under the waist opening out toward the knees",
++           (("A-skirt-front","#cbdfd3"),),belt,LAYOUT["lap_supports"][1],
++           ((0,"#94bbca"),(.38,"#bad6d5"),(.87,"#dfebd8"),(1,"#cbdfd3")))
++
++
+@@ -3544 +3581 @@
+-    return dict(parts=parts, sheet_marks=tuple(marks), pressure=pressure, field=tuple(field()), washes=washes(), lights=stream_lights(), meta=meta)
++    return dict(parts=parts, sheet_marks=tuple(marks), pressure=pressure, field=tuple(field()), washes=washes()+tuple(relief(parts)), lights=stream_lights(), meta=meta)
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/assemble_full.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/assemble_full.py
+@@ -147 +147 @@
+-                   f'd="{_flip(path)}" fill="{paints.get(name,color)}" fill-rule="nonzero"/>')
++                   f'd="{_flip(path)}" fill="{paints.get((name,color),paints.get(name,color))}" fill-rule="nonzero"/>')
+@@ -172,0 +173,12 @@
++        # Lost edges inside the blue mass. Keep the windward contour
++        # and both boundaries of openings onto the sky fully inked.
++        if line_class == "hair_edge" and name.endswith("-inner"):
++            color = "#37577d"
++            width *= .68
++        elif name.startswith("A-hair-temple-"):
++            color,width = "#365e85",.54
++        elif line_class == "fold_edge" and owner.startswith(("A-bodice","A-blouse")):
++            if name != "A-blouse-placket":
++                color = "#628391"
++        elif name.startswith("A-blouse-fall-") and name.endswith("-rim"):
++            color,width = "#496878",.8
