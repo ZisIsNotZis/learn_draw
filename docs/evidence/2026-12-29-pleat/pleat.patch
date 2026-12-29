@@ -1,0 +1,42 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -2161 +2161,5 @@
+-            if row==(3 if near else 4) and (away==0 or (away==1 and k%2==int(not near))):
++            # Light from the water catches the back of the roll
++            # above the crease and a second tip below the binding.
++            lip = row==(3 if near else 4) and (away<2 or (away==2 and k%2==int(not near)))
++            return_tip = row==7 and (away==0 or (away==1 and k%2==int(not near)))
++            if lip or return_tip:
+@@ -2294 +2298,3 @@
+-            slope = .28+.18*away
++            # The upper tuck leaves the binding nearly level. Let
++            # the far one slope down around the receding ribs.
++            slope = .28+(.048 if side=="near" else .13)*away
+@@ -2308 +2314,5 @@
+-                x += toward*width*load*(.14*bank-.06*math.sin(2*math.pi*t)**4)
++                # Keep the facing open. The surplus buckles outward
++                # at the free edge instead of closing over the braid.
++                pinch = math.sin(2*math.pi*t)**4
++                x += toward*width*(load*(.036*bank-.054*pinch)
++                                  +away**2*(.14*pinch-.045*bank))
+@@ -2327 +2337 @@
+-        lines.append((flap.name+"-gather",flap.name,"fold_edge",crease[:3],FOLD_INK))
++        lines.append((flap.name+"-gather",flap.name,"fold_edge",crease[:5 if side=="near" else 4],FOLD_INK))
+@@ -2336 +2346,6 @@
+-                      pull_course(flap,(8,rail),(14,foot)),FOLD_INK))
++                      pull_course(flap,(7,rail),(10,foot)),FOLD_INK))
++        # On the loose edge the tuck turns back towards the lining.
++        # Follow a warp across the bend rather than the projected chord.
++        outer = len(cols)-2 if side=="near" else 1
++        tuck = tuple(row[outer] for row in flap.grid[4:7])
++        lines.append((flap.name+"-tuck",flap.name,"fold_edge",tuck,FOLD_INK))
+@@ -3631 +3646 @@
+-        if not (key.endswith("-gather") or key.startswith("A-blouse-pinch-")):
++        if not (key.endswith(("-gather","-release","-turn","-tuck")) or key.startswith("A-blouse-pinch-")):
+@@ -3637 +3652,5 @@
+-            half = LINE_POLICY[weight][1]*(1-t*t)*.72/math.dist(a[:2],b[:2])
++            # Place the weight on the bank where the cloth turns.
++            # Uneven triangle crossings require distance along the pull.
++            if owner.startswith("A-blouse-fall-"):
++                t = math.dist(points[0][:2],p[:2])/math.dist(points[0][:2],points[-1][:2])
++            half = LINE_POLICY[weight][1]*(1-t*t)*.88/math.dist(a[:2],b[:2])
