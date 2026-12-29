@@ -1,0 +1,21 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -594,3 +594,5 @@
+     mint = band("A-mint-stream","the cooler return curling in from the other side",
+-                ((.865,.73),(.985,.84),(.92,.97),(.70,1.06)),.040*WIDTH,4,
++                # Keep the upper light clear of the hand. Turn the
++                # lower facet down before it sweeps across the train.
++                ((.88,.74),(.948,.84),(.97,1.01),(.76,1.06)),.046*WIDTH,4,
+                 ((0,"#53bab4"),(.65,"#53bab4"),(.65,"#68c893"),(1,"#68c893")))
+@@ -2635,3 +2637,10 @@
+     reach = min(1.,max(0.,1-abs(x-hip[0]+.25*span)/(.76*span)))
+-    x -= .105*span*u*u*(3-2*u)*reach**2*(3-2*reach)
++    # The loose side rests against the round of the thigh. Ease
++    # its pull towards the knee while the inner bank still hangs
++    # freely. Both leaves travel together through the low turn.
++    support = min(1.,max(0.,(x-near[0])/(.77*span)))
++    load = support**2*(3-2*support)
++    x -= (.105-.086*load)*span*u*u*(3-2*u)*reach**2*(3-2*reach)
++    sag = max(0.,(u-.58)/.42)
++    y -= .018*span*sag*sag*load
+     point = x,y,z
