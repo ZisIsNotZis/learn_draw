@@ -1,0 +1,36 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -988,0 +989,4 @@
++    # The exposed cheek advances around the ear axis as the sitter
++    # bows. Carry its orbit, fringe and cast shadow together.
++    if sign>0:
++        arc -= .72*math.sin(math.radians(LAYOUT["nod"]))*temple_sweep()
+@@ -1193 +1197 @@
+-                       v+.09*arc+(1-welcome)*tilt-.13*outer)
++                       v+.06*arc+(1-welcome)*tilt+.13*outer)
+@@ -1263,0 +1268,6 @@
++        # On the near side carry the temporal pigment around the
++        # opening globe. Hold the nasal edge against the tear duct.
++        wrap = sweep if outward>0 else 0.
++        def bank(u,v):
++            return eye(gx+breadth*u+.19*wrap*max(0.,u/.695)**2,
++                       gy+v+.12*wrap*max(0.,v)**2)
+@@ -1270,2 +1280,2 @@
+-            return eye(gx+.695*breadth*u+(focus-gx)*lift*.65,
+-                       gy+.805*v-.10*lift+.32*min(v,0.)
++            return bank(.695*u+(focus-gx)*lift*.65/breadth,
++                        .805*v-.10*lift+.32*min(v,0.)
+@@ -1276 +1286,2 @@
+-              gaze(oval(gx,gy+.26,.54*breadth,.46)), IRIS)
++              gaze(bank(.54*math.cos(i*math.tau/72),.26+.46*math.sin(i*math.tau/72))
++                   for i in range(72)), IRIS)
+@@ -1720,0 +1732,3 @@
++    # The tips lag behind the brow as the temple opens, splitting
++    # the dark lash bank without following the iris during a glance.
++    fall = .105*temple_sweep()
+@@ -1723 +1737 @@
+-              (-.56,-.45),(-.11,-.20))), .115*radius, LASH_Z+BROW_STEP, count=36)
++              (-.56,-.45),(-.11,-.20+fall))), .115*radius, LASH_Z+BROW_STEP, count=36)
+@@ -1727 +1741 @@
+-              (-.11,-.39),(.11,-.16))), .029*radius, LASH_Z+2*BROW_STEP, count=36)
++              (-.11,-.39),(.11,-.16+fall))), .029*radius, LASH_Z+2*BROW_STEP, count=36)
