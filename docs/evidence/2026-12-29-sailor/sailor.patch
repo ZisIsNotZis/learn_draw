@@ -1,0 +1,87 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -662,0 +663,19 @@
++def uniform_light(parts):
++    """Hard light across the lifted collar and the underside of the puff."""
++    leaf = parts["A-collar-left"]
++    stand = leaf.frame.support().local_to_world(leaf.outline[0])
++    pin = leaf.frame.support().local_to_world(leaf.outline[-1])
++    radius = chest()[1]
++    start = (stand[0],HEIGHT-stand[1])
++    end = (pin[0]-.44*radius,HEIGHT-pin[1])
++    yield ("collar-roll","sunlit fold over the far shoulder",("A-collar-left",),
++           start,end,((0,COLLAR_BLUE),(.29,COLLAR_BLUE),(.29,CREAM),(1,CREAM)))
++    cuff = parts["A-right-cuff"]
++    a,b = [cuff.frame.support().local_to_world(q) for q in cuff.outline[:2]]
++    outer = max((a,b),key=lambda p:p[0])
++    end = (outer[0],HEIGHT-outer[1])
++    start = (end[0]-.54*radius,end[1]-.33*radius)
++    yield ("puff-return","cool turn at the outer cuff",("A-right-sleeve",),
++           start,end,((0,CREAM),(.25,CREAM),(.25,PALE_BLUE),(1,PALE_BLUE)))
++
++
+@@ -844,0 +864,7 @@
++def throat_point(x):
++    """The hollow of the neck sits above the seam between collar points."""
++    left,right = (scale_about_xy(LAYOUT["collar_"+side]) for side in ("left","right"))
++    drop = math.dist(left[0],right[0])
++    return x+.09*drop,(left[-1][1]+right[-1][1])/2-.39*drop
++
++
+@@ -853 +879 @@
+-    throat = (x, sum(scale_about_xy((L[key][-1],))[0][1] for key in ("collar_left", "collar_right"))/2)
++    throat = throat_point(x)
+@@ -858 +884,2 @@
+-        tip = lerp2(shoulder, poly[2], .29)
++        # The far leaf rolls away around the foreshortened shoulder.
++        tip = lerp2(shoulder, poly[2], .11 if side=="left" else .34)
+@@ -1006 +1033 @@
+-    throat = (pin[0], (left[-1][1]+right[-1][1])/2)
++    throat = throat_point(pin[0])
+@@ -1922 +1949 @@
+-    shoulder = (centre[0]-r*(math.cos(yaw)+.55*math.sin(yaw)),
++    shoulder = (centre[0]-r*(math.cos(yaw)+.41*math.sin(yaw)),
+@@ -1967 +1994 @@
+-            cuff = lerp2(shoulder,elbow,.616)
++            cuff = lerp2(shoulder,elbow,.673)
+@@ -1971 +1998 @@
+-            binding = .59
++            binding = .61
+@@ -1980 +2007 @@
+-            spec.update(cuff_radius=.285*r,band_depth=.41*r,underarm_ease=.27*r,
++            spec.update(cuff_radius=.284*r,band_depth=.355*r,underarm_ease=.19*r,
+@@ -1982 +2009 @@
+-                        skew=-.24*r*math.sin(yaw))
++                        skew=-.29*r*math.sin(yaw))
+@@ -1991,2 +2018,3 @@
+-            spec.update(z=mid+.13*r/HEIGHT,grad=(dx*slope,dy*slope),shoulder_radius=.19*r,
+-                        fullness=.16*r,cuff_radius=.16*r,band_depth=.23*r)
++            spec.update(z=mid+.13*r/HEIGHT,grad=(dx*slope,dy*slope),shoulder_radius=.16*r,
++                        fullness=.12*r,cuff_radius=.16*r,band_depth=.23*r,
++                        underarm_ease=.18*r,skew=.045*r)
+@@ -2117,2 +2145,2 @@
+-        arch = fullness**2*span**4
+-        px -= (right[0]-left[0])*.22*math.sin(yaw)*arch
++        arch = fullness**2*span**3
++        px -= (right[0]-left[0])*.26*math.sin(yaw)*arch
+@@ -2128 +2156 @@
+-        mid = .5-math.sin(chest()[2])*(.19+.25*u)
++        mid = .5-math.sin(chest()[2])*(.22+.22*u)
+@@ -2179 +2207 @@
+-    for side,start,end,sag in (("far",3,7,.18),("near",9,14,.52)):
++    for side,start,end,sag in (("far",2,7,.24),("near",9,14,.62)):
+@@ -3554 +3582 @@
+-    return dict(parts=parts, sheet_marks=tuple(marks), pressure=pressure, field=tuple(field()), washes=washes(), lights=stream_lights(), meta=meta)
++    return dict(parts=parts, sheet_marks=tuple(marks), pressure=pressure, field=tuple(field()), washes=washes()+tuple(uniform_light(parts)), lights=stream_lights(), meta=meta)
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/ribbon.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/ribbon.py
+@@ -131,0 +132,6 @@
++    # The broad wings sit across the sloping chest. Keep the pin
++    # anchored and let both tails take up the lift at the free ends.
++    if along < names.index("root"):
++        y += .10*min(1.,names.index("root")-along)
++    elif along > names.index("knot"):
++        y += .10*min(1.,along-names.index("knot"))
+@@ -177 +183 @@
+-    cy = (left[-1][1] + right[-1][1])/2 + unit * .54
++    cy = (left[-1][1] + right[-1][1])/2 + unit * .44
