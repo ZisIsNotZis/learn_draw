@@ -1,0 +1,39 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -249,2 +249,2 @@
+-    top = fam._bezier(left,(left[0]+span*.08,peak[1]+span*.16),
+-                     (peak[0]-span*.13,peak[1]+span*.04),peak,arc_samples)
++    top = fam._bezier(left,(left[0]+span*.17,peak[1]+span*.24),
++                     (peak[0]-span*.09,peak[1]+span*.06),peak,arc_samples)
+@@ -257 +257 @@
+-    pressed = tuple(rim(i) for i in range(middle,middle+5))
++    pressed = tuple(rim(i) for i in range(middle,middle+6))
+@@ -260,2 +260,2 @@
+-                        (leave[0]+radius*.25,leave[1]+radius*.78),
+-                        (end[0]+radius*.16,end[1]-radius*.92),end,24))
++                        (leave[0]+radius*.28,leave[1]+radius*.68),
++                        (end[0]+radius*1.25,end[1]-radius*.57),end,24))
+@@ -1505 +1505,4 @@
+-                banks = (-1-2.6*phase**2*(3-2*phase),.38,1)
++                # Fold the fan edge-on beneath the binding and
++                # restore its full width where the streamer branches.
++                taper = 1-.75*math.sin(math.pi*min(1.,t/.78))**2
++                banks = (-1+.43*(1-taper)-2.6*phase**2*(3-2*phase),.38*taper,taper)
+@@ -1508,0 +1512,5 @@
++            if label == "fall-right" and .25<t<.625:
++                # The rear sheet unfolds below the brim after the
++                # cuff strand leaves it. Keep both branch seams fixed.
++                open_out = math.sin(math.pi*(t-.25)/.375)**2
++                banks = (-1-.54*open_out,*banks[1:])
+@@ -1647,0 +1656,3 @@
++    # Root the fan on the parting rather than on the windward
++    # hook. The two strands frame a window onto the underside.
++    parting = lerp2(temple, near, .09)
+@@ -1649 +1660 @@
+-               (temple,from_temple(.36,.64),from_temple(.45,1.26),
++               (parting,from_temple(.36,.68),from_temple(.45,1.26),
+@@ -1779,2 +1790,2 @@
+-         tuple(skull_point(*p,band=True) for p in ((-1.31,-.78,.31),(-.84,-.06,.31),
+-               (-1.30,.76,.42),(-.69,1.22,.49))), 11, .409)
++         tuple(skull_point(*p,band=True) for p in ((-1.05,-.94,.31),(-.91,-.06,.31),
++               (-1.30,.76,.42),(-.69,1.22,.49))), 8, .409)
