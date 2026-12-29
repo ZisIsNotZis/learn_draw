@@ -1,0 +1,7 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -2519 +2519,3 @@
+-    fan = -(near[0]-far[0])/3
++    # Take the loose corner back toward the knee. The sewn top and
++    # both faces of the lining receive the same horizontal ease.
++    fan = -(near[0]-far[0])/8
