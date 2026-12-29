@@ -1,0 +1,24 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -1064,2 +1064,4 @@
+     reserve = LAYOUT.get("reserve", 1.)*(1-welcome)**2
++    # Tracking the globe need not recruit the movable lid.
++    follow = LAYOUT.get("follow", 1.)*reserve
+     roll = math.radians(LAYOUT["eye_roll"])
+@@ -1184,3 +1186,3 @@
+         if outward < 0:
+-            lowered = eye(focus,v+LAYOUT["gaze_drop"]+.145*reserve)
++            lowered = eye(focus,v+LAYOUT["gaze_drop"]+.145*follow)
+             look = lowered.u-px.u,lowered.v-px.v
+@@ -1239,5 +1241,8 @@
+             drop = LAYOUT["lid_closure"]*arc**1.45
+-            # Spread the weight across the central lid. Let both
+-            # corners retain their purchase on the socket.
+-            drop += .34*reserve*arc**1.12
++            # Translate the vault, easing the ends back into the
++            # canthi. Leave a little more room over the far iris
++            # where the projection of the socket flattens the arch.
++            support = 1-(1-arc)**3
++            bow = .095 if outward<0 else .052
++            drop += reserve*(.205*support-bow*arc**2)
+             drop += (1-welcome)*(.085 if outward>0 else .035)*arc*(2*t-1)
