@@ -1,0 +1,32 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -1153 +1153,6 @@
+-            return eye(u+extension+.32*arc+(1-welcome)*inset,v+.09*arc+(1-welcome)*tilt)
++            # The lids pivot down about the nose. The temporal corner
++            # falls farther on the exposed cheek than on the retreating one.
++            slant = (.19 if outward>0 else .12)*u
++            settle = (.12+slant)*(1-welcome)
++            return eye(u+extension+.32*arc+(1-welcome)*inset,
++                       v+.09*arc+(1-welcome)*tilt+settle)
+@@ -1174 +1179,4 @@
+-            v = baseline+(1-baseline)*arch*(1+.78*arch*(1-arch))
++            # Carry the white beneath the limbus, widening the bank
++            # near the outer corner without lifting the centre.
++            cradle = .78+(1-welcome)*(.39+.26*outward*u)
++            v = baseline+(1-baseline)*arch*(1+cradle*arch*(1-arch))
+@@ -1186,0 +1195,4 @@
++            # Keep the nasal white. Let the temporal return wrap out
++            # with the cheek only on the outer half of the near eye.
++            if outward>0:
++                shift += .14*rx*arch*(1-t)*(1-welcome)
+@@ -1244,2 +1256,4 @@
+-              # Keep a narrow interval above the pupil on the blue bank.
+-              gaze(oval(focus,v-.38,.105,.135)), HIGHLIGHT)
++              # Water reflects upward into the lower cornea. Keep
++              # the spot clear of the pupil as the gaze lifts.
++              gaze(oval(focus+.10,v+(.29 if outward<0 else .36),
++                        .074,.088)), HIGHLIGHT)
+@@ -1277,0 +1292,3 @@
++            # Under lowered attention the moving margin covers the
++            # iris crown, with a shallow chord over the pupil.
++            drop += (1-welcome)*(.20 if outward>0 else .14)*arc**2
