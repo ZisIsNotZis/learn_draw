@@ -1,0 +1,47 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -1109,0 +1110,3 @@
++        # The retreating lid wraps around the temple. Its exposed
++        # crescent is widest below the corneal reflection.
++        wrap = (1-welcome)*span if outward < 0 else 0.
+@@ -1119 +1122 @@
+-            return eye(u+extension+.32*arc+(1-welcome)*inset,v+.09*arc+(1-welcome)*tilt)
++            return eye(u+extension+.32*arc+(1-welcome)*inset,v+.09*arc+(1-welcome)*tilt-.32*wrap*max(0.,-v))
+@@ -1154 +1157 @@
+-        layer("eye", "white between the lid returns", .36, tuple(opening_point(i) for i in range(72)), EYE_WHITE)
++
+@@ -1158 +1161 @@
+-        opening = parts["A-eye-"+side].outline
++
+@@ -1170,0 +1174,12 @@
++        def bank(i):
++            p = opening_point(i)
++            if not wrap or not 0<i<36:
++                return p
++            # Move the lower rim toward the cheek return, leaving
++            # the canthi fixed and retaining skin outside the opening.
++            q = rim(i)
++            t = i/36
++            amount = wrap*1.35*math.sin(math.pi*t)**2*t
++            return Point(p.u+(q.u-p.u)*amount,p.v+(q.v-p.v)*amount)
++        opening = tuple(bank(i) for i in range(72))
++        layer("eye", "white between the lid returns", .36, opening, EYE_WHITE)
+@@ -1186 +1201,14 @@
+-            return tuple(Point(p.u+look[0],p.v+look[1]) for p in ring)
++            # All pigment layers share the same oblique projection.
++            # Lift the far globe and roll its lower pole noseward.
++            def project(p):
++                if not wrap:
++                    return Point(p.u+look[0],p.v+look[1])
++                # Apply the shear in the orbital frame, so a head
++                # tilt cannot push the crown out past the temple.
++                c,s = math.cos(roll),math.sin(roll)
++                down = (p.u-px.u)*s+(px.v-p.v)*c
++                rise = wrap*ry*.42
++                lean = wrap*max(down,0.)*.34
++                return Point(p.u+look[0]+lean*c+rise*s,
++                             p.v+look[1]-lean*s+rise*c)
++            return tuple(map(project,ring))
+@@ -1211 +1239 @@
+-              gaze(oval(focus,v-.38,.105,.135)), HIGHLIGHT)
++              gaze(oval(focus,v-.38,.105+.048*wrap,.135+.05*wrap)), HIGHLIGHT)
