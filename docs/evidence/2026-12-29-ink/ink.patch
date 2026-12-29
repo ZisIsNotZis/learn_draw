@@ -1,0 +1,44 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -56 +56,2 @@
+-NOSE_SHADE = "#975f56"
++NOSE_SHADE = "#492638"
++
+@@ -67 +68 @@
+-EYE_DARK = "#1e1428"
++EYE_DARK = "#100d1a"
+@@ -82,0 +84 @@
++    "nose_tip": (NOSE_SHADE, 1.45),
+@@ -499 +501 @@
+-                gaze_drop=.36-.24*welcome)
++                gaze_drop=.29-.17*welcome)
+@@ -961 +963 @@
+-    arc = ORBIT_ARC
++    arc = ORBIT_ARC + (.21*(1-LAYOUT["welcome"]) if sign<0 else 0.)
+@@ -1063,0 +1066,3 @@
++    # Compress the bridge under the nod and return the tip to the cheek.
++    down -= .105*(1-LAYOUT["welcome"])
++    forward -= .045*(1-LAYOUT["welcome"])
+@@ -1080,2 +1085,2 @@
+-                 for down,forward in ((.34,.99),(.39,1.01),(.41,1.03),(.447,1.)))
+-    return ("A-nose","A-face","contact",
++                 for down,forward in ((.37,1.),(.39,1.01),(.41,1.03),(.447,1.)))
++    return ("A-nose","A-face","nose_tip",
+@@ -1098,0 +1104,2 @@
++        # Compress the entire globe under the nod. Preserve horizontal gaze.
++        ry *= .89+.11*welcome
+@@ -1274,0 +1282,2 @@
++            # Carry the dark ridge toward the brow without closing the aperture.
++            width *= 1+.31*(1-welcome)
+@@ -1324 +1333 @@
+-    retreat = .10*r*math.sin(yaw)
++    retreat = (.10-.07*(1-welcome))*r*math.sin(yaw)
+@@ -1329 +1338 @@
+-        span = (.086+.117*welcome)*r*math.cos(band_angle(yaw))
++        span = (.067+.136*welcome)*r*math.cos(band_angle(yaw))
+@@ -1332 +1341 @@
+-        y = r*((.018-.023*welcome)*u+(.091*welcome-.013)*bow
++        y = r*((.012-.017*welcome)*u+(.091*welcome-.013)*bow
+@@ -1339 +1348 @@
+-                              .35,lips,fill="#783f51")
++                              .35,lips,fill="#502d43")
