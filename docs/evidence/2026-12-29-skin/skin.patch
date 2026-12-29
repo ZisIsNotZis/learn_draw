@@ -1,0 +1,26 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -708 +708,2 @@
+-          "A-upper-lid-left","A-upper-lid-right"), start,end,
++          "A-upper-lid-left","A-upper-lid-right",
++          "A-lower-lid-left","A-lower-lid-right"), start,end,
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/assemble_full.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/assemble_full.py
+@@ -140,0 +141 @@
++    complexion = []
+@@ -145,0 +147,8 @@
++        # Save each visible island for ownership and clips. A single
++        # coverage calculation prevents sky leaking between skin islands.
++        skin = paints.get(name) == "url(#wash-brim)"
++        if skin:
++            if not complexion:
++                foundation = len(out)
++            complexion.append(_flip(path))
++            out.append("<defs>")
+@@ -147,0 +157,6 @@
++        if skin:
++            out.append("</defs>")
++    if complexion:
++        out.insert(foundation,"<!-- One brim shadow across cheek, lid and brow. -->")
++        out.insert(foundation+1,f'<path id="skin-continuity" d="{" ".join(complexion)}" '
++                   'fill="url(#wash-brim)" fill-rule="nonzero"/>')
