@@ -1,0 +1,14 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -1516,3 +1516,5 @@
+                            (right[0]-left[0])*.78/half)
+-            bend,end = offset(-.46,1.94),offset(.24,3.6)
++            # As the lock clears the sleeve, turn back toward the
++            # hip and let its broad side fall below the train.
++            bend,end = offset(-1.22,1.94),offset(-.34,3.6)
+             for j in range(1,37):
+@@ -1524,3 +1526,3 @@
+                 dx,dy = b1[0]-a1[0],b1[1]-a1[1]
+-                wide = half*(1-.68*math.sin(math.pi*min(1.,1.5*u))**2+1.15*u*u)
++                wide = half*(1-.68*math.sin(math.pi*min(1.,1.5*u))**2+1.85*u*u)
+                 scale = wide/math.hypot(dx,dy)
