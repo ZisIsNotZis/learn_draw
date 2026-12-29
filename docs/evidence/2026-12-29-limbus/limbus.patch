@@ -1,0 +1,41 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -1174 +1174,5 @@
+-            v = baseline+(1-baseline)*arch*(1+.78*arch*(1-arch))
++            # In repose the cheek opens beside the limbus. Hold the
++            # contact at the centre while easing out the temporal bank.
++            shoulder = (1-welcome)*(.34+.24*outward*u)
++            v = baseline+(1-baseline)*arch*(1+(.78+shoulder)*arch*(1-arch))
++            v += (1-welcome)*arch*(.10+.09*outward*u)
+@@ -1204 +1208,4 @@
+-            return aperture(u*(1.16 if outward>0 else 1.), v*(1.37 if v>0 else 1.18))
++            # The skin below the near globe wraps behind the long
++            # pigment return. Leave the corner attachments fixed.
++            wrap = .16*(1-welcome)*max(0.,v)**3 if outward>0 else 0.
++            return aperture(u*(1.16 if outward>0 else 1.), v*(1.37 if v>0 else 1.18)+wrap)
+@@ -1227,0 +1235,11 @@
++        def cornea(loop):
++            # Stretch the coloured return below the pupil, turning it
++            # with the cheek. Both pigment layers share this projection.
++            pole = eye(focus,v+.16)
++            c,s = math.cos(roll),math.sin(roll)
++            for pt in loop:
++                fall = max(0.,(pole.v-pt.v)*c-(pt.u-pole.u)*s)*(1-welcome)
++                rake = .37 if outward>0 else -.16
++                dx,dy = rake*fall,(.48 if outward>0 else .22)*fall
++                yield Point(pt.u+c*dx-s*dy,pt.v-s*dx-c*dy)
++
+@@ -1238 +1256 @@
+-              gaze(pigment(i) for i in range(72)), IRIS_BLUE)
++              gaze(cornea(pigment(i) for i in range(72))), IRIS_BLUE)
+@@ -1240 +1258 @@
+-              gaze(oval(gx,gy+.26,.54*breadth,.46)), IRIS)
++              gaze(cornea(oval(gx,gy+.26,.54*breadth,.46))), IRIS)
+@@ -1283,0 +1302,4 @@
++            # Keep the root arched. Turn the last lashes down over
++            # the lateral iris while the raised lid releases the tip.
++            hook = (1-welcome)*max(0.,2*t-1)**2
++            width *= 1+.32*hook
+@@ -1287 +1309 @@
+-        tip = aperture(1.14 if outward>0 else -1.05, .22 if outward>0 else -.12)
++        tip = aperture(1.14 if outward>0 else -1.05, .22+.18*(1-welcome) if outward>0 else -.12)
