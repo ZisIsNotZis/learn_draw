@@ -1,0 +1,88 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -945 +945 @@
+-    jaw = math.radians(22)
++    jaw = math.radians(24)
+@@ -949,0 +950,6 @@
++
++
++def jaw_hinge():
++    """Turn from the near masseter onto the short plane under the chin."""
++    chin,_,_,side = head_ring()
++    return lerp2(side,chin,.28)[0],lerp2(side,chin,.84)[1]
+@@ -964 +970,15 @@
+-    return skull_point(sign*.69,-.30*math.sin(arc),.30*math.cos(arc),band=True)
++    # The nasal bridge and visible cheek tangents bound each socket.
++    # Project the orbit along that chord, preserving the height of
++    # the brow shelf in the rolled skull, including its far-side lift.
++    yaw = math.radians(LAYOUT["head_turn"])
++    pitch = math.radians(LAYOUT["nod"])
++    roll = math.radians(LAYOUT["eye_roll"])
++    depth = .76*math.cos(pitch)
++    bridge = -depth*math.sin(yaw)
++    share = .43 if sign<0 else .63
++    lateral = bridge+(sign-bridge)*share
++    level = .30*math.sin(pitch-arc)
++    x,y = LAYOUT["skull"]
++    r = LAYOUT["head_radius"]
++    return (x+r*(lateral*math.cos(roll)-level*math.sin(roll)),
++            y+r*(lateral*math.sin(roll)+level*math.cos(roll)))
+@@ -984 +1004 @@
+-        # The arch dies into the original jaw angle above the throat.
++        # Keep the near plane broad down to the attachment of the nape.
+@@ -986,2 +1006 @@
+-            # Tuck the masseter under the cheek before the throat.
+-            angle = lerp2(skull_side,chin,.41)[0],lerp2(skull_side,chin,.77)[1]
++            angle = jaw_hinge()
+@@ -989,0 +1009,5 @@
++        if not far:
++            # Turn at the hinge instead of rounding away the lower cheek.
++            before = lerp2(cheek,angle,.82)
++            return fam._bezier(cheek,lead,before,angle,10)+fam._bezier(
++                angle,tangent,lerp2(angle,chin,.87),chin,8)[1:]
+@@ -1032 +1056 @@
+-    joint = arc[len(arc)*2//5:len(arc)*3//4]
++    joint = arc[len(arc)*2//5:len(arc)*4//5]
+@@ -1071,2 +1095,2 @@
+-    return lerp2(skull_point(side,down,forward),
+-                 skull_point(side,down,forward,band=True),.72)
++    # The short nose projects from the bridge on the same skull.
++    return skull_point(side,down,.82*forward)
+@@ -1098 +1122,2 @@
+-        span = math.sin(band_angle(yaw))
++        # Foreshorten the receding aperture along the bridge-to-cheek chord.
++        span = .78*math.sin(yaw)
+@@ -1100 +1125 @@
+-        rx = r*(.285+outward*.135*span)
++        rx = r*(.275+outward*.12*span)
+@@ -1127 +1152 @@
+-        gx, gy = -.29+.30*welcome, .06
++        gx, gy = -.29+.30*welcome, .12-.06*welcome
+@@ -1798 +1823,2 @@
+-        t = min(1.,i/14)
++        # Round the wider nape before swinging forward.
++        t = min(1.,i/22)
+@@ -1821 +1847,2 @@
+-    end = (chin[0]+.62*radius,chin[1]+.17*radius)
++    hinge = jaw_hinge()
++    end = (lerp2(chin,hinge,.72)[0],chin[1]+.15*radius)
+@@ -1824 +1851 @@
+-    release_at = (orbit(1)[1]+.47*radius-root[1])/(end[1]-root[1])
++    release_at = (orbit(1)[1]+.32*radius-root[1])/(end[1]-root[1])
+@@ -1836,5 +1863,11 @@
+-        advance = math.sin(math.pi*release/2)
+-        swing = radius*(.26-.14*release)
+-        centre = end[0]+(cheek[0]-end[0])*(1-advance)
+-        weight = min(1.,release*3)
+-        x = x+(centre+swing*math.cos(3.5*math.pi*release)-x)*weight**2*(3-2*weight)
++        # The first turn brushes the cheek below the eye, the
++        # second clears the jaw and the last unwinds over the nape.
++        def ease(u):
++            u = min(1.,max(0.,u))
++            return u*u*(3-2*u)
++        hollow = hinge[0]-.20*radius
++        outside = hinge[0]+.06*radius
++        sweep = hollow+(outside-hollow)*ease((release-.36)/.27)
++        sweep += (end[0]-outside)*ease((release-.63)/.31)
++        sweep -= .09*radius*math.sin(math.pi*ease((release-.73)/.27))
++        x += (sweep-x)*ease(release/.36)
