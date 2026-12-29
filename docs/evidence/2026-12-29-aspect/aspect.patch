@@ -1,0 +1,107 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -251,2 +251,2 @@
+-    top = fam._bezier(left,(left[0]+span*.08,peak[1]+span*.16),
+-                     (peak[0]-span*.13,peak[1]+span*.04),peak,arc_samples)
++    top = fam._bezier(left,(left[0]+span*.17,peak[1]+span*.24),
++                     (peak[0]-span*.09,peak[1]+span*.06),peak,arc_samples)
+@@ -259 +259 @@
+-    pressed = tuple(rim(i) for i in range(middle,middle+5))
++    pressed = tuple(rim(i) for i in range(middle,middle+6))
+@@ -262,2 +262,2 @@
+-                        (leave[0]+radius*.25,leave[1]+radius*.78),
+-                        (end[0]+radius*.16,end[1]-radius*.92),end,24))
++                        (leave[0]+radius*.28,leave[1]+radius*.68),
++                        (end[0]+radius*1.25,end[1]-radius*.57),end,24))
+@@ -497,0 +498,3 @@
++    # As the shoulders release, the sitter turns back beneath the
++    # brim. Keep the pressed edge fixed at rest and lift it with her.
++    cant = 1.-welcome
+@@ -498,0 +502 @@
++                hat_roll=REST["hat_roll"]+2.*welcome,
+@@ -500 +504 @@
+-                eye_roll=-5.+9*welcome, lid_closure=.43-.23*welcome,
++                eye_roll=4.-5.5*cant, lid_closure=.43-.23*welcome,
+@@ -945 +949 @@
+-    jaw = math.radians(22)
++    jaw = math.radians(22+4*(1-LAYOUT["welcome"]))
+@@ -949,0 +954,6 @@
++
++
++def jaw_hinge():
++    """Turn from the near masseter onto the short plane under the chin."""
++    chin,_,_,side = head_ring()
++    return lerp2(side,chin,.24)[0],lerp2(side,chin,.84)[1]
+@@ -984 +994 @@
+-        # The arch dies into the original jaw angle above the throat.
++        # Keep the near plane broad down to the attachment of the nape.
+@@ -986,2 +996 @@
+-            # Tuck the masseter under the cheek before the throat.
+-            angle = lerp2(skull_side,chin,.41)[0],lerp2(skull_side,chin,.77)[1]
++            angle = jaw_hinge()
+@@ -989,0 +999,5 @@
++        if not far:
++            # Turn at the hinge instead of rounding away the lower cheek.
++            before = lerp2(cheek,angle,.82)
++            return fam._bezier(cheek,lead,before,angle,10)+fam._bezier(
++                angle,tangent,lerp2(angle,chin,.87),chin,8)[1:]
+@@ -1032 +1046 @@
+-    joint = arc[len(arc)*2//5:len(arc)*3//4]
++    joint = arc[len(arc)*2//5:len(arc)*4//5]
+@@ -1524 +1538,4 @@
+-                banks = (-1-2.6*phase**2*(3-2*phase),.38,1)
++                # Fold the fan edge-on beneath the binding and
++                # restore its full width where the streamer branches.
++                taper = 1-.75*math.sin(math.pi*min(1.,t/.78))**2
++                banks = (-1+.43*(1-taper)-2.6*phase**2*(3-2*phase),.38*taper,taper)
+@@ -1527,0 +1545,5 @@
++            if label == "fall-right" and .25<t<.625:
++                # The rear sheet unfolds below the brim after the
++                # cuff strand leaves it. Keep both branch seams fixed.
++                open_out = math.sin(math.pi*(t-.25)/.375)**2
++                banks = (-1-.54*open_out,*banks[1:])
+@@ -1665,0 +1688,3 @@
++    # Root the fan on the parting rather than on the windward
++    # hook. The two strands frame a window onto the underside.
++    parting = lerp2(temple, near, .09)
+@@ -1668 +1693 @@
+-               (temple,from_temple(.36,.64),from_temple(.45,1.26),
++               (parting,from_temple(.36,.68),from_temple(.45,1.26),
+@@ -1781 +1806,2 @@
+-        t = min(1.,i/14)
++        # Round the wider nape before swinging forward.
++        t = min(1.,i/22)
+@@ -1798,2 +1824,2 @@
+-         tuple(skull_point(*p,band=True) for p in ((-1.31,-.78,.31),(-.84,-.06,.31),
+-               (-1.30,.76,.42),(-.69,1.22,.49))), 11, .409)
++         tuple(skull_point(*p,band=True) for p in ((-1.05,-.94,.31),(-.91,-.06,.31),
++               (-1.30,.76,.42),(-.69,1.22,.49))), 8, .409)
+@@ -1804 +1830,2 @@
+-    end = (chin[0]+.62*radius,chin[1]+.17*radius)
++    hinge = jaw_hinge()
++    end = (lerp2(chin,hinge,.72)[0],chin[1]+.15*radius)
+@@ -1807 +1834 @@
+-    release_at = (orbit(1)[1]+.47*radius-root[1])/(end[1]-root[1])
++    release_at = (orbit(1)[1]+.32*radius-root[1])/(end[1]-root[1])
+@@ -1818,6 +1845,12 @@
+-        x += .12*radius*math.sin(math.pi*min(1.,t/.53))**2
+-        advance = math.sin(math.pi*release/2)
+-        swing = radius*(.26-.14*release)
+-        centre = end[0]+(cheek[0]-end[0])*(1-advance)
+-        weight = min(1.,release*3)
+-        x = x+(centre+swing*math.cos(3.5*math.pi*release)-x)*weight**2*(3-2*weight)
++        x += .21*radius*math.sin(math.pi*min(1.,t/release_at))**2
++        # The first turn brushes the cheek below the eye, the
++        # second clears the jaw and the last unwinds over the nape.
++        def ease(u):
++            u = min(1.,max(0.,u))
++            return u*u*(3-2*u)
++        hollow = hinge[0]-.20*radius
++        outside = hinge[0]+.06*radius
++        sweep = hollow+(outside-hollow)*ease((release-.36)/.27)
++        sweep += (end[0]-outside)*ease((release-.63)/.31)
++        sweep -= .09*radius*math.sin(math.pi*ease((release-.73)/.27))
++        x += (sweep-x)*ease(release/.36)
+@@ -1905 +1938 @@
+-    rise = .22+.11*(1-LAYOUT["welcome"])
++    rise = .22+.06*(1-LAYOUT["welcome"])
