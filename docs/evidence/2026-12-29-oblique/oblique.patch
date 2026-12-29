@@ -1,0 +1,44 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -504 +504 @@
+-                eye_roll=4.-5.5*cant, lid_closure=.43-.23*welcome,
++                eye_roll=4.-10.*cant, lid_closure=.43-.23*welcome,
+@@ -1117,0 +1118,6 @@
++def temple_sweep():
++    """Shared excursion of the outer canthus and the curl beside it."""
++    turn = max(0.,min(1.,(LAYOUT["head_turn"]-29.)/20))
++    return (1-LAYOUT["welcome"])*turn
++
++
+@@ -1171,0 +1178,3 @@
++        # The temple rolls out as the orbit comes into profile.
++        # Spread the canthus only as far as the shaded outer return.
++        sweep = temple_sweep()
+@@ -1181 +1190,3 @@
+-            return eye(u+extension+.32*arc+(1-welcome)*inset,v+.09*arc+(1-welcome)*tilt)
++            outer = sweep*arc
++            return eye(u+extension+.32*arc+(1-welcome)*inset+.24*outer,
++                       v+.09*arc+(1-welcome)*tilt-.13*outer)
+@@ -1228 +1239 @@
+-            return aperture(u*(1.16 if outward>0 else 1.), v*(1.37 if v>0 else 1.18))
++            return aperture(u*(1.16-.074*sweep*max(u,0.) if outward>0 else 1.), v*(1.37 if v>0 else 1.18))
+@@ -1281,2 +1292,2 @@
+-        upper = (((.16,-.49-lift),(.24,-.74-lift)) if outward>0 else
+-                 ((.26,-.28-lift),(.18,-.61-lift)))
++        upper = (((.11,-.46-lift),(.19,-.57-lift)) if outward>0 else
++                 ((.19,-.23-lift),(.24,-.57-lift)))
+@@ -1290 +1301,5 @@
+-            weight = .05+.34*math.sin(math.pi*t*.69)**1.8
++            # At the outside corner the fan breaks into two pointed
++            # tufts. Both grow from the continuous lid instead of
++            # extending the full width of the shadow into the cheek.
++            weight = .055+.31*math.sin(math.pi*t*.72)**1.6
++            weight += (.085 if outward>0 else .055)*max(0.,1-abs(i-20)/1.5)
+@@ -1298 +1313 @@
+-        tip = step(lid[-1],outward*(.18 if outward>0 else .06)*rx,.10*ry)
++        tip = step(lid[-1],outward*(.14 if outward>0 else .06)*rx,.19*ry)
+@@ -1859 +1874,3 @@
+-        x += .21*radius*math.sin(math.pi*min(1.,t/release_at))**2
++        # Keep the inward bend coupled to the outer corner as the
++        # sitter turns. The root and the release stay attached.
++        x += (.21+.09*temple_sweep())*radius*math.sin(math.pi*min(1.,t/release_at))**2
