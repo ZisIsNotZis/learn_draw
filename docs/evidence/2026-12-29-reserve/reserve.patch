@@ -1,0 +1,38 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -1061,2 +1061,5 @@
+     welcome = LAYOUT.get("welcome",0.)
++    # Let the head hold its turn as attention slips down. The
++    # upper lid follows the globe, the brow and lip lose tension.
++    reserve = LAYOUT.get("reserve", 1.)*(1-welcome)**2
+     roll = math.radians(LAYOUT["eye_roll"])
+@@ -1181,3 +1184,3 @@
+         if outward < 0:
+-            lowered = eye(focus,v+LAYOUT["gaze_drop"])
++            lowered = eye(focus,v+LAYOUT["gaze_drop"]+.145*reserve)
+             look = lowered.u-px.u,lowered.v-px.v
+@@ -1236,2 +1239,5 @@
+             drop = LAYOUT["lid_closure"]*arc**1.45
++            # Spread the weight across the central lid. Let both
++            # corners retain their purchase on the socket.
++            drop += .34*reserve*arc**1.12
+             drop += (1-welcome)*(.085 if outward>0 else .035)*arc*(2*t-1)
+@@ -1247,3 +1253,3 @@
+             ridge.append(aperture(u*(1+width*.42), v+drop-width))
+-            crease.append(aperture(u*.86, v-.49+.20*drop))
++            crease.append(aperture(u*.86, v-.49+(.20+.27*reserve)*drop))
+         # Turn the last tuft under the thick outer edge.
+@@ -1276,3 +1282,3 @@
+             return eye(outward*u,-1.38-.15*welcome+(.13+.16*welcome)*u*u
+-                       +(.33-.26*welcome)*u+side_of_arch*weight)
++                       +(.33-.26*welcome-.14*reserve)*u+.10*reserve+side_of_arch*weight)
+         brow = tuple(brow_point(i,-1) for i in range(21))+tuple(
+@@ -1300,6 +1306,6 @@
+     def lip(u,bank):
+-        span = (.086+.117*welcome)*r*math.cos(band_angle(yaw))
++        span = (.086+.117*welcome+.027*reserve)*r*math.cos(band_angle(yaw))
+         x = span*u
+         bow = (1-u*u)
+-        y = r*((.018-.023*welcome)*u+(.091*welcome-.013)*bow
++        y = r*((.018-.023*welcome-.014*reserve)*u+(.091*welcome-.013+.017*reserve)*bow
+                +bank*(.010+.061*welcome)*bow)
