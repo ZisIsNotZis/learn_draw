@@ -1,0 +1,40 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -252,3 +252,2 @@
+-    centre, width, turn = chest()
+-    shoulder = (centre[0]+width*math.cos(turn), centre[1]-.22*width*math.sin(turn))
+-    end = lerp2(cheek, shoulder, .90)
++    # Lead into the armhole instead of rolling back against the ear.
++    end = lerp2(cheek, near_joint(), .80)
+@@ -261,2 +260,2 @@
+-                        (leave[0]+radius*.44,leave[1]+radius*.72),
+-                        (end[0]+radius*.99,end[1]-radius*.54),end,24))
++                        (leave[0]+radius*.25,leave[1]+radius*.78),
++                        (end[0]+radius*.16,end[1]-radius*.92),end,24))
+@@ -498,2 +497,2 @@
+-                head_turn=49.-20*welcome, nod=12.-6*welcome,
+-                eye_roll=-2.+6*welcome, lid_closure=.43-.23*welcome,
++                head_turn=49.-20*welcome, nod=16.-10*welcome,
++                eye_roll=-5.+9*welcome, lid_closure=.43-.23*welcome,
+@@ -1511 +1510,3 @@
+-                banks = (-1-1.5*math.sin(2*math.pi*t)**2,1)
++                # Let the outer blade catch the light above the binding.
++                spread = math.sin(2*math.pi*t)**2
++                banks = (-1-3.1*spread,1+.64*spread)
+@@ -1673 +1674,2 @@
+-    first,tip = sweep(1.52,2.1),sweep(2.98,6.02)
++    # Start along the shoulder before the wind turns the loose end.
++    first,tip = sweep(1.09,2.1),sweep(2.98,6.02)
+@@ -1880,0 +1883,7 @@
++def near_joint():
++    """Lift the near clavicle as the chin inclines toward the far side."""
++    centre,r,yaw = chest()
++    rise = .22+.11*(1-LAYOUT["welcome"])
++    return centre[0]+r*math.cos(yaw),centre[1]-r*rise*math.sin(yaw)
++
++
+@@ -1884 +1893 @@
+-    shoulder = centre[0]+r*math.cos(yaw),centre[1]-r*.22*math.sin(yaw)
++    shoulder = near_joint()
+@@ -1956,0 +1966 @@
++            x,y = shoulder
