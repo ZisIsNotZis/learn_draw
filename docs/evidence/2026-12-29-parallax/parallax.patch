@@ -1,0 +1,44 @@
+--- a/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
++++ b/.scratch/35-r1-articulated-study/evidence/A-full-figure-v2/source/full/figure.py
+@@ -55 +55 @@
+-EYE_WHITE = "#f8f3fd"
++EYE_WHITE = "#f5e5f5"
+@@ -67 +67 @@
+-EYE_DARK = "#1e1428"
++EYE_DARK = "#100d1a"
+@@ -499 +499 @@
+-                gaze_drop=.36-.24*welcome)
++                gaze_drop=.29-.17*welcome)
+@@ -934 +934,3 @@
+-    arc = ORBIT_ARC
++    # The far orbit rises under the retreating brow. Ease the
++    # difference away as the sitter lifts her head.
++    arc = ORBIT_ARC + (.21*(1-LAYOUT["welcome"]) if sign<0 else 0.)
+@@ -1038,0 +1041,3 @@
++    # Compress the nose-to-bridge interval on the inclined face.
++    down -= .105*(1-LAYOUT["welcome"])
++    forward -= .045*(1-LAYOUT["welcome"])
+@@ -1148,4 +1153,3 @@
+-            # Carry the lower white down the left bank of both irises.
+-            # The far temple yields on the receding eye, the nasal
+-            # corner opens on the near one. Leave the canthi fixed.
+-            cup = (.29 if outward<0 else .23)*rx
++            # On the near cheek the visible white wraps toward
++            # the ear. Let the lower bank follow that cheek.
++            cup = (.29 if outward<0 else .23-.58*(1-welcome))*rx
+@@ -1193,0 +1198,3 @@
++        # Let reflected pigment turn round the globe independently
++        # of the shared line of sight.
++        gy += .075*(1-welcome)
+@@ -1297 +1304 @@
+-    retreat = .10*r*math.sin(yaw)
++    retreat = (.10-.07*(1-welcome))*r*math.sin(yaw)
+@@ -1302 +1309 @@
+-        span = (.086+.117*welcome)*r*math.cos(band_angle(yaw))
++        span = (.067+.136*welcome)*r*math.cos(band_angle(yaw))
+@@ -1305 +1312 @@
+-        y = r*((.018-.023*welcome)*u+(.091*welcome-.013)*bow
++        y = r*((.012-.017*welcome)*u+(.091*welcome-.013)*bow
+@@ -1799 +1806 @@
+-        x += .12*radius*math.sin(math.pi*min(1.,t/.53))**2
++        x += .19*radius*math.sin(math.pi*min(1.,t/release_at))**2
