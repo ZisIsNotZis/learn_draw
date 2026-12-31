@@ -1,3 +1,5 @@
+**[独立创作画册、源码与离线复建](illustration/README.md)**
+
 [English](README.md) | **简体中文**
 
 <img src="assets/logo.svg" alt="learn_draw" width="200" height="40">

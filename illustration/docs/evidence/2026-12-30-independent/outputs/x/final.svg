@@ -1,0 +1,114 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 768 768">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#33405f"/>
+      <stop offset="0.4" stop-color="#8a92b0"/>
+      <stop offset="0.72" stop-color="#e3d3c4"/>
+      <stop offset="1" stop-color="#f6e6cd"/>
+    </linearGradient>
+    <radialGradient id="sunGlow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#fff6e0" stop-opacity="0.95"/>
+      <stop offset="0.35" stop-color="#f8dcb2" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#f8dcb2" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="ridgeFar" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#a7aec4"/>
+      <stop offset="1" stop-color="#cfd0d8"/>
+    </linearGradient>
+    <linearGradient id="ridgeMid" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#77819e"/>
+      <stop offset="1" stop-color="#b3b7c6"/>
+    </linearGradient>
+    <linearGradient id="ridgeNear" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#4b5677"/>
+      <stop offset="1" stop-color="#8a92a8"/>
+    </linearGradient>
+    <linearGradient id="ridgeFore" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2c3552"/>
+      <stop offset="1" stop-color="#454f6b"/>
+    </linearGradient>
+    <linearGradient id="mistBand" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f5ede2" stop-opacity="0"/>
+      <stop offset="0.5" stop-color="#f5ede2" stop-opacity="0.8"/>
+      <stop offset="1" stop-color="#f5ede2" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="mistPuff" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#f7f0e7" stop-opacity="0.9"/>
+      <stop offset="1" stop-color="#f7f0e7" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="water" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#e8ddcd"/>
+      <stop offset="0.5" stop-color="#b9bcc8"/>
+      <stop offset="1" stop-color="#8f97ac"/>
+    </linearGradient>
+    <linearGradient id="snow" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f4ecdf"/>
+      <stop offset="1" stop-color="#c9cbd6"/>
+    </linearGradient>
+  </defs>
+
+  <rect id="skyfield" x="0" y="0" width="768" height="768" fill="url(#sky)"/>
+  <circle id="sunHalo" cx="512" cy="268" r="190" fill="url(#sunGlow)"/>
+  <circle id="sunDisc" cx="512" cy="268" r="46" fill="#fdeccb" opacity="0.92"/>
+
+  <g id="farRidges">
+    <polygon points="0,452 120,300 205,368 300,262 420,452" fill="url(#ridgeFar)" opacity="0.7"/>
+    <polygon points="330,452 470,300 560,352 660,258 768,452" fill="url(#ridgeFar)" opacity="0.55"/>
+  </g>
+
+  <ellipse id="mistHigh" cx="384" cy="420" rx="460" ry="56" fill="url(#mistBand)"/>
+
+  <g id="midRidges">
+    <polygon points="-40,492 150,300 240,382 330,318 470,492" fill="url(#ridgeMid)"/>
+    <polygon points="380,492 540,330 620,392 720,312 820,492" fill="url(#ridgeMid)" opacity="0.94"/>
+    <polygon points="150,300 118,336 150,352 182,334" fill="url(#snow)" opacity="0.85"/>
+    <polygon points="330,318 306,348 332,362 356,346" fill="url(#snow)" opacity="0.8"/>
+    <polygon points="720,312 694,346 722,360 748,342" fill="url(#snow)" opacity="0.8"/>
+  </g>
+
+  <ellipse id="mistMid" cx="340" cy="486" rx="480" ry="48" fill="url(#mistBand)"/>
+
+  <g id="nearRidges">
+    <polygon points="-60,576 130,368 220,452 300,404 430,576" fill="url(#ridgeNear)"/>
+    <polygon points="340,576 520,392 600,462 700,384 830,576" fill="url(#ridgeNear)"/>
+    <polygon points="130,368 96,410 132,428 168,406" fill="url(#snow)" opacity="0.9"/>
+    <polygon points="520,392 490,428 522,444 552,424" fill="url(#snow)" opacity="0.85"/>
+  </g>
+
+  <ellipse id="mistLow" cx="400" cy="566" rx="500" ry="44" fill="url(#mistBand)"/>
+
+  <rect id="valleyFloor" x="0" y="576" width="768" height="192" fill="url(#water)"/>
+
+  <g id="waterShine" stroke="#f2e6d2" stroke-linecap="round" fill="none">
+    <line x1="440" y1="600" x2="560" y2="600" stroke-width="4" opacity="0.5"/>
+    <line x1="470" y1="622" x2="540" y2="622" stroke-width="3" opacity="0.35"/>
+    <line x1="420" y1="646" x2="500" y2="646" stroke-width="3" opacity="0.25"/>
+  </g>
+
+  <ellipse id="puffOne" cx="170" cy="556" rx="190" ry="32" fill="url(#mistPuff)"/>
+  <ellipse id="puffTwo" cx="590" cy="572" rx="220" ry="30" fill="url(#mistPuff)"/>
+  <ellipse id="puffThree" cx="380" cy="612" rx="320" ry="36" fill="url(#mistPuff)" opacity="0.75"/>
+  <ellipse id="puffFour" cx="120" cy="640" rx="200" ry="30" fill="url(#mistPuff)" opacity="0.6"/>
+
+  <g id="foreHills">
+    <polygon points="-40,768 110,590 210,668 320,768" fill="url(#ridgeFore)"/>
+    <polygon points="470,768 640,606 730,676 830,768" fill="url(#ridgeFore)"/>
+  </g>
+
+  <g id="pines" fill="#232c46">
+    <polygon points="88,712 104,646 120,712"/>
+    <polygon points="132,724 146,668 160,724"/>
+    <polygon points="176,736 188,690 200,736"/>
+    <polygon points="612,714 628,650 644,714"/>
+    <polygon points="662,726 674,678 686,726"/>
+    <polygon points="706,738 716,696 726,738"/>
+  </g>
+
+  <ellipse id="floorMist" cx="384" cy="712" rx="430" ry="42" fill="url(#mistPuff)" opacity="0.65"/>
+
+  <g id="birds" stroke="#3a4460" stroke-width="3" fill="none" stroke-linecap="round">
+    <path d="M296,176 q10,-10 20,0"/>
+    <path d="M328,162 q9,-9 18,0"/>
+    <path d="M352,182 q8,-8 16,0"/>
+  </g>
+</svg>

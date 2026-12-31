@@ -1,0 +1,126 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 768 768">
+<defs>
+<linearGradient id="bgSky" x1="0" y1="0" x2="0.25" y2="1">
+<stop offset="0" stop-color="#f9ecd2" />
+<stop offset="0.55" stop-color="#efcda6" />
+<stop offset="1" stop-color="#c98f78" />
+</linearGradient>
+<radialGradient id="glow" cx="0.5" cy="0.45" r="0.55">
+<stop offset="0" stop-color="#fff6da" stop-opacity="0.95" />
+<stop offset="0.6" stop-color="#ffe6b4" stop-opacity="0.4" />
+<stop offset="1" stop-color="#ffd79a" stop-opacity="0" />
+</radialGradient>
+<linearGradient id="skin" x1="0.1" y1="0" x2="0.9" y2="1">
+<stop offset="0" stop-color="#ffe3c6" />
+<stop offset="0.6" stop-color="#f6c69e" />
+<stop offset="1" stop-color="#e2a37e" />
+</linearGradient>
+<linearGradient id="hair" x1="0.2" y1="0" x2="0.8" y2="1">
+<stop offset="0" stop-color="#5c3b46" />
+<stop offset="0.5" stop-color="#3d2531" />
+<stop offset="1" stop-color="#231520" />
+</linearGradient>
+<linearGradient id="sweater" x1="0" y1="0" x2="0.3" y2="1">
+<stop offset="0" stop-color="#84aca2" />
+<stop offset="0.6" stop-color="#517f7d" />
+<stop offset="1" stop-color="#33555c" />
+</linearGradient>
+<linearGradient id="pageL" x1="0" y1="0" x2="1" y2="0.3">
+<stop offset="0" stop-color="#e6d6b8" />
+<stop offset="0.6" stop-color="#fbf3df" />
+<stop offset="1" stop-color="#fffdf4" />
+</linearGradient>
+<linearGradient id="pageR" x1="1" y1="0" x2="0" y2="0.3">
+<stop offset="0" stop-color="#dfccab" />
+<stop offset="0.6" stop-color="#f7eed8" />
+<stop offset="1" stop-color="#fffdf4" />
+</linearGradient>
+<linearGradient id="lift" x1="0.2" y1="1" x2="0.7" y2="0">
+<stop offset="0" stop-color="#eadfc2" />
+<stop offset="1" stop-color="#fffef9" />
+</linearGradient>
+<linearGradient id="cover" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="#9a6a52" />
+<stop offset="1" stop-color="#6e4436" />
+</linearGradient>
+</defs>
+
+<rect id="bgField" x="0" y="0" width="768" height="768" fill="url(#bgSky)" />
+<circle id="warmHalo" cx="384" cy="400" r="340" fill="url(#glow)" />
+
+<g id="hairBack">
+<path d="M282 250 C270 340 276 420 300 470 L468 470 C494 420 500 340 486 250 C460 180 308 180 282 250 Z" fill="url(#hair)" />
+</g>
+
+<g id="body">
+<path d="M240 768 C244 610 280 528 340 500 L428 500 C488 528 524 610 528 768 Z" fill="url(#sweater)" />
+<path d="M340 500 C366 528 402 528 428 500 C412 542 356 542 340 500 Z" fill="#2e4e56" opacity="0.5" />
+</g>
+
+<g id="head">
+<ellipse cx="384" cy="300" rx="80" ry="96" fill="url(#skin)" />
+<ellipse cx="384" cy="300" rx="80" ry="96" fill="#c9825f" opacity="0.12" />
+</g>
+
+<g id="hairFront">
+<path d="M300 290 C292 210 344 176 388 178 C436 180 478 216 470 292 C456 236 430 214 386 214 C342 214 314 240 300 290 Z" fill="url(#hair)" />
+<path d="M470 292 C486 350 484 410 466 456 C480 396 478 340 462 296 Z" fill="url(#hair)" />
+<path d="M300 290 C286 348 288 408 304 452 C290 396 292 340 306 294 Z" fill="url(#hair)" />
+</g>
+
+<g id="faceFeatures">
+<path d="M330 272 C340 264 356 264 366 270" fill="none" stroke="#4a2c34" stroke-width="6" stroke-linecap="round" />
+<path d="M402 270 C412 264 428 264 438 272" fill="none" stroke="#4a2c34" stroke-width="6" stroke-linecap="round" />
+<path d="M332 300 C342 310 358 310 366 302" fill="none" stroke="#33202a" stroke-width="5" stroke-linecap="round" />
+<path d="M402 302 C410 310 426 310 436 300" fill="none" stroke="#33202a" stroke-width="5" stroke-linecap="round" />
+<ellipse cx="336" cy="336" rx="17" ry="10" fill="#e08a72" opacity="0.35" />
+<ellipse cx="432" cy="336" rx="17" ry="10" fill="#e08a72" opacity="0.35" />
+<path d="M380 344 C384 348 388 348 392 344" fill="none" stroke="#c9825f" stroke-width="4" stroke-linecap="round" />
+<path d="M366 368 C378 378 394 378 404 366" fill="none" stroke="#a85a52" stroke-width="5" stroke-linecap="round" />
+</g>
+
+<g id="bookCover">
+<path d="M128 552 L384 486 L640 552 L616 648 L384 600 L152 648 Z" fill="url(#cover)" />
+</g>
+
+<g id="bookPages">
+<path d="M384 492 L146 554 L164 632 L384 584 Z" fill="url(#pageL)" />
+<path d="M384 492 L622 554 L604 632 L384 584 Z" fill="url(#pageR)" />
+<path d="M384 492 L384 584" fill="none" stroke="#c9a878" stroke-width="4" />
+<path d="M200 566 L340 530 M210 590 L340 556 M428 530 L568 566 M428 556 L558 590" fill="none" stroke="#d8c4a2" stroke-width="3" stroke-linecap="round" opacity="0.7" />
+</g>
+
+<g id="liftedPage">
+<path d="M384 492 C440 448 548 436 606 462 C560 492 462 512 384 552 Z" fill="url(#lift)" />
+<path d="M384 492 C440 448 548 436 606 462" fill="none" stroke="#dcc8a4" stroke-width="3" />
+<path d="M420 486 C470 462 540 452 584 462" fill="none" stroke="#cbb694" stroke-width="2" opacity="0.7" />
+</g>
+
+<g id="leftArm">
+<path d="M262 620 C250 566 268 528 306 512 C330 502 352 508 360 522 C334 530 312 546 300 570 C290 592 288 612 290 634 Z" fill="url(#sweater)" />
+</g>
+
+<g id="leftHand">
+<path d="M296 512 C282 500 288 482 306 478 C326 474 346 482 352 496 C356 508 348 518 332 518 C318 518 304 518 296 512 Z" fill="url(#skin)" />
+<path d="M306 480 C320 470 338 472 344 482" fill="none" stroke="#d99a72" stroke-width="3" stroke-linecap="round" />
+<path d="M312 494 C326 488 340 490 348 496" fill="none" stroke="#d99a72" stroke-width="3" stroke-linecap="round" />
+</g>
+
+<g id="rightArm">
+<path d="M506 634 C516 578 500 534 462 514 C438 502 416 508 410 522 C436 528 458 544 470 568 C482 592 486 614 484 638 Z" fill="url(#sweater)" />
+</g>
+
+<g id="rightHand" transform="translate(-11 14)">
+<path d="M466 512 C452 500 458 482 476 478 C496 474 516 482 522 496 C526 508 518 518 502 518 C488 518 474 518 466 512 Z" fill="url(#skin)" />
+<path d="M476 480 C468 466 470 452 480 446 C488 452 490 466 486 480 Z" fill="url(#skin)" />
+<path d="M480 448 C482 458 482 468 481 476" fill="none" stroke="#d99a72" stroke-width="3" stroke-linecap="round" />
+</g>
+
+<g id="dustMotes">
+<circle cx="170" cy="210" r="5" fill="#fff6dc" opacity="0.7" />
+<circle cx="620" cy="170" r="7" fill="#fff6dc" opacity="0.5" />
+<circle cx="662" cy="330" r="4" fill="#fff6dc" opacity="0.6" />
+<circle cx="130" cy="400" r="6" fill="#fff6dc" opacity="0.45" />
+<circle cx="250" cy="140" r="4" fill="#fff6dc" opacity="0.55" />
+</g>
+</svg>

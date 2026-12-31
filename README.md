@@ -1,3 +1,5 @@
+**[Independent illustration gallery, source and replay](illustration/README.md)**
+
 **English** | [简体中文](README.zh-CN.md)
 
 <img src="assets/logo.svg" alt="learn_draw" width="200" height="40">

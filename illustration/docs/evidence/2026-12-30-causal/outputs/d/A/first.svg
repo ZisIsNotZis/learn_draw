@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 768 768">
+  <defs>
+    <linearGradient id="wall" x1="0" y1="0" x2="0.3" y2="1">
+      <stop offset="0" stop-color="#FDEBD6"/>
+      <stop offset="0.6" stop-color="#F7D2B0"/>
+      <stop offset="1" stop-color="#EFC09A"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.42" cy="0.5" r="0.55">
+      <stop offset="0" stop-color="#FFF6E4" stop-opacity="0.95"/>
+      <stop offset="1" stop-color="#FFF6E4" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="floor" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#E0A87C"/>
+      <stop offset="1" stop-color="#C98A62"/>
+    </linearGradient>
+    <linearGradient id="fur" x1="0.1" y1="0" x2="0.8" y2="1">
+      <stop offset="0" stop-color="#F6B871"/>
+      <stop offset="0.55" stop-color="#E89A50"/>
+      <stop offset="1" stop-color="#C97A38"/>
+    </linearGradient>
+    <linearGradient id="headfur" x1="0.2" y1="0" x2="0.7" y2="1">
+      <stop offset="0" stop-color="#F9C486"/>
+      <stop offset="1" stop-color="#E0904A"/>
+    </linearGradient>
+    <radialGradient id="yarn" cx="0.35" cy="0.3" r="0.8">
+      <stop offset="0" stop-color="#FF9FBB"/>
+      <stop offset="0.6" stop-color="#EE6A92"/>
+      <stop offset="1" stop-color="#C43A63"/>
+    </radialGradient>
+    <radialGradient id="eye" cx="0.4" cy="0.35" r="0.75">
+      <stop offset="0" stop-color="#CFF0C4"/>
+      <stop offset="0.6" stop-color="#7FCB92"/>
+      <stop offset="1" stop-color="#3E8F63"/>
+    </radialGradient>
+  </defs>
+
+  <g id="backdrop">
+    <rect x="0" y="0" width="768" height="768" fill="url(#wall)"/>
+    <circle cx="330" cy="360" r="300" fill="url(#glow)"/>
+    <rect x="0" y="548" width="768" height="220" fill="url(#floor)"/>
+    <ellipse cx="380" cy="600" rx="330" ry="70" fill="#D89A6E" opacity="0.5"/>
+    <line x1="0" y1="548" x2="768" y2="548" stroke="#B87A52" stroke-width="4" opacity="0.6"/>
+  </g>
+
+  <g id="shadows">
+    <ellipse cx="400" cy="562" rx="150" ry="26" fill="#A96F49" opacity="0.4"/>
+    <ellipse cx="232" cy="586" rx="54" ry="13" fill="#A96F49" opacity="0.4"/>
+  </g>
+
+  <g id="tail">
+    <path d="M466 534 C 546 546 574 480 546 430 C 528 398 548 372 570 382" fill="none" stroke="#DE8E45" stroke-width="26" stroke-linecap="round"/>
+    <path d="M556 392 C 566 380 578 380 570 382" fill="none" stroke="#F7D3A6" stroke-width="14" stroke-linecap="round"/>
+  </g>
+
+  <g id="body">
+    <path d="M318 338 C 372 336 404 378 414 434 C 424 492 470 508 478 552 L 300 552 C 296 480 300 400 318 338 Z" fill="url(#fur)"/>
+    <circle cx="432" cy="502" r="56" fill="#EFA257"/>
+    <path d="M330 470 C 356 452 392 456 404 486 C 386 512 344 512 330 470 Z" fill="#FBE0BC" opacity="0.85"/>
+    <path d="M352 372 C 372 386 380 404 378 420" fill="none" stroke="#C4762F" stroke-width="9" stroke-linecap="round" opacity="0.7"/>
+    <path d="M392 400 C 408 414 414 432 412 448" fill="none" stroke="#C4762F" stroke-width="9" stroke-linecap="round" opacity="0.7"/>
+    <path d="M446 452 C 462 462 470 476 470 490" fill="none" stroke="#C4762F" stroke-width="9" stroke-linecap="round" opacity="0.6"/>
+  </g>
+
+  <g id="legs">
+    <ellipse cx="430" cy="548" rx="44" ry="17" fill="#F7C68C"/>
+    <path d="M344 468 C 338 504 336 528 334 546" fill="none" stroke="#EFA257" stroke-width="30" stroke-linecap="round"/>
+    <ellipse cx="332" cy="548" rx="22" ry="12" fill="#FBE0BC"/>
+    <path d="M350 420 C 330 456 306 490 278 514" fill="none" stroke="#F0A85E" stroke-width="32" stroke-linecap="round"/>
+    <ellipse cx="270" cy="520" rx="25" ry="16" fill="#FBE0BC" transform="rotate(-32 270 520)"/>
+  </g>
+
+  <g id="yarnball">
+    <circle cx="232" cy="540" r="44" fill="url(#yarn)"/>
+    <path d="M196 522 C 224 508 258 522 268 552" fill="none" stroke="#FFC6D8" stroke-width="5" stroke-linecap="round" opacity="0.8"/>
+    <path d="M192 552 C 216 566 252 560 272 534" fill="none" stroke="#FFC6D8" stroke-width="5" stroke-linecap="round" opacity="0.7"/>
+    <path d="M212 500 C 200 528 206 562 232 582" fill="none" stroke="#B02F55" stroke-width="4" stroke-linecap="round" opacity="0.6"/>
+    <path d="M274 552 C 322 574 356 542 402 566" fill="none" stroke="#EE6A92" stroke-width="6" stroke-linecap="round"/>
+  </g>
+
+  <g id="head" transform="rotate(-18 300 300)">
+    <polygon points="252,264 236,204 288,240" fill="#E0904A"/>
+    <polygon points="348,258 364,200 314,236" fill="#E0904A"/>
+    <polygon points="254,258 246,220 278,242" fill="#F2A3A8"/>
+    <polygon points="346,252 354,216 322,238" fill="#F2A3A8"/>
+    <ellipse cx="300" cy="300" rx="64" ry="57" fill="url(#headfur)"/>
+    <path d="M282 250 C 296 240 312 242 322 252" fill="none" stroke="#C4762F" stroke-width="8" stroke-linecap="round" opacity="0.6"/>
+    <ellipse cx="300" cy="332" rx="34" ry="23" fill="#FCE7C8"/>
+    <ellipse cx="276" cy="296" rx="17" ry="18" fill="url(#eye)"/>
+    <ellipse cx="325" cy="292" rx="17" ry="18" fill="url(#eye)"/>
+    <ellipse cx="272" cy="302" rx="5" ry="11" fill="#2B2118"/>
+    <ellipse cx="321" cy="298" rx="5" ry="11" fill="#2B2118"/>
+    <circle cx="269" cy="288" r="4" fill="#FFFFFF" opacity="0.9"/>
+    <circle cx="318" cy="284" r="4" fill="#FFFFFF" opacity="0.9"/>
+    <polygon points="292,324 308,324 300,334" fill="#E8798C"/>
+    <path d="M300 334 C 296 344 288 346 282 340" fill="none" stroke="#8A5A34" stroke-width="4" stroke-linecap="round"/>
+    <path d="M300 334 C 304 344 312 346 318 340" fill="none" stroke="#8A5A34" stroke-width="4" stroke-linecap="round"/>
+    <line x1="268" y1="328" x2="212" y2="316" stroke="#FFF3E0" stroke-width="3" stroke-linecap="round"/>
+    <line x1="268" y1="338" x2="214" y2="344" stroke="#FFF3E0" stroke-width="3" stroke-linecap="round"/>
+    <line x1="332" y1="326" x2="388" y2="312" stroke="#FFF3E0" stroke-width="3" stroke-linecap="round"/>
+    <line x1="332" y1="336" x2="386" y2="342" stroke="#FFF3E0" stroke-width="3" stroke-linecap="round"/>
+  </g>
+
+  <g id="sparkle">
+    <circle cx="200" cy="470" r="5" fill="#FFF3D8" opacity="0.9"/>
+    <circle cx="286" cy="474" r="4" fill="#FFF3D8" opacity="0.8"/>
+    <circle cx="164" cy="512" r="3" fill="#FFF3D8" opacity="0.7"/>
+  </g>
+</svg>

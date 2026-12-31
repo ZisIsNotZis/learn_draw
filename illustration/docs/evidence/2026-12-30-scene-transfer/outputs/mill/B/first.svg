@@ -1,0 +1,269 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 768 768">
+  <defs>
+    <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2c5578"/>
+      <stop offset="0.42" stop-color="#b98a72"/>
+      <stop offset="0.72" stop-color="#e8a866"/>
+      <stop offset="1" stop-color="#f7dd9e"/>
+    </linearGradient>
+    <radialGradient id="sunGlow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#fff6d0" stop-opacity="0.95"/>
+      <stop offset="0.4" stop-color="#f8d489" stop-opacity="0.45"/>
+      <stop offset="1" stop-color="#f0b45f" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="fieldGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f2d184"/>
+      <stop offset="0.26" stop-color="#e0ac52"/>
+      <stop offset="0.62" stop-color="#c98a35"/>
+      <stop offset="1" stop-color="#9a6323"/>
+    </linearGradient>
+    <linearGradient id="headGrad" x1="0" y1="1" x2="0.4" y2="0">
+      <stop offset="0" stop-color="#d99a3c"/>
+      <stop offset="1" stop-color="#f8dc96"/>
+    </linearGradient>
+    <linearGradient id="hazeGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f6dca4" stop-opacity="0.75"/>
+      <stop offset="1" stop-color="#f6dca4" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+
+  <g id="skyBase">
+    <rect x="0" y="0" width="768" height="430" fill="url(#skyGrad)"/>
+  </g>
+
+  <g id="sunLight">
+    <circle cx="580" cy="300" r="250" fill="url(#sunGlow)"/>
+    <circle cx="580" cy="300" r="46" fill="#fff2bd"/>
+  </g>
+
+  <g id="windClouds" fill="#f6dcae">
+    <ellipse cx="230" cy="132" rx="160" ry="13" opacity="0.26"/>
+    <ellipse cx="470" cy="176" rx="200" ry="10" opacity="0.22"/>
+    <ellipse cx="150" cy="228" rx="130" ry="9" opacity="0.18"/>
+    <ellipse cx="620" cy="118" rx="120" ry="8" opacity="0.2"/>
+    <ellipse cx="380" cy="262" rx="180" ry="7" opacity="0.16"/>
+  </g>
+
+  <g id="skyWindLines" fill="none" stroke="#fff4d2" stroke-linecap="round">
+    <path d="M-10 196 Q 190 168 400 194 Q 590 216 780 186" stroke-width="3" opacity="0.2"/>
+    <path d="M-10 246 Q 220 224 430 248 Q 610 268 780 240" stroke-width="2" opacity="0.16"/>
+    <path d="M60 300 Q 260 280 470 302" stroke-width="2" opacity="0.14"/>
+  </g>
+
+  <g id="birds" fill="none" stroke="#4c3a33" stroke-linecap="round" opacity="0.55">
+    <path d="M300 186 q9 -8 18 0 q9 -8 18 0" stroke-width="2.6"/>
+    <path d="M372 152 q7 -6 14 0 q7 -6 14 0" stroke-width="2.1"/>
+    <path d="M262 214 q6 -5 12 0 q6 -5 12 0" stroke-width="1.8"/>
+  </g>
+
+  <g id="farHill">
+    <path d="M0 396 Q 130 356 270 384 Q 420 412 560 380 Q 660 358 768 386 L768 434 L0 434 Z" fill="#c9a173" opacity="0.9"/>
+  </g>
+
+  <g id="windmill">
+    <path d="M162 376 L168 302 L179 302 L185 376 Z" fill="#6d4b3c"/>
+    <path d="M164 304 Q 173 288 183 304 Z" fill="#553a2e"/>
+    <g id="blades" transform="translate(173,299) rotate(26)" fill="#6b4a3a">
+      <path d="M0 -5 L50 -16 L52 -6 L2 5 Z"/>
+      <path d="M0 -5 L50 -16 L52 -6 L2 5 Z" transform="rotate(90)"/>
+      <path d="M0 -5 L50 -16 L52 -6 L2 5 Z" transform="rotate(180)"/>
+      <path d="M0 -5 L50 -16 L52 -6 L2 5 Z" transform="rotate(270)"/>
+    </g>
+    <circle cx="173" cy="299" r="4" fill="#4a3227"/>
+    <g fill="none" stroke="#fff3cc" stroke-linecap="round" opacity="0.2">
+      <path d="M116 300 Q 128 244 186 234" stroke-width="2"/>
+      <path d="M232 306 Q 220 356 164 362" stroke-width="1.6"/>
+    </g>
+  </g>
+
+  <g id="midHill">
+    <path d="M0 410 Q 180 386 360 404 Q 540 422 768 400 L768 446 L0 446 Z" fill="#b98a55"/>
+  </g>
+
+  <g id="fieldBase">
+    <path d="M0 412 Q 190 400 384 410 Q 580 420 768 406 L768 768 L0 768 Z" fill="url(#fieldGrad)"/>
+  </g>
+
+  <g id="fieldBands">
+    <path d="M0 440 Q 200 424 400 440 Q 600 456 768 434 L768 470 Q 560 490 360 474 Q 180 460 0 476 Z" fill="#f2d184" opacity="0.3"/>
+    <path d="M0 520 Q 220 498 440 520 Q 620 538 768 512 L768 556 Q 540 578 320 556 Q 150 540 0 560 Z" fill="#eab660" opacity="0.26"/>
+    <path d="M0 620 Q 240 596 480 622 Q 640 638 768 612 L768 682 Q 520 702 280 678 Q 130 664 0 684 Z" fill="#a06a26" opacity="0.3"/>
+  </g>
+
+  <g id="farWheatTexture" fill="none" stroke="#cf9c46" stroke-width="2" stroke-linecap="round" opacity="0.55">
+    <path d="M10 452 q3 -11 10 -17"/>
+    <path d="M42 442 q3 -11 10 -17"/>
+    <path d="M74 458 q3 -11 10 -17"/>
+    <path d="M106 446 q3 -11 10 -17"/>
+    <path d="M138 462 q3 -11 10 -17"/>
+    <path d="M170 444 q3 -11 10 -17"/>
+    <path d="M202 456 q3 -11 10 -17"/>
+    <path d="M234 440 q3 -11 10 -17"/>
+    <path d="M266 460 q3 -11 10 -17"/>
+    <path d="M298 448 q3 -11 10 -17"/>
+    <path d="M330 464 q3 -11 10 -17"/>
+    <path d="M362 442 q3 -11 10 -17"/>
+    <path d="M394 458 q3 -11 10 -17"/>
+    <path d="M426 446 q3 -11 10 -17"/>
+    <path d="M458 462 q3 -11 10 -17"/>
+    <path d="M490 440 q3 -11 10 -17"/>
+    <path d="M522 458 q3 -11 10 -17"/>
+    <path d="M554 444 q3 -11 10 -17"/>
+    <path d="M586 462 q3 -11 10 -17"/>
+    <path d="M618 442 q3 -11 10 -17"/>
+    <path d="M650 458 q3 -11 10 -17"/>
+    <path d="M682 446 q3 -11 10 -17"/>
+    <path d="M714 462 q3 -11 10 -17"/>
+    <path d="M746 444 q3 -11 10 -17"/>
+  </g>
+
+  <g id="horizonHaze">
+    <path d="M0 404 Q 200 392 400 404 Q 600 416 768 400 L768 470 L0 470 Z" fill="url(#hazeGrad)"/>
+  </g>
+
+  <g id="midWheat" fill="none" stroke-linecap="round">
+    <g transform="translate(20,504) rotate(7)"><path d="M0 0 Q3 -40 15 -74" stroke="#b8802c" stroke-width="3"/><path d="M15 -74 q-6 -14 1 -27 q8 13 2 27 z" fill="#e6b455" stroke="none"/></g>
+    <g transform="translate(62,524) rotate(4)"><path d="M0 0 Q3 -40 15 -74" stroke="#ad7726" stroke-width="3"/><path d="M15 -74 q-6 -14 1 -27 q8 13 2 27 z" fill="#dfa63f" stroke="none"/></g>
+    <g transform="translate(105,498) rotate(9)"><path d="M0 0 Q3 -40 15 -74" stroke="#b8802c" stroke-width="3"/><path d="M15 -74 q-6 -14 1 -27 q8 13 2 27 z" fill="#e6b455" stroke="none"/></g>
+    <g transform="translate(148,532) rotate(5)"><path d="M0 0 Q3 -40 15 -74" stroke="#ad7726" stroke-width="3"/><path d="M15 -74 q-6 -14 1 -27 q8 13 2 27 z" fill="#dfa63f" stroke="none"/></g>
+    <g transform="translate(190,506) rotate(8)"><path d="M0 0 Q3 -40 15 -74" stroke="#b8802c" stroke-width="3"/><path d="M15 -74 q-6 -14 1 -27 q8 13 2 27 z" fill="#e6b455" stroke="none"/></g>
+    <g transform="translate(232,542) rotate(3)"><path d="M0 0 Q3 -40 15 -74" stroke="#ad7726" stroke-width="3"/><path d="M15 -74 q-6 -14 1 -27 q8 13 2 27 z" fill="#dfa63f" stroke="none"/></g>
+    <g transform="translate(275,512) rotate(9)"><path d="M0 0 Q3 -40 15 -74" stroke="#b8802c" stroke-width="3"/><path d="M15 -74 q-6 -14 1 -27 q8 13 2 27 z" fill="#e6b455" stroke="none"/></g>
+    <g transform="translate(318,546) rotate(6)"><path d="M0 0 Q3 -40 15 -74" stroke="#ad7726" stroke-width="3"/><path d="M15 -74 q-6 -14 1 -27 q8 13 2 27 z" fill="#dfa63f" stroke="none"/></g>
+    <g transform="translate(360,500) rotate(8)"><path d="M0 0 Q3 -40 15 -74" stroke="#b8802c" stroke-width="3"/><path d="M15 -74 q-6 -14 1 -27 q8 13 2 27 z" fill="#e6b455" stroke="none"/></g>
+    <g transform="translate(402,536) rotate(4)"><path d="M0 0 Q3 -40 15 -74" stroke="#ad7726" stroke-width="3"/><path d="M15 -74 q-6 -14 1 -27 q8 13 2 27 z" fill="#dfa63f" stroke="none"/></g>
+    <g transform="translate(445,508) rotate(9)"><path d="M0 0 Q3 -40 15 -74" stroke="#b8802c" stroke-width="3"/><path d="M15 -74 q-6 -14 1 -27 q8 13 2 27 z" fill="#e6b455" stroke="none"/></g>
+    <g transform="translate(488,544) rotate(5)"><path d="M0 0 Q3 -40 15 -74" stroke="#ad7726" stroke-width="3"/><path d="M15 -74 q-6 -14 1 -27 q8 13 2 27 z" fill="#dfa63f" stroke="none"/></g>
+    <g transform="translate(530,516) rotate(8)"><path d="M0 0 Q3 -40 15 -74" stroke="#b8802c" stroke-width="3"/><path d="M15 -74 q-6 -14 1 -27 q8 13 2 27 z" fill="#e6b455" stroke="none"/></g>
+    <g transform="translate(572,550) rotate(4)"><path d="M0 0 Q3 -40 15 -74" stroke="#ad7726" stroke-width="3"/><path d="M15 -74 q-6 -14 1 -27 q8 13 2 27 z" fill="#dfa63f" stroke="none"/></g>
+    <g transform="translate(615,506) rotate(9)"><path d="M0 0 Q3 -40 15 -74" stroke="#b8802c" stroke-width="3"/><path d="M15 -74 q-6 -14 1 -27 q8 13 2 27 z" fill="#e6b455" stroke="none"/></g>
+    <g transform="translate(658,540) rotate(5)"><path d="M0 0 Q3 -40 15 -74" stroke="#ad7726" stroke-width="3"/><path d="M15 -74 q-6 -14 1 -27 q8 13 2 27 z" fill="#dfa63f" stroke="none"/></g>
+    <g transform="translate(700,510) rotate(8)"><path d="M0 0 Q3 -40 15 -74" stroke="#b8802c" stroke-width="3"/><path d="M15 -74 q-6 -14 1 -27 q8 13 2 27 z" fill="#e6b455" stroke="none"/></g>
+    <g transform="translate(742,548) rotate(4)"><path d="M0 0 Q3 -40 15 -74" stroke="#ad7726" stroke-width="3"/><path d="M15 -74 q-6 -14 1 -27 q8 13 2 27 z" fill="#dfa63f" stroke="none"/></g>
+  </g>
+
+  <g id="fieldWindLines" fill="none" stroke="#fff3cc" stroke-linecap="round">
+    <path d="M-20 496 Q 200 466 420 492 Q 600 512 788 482" stroke-width="3" opacity="0.18"/>
+    <path d="M-20 574 Q 240 546 460 572 Q 630 592 788 560" stroke-width="2.4" opacity="0.15"/>
+    <path d="M-20 660 Q 260 630 500 658" stroke-width="2" opacity="0.12"/>
+  </g>
+
+  <g id="flyingChaff" fill="#f8e3ac">
+    <ellipse cx="286" cy="352" rx="6" ry="2" opacity="0.8" transform="rotate(-16 286 352)"/>
+    <ellipse cx="352" cy="318" rx="5" ry="1.8" opacity="0.7" transform="rotate(-22 352 318)"/>
+    <ellipse cx="430" cy="368" rx="6" ry="2" opacity="0.75" transform="rotate(-12 430 368)"/>
+    <ellipse cx="502" cy="330" rx="4.5" ry="1.6" opacity="0.65" transform="rotate(-20 502 330)"/>
+    <ellipse cx="566" cy="392" rx="6" ry="2" opacity="0.7" transform="rotate(-14 566 392)"/>
+    <ellipse cx="640" cy="356" rx="5" ry="1.8" opacity="0.6" transform="rotate(-18 640 356)"/>
+    <ellipse cx="214" cy="392" rx="5" ry="1.8" opacity="0.6" transform="rotate(-10 214 392)"/>
+    <ellipse cx="470" cy="424" rx="6" ry="2" opacity="0.6" transform="rotate(-16 470 424)"/>
+    <ellipse cx="330" cy="440" rx="5" ry="1.8" opacity="0.55" transform="rotate(-12 330 440)"/>
+    <ellipse cx="700" cy="410" rx="5" ry="1.8" opacity="0.5" transform="rotate(-18 700 410)"/>
+  </g>
+
+  <g id="nearWheat">
+    <g transform="translate(30,706) scale(1.7) rotate(8)">
+      <path d="M0 0 Q4 -42 16 -76" stroke="#7d4f1c" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <path d="M16 -76 q-7 -15 1 -29 q9 14 3 29 z" fill="url(#headGrad)"/>
+      <g stroke="#f2cf80" stroke-width="1.4" fill="none" stroke-linecap="round">
+        <line x1="17" y1="-100" x2="31" y2="-117"/>
+        <line x1="17" y1="-100" x2="21" y2="-121"/>
+        <line x1="17" y1="-100" x2="34" y2="-107"/>
+      </g>
+    </g>
+    <g transform="translate(96,748) scale(1.85) rotate(5)">
+      <path d="M0 0 Q4 -42 16 -76" stroke="#6f4517" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <path d="M16 -76 q-7 -15 1 -29 q9 14 3 29 z" fill="url(#headGrad)"/>
+      <g stroke="#f2cf80" stroke-width="1.4" fill="none" stroke-linecap="round">
+        <line x1="17" y1="-100" x2="31" y2="-117"/>
+        <line x1="17" y1="-100" x2="21" y2="-121"/>
+        <line x1="17" y1="-100" x2="34" y2="-107"/>
+      </g>
+    </g>
+    <g transform="translate(166,694) scale(1.6) rotate(10)">
+      <path d="M0 0 Q4 -42 16 -76" stroke="#7d4f1c" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <path d="M16 -76 q-7 -15 1 -29 q9 14 3 29 z" fill="url(#headGrad)"/>
+      <g stroke="#f2cf80" stroke-width="1.4" fill="none" stroke-linecap="round">
+        <line x1="17" y1="-100" x2="31" y2="-117"/>
+        <line x1="17" y1="-100" x2="21" y2="-121"/>
+        <line x1="17" y1="-100" x2="34" y2="-107"/>
+      </g>
+    </g>
+    <g transform="translate(240,762) scale(1.9) rotate(6)">
+      <path d="M0 0 Q4 -42 16 -76" stroke="#6f4517" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <path d="M16 -76 q-7 -15 1 -29 q9 14 3 29 z" fill="url(#headGrad)"/>
+      <g stroke="#f2cf80" stroke-width="1.4" fill="none" stroke-linecap="round">
+        <line x1="17" y1="-100" x2="31" y2="-117"/>
+        <line x1="17" y1="-100" x2="21" y2="-121"/>
+        <line x1="17" y1="-100" x2="34" y2="-107"/>
+      </g>
+    </g>
+    <g transform="translate(316,712) scale(1.65) rotate(9)">
+      <path d="M0 0 Q4 -42 16 -76" stroke="#7d4f1c" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <path d="M16 -76 q-7 -15 1 -29 q9 14 3 29 z" fill="url(#headGrad)"/>
+      <g stroke="#f2cf80" stroke-width="1.4" fill="none" stroke-linecap="round">
+        <line x1="17" y1="-100" x2="31" y2="-117"/>
+        <line x1="17" y1="-100" x2="21" y2="-121"/>
+        <line x1="17" y1="-100" x2="34" y2="-107"/>
+      </g>
+    </g>
+    <g transform="translate(390,756) scale(1.8) rotate(5)">
+      <path d="M0 0 Q4 -42 16 -76" stroke="#6f4517" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <path d="M16 -76 q-7 -15 1 -29 q9 14 3 29 z" fill="url(#headGrad)"/>
+      <g stroke="#f2cf80" stroke-width="1.4" fill="none" stroke-linecap="round">
+        <line x1="17" y1="-100" x2="31" y2="-117"/>
+        <line x1="17" y1="-100" x2="21" y2="-121"/>
+        <line x1="17" y1="-100" x2="34" y2="-107"/>
+      </g>
+    </g>
+    <g transform="translate(466,700) scale(1.6) rotate(10)">
+      <path d="M0 0 Q4 -42 16 -76" stroke="#7d4f1c" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <path d="M16 -76 q-7 -15 1 -29 q9 14 3 29 z" fill="url(#headGrad)"/>
+      <g stroke="#f2cf80" stroke-width="1.4" fill="none" stroke-linecap="round">
+        <line x1="17" y1="-100" x2="31" y2="-117"/>
+        <line x1="17" y1="-100" x2="21" y2="-121"/>
+        <line x1="17" y1="-100" x2="34" y2="-107"/>
+      </g>
+    </g>
+    <g transform="translate(540,748) scale(1.85) rotate(6)">
+      <path d="M0 0 Q4 -42 16 -76" stroke="#6f4517" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <path d="M16 -76 q-7 -15 1 -29 q9 14 3 29 z" fill="url(#headGrad)"/>
+      <g stroke="#f2cf80" stroke-width="1.4" fill="none" stroke-linecap="round">
+        <line x1="17" y1="-100" x2="31" y2="-117"/>
+        <line x1="17" y1="-100" x2="21" y2="-121"/>
+        <line x1="17" y1="-100" x2="34" y2="-107"/>
+      </g>
+    </g>
+    <g transform="translate(616,706) scale(1.62) rotate(9)">
+      <path d="M0 0 Q4 -42 16 -76" stroke="#7d4f1c" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <path d="M16 -76 q-7 -15 1 -29 q9 14 3 29 z" fill="url(#headGrad)"/>
+      <g stroke="#f2cf80" stroke-width="1.4" fill="none" stroke-linecap="round">
+        <line x1="17" y1="-100" x2="31" y2="-117"/>
+        <line x1="17" y1="-100" x2="21" y2="-121"/>
+        <line x1="17" y1="-100" x2="34" y2="-107"/>
+      </g>
+    </g>
+    <g transform="translate(690,752) scale(1.8) rotate(5)">
+      <path d="M0 0 Q4 -42 16 -76" stroke="#6f4517" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <path d="M16 -76 q-7 -15 1 -29 q9 14 3 29 z" fill="url(#headGrad)"/>
+      <g stroke="#f2cf80" stroke-width="1.4" fill="none" stroke-linecap="round">
+        <line x1="17" y1="-100" x2="31" y2="-117"/>
+        <line x1="17" y1="-100" x2="21" y2="-121"/>
+        <line x1="17" y1="-100" x2="34" y2="-107"/>
+      </g>
+    </g>
+    <g transform="translate(752,716) scale(1.66) rotate(10)">
+      <path d="M0 0 Q4 -42 16 -76" stroke="#7d4f1c" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <path d="M16 -76 q-7 -15 1 -29 q9 14 3 29 z" fill="url(#headGrad)"/>
+      <g stroke="#f2cf80" stroke-width="1.4" fill="none" stroke-linecap="round">
+        <line x1="17" y1="-100" x2="31" y2="-117"/>
+        <line x1="17" y1="-100" x2="21" y2="-121"/>
+        <line x1="17" y1="-100" x2="34" y2="-107"/>
+      </g>
+    </g>
+  </g>
+
+  <g id="frontShadow">
+    <path d="M0 726 Q 220 700 440 726 Q 620 748 768 718 L768 768 L0 768 Z" fill="#7a4c18" opacity="0.35"/>
+  </g>
+</svg>

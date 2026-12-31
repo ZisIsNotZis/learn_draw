@@ -1,0 +1,197 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 768 768">
+  <defs>
+    <linearGradient id="wallGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f4e6c8"/>
+      <stop offset="1" stop-color="#dfc497"/>
+    </linearGradient>
+    <linearGradient id="gateGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#4a7cc0"/>
+      <stop offset="1" stop-color="#2b4d8a"/>
+    </linearGradient>
+    <linearGradient id="groundGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#c3ab8b"/>
+      <stop offset="1" stop-color="#a68d6d"/>
+    </linearGradient>
+    <linearGradient id="basketGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#c98f4e"/>
+      <stop offset="1" stop-color="#9a6530"/>
+    </linearGradient>
+  </defs>
+
+  <g id="wall">
+    <rect x="0" y="0" width="768" height="648" fill="url(#wallGrad)"/>
+    <line x1="0" y1="180" x2="430" y2="180" stroke="#d3b586" stroke-width="3" opacity="0.5"/>
+    <line x1="0" y1="360" x2="430" y2="360" stroke="#d3b586" stroke-width="3" opacity="0.5"/>
+    <line x1="0" y1="540" x2="430" y2="540" stroke="#d3b586" stroke-width="3" opacity="0.5"/>
+    <line x1="120" y1="0" x2="120" y2="180" stroke="#d3b586" stroke-width="3" opacity="0.4"/>
+    <line x1="300" y1="180" x2="300" y2="360" stroke="#d3b586" stroke-width="3" opacity="0.4"/>
+    <line x1="80" y1="360" x2="80" y2="540" stroke="#d3b586" stroke-width="3" opacity="0.4"/>
+  </g>
+
+  <g id="ground">
+    <rect x="0" y="645" width="768" height="123" fill="url(#groundGrad)"/>
+    <ellipse cx="120" cy="700" rx="55" ry="16" fill="#b39a79" opacity="0.7"/>
+    <ellipse cx="330" cy="730" rx="70" ry="18" fill="#b39a79" opacity="0.7"/>
+    <ellipse cx="560" cy="705" rx="60" ry="16" fill="#b39a79" opacity="0.7"/>
+    <ellipse cx="690" cy="745" rx="55" ry="15" fill="#b39a79" opacity="0.7"/>
+    <line x1="0" y1="645" x2="768" y2="645" stroke="#8f785c" stroke-width="4"/>
+  </g>
+
+  <g id="gate">
+    <rect x="445" y="108" width="272" height="537" fill="url(#gateGrad)" stroke="#22406f" stroke-width="12"/>
+    <line x1="487" y1="120" x2="487" y2="633" stroke="#2b4d8a" stroke-width="5"/>
+    <line x1="529" y1="120" x2="529" y2="633" stroke="#2b4d8a" stroke-width="5"/>
+    <line x1="571" y1="120" x2="571" y2="633" stroke="#2b4d8a" stroke-width="5"/>
+    <line x1="613" y1="120" x2="613" y2="633" stroke="#2b4d8a" stroke-width="5"/>
+    <line x1="655" y1="120" x2="655" y2="633" stroke="#2b4d8a" stroke-width="5"/>
+    <line x1="697" y1="120" x2="697" y2="633" stroke="#2b4d8a" stroke-width="5"/>
+    <line x1="455" y1="215" x2="708" y2="215" stroke="#22406f" stroke-width="9"/>
+    <line x1="455" y1="540" x2="708" y2="540" stroke="#22406f" stroke-width="9"/>
+    <rect x="700" y="180" width="26" height="16" fill="#1c355c"/>
+    <rect x="700" y="480" width="26" height="16" fill="#1c355c"/>
+    <circle cx="478" cy="380" r="11" fill="#d9b23c" stroke="#8a6d1e" stroke-width="3"/>
+    <rect x="445" y="96" width="272" height="18" fill="#22406f"/>
+  </g>
+
+  <g id="shadow">
+    <ellipse cx="330" cy="660" rx="215" ry="17" fill="#5c4a33" opacity="0.22"/>
+  </g>
+
+  <g id="bike">
+    <g id="rearWheel">
+      <circle cx="185" cy="565" r="88" fill="none" stroke="#2e2a28" stroke-width="13"/>
+      <circle cx="185" cy="565" r="76" fill="none" stroke="#c9c9cf" stroke-width="5"/>
+      <line x1="263" y1="565" x2="107" y2="565" stroke="#9a9aa2" stroke-width="3"/>
+      <line x1="252.5" y1="604" x2="117.5" y2="526" stroke="#9a9aa2" stroke-width="3"/>
+      <line x1="224" y1="632.5" x2="146" y2="497.5" stroke="#9a9aa2" stroke-width="3"/>
+      <line x1="185" y1="643" x2="185" y2="487" stroke="#9a9aa2" stroke-width="3"/>
+      <line x1="146" y1="632.5" x2="224" y2="497.5" stroke="#9a9aa2" stroke-width="3"/>
+      <line x1="117.5" y1="604" x2="252.5" y2="526" stroke="#9a9aa2" stroke-width="3"/>
+      <circle cx="185" cy="565" r="9" fill="#55555c"/>
+    </g>
+    <g id="frontWheel">
+      <circle cx="475" cy="565" r="88" fill="none" stroke="#2e2a28" stroke-width="13"/>
+      <circle cx="475" cy="565" r="76" fill="none" stroke="#c9c9cf" stroke-width="5"/>
+      <line x1="553" y1="565" x2="397" y2="565" stroke="#9a9aa2" stroke-width="3"/>
+      <line x1="542.5" y1="604" x2="407.5" y2="526" stroke="#9a9aa2" stroke-width="3"/>
+      <line x1="514" y1="632.5" x2="436" y2="497.5" stroke="#9a9aa2" stroke-width="3"/>
+      <line x1="475" y1="643" x2="475" y2="487" stroke="#9a9aa2" stroke-width="3"/>
+      <line x1="436" y1="632.5" x2="514" y2="497.5" stroke="#9a9aa2" stroke-width="3"/>
+      <line x1="407.5" y1="604" x2="542.5" y2="526" stroke="#9a9aa2" stroke-width="3"/>
+      <circle cx="475" cy="565" r="9" fill="#55555c"/>
+    </g>
+    <g id="frame" fill="none" stroke="#c0392b" stroke-width="10" stroke-linecap="round">
+      <line x1="320" y1="560" x2="285" y2="425"/>
+      <line x1="285" y1="425" x2="450" y2="432"/>
+      <line x1="320" y1="560" x2="458" y2="468"/>
+      <line x1="320" y1="560" x2="185" y2="565"/>
+      <line x1="285" y1="425" x2="185" y2="565"/>
+      <line x1="458" y1="468" x2="475" y2="565"/>
+      <line x1="450" y1="432" x2="458" y2="468"/>
+    </g>
+    <g id="drivetrain">
+      <circle cx="320" cy="560" r="21" fill="none" stroke="#444" stroke-width="5"/>
+      <circle cx="185" cy="565" r="10" fill="none" stroke="#444" stroke-width="4"/>
+      <line x1="320" y1="539" x2="185" y2="555" stroke="#444" stroke-width="3"/>
+      <line x1="320" y1="581" x2="185" y2="575" stroke="#444" stroke-width="3"/>
+      <line x1="320" y1="560" x2="348" y2="602" stroke="#333" stroke-width="7" stroke-linecap="round"/>
+      <rect x="334" y="596" width="30" height="10" rx="3" fill="#222"/>
+    </g>
+    <g id="seatAndBars">
+      <line x1="285" y1="425" x2="283" y2="410" stroke="#555" stroke-width="7"/>
+      <ellipse cx="281" cy="406" rx="34" ry="11" fill="#3a3230" transform="rotate(-6 281 406)"/>
+      <path d="M450,432 C446,404 430,398 414,404" fill="none" stroke="#555" stroke-width="8" stroke-linecap="round"/>
+      <circle cx="414" cy="404" r="7" fill="#8a5a2a"/>
+    </g>
+  </g>
+
+  <g id="basket">
+    <line x1="452" y1="440" x2="478" y2="452" stroke="#555" stroke-width="5"/>
+    <path d="M472,398 L590,398 L574,472 L484,472 Z" fill="url(#basketGrad)" stroke="#7a4d20" stroke-width="5" stroke-linejoin="round"/>
+    <line x1="478" y1="423" x2="584" y2="423" stroke="#7a4d20" stroke-width="4"/>
+    <line x1="481" y1="448" x2="579" y2="448" stroke="#7a4d20" stroke-width="4"/>
+    <line x1="502" y1="398" x2="508" y2="472" stroke="#7a4d20" stroke-width="3" opacity="0.7"/>
+    <line x1="531" y1="398" x2="531" y2="472" stroke="#7a4d20" stroke-width="3" opacity="0.7"/>
+    <line x1="560" y1="398" x2="554" y2="472" stroke="#7a4d20" stroke-width="3" opacity="0.7"/>
+  </g>
+
+  <g id="stems" fill="none" stroke="#3f7a3f" stroke-width="5" stroke-linecap="round">
+    <path d="M505,402 C500,380 496,360 494,340"/>
+    <path d="M530,402 C530,375 528,345 526,318"/>
+    <path d="M552,402 C556,378 558,352 558,330"/>
+    <path d="M572,402 C580,382 588,368 594,356"/>
+    <path d="M492,402 C484,388 478,378 474,368"/>
+  </g>
+
+  <g id="flowers">
+    <g id="leaves" fill="#4f8f4f">
+      <ellipse cx="486" cy="352" rx="20" ry="9" transform="rotate(-35 486 352)"/>
+      <ellipse cx="576" cy="342" rx="20" ry="9" transform="rotate(30 576 342)"/>
+      <ellipse cx="512" cy="300" rx="18" ry="8" transform="rotate(-15 512 300)"/>
+      <ellipse cx="556" cy="296" rx="16" ry="7" transform="rotate(40 556 296)"/>
+      <ellipse cx="602" cy="372" rx="17" ry="7" transform="rotate(-45 602 372)"/>
+      <ellipse cx="530" cy="352" rx="16" ry="7" transform="rotate(10 530 352)"/>
+    </g>
+    <g id="flowerRed1">
+      <circle cx="494" cy="322" r="14" fill="#e04a4a"/>
+      <circle cx="512" cy="330" r="14" fill="#e04a4a"/>
+      <circle cx="506" cy="348" r="14" fill="#e04a4a"/>
+      <circle cx="488" cy="346" r="14" fill="#e04a4a"/>
+      <circle cx="484" cy="328" r="14" fill="#e04a4a"/>
+      <circle cx="499" cy="335" r="9" fill="#f7d154"/>
+    </g>
+    <g id="flowerPink1">
+      <circle cx="556" cy="308" r="14" fill="#f08bb0"/>
+      <circle cx="573" cy="317" r="14" fill="#f08bb0"/>
+      <circle cx="566" cy="335" r="14" fill="#f08bb0"/>
+      <circle cx="549" cy="333" r="14" fill="#f08bb0"/>
+      <circle cx="545" cy="315" r="14" fill="#f08bb0"/>
+      <circle cx="558" cy="322" r="9" fill="#fff0f5"/>
+    </g>
+    <g id="flowerYellow1">
+      <circle cx="596" cy="340" r="13" fill="#f5c542"/>
+      <circle cx="611" cy="349" r="13" fill="#f5c542"/>
+      <circle cx="604" cy="365" r="13" fill="#f5c542"/>
+      <circle cx="588" cy="363" r="13" fill="#f5c542"/>
+      <circle cx="585" cy="347" r="13" fill="#f5c542"/>
+      <circle cx="597" cy="352" r="8" fill="#a05a1e"/>
+    </g>
+    <g id="flowerWhite1">
+      <circle cx="524" cy="282" r="13" fill="#ffffff"/>
+      <circle cx="540" cy="290" r="13" fill="#ffffff"/>
+      <circle cx="533" cy="306" r="13" fill="#ffffff"/>
+      <circle cx="517" cy="304" r="13" fill="#ffffff"/>
+      <circle cx="513" cy="288" r="13" fill="#ffffff"/>
+      <circle cx="526" cy="294" r="8" fill="#f5c542"/>
+    </g>
+    <g id="flowerRed2">
+      <circle cx="472" cy="356" r="11" fill="#d63a3a"/>
+      <circle cx="485" cy="364" r="11" fill="#d63a3a"/>
+      <circle cx="479" cy="378" r="11" fill="#d63a3a"/>
+      <circle cx="465" cy="376" r="11" fill="#d63a3a"/>
+      <circle cx="462" cy="362" r="11" fill="#d63a3a"/>
+      <circle cx="474" cy="367" r="7" fill="#f7d154"/>
+    </g>
+    <g id="flowerPink2">
+      <circle cx="560" cy="272" r="11" fill="#ef7fa8"/>
+      <circle cx="573" cy="280" r="11" fill="#ef7fa8"/>
+      <circle cx="567" cy="293" r="11" fill="#ef7fa8"/>
+      <circle cx="553" cy="291" r="11" fill="#ef7fa8"/>
+      <circle cx="550" cy="278" r="11" fill="#ef7fa8"/>
+      <circle cx="561" cy="283" r="7" fill="#fff0f5"/>
+    </g>
+    <g id="budTrailing">
+      <circle cx="600" cy="392" r="9" fill="#f08bb0"/>
+      <circle cx="609" cy="399" r="9" fill="#f08bb0"/>
+      <circle cx="604" cy="409" r="9" fill="#f08bb0"/>
+      <circle cx="594" cy="407" r="9" fill="#f08bb0"/>
+      <circle cx="601" cy="399" r="6" fill="#fff0f5"/>
+    </g>
+  </g>
+
+  <g id="fallenPetals">
+    <ellipse cx="380" cy="668" rx="9" ry="5" fill="#e04a4a" opacity="0.85"/>
+    <ellipse cx="420" cy="682" rx="8" ry="4" fill="#f5c542" opacity="0.85"/>
+    <ellipse cx="250" cy="672" rx="8" ry="4" fill="#f08bb0" opacity="0.85"/>
+  </g>
+</svg>

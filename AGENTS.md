@@ -1,3 +1,5 @@
+当前目标是让视觉语言模型从临摹走向仅凭陌生意图独立创作有表现力的完整插画。先读 [HANDOFF.md](HANDOFF.md) 和 [作品入口](illustration/README.md)。以下是早期研究背景，旧任务调度与自动运行指令不再有效。
+
 # learn_draw — rule overrides and the few things that must be known immediately
 
 Learn to draw by authoring programmatic art: SVG/CSS built from computed relations and depth, never

@@ -1,0 +1,210 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 768 768">
+  <defs>
+    <linearGradient id="skyGrad" x1="0" y1="0" x2="0.3" y2="1">
+      <stop offset="0" stop-color="#bfe3f4"/>
+      <stop offset="0.55" stop-color="#e6f2ee"/>
+      <stop offset="1" stop-color="#fdf1de"/>
+    </linearGradient>
+    <radialGradient id="sunGlow" cx="0.78" cy="0.16" r="0.5">
+      <stop offset="0" stop-color="#fff6d8" stop-opacity="0.95"/>
+      <stop offset="1" stop-color="#fff6d8" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="trunkGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#4a3122"/>
+      <stop offset="0.5" stop-color="#7c5439"/>
+      <stop offset="1" stop-color="#a97b52"/>
+    </linearGradient>
+    <radialGradient id="blossomA" cx="0.35" cy="0.3" r="0.75">
+      <stop offset="0" stop-color="#ffe3ee"/>
+      <stop offset="0.6" stop-color="#f8b3ce"/>
+      <stop offset="1" stop-color="#e87aa8"/>
+    </radialGradient>
+    <radialGradient id="blossomB" cx="0.4" cy="0.3" r="0.8">
+      <stop offset="0" stop-color="#fff2f6"/>
+      <stop offset="1" stop-color="#f28fb6"/>
+    </radialGradient>
+    <linearGradient id="dressGrad" x1="0.1" y1="0" x2="0.9" y2="1">
+      <stop offset="0" stop-color="#ffb08a"/>
+      <stop offset="0.55" stop-color="#f97a63"/>
+      <stop offset="1" stop-color="#dd4f57"/>
+    </linearGradient>
+    <linearGradient id="hairGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#5b3a2c"/>
+      <stop offset="1" stop-color="#33201a"/>
+    </linearGradient>
+    <linearGradient id="groundGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#a8cf8c"/>
+      <stop offset="1" stop-color="#5f9a63"/>
+    </linearGradient>
+    <linearGradient id="ropeGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#8a6a45"/>
+      <stop offset="1" stop-color="#c39a63"/>
+    </linearGradient>
+    <linearGradient id="skinGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#f8d6b4"/>
+      <stop offset="1" stop-color="#f0c09a"/>
+    </linearGradient>
+  </defs>
+
+  <g id="sky-field">
+    <rect x="0" y="0" width="768" height="768" fill="url(#skyGrad)"/>
+    <rect x="0" y="0" width="768" height="768" fill="url(#sunGlow)"/>
+  </g>
+
+  <g id="far-hill">
+    <path d="M0 640 C120 600 220 626 330 618 C450 610 560 636 768 606 L768 768 L0 768 Z" fill="#cfe0b4" opacity="0.75"/>
+  </g>
+
+  <g id="tree-trunk">
+    <path d="M34 768 C66 646 88 546 100 448 C110 366 104 302 118 238 L178 246 C170 322 176 402 190 484 C206 584 210 682 206 768 Z" fill="url(#trunkGrad)"/>
+    <path d="M138 268 C222 230 322 200 476 172 L482 196 C332 226 236 258 156 304 Z" fill="url(#trunkGrad)"/>
+    <path d="M118 252 C98 200 88 148 94 96 L116 102 C112 158 126 206 148 258 Z" fill="url(#trunkGrad)"/>
+    <path d="M300 214 C330 190 356 168 372 138 L386 150 C370 184 344 208 314 230 Z" fill="#6d4a33"/>
+    <path d="M70 700 C96 660 112 606 118 552 L134 560 C126 616 108 668 84 710 Z" fill="#3f2a1e" opacity="0.35"/>
+  </g>
+
+  <g id="blossom-back">
+    <g transform="translate(168,232)">
+      <circle cx="0" cy="0" r="42" fill="url(#blossomA)"/>
+      <circle cx="-34" cy="18" r="28" fill="url(#blossomB)"/>
+      <circle cx="30" cy="-24" r="26" fill="url(#blossomB)"/>
+    </g>
+    <g transform="translate(246,204)">
+      <circle cx="0" cy="0" r="36" fill="url(#blossomA)"/>
+      <circle cx="32" cy="16" r="24" fill="url(#blossomB)"/>
+      <circle cx="-24" cy="-22" r="22" fill="url(#blossomB)"/>
+    </g>
+    <g transform="translate(320,186)">
+      <circle cx="0" cy="0" r="34" fill="url(#blossomA)"/>
+      <circle cx="28" cy="18" r="22" fill="url(#blossomB)"/>
+    </g>
+    <g transform="translate(392,168)">
+      <circle cx="0" cy="0" r="38" fill="url(#blossomA)"/>
+      <circle cx="-30" cy="16" r="24" fill="url(#blossomB)"/>
+      <circle cx="26" cy="-20" r="20" fill="url(#blossomB)"/>
+    </g>
+    <g transform="translate(462,160)">
+      <circle cx="0" cy="0" r="32" fill="url(#blossomA)"/>
+      <circle cx="24" cy="20" r="20" fill="url(#blossomB)"/>
+    </g>
+    <g transform="translate(104,146)">
+      <circle cx="0" cy="0" r="38" fill="url(#blossomA)"/>
+      <circle cx="30" cy="22" r="24" fill="url(#blossomB)"/>
+      <circle cx="-26" cy="-20" r="22" fill="url(#blossomB)"/>
+    </g>
+    <g transform="translate(96,86)">
+      <circle cx="0" cy="0" r="34" fill="url(#blossomA)"/>
+      <circle cx="28" cy="18" r="20" fill="url(#blossomB)"/>
+    </g>
+    <g transform="translate(158,116)">
+      <circle cx="0" cy="0" r="28" fill="url(#blossomB)"/>
+      <circle cx="-22" cy="18" r="18" fill="url(#blossomA)"/>
+    </g>
+    <g transform="translate(286,142)">
+      <circle cx="0" cy="0" r="26" fill="url(#blossomB)"/>
+      <circle cx="24" cy="14" r="18" fill="url(#blossomA)"/>
+    </g>
+    <g transform="translate(366,118)">
+      <circle cx="0" cy="0" r="24" fill="url(#blossomB)"/>
+    </g>
+    <g transform="translate(430,114)">
+      <circle cx="0" cy="0" r="26" fill="url(#blossomA)"/>
+      <circle cx="-22" cy="16" r="16" fill="url(#blossomB)"/>
+    </g>
+  </g>
+
+  <g id="swing-ropes">
+    <path d="M396 186 L408 476" stroke="url(#ropeGrad)" stroke-width="7" stroke-linecap="round" fill="none"/>
+    <path d="M420 186 L474 480" stroke="url(#ropeGrad)" stroke-width="7" stroke-linecap="round" fill="none"/>
+    <path d="M390 182 L426 182" stroke="#6d4a33" stroke-width="10" stroke-linecap="round" fill="none"/>
+  </g>
+
+  <g id="girl">
+    <g id="girl-legs">
+      <path d="M446 462 C480 452 508 444 532 436 C556 428 578 422 596 418" stroke="url(#skinGrad)" stroke-width="24" stroke-linecap="round" fill="none"/>
+      <path d="M448 478 C482 470 510 462 534 454 C558 446 580 440 598 436" stroke="#efc39c" stroke-width="22" stroke-linecap="round" fill="none"/>
+      <path d="M594 418 C608 410 620 406 630 408 C628 418 618 426 604 430 C598 430 594 426 594 418 Z" fill="#f8d6b4"/>
+      <path d="M596 436 C610 428 622 424 632 426 C630 436 620 444 606 448 C600 448 596 444 596 436 Z" fill="#efc39c"/>
+    </g>
+    <g id="girl-dress">
+      <path d="M396 428 C420 414 452 420 466 444 C476 462 470 480 452 488 C462 494 468 502 466 512 C448 506 428 502 410 504 C392 506 376 500 370 486 C362 466 376 440 396 428 Z" fill="url(#dressGrad)"/>
+      <path d="M372 470 C352 480 338 496 334 514 C350 508 366 500 380 490 Z" fill="#dd4f57" opacity="0.85"/>
+      <path d="M402 434 C418 448 438 456 458 456" stroke="#ffd0b4" stroke-width="5" stroke-linecap="round" fill="none" opacity="0.7"/>
+    </g>
+    <g id="girl-torso">
+      <path d="M392 386 C410 382 424 398 428 420 C430 438 420 450 404 448 C388 446 380 430 380 410 C380 396 384 388 392 386 Z" fill="url(#dressGrad)"/>
+      <path d="M396 390 C404 402 410 418 410 436" stroke="#ffd0b4" stroke-width="4" stroke-linecap="round" fill="none" opacity="0.6"/>
+    </g>
+    <g id="girl-arms">
+      <path d="M402 394 C398 366 400 336 406 308" stroke="#f8d6b4" stroke-width="16" stroke-linecap="round" fill="none"/>
+      <path d="M414 398 C418 370 426 340 436 314" stroke="#efc39c" stroke-width="14" stroke-linecap="round" fill="none"/>
+      <circle cx="406" cy="302" r="11" fill="#f8d6b4"/>
+      <circle cx="438" cy="310" r="10" fill="#efc39c"/>
+    </g>
+    <g id="girl-head">
+      <path d="M352 338 C332 364 322 404 334 434 C346 450 360 442 360 422 C352 396 358 366 370 346 Z" fill="url(#hairGrad)"/>
+      <circle cx="380" cy="348" r="34" fill="#f8d6b4"/>
+      <path d="M348 334 C346 304 366 286 388 294 C408 302 416 322 412 340 C402 318 382 308 364 318 C354 324 350 330 348 342 Z" fill="url(#hairGrad)"/>
+      <path d="M374 340 q9 -9 18 0" stroke="#4a2f26" stroke-width="4" stroke-linecap="round" fill="none"/>
+      <path d="M396 336 q9 -9 18 0" stroke="#4a2f26" stroke-width="4" stroke-linecap="round" fill="none"/>
+      <path d="M384 360 q11 11 21 -3" stroke="#c05a52" stroke-width="4" stroke-linecap="round" fill="none"/>
+      <circle cx="370" cy="356" r="7" fill="#f2848f" opacity="0.5"/>
+      <circle cx="406" cy="352" r="6" fill="#f2848f" opacity="0.45"/>
+      <g transform="translate(356,318)">
+        <circle cx="0" cy="0" r="7" fill="#f8b3ce"/>
+        <circle cx="8" cy="-4" r="6" fill="#fdd9e6"/>
+        <circle cx="3" cy="2" r="3" fill="#e87aa8"/>
+      </g>
+    </g>
+  </g>
+
+  <g id="swing-seat">
+    <path d="M402 474 L478 484 L476 496 L400 486 Z" fill="#8a5f3c"/>
+    <path d="M402 474 L478 484 L477 488 L401 478 Z" fill="#c39a63"/>
+  </g>
+
+  <g id="blossom-front">
+    <g transform="translate(600,120)">
+      <circle cx="0" cy="0" r="46" fill="url(#blossomA)" opacity="0.95"/>
+      <circle cx="-40" cy="26" r="30" fill="url(#blossomB)"/>
+      <circle cx="34" cy="30" r="26" fill="url(#blossomB)"/>
+    </g>
+    <g transform="translate(690,60)">
+      <circle cx="0" cy="0" r="52" fill="url(#blossomA)"/>
+      <circle cx="-38" cy="34" r="28" fill="url(#blossomB)"/>
+    </g>
+    <g transform="translate(520,86)">
+      <circle cx="0" cy="0" r="24" fill="url(#blossomB)"/>
+    </g>
+    <g transform="translate(40,420)">
+      <circle cx="0" cy="0" r="30" fill="url(#blossomA)" opacity="0.9"/>
+      <circle cx="26" cy="24" r="20" fill="url(#blossomB)"/>
+    </g>
+  </g>
+
+  <g id="falling-petals">
+    <ellipse cx="270" cy="330" rx="10" ry="6" fill="#f8b3ce" transform="rotate(-24 270 330)"/>
+    <ellipse cx="330" cy="440" rx="9" ry="5" fill="#fdd9e6" transform="rotate(18 330 440)"/>
+    <ellipse cx="520" cy="300" rx="11" ry="6" fill="#f8b3ce" transform="rotate(32 520 300)"/>
+    <ellipse cx="600" cy="420" rx="9" ry="5" fill="#fdd9e6" transform="rotate(-16 600 420)"/>
+    <ellipse cx="230" cy="560" rx="10" ry="6" fill="#f8b3ce" transform="rotate(24 230 560)"/>
+    <ellipse cx="660" cy="540" rx="10" ry="6" fill="#f8b3ce" transform="rotate(-30 660 540)"/>
+    <ellipse cx="470" cy="600" rx="8" ry="5" fill="#fdd9e6" transform="rotate(12 470 600)"/>
+    <ellipse cx="150" cy="380" rx="9" ry="5" fill="#fdd9e6" transform="rotate(-20 150 380)"/>
+    <ellipse cx="700" cy="330" rx="8" ry="5" fill="#f8b3ce" transform="rotate(28 700 330)"/>
+    <ellipse cx="360" cy="250" rx="8" ry="5" fill="#fdd9e6" transform="rotate(-12 360 250)"/>
+  </g>
+
+  <g id="ground">
+    <path d="M0 690 C140 668 300 692 430 682 C560 672 660 690 768 674 L768 768 L0 768 Z" fill="url(#groundGrad)"/>
+    <ellipse cx="450" cy="716" rx="130" ry="18" fill="#3f6b48" opacity="0.28"/>
+    <path d="M60 700 C70 676 78 660 92 648" stroke="#4d8a58" stroke-width="5" stroke-linecap="round" fill="none"/>
+    <path d="M120 706 C128 684 140 668 156 656" stroke="#4d8a58" stroke-width="5" stroke-linecap="round" fill="none"/>
+    <path d="M640 700 C650 678 664 664 682 654" stroke="#4d8a58" stroke-width="5" stroke-linecap="round" fill="none"/>
+    <ellipse cx="250" cy="726" rx="12" ry="6" fill="#f8b3ce" opacity="0.9"/>
+    <ellipse cx="330" cy="744" rx="10" ry="5" fill="#fdd9e6" opacity="0.9"/>
+    <ellipse cx="520" cy="730" rx="12" ry="6" fill="#f8b3ce" opacity="0.9"/>
+    <ellipse cx="600" cy="752" rx="10" ry="5" fill="#fdd9e6" opacity="0.9"/>
+    <ellipse cx="170" cy="756" rx="11" ry="5" fill="#f8b3ce" opacity="0.85"/>
+  </g>
+</svg>
