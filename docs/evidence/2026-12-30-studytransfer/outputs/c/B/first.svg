@@ -1,0 +1,153 @@
+<ns0:svg xmlns:ns0="http://www.w3.org/2000/svg" viewBox="0 0 768 768">
+  <ns0:defs>
+    <ns0:linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+      <ns0:stop offset="0" stop-color="#A9DDF2" />
+      <ns0:stop offset="0.6" stop-color="#D6EFF7" />
+      <ns0:stop offset="1" stop-color="#F0FAFB" />
+    </ns0:linearGradient>
+    <ns0:radialGradient id="sunGlow" cx="0.5" cy="0.5" r="0.5">
+      <ns0:stop offset="0" stop-color="#FFF6D8" stop-opacity="0.95" />
+      <ns0:stop offset="1" stop-color="#FFF6D8" stop-opacity="0" />
+    </ns0:radialGradient>
+    <ns0:linearGradient id="grassGrad" x1="0" y1="0" x2="0" y2="1">
+      <ns0:stop offset="0" stop-color="#8CC96B" />
+      <ns0:stop offset="1" stop-color="#4E9A55" />
+    </ns0:linearGradient>
+    <ns0:linearGradient id="puddleGrad" x1="0" y1="0" x2="0" y2="1">
+      <ns0:stop offset="0" stop-color="#BFE6F5" />
+      <ns0:stop offset="0.5" stop-color="#6FB6DC" />
+      <ns0:stop offset="1" stop-color="#3E86B8" />
+    </ns0:linearGradient>
+    <ns0:linearGradient id="dressGrad" x1="0" y1="0" x2="0" y2="1">
+      <ns0:stop offset="0" stop-color="#F4785E" />
+      <ns0:stop offset="1" stop-color="#D8412F" />
+    </ns0:linearGradient>
+    <ns0:linearGradient id="hairShine" x1="0" y1="0" x2="0" y2="1">
+      <ns0:stop offset="0" stop-color="#6B4326" />
+      <ns0:stop offset="1" stop-color="#4A2C17" />
+    </ns0:linearGradient>
+  </ns0:defs>
+
+  <ns0:g id="skyField">
+    <ns0:rect x="0" y="0" width="768" height="768" fill="url(#skyGrad)" />
+    <ns0:circle cx="620" cy="120" r="150" fill="url(#sunGlow)" />
+    <ns0:circle cx="620" cy="120" r="46" fill="#FFF3C4" />
+  </ns0:g>
+
+  <ns0:g id="cloudPuffs" fill="#FFFFFF" opacity="0.85">
+    <ns0:ellipse cx="130" cy="150" rx="70" ry="26" />
+    <ns0:ellipse cx="180" cy="132" rx="46" ry="22" />
+    <ns0:ellipse cx="90" cy="138" rx="38" ry="18" />
+    <ns0:ellipse cx="560" cy="250" rx="52" ry="18" />
+    <ns0:ellipse cx="600" cy="238" rx="34" ry="14" />
+  </ns0:g>
+
+  <ns0:g id="groundBand">
+    <ns0:path d="M0 556 C160 540 300 566 420 552 C560 536 660 560 768 548 L768 768 L0 768 Z" fill="url(#grassGrad)" />
+    <ns0:path d="M0 556 C160 540 300 566 420 552 C560 536 660 560 768 548" fill="none" stroke="#A8DC82" stroke-width="6" stroke-linecap="round" />
+  </ns0:g>
+
+  <ns0:g id="puddleShape">
+    <ns0:ellipse cx="384" cy="648" rx="196" ry="44" fill="url(#puddleGrad)" />
+    <ns0:ellipse cx="384" cy="640" rx="176" ry="32" fill="#8FCDE8" opacity="0.55" />
+    <ns0:ellipse cx="330" cy="634" rx="66" ry="10" fill="#E4F6FC" opacity="0.75" />
+    <ns0:ellipse cx="452" cy="660" rx="44" ry="7" fill="#D6F0FA" opacity="0.5" />
+    <ns0:path d="M250 664 C300 676 470 676 520 662" fill="none" stroke="#2F6E9C" stroke-width="4" opacity="0.5" stroke-linecap="round" />
+  </ns0:g>
+
+  <ns0:g id="grassTufts" stroke="#3F8A4C" stroke-width="5" stroke-linecap="round" fill="none">
+    <ns0:path d="M120 600 L114 574 M132 602 L136 578 M144 600 L152 578" />
+    <ns0:path d="M640 596 L634 570 M652 598 L658 574" />
+    <ns0:path d="M210 700 L204 676 M222 702 L228 678" />
+    <ns0:path d="M560 706 L554 682 M572 708 L580 684" />
+  </ns0:g>
+
+  <ns0:g id="jumpShadow">
+    <ns0:ellipse cx="384" cy="592" rx="86" ry="14" fill="#2E6B45" opacity="0.22" />
+  </ns0:g>
+
+  <ns0:g id="motionArcs" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" opacity="0.8">
+    <ns0:path d="M262 470 C240 500 236 540 250 574" />
+    <ns0:path d="M506 470 C528 500 532 540 518 574" />
+  </ns0:g>
+
+  <ns0:g id="splashDrops" fill="#CFEDF9">
+    <ns0:circle cx="238" cy="612" r="8" />
+    <ns0:circle cx="214" cy="586" r="5" />
+    <ns0:circle cx="530" cy="608" r="7" />
+    <ns0:circle cx="556" cy="582" r="5" />
+    <ns0:circle cx="300" cy="596" r="4" />
+    <ns0:circle cx="470" cy="594" r="4" />
+  </ns0:g>
+
+  <ns0:g id="legsPose">
+    <ns0:path d="M368 436 C352 462 340 476 338 496 C336 518 350 538 360 556" fill="none" stroke="#F6C79A" stroke-width="22" stroke-linecap="round" />
+    <ns0:path d="M400 436 C416 462 428 476 430 496 C432 518 418 538 408 556" fill="none" stroke="#F6C79A" stroke-width="22" stroke-linecap="round" />
+    <ns0:path d="M368 436 C352 462 340 476 338 496" fill="none" stroke="#E9B183" stroke-width="6" stroke-linecap="round" opacity="0.5" />
+    <ns0:path d="M400 436 C416 462 428 476 430 496" fill="none" stroke="#E9B183" stroke-width="6" stroke-linecap="round" opacity="0.5" />
+  </ns0:g>
+
+  <ns0:g id="shoesPair">
+    <ns0:ellipse cx="362" cy="562" rx="24" ry="14" fill="#C93A3A" />
+    <ns0:ellipse cx="360" cy="558" rx="20" ry="9" fill="#E8574F" />
+    <ns0:ellipse cx="406" cy="562" rx="24" ry="14" fill="#C93A3A" />
+    <ns0:ellipse cx="408" cy="558" rx="20" ry="9" fill="#E8574F" />
+    <ns0:path d="M344 556 L380 556" stroke="#FBE7E4" stroke-width="4" stroke-linecap="round" />
+    <ns0:path d="M390 556 L426 556" stroke="#FBE7E4" stroke-width="4" stroke-linecap="round" />
+  </ns0:g>
+
+  <ns0:g id="dressBody">
+    <ns0:path d="M352 322 C336 340 322 386 302 442 C340 458 428 458 466 442 C446 386 432 340 416 322 C400 334 368 334 352 322 Z" fill="url(#dressGrad)" />
+    <ns0:path d="M302 442 C340 458 428 458 466 442" fill="none" stroke="#B93325" stroke-width="6" stroke-linecap="round" />
+    <ns0:path d="M318 400 C352 414 416 414 450 400" fill="none" stroke="#F79A82" stroke-width="5" stroke-linecap="round" opacity="0.7" />
+    <ns0:circle cx="384" cy="352" r="6" fill="#FFE9A8" />
+  </ns0:g>
+
+  <ns0:g id="collarJoin">
+    <ns0:path d="M370 272 L398 272 L400 330 L368 330 Z" fill="#E7AE80" />
+    <ns0:path d="M352 322 C366 342 402 342 416 322 C404 312 364 312 352 322 Z" fill="#FFF4EC" />
+    <ns0:path d="M352 322 C366 342 402 342 416 322" fill="none" stroke="#E9C9BC" stroke-width="4" stroke-linecap="round" />
+  </ns0:g>
+
+  <ns0:g id="armsRaised">
+    <ns0:path d="M354 340 C328 328 306 312 292 288 C284 274 282 260 284 250" fill="none" stroke="#F6C79A" stroke-width="18" stroke-linecap="round" />
+    <ns0:path d="M414 340 C440 328 462 312 476 288 C484 274 486 260 484 250" fill="none" stroke="#F6C79A" stroke-width="18" stroke-linecap="round" />
+    <ns0:circle cx="284" cy="246" r="13" fill="#F6C79A" />
+    <ns0:circle cx="484" cy="246" r="13" fill="#F6C79A" />
+    <ns0:path d="M352 330 C340 322 332 316 326 308" fill="none" stroke="#E9B183" stroke-width="5" stroke-linecap="round" opacity="0.5" />
+    <ns0:path d="M416 330 C428 322 436 316 442 308" fill="none" stroke="#E9B183" stroke-width="5" stroke-linecap="round" opacity="0.5" />
+  </ns0:g>
+
+  <ns0:g id="sleevePuffs">
+    <ns0:ellipse cx="352" cy="336" rx="18" ry="16" fill="#F4785E" />
+    <ns0:ellipse cx="416" cy="336" rx="18" ry="16" fill="#F4785E" />
+  </ns0:g>
+
+  <ns0:g id="learnedHead" transform="translate(384 235) rotate(-3) scale(1)"><ns0:g transform="translate(-384 -384)"><ns0:ellipse id="shape-001" cx="384" cy="336" rx="58" ry="42" fill="#4a3626" />
+  <ns0:circle id="shape-002" cx="384" cy="292" r="10" fill="#4a3626" />
+  <ns0:circle id="shape-003" cx="332" cy="392" r="11" fill="#f6c79a" />
+  <ns0:circle id="shape-004" cx="436" cy="392" r="11" fill="#f6c79a" />
+  <ns0:circle id="shape-005" cx="384" cy="384" r="50" fill="#f6c79a" />
+  <ns0:circle id="shape-006" cx="332" cy="392" r="14" fill="#4a3626" />
+  <ns0:circle id="shape-007" cx="436" cy="392" r="14" fill="#4a3626" />
+  <ns0:circle id="shape-008" cx="360" cy="364" r="13" fill="#4a3626" />
+  <ns0:circle id="shape-009" cx="384" cy="366" r="13" fill="#4a3626" />
+  <ns0:circle id="shape-010" cx="408" cy="364" r="13" fill="#4a3626" />
+  <ns0:circle id="shape-011" cx="366" cy="390" r="5" fill="#33241a" />
+  <ns0:circle id="shape-012" cx="402" cy="390" r="5" fill="#33241a" />
+  <ns0:circle id="shape-013" cx="366" cy="390" r="1.8" fill="#ffffff" />
+  <ns0:circle id="shape-014" cx="402" cy="390" r="1.8" fill="#ffffff" />
+  <ns0:circle id="shape-015" cx="356" cy="404" r="6" fill="#f291b1" />
+  <ns0:circle id="shape-016" cx="412" cy="404" r="6" fill="#f291b1" />
+  <ns0:path id="shape-017" d="M370,406 Q384,418 398,406" fill="none" stroke="#5a3e2b" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+  <ns0:circle id="shape-018" cx="370" cy="406" r="2.5" fill="#5a3e2b" />
+  <ns0:circle id="shape-019" cx="398" cy="406" r="2.5" fill="#5a3e2b" />
+</ns0:g></ns0:g>
+
+  <ns0:g id="cheerSparks" fill="#FFE9A8">
+    <ns0:polygon points="250,200 256,214 270,220 256,226 250,240 244,226 230,220 244,214" />
+    <ns0:polygon points="520,180 525,191 536,196 525,201 520,212 515,201 504,196 515,191" />
+    <ns0:circle cx="300" cy="160" r="5" />
+    <ns0:circle cx="470" cy="150" r="4" />
+  </ns0:g>
+</ns0:svg>

@@ -1,0 +1,124 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 768 768">
+<defs>
+<linearGradient id="bgSky" x1="0" y1="0" x2="0.3" y2="1">
+<stop offset="0" stop-color="#f7e6c8"/>
+<stop offset="0.55" stop-color="#eec9a4"/>
+<stop offset="1" stop-color="#c98d78"/>
+</linearGradient>
+<radialGradient id="glow" cx="0.5" cy="0.5" r="0.5">
+<stop offset="0" stop-color="#fff4d6" stop-opacity="0.95"/>
+<stop offset="0.6" stop-color="#ffe3b0" stop-opacity="0.4"/>
+<stop offset="1" stop-color="#ffd79a" stop-opacity="0"/>
+</radialGradient>
+<linearGradient id="skin" x1="0.1" y1="0" x2="0.9" y2="1">
+<stop offset="0" stop-color="#ffe0c2"/>
+<stop offset="0.6" stop-color="#f6c39c"/>
+<stop offset="1" stop-color="#e0a07c"/>
+</linearGradient>
+<linearGradient id="hair" x1="0.2" y1="0" x2="0.8" y2="1">
+<stop offset="0" stop-color="#5a3a44"/>
+<stop offset="0.5" stop-color="#3d2530"/>
+<stop offset="1" stop-color="#241620"/>
+</linearGradient>
+<linearGradient id="sweater" x1="0" y1="0" x2="0.4" y2="1">
+<stop offset="0" stop-color="#7fa8a0"/>
+<stop offset="0.6" stop-color="#4f7d7c"/>
+<stop offset="1" stop-color="#33555c"/>
+</linearGradient>
+<linearGradient id="pageL" x1="0" y1="0" x2="1" y2="0.4">
+<stop offset="0" stop-color="#e8d9bd"/>
+<stop offset="0.5" stop-color="#fdf6e4"/>
+<stop offset="1" stop-color="#fffdf3"/>
+</linearGradient>
+<linearGradient id="pageR" x1="1" y1="0" x2="0" y2="0.4">
+<stop offset="0" stop-color="#e2d0b2"/>
+<stop offset="0.55" stop-color="#f8efd9"/>
+<stop offset="1" stop-color="#fffdf3"/>
+</linearGradient>
+<linearGradient id="lift" x1="0" y1="1" x2="0.6" y2="0">
+<stop offset="0" stop-color="#efe2c6"/>
+<stop offset="1" stop-color="#fffef8"/>
+</linearGradient>
+</defs>
+
+<rect id="bgField" x="0" y="0" width="768" height="768" fill="url(#bgSky)"/>
+<circle id="warmHalo" cx="400" cy="430" r="330" fill="url(#glow)"/>
+
+<g id="hairBack">
+<path d="M300 250 C280 330 292 420 320 470 L470 470 C500 410 508 320 486 246 C450 190 340 190 300 250 Z" fill="url(#hair)"/>
+</g>
+
+<g id="body">
+<path d="M232 768 C236 620 268 540 330 508 L470 508 C534 540 566 620 570 768 Z" fill="url(#sweater)"/>
+<path d="M330 508 C360 540 440 540 470 508 C450 560 350 560 330 508 Z" fill="#2f4f57" opacity="0.55"/>
+</g>
+
+<g id="head">
+<path d="M330 300 C326 236 366 200 404 200 C448 200 480 240 476 300 C472 356 442 400 404 402 C366 400 334 356 330 300 Z" fill="url(#skin)"/>
+<path d="M330 300 C326 236 366 200 404 200 C448 200 480 240 476 300 C472 356 442 400 404 402 C366 400 334 356 330 300 Z" fill="#c9825f" opacity="0.18"/>
+</g>
+
+<g id="hairFront">
+<path d="M318 296 C306 226 356 186 408 190 C462 194 494 236 486 300 C470 250 448 226 404 224 C360 222 336 250 318 296 Z" fill="url(#hair)"/>
+<path d="M486 300 C500 360 496 420 476 462 C492 400 490 344 476 302 Z" fill="url(#hair)"/>
+<path d="M318 296 C304 350 306 410 322 456 C308 400 308 344 320 300 Z" fill="url(#hair)"/>
+</g>
+
+<g id="faceFeatures">
+<path d="M352 288 C362 278 378 278 388 286" fill="none" stroke="#4a2c34" stroke-width="6" stroke-linecap="round"/>
+<path d="M418 286 C428 278 444 278 454 288" fill="none" stroke="#4a2c34" stroke-width="6" stroke-linecap="round"/>
+<path d="M354 312 C364 302 380 302 388 310" fill="none" stroke="#33202a" stroke-width="5" stroke-linecap="round"/>
+<path d="M420 310 C428 302 444 302 454 312" fill="none" stroke="#33202a" stroke-width="5" stroke-linecap="round"/>
+<ellipse cx="360" cy="344" rx="18" ry="10" fill="#e08a72" opacity="0.35"/>
+<ellipse cx="448" cy="344" rx="18" ry="10" fill="#e08a72" opacity="0.35"/>
+<path d="M392 356 C398 360 404 360 408 356" fill="none" stroke="#c9825f" stroke-width="4" stroke-linecap="round"/>
+<path d="M382 376 C394 386 414 386 424 374" fill="none" stroke="#a85a52" stroke-width="5" stroke-linecap="round"/>
+</g>
+
+<g id="bookBase">
+<path d="M120 560 L400 500 L680 560 L400 640 Z" fill="#8a5a4a"/>
+<path d="M132 556 L400 502 L668 556 L400 628 Z" fill="url(#pageL)"/>
+</g>
+
+<g id="bookRightPage">
+<path d="M400 502 L668 556 L640 578 L400 528 Z" fill="url(#pageR)"/>
+<path d="M400 502 L668 556" fill="none" stroke="#d8c4a2" stroke-width="2"/>
+</g>
+
+<g id="bookLiftedPage">
+<path d="M400 502 C470 470 560 452 636 470 C600 500 500 528 400 528 Z" fill="url(#lift)"/>
+<path d="M400 502 C470 470 560 452 636 470" fill="none" stroke="#e0cba6" stroke-width="2"/>
+<path d="M430 496 C490 476 560 464 612 472" fill="none" stroke="#cbb694" stroke-width="2" opacity="0.7"/>
+</g>
+
+<g id="bookSpine">
+<path d="M396 498 L404 498 L404 632 L396 632 Z" fill="#c9a878" opacity="0.8"/>
+</g>
+
+<g id="leftArm">
+<path d="M252 600 C240 540 262 500 300 486 C330 476 356 486 366 502 C340 512 316 528 302 552 C288 578 282 604 284 630 Z" fill="url(#sweater)"/>
+</g>
+
+<g id="pressingHand">
+<path d="M300 486 C316 470 344 466 362 476 C376 484 380 496 372 504 C356 496 336 494 318 500 C306 504 300 496 300 486 Z" fill="url(#skin)"/>
+<path d="M362 476 C380 470 396 476 400 486 C392 492 378 494 372 504 Z" fill="url(#skin)"/>
+<path d="M396 484 C404 480 410 484 408 490 C404 494 398 492 396 488 Z" fill="#ffe4c8"/>
+</g>
+
+<g id="rightArm">
+<path d="M560 620 C580 560 560 512 520 492 C496 480 470 484 458 498 C486 508 508 528 518 556 C528 584 530 610 526 636 Z" fill="url(#sweater)"/>
+</g>
+
+<g id="rightHand">
+<path d="M458 498 C444 486 452 468 472 464 C492 460 512 470 518 486 C522 500 512 510 496 510 C480 510 466 506 458 498 Z" fill="url(#skin)"/>
+<path d="M472 464 C486 452 504 452 512 462 C504 470 490 472 480 470 Z" fill="url(#skin)"/>
+</g>
+
+<g id="dustMotes">
+<circle cx="180" cy="220" r="5" fill="#fff6dc" opacity="0.7"/>
+<circle cx="620" cy="180" r="7" fill="#fff6dc" opacity="0.5"/>
+<circle cx="660" cy="330" r="4" fill="#fff6dc" opacity="0.6"/>
+<circle cx="140" cy="400" r="6" fill="#fff6dc" opacity="0.45"/>
+<circle cx="240" cy="150" r="4" fill="#fff6dc" opacity="0.55"/>
+</g>
+</svg>

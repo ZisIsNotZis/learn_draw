@@ -1,0 +1,137 @@
+<ns0:svg xmlns:ns0="http://www.w3.org/2000/svg" viewBox="0 0 768 768">
+  <ns0:defs>
+    <ns0:linearGradient id="skyG" x1="0" y1="0" x2="0" y2="1">
+      <ns0:stop offset="0" stop-color="#9FD3EC" />
+      <ns0:stop offset="1" stop-color="#EAF7FB" />
+    </ns0:linearGradient>
+    <ns0:linearGradient id="roadG" x1="0" y1="0" x2="0" y2="1">
+      <ns0:stop offset="0" stop-color="#828C9B" />
+      <ns0:stop offset="1" stop-color="#5E6774" />
+    </ns0:linearGradient>
+    <ns0:linearGradient id="walkG" x1="0" y1="0" x2="0" y2="1">
+      <ns0:stop offset="0" stop-color="#EADCC6" />
+      <ns0:stop offset="1" stop-color="#C9B99E" />
+    </ns0:linearGradient>
+    <ns0:linearGradient id="dressG" x1="0" y1="0" x2="0" y2="1">
+      <ns0:stop offset="0" stop-color="#F27A5F" />
+      <ns0:stop offset="1" stop-color="#D8452F" />
+    </ns0:linearGradient>
+    <ns0:radialGradient id="glowR" cx="0.5" cy="0.5" r="0.5">
+      <ns0:stop offset="0" stop-color="#FF7A66" stop-opacity="0.85" />
+      <ns0:stop offset="1" stop-color="#FF7A66" stop-opacity="0" />
+    </ns0:radialGradient>
+    <ns0:radialGradient id="sunG" cx="0.5" cy="0.5" r="0.5">
+      <ns0:stop offset="0" stop-color="#FFF6CC" stop-opacity="0.9" />
+      <ns0:stop offset="1" stop-color="#FFF6CC" stop-opacity="0" />
+    </ns0:radialGradient>
+  </ns0:defs>
+
+  <ns0:g id="sky">
+    <ns0:rect x="0" y="0" width="768" height="440" fill="url(#skyG)" />
+    <ns0:circle cx="105" cy="105" r="72" fill="url(#sunG)" />
+    <ns0:circle cx="105" cy="105" r="34" fill="#FFF2B8" />
+    <ns0:ellipse cx="560" cy="92" rx="56" ry="18" fill="#FFFFFF" opacity="0.85" />
+    <ns0:ellipse cx="606" cy="108" rx="38" ry="13" fill="#FFFFFF" opacity="0.7" />
+    <ns0:ellipse cx="255" cy="152" rx="46" ry="15" fill="#FFFFFF" opacity="0.65" />
+  </ns0:g>
+
+  <ns0:g id="city">
+    <ns0:rect x="0" y="255" width="130" height="180" fill="#A6B7D8" />
+    <ns0:rect x="110" y="205" width="120" height="230" fill="#8DA2C9" />
+    <ns0:rect x="128" y="228" width="18" height="22" fill="#D9E7F6" opacity="0.9" />
+    <ns0:rect x="160" y="228" width="18" height="22" fill="#D9E7F6" opacity="0.9" />
+    <ns0:rect x="128" y="268" width="18" height="22" fill="#D9E7F6" opacity="0.9" />
+    <ns0:rect x="160" y="268" width="18" height="22" fill="#D9E7F6" opacity="0.9" />
+    <ns0:rect x="128" y="308" width="18" height="22" fill="#D9E7F6" opacity="0.9" />
+    <ns0:rect x="160" y="308" width="18" height="22" fill="#D9E7F6" opacity="0.9" />
+    <ns0:rect x="240" y="272" width="110" height="163" fill="#B7C4DE" />
+    <ns0:rect x="470" y="240" width="120" height="195" fill="#9FB0D2" />
+    <ns0:rect x="488" y="262" width="18" height="22" fill="#D9E7F6" opacity="0.9" />
+    <ns0:rect x="520" y="262" width="18" height="22" fill="#D9E7F6" opacity="0.9" />
+    <ns0:rect x="488" y="302" width="18" height="22" fill="#D9E7F6" opacity="0.9" />
+    <ns0:rect x="520" y="302" width="18" height="22" fill="#D9E7F6" opacity="0.9" />
+    <ns0:rect x="600" y="212" width="92" height="223" fill="#8DA2C9" />
+    <ns0:rect x="700" y="255" width="68" height="180" fill="#B7C4DE" />
+  </ns0:g>
+
+  <ns0:g id="road">
+    <ns0:rect x="0" y="435" width="768" height="215" fill="url(#roadG)" />
+    <ns0:rect x="330" y="445" width="12" height="200" fill="#EDF1F4" opacity="0.85" />
+    <ns0:g id="stripes">
+      <ns0:rect x="64" y="455" width="32" height="180" rx="4" fill="#F3F6F8" opacity="0.95" />
+      <ns0:rect x="116" y="455" width="32" height="180" rx="4" fill="#F3F6F8" opacity="0.95" />
+      <ns0:rect x="168" y="455" width="32" height="180" rx="4" fill="#F3F6F8" opacity="0.95" />
+      <ns0:rect x="220" y="455" width="32" height="180" rx="4" fill="#F3F6F8" opacity="0.95" />
+      <ns0:rect x="272" y="455" width="32" height="180" rx="4" fill="#F3F6F8" opacity="0.95" />
+    </ns0:g>
+  </ns0:g>
+
+  <ns0:g id="walkway">
+    <ns0:rect x="0" y="650" width="768" height="118" fill="url(#walkG)" />
+    <ns0:rect x="0" y="650" width="768" height="12" fill="#B3A48C" />
+  </ns0:g>
+
+  <ns0:g id="signal">
+    <ns0:rect x="630" y="300" width="14" height="352" fill="#59616F" />
+    <ns0:ellipse cx="637" cy="652" rx="22" ry="7" fill="#4A515E" />
+    <ns0:rect x="596" y="225" width="82" height="205" rx="18" fill="#3B4250" />
+    <ns0:circle cx="637" cy="272" r="46" fill="url(#glowR)" />
+    <ns0:circle cx="637" cy="272" r="21" fill="#E8402F" />
+    <ns0:circle cx="630" cy="265" r="6" fill="#FF8A76" opacity="0.8" />
+    <ns0:circle cx="637" cy="330" r="21" fill="#7A6A3A" />
+    <ns0:circle cx="637" cy="388" r="21" fill="#46604F" />
+  </ns0:g>
+
+  <ns0:g id="friend">
+    <ns0:ellipse cx="525" cy="702" rx="30" ry="7" fill="#8C7B62" opacity="0.3" />
+    <ns0:rect x="514" y="660" width="8" height="38" fill="#4A4E69" />
+    <ns0:rect x="530" y="660" width="8" height="38" fill="#4A4E69" />
+    <ns0:rect x="503" y="600" width="44" height="66" rx="14" fill="#5B8FD6" />
+    <ns0:circle cx="525" cy="582" r="20" fill="#F6C79A" />
+    <ns0:path d="M505,582 a20,20 0 0 1 40,0 l-8,0 a12,12 0 0 0 -24,0 z" fill="#6B4A32" />
+  </ns0:g>
+
+  <ns0:g id="girl">
+    <ns0:ellipse cx="390" cy="706" rx="60" ry="10" fill="#8C7B62" opacity="0.35" />
+    <ns0:rect x="368" y="540" width="14" height="130" fill="#F6C79A" />
+    <ns0:rect x="398" y="540" width="14" height="130" fill="#F6C79A" />
+    <ns0:rect x="366" y="655" width="18" height="26" rx="4" fill="#FDF4E6" />
+    <ns0:rect x="396" y="655" width="18" height="26" rx="4" fill="#FDF4E6" />
+    <ns0:ellipse cx="373" cy="694" rx="17" ry="11" fill="#4A4E69" />
+    <ns0:ellipse cx="407" cy="694" rx="17" ry="11" fill="#4A4E69" />
+    <ns0:polygon points="352,402 428,402 456,542 324,542" fill="url(#dressG)" />
+    <ns0:ellipse cx="390" cy="542" rx="66" ry="10" fill="#D8452F" />
+    <ns0:rect x="379" y="366" width="22" height="40" fill="#F6C79A" />
+    <ns0:ellipse cx="390" cy="404" rx="22" ry="9" fill="#FDF4E6" />
+    <ns0:ellipse cx="356" cy="414" rx="17" ry="14" fill="#E85A42" />
+    <ns0:ellipse cx="424" cy="414" rx="17" ry="14" fill="#E85A42" />
+    <ns0:path d="M356,416 Q318,396 284,378" fill="none" stroke="#F6C79A" stroke-width="15" stroke-linecap="round" />
+    <ns0:circle cx="277" cy="374" r="10.5" fill="#F6C79A" />
+    <ns0:line x1="270" y1="380" x2="250" y2="394" stroke="#F6C79A" stroke-width="7" stroke-linecap="round" />
+    <ns0:path d="M424,416 Q444,458 438,494" fill="none" stroke="#F6C79A" stroke-width="15" stroke-linecap="round" />
+    <ns0:circle cx="438" cy="499" r="9.5" fill="#F6C79A" />
+    <ns0:line x1="238" y1="362" x2="228" y2="350" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" opacity="0.6" />
+    <ns0:line x1="254" y1="352" x2="248" y2="340" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" opacity="0.6" />
+  </ns0:g>
+
+  <ns0:g id="learnedHead" transform="translate(390 330) rotate(0) scale(1.05)"><ns0:g transform="translate(-384 -384)"><ns0:ellipse id="shape-001" cx="384" cy="336" rx="58" ry="42" fill="#4a3626" />
+  <ns0:circle id="shape-002" cx="384" cy="292" r="10" fill="#4a3626" />
+  <ns0:circle id="shape-003" cx="332" cy="392" r="11" fill="#f6c79a" />
+  <ns0:circle id="shape-004" cx="436" cy="392" r="11" fill="#f6c79a" />
+  <ns0:circle id="shape-005" cx="384" cy="384" r="50" fill="#f6c79a" />
+  <ns0:circle id="shape-006" cx="332" cy="392" r="14" fill="#4a3626" />
+  <ns0:circle id="shape-007" cx="436" cy="392" r="14" fill="#4a3626" />
+  <ns0:circle id="shape-008" cx="360" cy="364" r="13" fill="#4a3626" />
+  <ns0:circle id="shape-009" cx="384" cy="366" r="13" fill="#4a3626" />
+  <ns0:circle id="shape-010" cx="408" cy="364" r="13" fill="#4a3626" />
+  <ns0:circle id="shape-011" cx="366" cy="390" r="5" fill="#33241a" />
+  <ns0:circle id="shape-012" cx="402" cy="390" r="5" fill="#33241a" />
+  <ns0:circle id="shape-013" cx="366" cy="390" r="1.8" fill="#ffffff" />
+  <ns0:circle id="shape-014" cx="402" cy="390" r="1.8" fill="#ffffff" />
+  <ns0:circle id="shape-015" cx="356" cy="404" r="6" fill="#f291b1" />
+  <ns0:circle id="shape-016" cx="412" cy="404" r="6" fill="#f291b1" />
+  <ns0:path id="shape-017" d="M370,406 Q384,418 398,406" fill="none" stroke="#5a3e2b" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+  <ns0:circle id="shape-018" cx="370" cy="406" r="2.5" fill="#5a3e2b" />
+  <ns0:circle id="shape-019" cx="398" cy="406" r="2.5" fill="#5a3e2b" />
+</ns0:g></ns0:g>
+</ns0:svg>

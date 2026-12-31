@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 768 768">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2e3a5c"/>
+      <stop offset="0.45" stop-color="#7a86a8"/>
+      <stop offset="0.75" stop-color="#d8c9c0"/>
+      <stop offset="1" stop-color="#f2e2cf"/>
+    </linearGradient>
+    <radialGradient id="sunGlow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#fff4dd" stop-opacity="0.95"/>
+      <stop offset="0.4" stop-color="#f7d9b0" stop-opacity="0.5"/>
+      <stop offset="1" stop-color="#f7d9b0" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="ridgeFar" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#9aa3bd"/>
+      <stop offset="1" stop-color="#c3c4cf"/>
+    </linearGradient>
+    <linearGradient id="ridgeMid" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#6f7a99"/>
+      <stop offset="1" stop-color="#a9aec0"/>
+    </linearGradient>
+    <linearGradient id="ridgeNear" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#465273"/>
+      <stop offset="1" stop-color="#7d879f"/>
+    </linearGradient>
+    <linearGradient id="ridgeFore" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2b3550"/>
+      <stop offset="1" stop-color="#4a5670"/>
+    </linearGradient>
+    <linearGradient id="mistBand" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f4ece2" stop-opacity="0"/>
+      <stop offset="0.5" stop-color="#f4ece2" stop-opacity="0.85"/>
+      <stop offset="1" stop-color="#f4ece2" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="mistPuff" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#f6efe6" stop-opacity="0.9"/>
+      <stop offset="1" stop-color="#f6efe6" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="water" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#cfd3dc"/>
+      <stop offset="1" stop-color="#8b93a8"/>
+    </linearGradient>
+  </defs>
+
+  <rect id="skyfield" x="0" y="0" width="768" height="768" fill="url(#sky)"/>
+  <circle id="sunHalo" cx="520" cy="250" r="180" fill="url(#sunGlow)"/>
+  <circle id="sunDisc" cx="520" cy="250" r="52" fill="#fbe9c8" opacity="0.9"/>
+
+  <polygon id="farRidgeA" points="0,430 190,235 400,430" fill="url(#ridgeFar)" opacity="0.75"/>
+  <polygon id="farRidgeB" points="300,430 520,215 768,430" fill="url(#ridgeFar)" opacity="0.6"/>
+
+  <ellipse id="mistHigh" cx="384" cy="400" rx="440" ry="60" fill="url(#mistBand)"/>
+
+  <polygon id="midRidgeA" points="-40,470 210,270 470,470" fill="url(#ridgeMid)"/>
+  <polygon id="midRidgeB" points="360,470 600,290 820,470" fill="url(#ridgeMid)" opacity="0.92"/>
+
+  <ellipse id="mistMid" cx="360" cy="470" rx="470" ry="52" fill="url(#mistBand)"/>
+
+  <polygon id="nearRidgeA" points="-60,560 160,340 420,560" fill="url(#ridgeNear)"/>
+  <polygon id="nearRidgeB" points="330,560 560,370 830,560" fill="url(#ridgeNear)"/>
+
+  <ellipse id="mistLow" cx="400" cy="555" rx="500" ry="46" fill="url(#mistBand)"/>
+
+  <rect id="valleyFloor" x="0" y="560" width="768" height="208" fill="url(#water)" opacity="0.85"/>
+
+  <ellipse id="puffOne" cx="180" cy="545" rx="180" ry="34" fill="url(#mistPuff)"/>
+  <ellipse id="puffTwo" cx="560" cy="560" rx="210" ry="30" fill="url(#mistPuff)"/>
+  <ellipse id="puffThree" cx="380" cy="600" rx="300" ry="34" fill="url(#mistPuff)" opacity="0.8"/>
+
+  <polygon id="foreHillLeft" points="-40,768 120,585 340,768" fill="url(#ridgeFore)"/>
+  <polygon id="foreHillRight" points="470,768 660,600 830,768" fill="url(#ridgeFore)"/>
+
+  <g id="pines" fill="#222b42">
+    <polygon points="96,700 112,640 128,700"/>
+    <polygon points="140,712 154,660 168,712"/>
+    <polygon points="620,706 636,646 652,706"/>
+    <polygon points="668,716 680,672 692,716"/>
+  </g>
+
+  <ellipse id="floorMist" cx="384" cy="700" rx="420" ry="40" fill="url(#mistPuff)" opacity="0.7"/>
+
+  <g id="birds" stroke="#3a4460" stroke-width="3" fill="none" stroke-linecap="round">
+    <path d="M300,180 q10,-10 20,0"/>
+    <path d="M330,168 q9,-9 18,0"/>
+    <path d="M352,186 q8,-8 16,0"/>
+  </g>
+</svg>
